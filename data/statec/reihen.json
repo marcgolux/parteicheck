@@ -1,0 +1,2005 @@
+{
+ "stand": "2026-12-10",
+ "hinweis": "Die Farbbänder zeigen, welche Parteien zu welchem Zeitpunkt regierten. Das ist eine zeitliche Zuordnung, keine Aussage über Ursache und Wirkung: Viele Entwicklungen hängen von Weltwirtschaft, EU-Recht, Gemeinden oder früheren Entscheidungen ab.",
+ "parteien": [
+  {
+   "id": "piraten",
+   "name": "Piraten",
+   "farbe": "#6b3fa0"
+  },
+  {
+   "id": "csv",
+   "name": "CSV",
+   "farbe": "#e5780b"
+  },
+  {
+   "id": "dp",
+   "name": "DP",
+   "farbe": "#1d5fb4"
+  },
+  {
+   "id": "lsap",
+   "name": "LSAP",
+   "farbe": "#d40f2a"
+  },
+  {
+   "id": "adr",
+   "name": "ADR",
+   "farbe": "#5a6b80"
+  },
+  {
+   "id": "greng",
+   "name": "déi gréng",
+   "farbe": "#4f9a1f"
+  },
+  {
+   "id": "lenk",
+   "name": "déi Lénk",
+   "farbe": "#8f1d3b"
+  }
+ ],
+ "regierungen": [
+  {
+   "id": "juncker-polfer",
+   "name": "Juncker–Polfer",
+   "von": "1999-08-07",
+   "bis": "2004-07-31",
+   "parteien": [
+    "csv",
+    "dp"
+   ],
+   "premier": "Jean-Claude Juncker"
+  },
+  {
+   "id": "juncker-asselborn-1",
+   "name": "Juncker–Asselborn I",
+   "von": "2004-07-31",
+   "bis": "2009-07-23",
+   "parteien": [
+    "csv",
+    "lsap"
+   ],
+   "premier": "Jean-Claude Juncker"
+  },
+  {
+   "id": "juncker-asselborn-2",
+   "name": "Juncker–Asselborn II",
+   "von": "2009-07-23",
+   "bis": "2013-12-04",
+   "parteien": [
+    "csv",
+    "lsap"
+   ],
+   "premier": "Jean-Claude Juncker"
+  },
+  {
+   "id": "bettel-schneider",
+   "name": "Bettel–Schneider",
+   "von": "2013-12-04",
+   "bis": "2018-12-05",
+   "parteien": [
+    "dp",
+    "lsap",
+    "greng"
+   ],
+   "premier": "Xavier Bettel"
+  },
+  {
+   "id": "bettel-2",
+   "name": "Bettel II",
+   "von": "2018-12-05",
+   "bis": "2023-11-17",
+   "parteien": [
+    "dp",
+    "lsap",
+    "greng"
+   ],
+   "premier": "Xavier Bettel"
+  },
+  {
+   "id": "frieden",
+   "name": "Frieden",
+   "von": "2023-11-17",
+   "bis": null,
+   "parteien": [
+    "csv",
+    "dp"
+   ],
+   "premier": "Luc Frieden"
+  }
+ ],
+ "reihen": [
+  {
+   "id": "wohnpreis_wohnung",
+   "thema": "wohnen",
+   "titel": "Angebotspreise Wohnungen (Kauf)",
+   "einheit": "Index, 1. Quartal 2005 = 100",
+   "hinweis": "Jahresdurchschnitt der Quartale, laufende Euro. Angebots-, nicht Verkaufspreise. 2026: nur 2 Quartal(e).",
+   "quelle": "Observatoire de l'Habitat (Ministère du Logement), Angebotspreise aus Inseraten",
+   "lizenz": "CC0 (data.public.lu)",
+   "url": "https://data.public.lu/fr/datasets/prix-annonces-des-logements/",
+   "werte": [
+    [
+     2005,
+     102.1
+    ],
+    [
+     2006,
+     108.4
+    ],
+    [
+     2007,
+     112.6
+    ],
+    [
+     2008,
+     114.4
+    ],
+    [
+     2009,
+     116.0
+    ],
+    [
+     2010,
+     120.7
+    ],
+    [
+     2011,
+     124.7
+    ],
+    [
+     2012,
+     125.8
+    ],
+    [
+     2013,
+     132.8
+    ],
+    [
+     2014,
+     142.8
+    ],
+    [
+     2015,
+     156.0
+    ],
+    [
+     2016,
+     165.5
+    ],
+    [
+     2017,
+     172.8
+    ],
+    [
+     2018,
+     188.5
+    ],
+    [
+     2019,
+     226.5
+    ],
+    [
+     2020,
+     278.1
+    ],
+    [
+     2021,
+     301.2
+    ],
+    [
+     2022,
+     310.0
+    ],
+    [
+     2023,
+     287.6
+    ],
+    [
+     2024,
+     281.9
+    ],
+    [
+     2025,
+     272.1
+    ],
+    [
+     2026,
+     270.0
+    ]
+   ]
+  },
+  {
+   "id": "wohnpreis_haus",
+   "thema": "wohnen",
+   "titel": "Angebotspreise Häuser (Kauf)",
+   "einheit": "Index, 1. Quartal 2005 = 100",
+   "hinweis": "Jahresdurchschnitt der Quartale, laufende Euro. Angebots-, nicht Verkaufspreise. 2026: nur 2 Quartal(e).",
+   "quelle": "Observatoire de l'Habitat (Ministère du Logement), Angebotspreise aus Inseraten",
+   "lizenz": "CC0 (data.public.lu)",
+   "url": "https://data.public.lu/fr/datasets/prix-annonces-des-logements/",
+   "werte": [
+    [
+     2005,
+     102.4
+    ],
+    [
+     2006,
+     110.7
+    ],
+    [
+     2007,
+     113.0
+    ],
+    [
+     2008,
+     112.0
+    ],
+    [
+     2009,
+     112.9
+    ],
+    [
+     2010,
+     118.1
+    ],
+    [
+     2011,
+     122.4
+    ],
+    [
+     2012,
+     120.8
+    ],
+    [
+     2013,
+     130.6
+    ],
+    [
+     2014,
+     138.6
+    ],
+    [
+     2015,
+     145.6
+    ],
+    [
+     2016,
+     153.2
+    ],
+    [
+     2017,
+     163.6
+    ],
+    [
+     2018,
+     175.1
+    ],
+    [
+     2019,
+     195.2
+    ],
+    [
+     2020,
+     232.8
+    ],
+    [
+     2021,
+     254.7
+    ],
+    [
+     2022,
+     272.2
+    ],
+    [
+     2023,
+     254.1
+    ],
+    [
+     2024,
+     242.0
+    ],
+    [
+     2025,
+     244.9
+    ],
+    [
+     2026,
+     244.6
+    ]
+   ]
+  },
+  {
+   "id": "miete_wohnung",
+   "thema": "wohnen",
+   "titel": "Angebotsmieten Wohnungen",
+   "einheit": "Index, 1. Quartal 2005 = 100",
+   "hinweis": "Jahresdurchschnitt der Quartale, laufende Euro. Angebots-, nicht Verkaufspreise. 2026: nur 2 Quartal(e).",
+   "quelle": "Observatoire de l'Habitat (Ministère du Logement), Angebotspreise aus Inseraten",
+   "lizenz": "CC0 (data.public.lu)",
+   "url": "https://data.public.lu/fr/datasets/prix-annonces-des-logements/",
+   "werte": [
+    [
+     2005,
+     101.5
+    ],
+    [
+     2006,
+     103.0
+    ],
+    [
+     2007,
+     109.2
+    ],
+    [
+     2008,
+     115.6
+    ],
+    [
+     2009,
+     114.7
+    ],
+    [
+     2010,
+     112.6
+    ],
+    [
+     2011,
+     120.1
+    ],
+    [
+     2012,
+     118.9
+    ],
+    [
+     2013,
+     127.6
+    ],
+    [
+     2014,
+     136.4
+    ],
+    [
+     2015,
+     141.4
+    ],
+    [
+     2016,
+     147.5
+    ],
+    [
+     2017,
+     149.7
+    ],
+    [
+     2018,
+     164.7
+    ],
+    [
+     2019,
+     166.0
+    ],
+    [
+     2020,
+     169.5
+    ],
+    [
+     2021,
+     173.3
+    ],
+    [
+     2022,
+     179.5
+    ],
+    [
+     2023,
+     191.0
+    ],
+    [
+     2024,
+     197.0
+    ],
+    [
+     2025,
+     198.6
+    ],
+    [
+     2026,
+     205.8
+    ]
+   ]
+  },
+  {
+   "id": "baugenehmigungen",
+   "thema": "wohnen",
+   "titel": "Genehmigte Wohnungen (Wohngebäude)",
+   "einheit": "Wohnungen",
+   "hinweis": "Reihe beginnt 2010.",
+   "quelle": "STATEC – LUSTAT",
+   "lizenz": "Wiederverwendung mit Quellenangabe STATEC (Annahme: CC BY 4.0, prüfen)",
+   "url": "https://lustat.statec.lu/vis?df[id]=DF_D4111&df[ag]=LU1",
+   "werte": [
+    [
+     2010,
+     3842
+    ],
+    [
+     2011,
+     4299
+    ],
+    [
+     2012,
+     4259
+    ],
+    [
+     2013,
+     3644
+    ],
+    [
+     2014,
+     6156
+    ],
+    [
+     2015,
+     4471
+    ],
+    [
+     2016,
+     4521
+    ],
+    [
+     2017,
+     4953
+    ],
+    [
+     2018,
+     5409
+    ],
+    [
+     2019,
+     5474
+    ],
+    [
+     2020,
+     5073
+    ],
+    [
+     2021,
+     6079
+    ],
+    [
+     2022,
+     4658
+    ],
+    [
+     2023,
+     4353
+    ],
+    [
+     2024,
+     4002
+    ],
+    [
+     2025,
+     3538
+    ]
+   ]
+  },
+  {
+   "id": "fertige_wohnungen",
+   "thema": "wohnen",
+   "titel": "Fertiggestellte Wohnungen",
+   "einheit": "Wohnungen",
+   "hinweis": "",
+   "quelle": "STATEC – LUSTAT",
+   "lizenz": "Wiederverwendung mit Quellenangabe STATEC (Annahme: CC BY 4.0, prüfen)",
+   "url": "https://lustat.statec.lu/vis?df[id]=DF_D4200&df[ag]=LU1",
+   "werte": [
+    [
+     2004,
+     2155
+    ],
+    [
+     2005,
+     1979
+    ],
+    [
+     2006,
+     2266
+    ],
+    [
+     2007,
+     3023
+    ],
+    [
+     2008,
+     4444
+    ],
+    [
+     2009,
+     3740
+    ],
+    [
+     2010,
+     2824
+    ],
+    [
+     2011,
+     2162
+    ],
+    [
+     2012,
+     2304
+    ],
+    [
+     2013,
+     2642
+    ],
+    [
+     2014,
+     3357
+    ],
+    [
+     2015,
+     3091
+    ],
+    [
+     2016,
+     3856
+    ],
+    [
+     2017,
+     4319
+    ],
+    [
+     2018,
+     3987
+    ],
+    [
+     2019,
+     3663
+    ],
+    [
+     2020,
+     3442
+    ],
+    [
+     2021,
+     4051
+    ],
+    [
+     2022,
+     3471
+    ]
+   ]
+  },
+  {
+   "id": "inflation",
+   "thema": "kaufkraft",
+   "titel": "Inflation (nationaler Verbraucherpreisindex)",
+   "einheit": "% gegenüber Vorjahr",
+   "hinweis": "Veränderung des Jahresdurchschnitts des IPCN.",
+   "quelle": "STATEC – LUSTAT",
+   "lizenz": "Wiederverwendung mit Quellenangabe STATEC (Annahme: CC BY 4.0, prüfen)",
+   "url": "https://lustat.statec.lu/vis?df[id]=DSD_PRIX_CONSO@DF_E5100&df[ag]=LU1",
+   "werte": [
+    [
+     2005,
+     2.5
+    ],
+    [
+     2006,
+     2.6
+    ],
+    [
+     2007,
+     2.2
+    ],
+    [
+     2008,
+     3.3
+    ],
+    [
+     2009,
+     0.3
+    ],
+    [
+     2010,
+     2.2
+    ],
+    [
+     2011,
+     3.4
+    ],
+    [
+     2012,
+     2.6
+    ],
+    [
+     2013,
+     1.7
+    ],
+    [
+     2014,
+     0.6
+    ],
+    [
+     2015,
+     0.4
+    ],
+    [
+     2016,
+     0.3
+    ],
+    [
+     2017,
+     1.7
+    ],
+    [
+     2018,
+     1.5
+    ],
+    [
+     2019,
+     1.7
+    ],
+    [
+     2020,
+     0.8
+    ],
+    [
+     2021,
+     2.2
+    ],
+    [
+     2022,
+     6.2
+    ],
+    [
+     2023,
+     3.7
+    ],
+    [
+     2024,
+     2.0
+    ],
+    [
+     2025,
+     2.2
+    ]
+   ]
+  },
+  {
+   "id": "indexierung",
+   "thema": "kaufkraft",
+   "titel": "Lohnplus durch automatische Indexierung",
+   "einheit": "% gegenüber Vorjahr",
+   "hinweis": "Veränderung des durchschnittlich angewandten Indexsatzes. Jahre ohne Tranche fehlen in der Quelle.",
+   "quelle": "STATEC – LUSTAT",
+   "lizenz": "Wiederverwendung mit Quellenangabe STATEC (Annahme: CC BY 4.0, prüfen)",
+   "url": "https://lustat.statec.lu/vis?df[id]=DSD_PRIX_EMS@DF_E5200&df[ag]=LU1",
+   "werte": [
+    [
+     2004,
+     2.08
+    ],
+    [
+     2005,
+     2.5
+    ],
+    [
+     2006,
+     2.07
+    ],
+    [
+     2007,
+     2.29
+    ],
+    [
+     2008,
+     2.08
+    ],
+    [
+     2009,
+     2.5
+    ],
+    [
+     2010,
+     1.66
+    ],
+    [
+     2011,
+     1.86
+    ],
+    [
+     2012,
+     2.5
+    ],
+    [
+     2013,
+     2.5
+    ],
+    [
+     2014,
+     1.86
+    ],
+    [
+     2017,
+     2.5
+    ],
+    [
+     2018,
+     1.04
+    ],
+    [
+     2019,
+     1.44
+    ],
+    [
+     2020,
+     2.5
+    ],
+    [
+     2021,
+     0.63
+    ],
+    [
+     2022,
+     1.88
+    ],
+    [
+     2023,
+     5.73
+    ],
+    [
+     2024,
+     2.47
+    ],
+    [
+     2025,
+     1.67
+    ]
+   ]
+  },
+  {
+   "id": "mindestlohn",
+   "thema": "kaufkraft",
+   "titel": "Sozialer Mindestlohn (unqualifiziert)",
+   "einheit": "€ brutto pro Monat",
+   "hinweis": "Stand jeweils am 31.12.; Reihe beginnt Ende 2006.",
+   "quelle": "STATEC – LUSTAT",
+   "lizenz": "Wiederverwendung mit Quellenangabe STATEC (Annahme: CC BY 4.0, prüfen)",
+   "url": "https://lustat.statec.lu/vis?df[id]=DF_C1201&df[ag]=LU1",
+   "werte": [
+    [
+     2006,
+     1541
+    ],
+    [
+     2007,
+     1570.0
+    ],
+    [
+     2008,
+     1610.0
+    ],
+    [
+     2009,
+     1683.0
+    ],
+    [
+     2010,
+     1725.0
+    ],
+    [
+     2011,
+     1801.0
+    ],
+    [
+     2012,
+     1847.0
+    ],
+    [
+     2013,
+     1921.0
+    ],
+    [
+     2014,
+     1921.0
+    ],
+    [
+     2015,
+     1923.0
+    ],
+    [
+     2016,
+     1923.0
+    ],
+    [
+     2017,
+     1999.0
+    ],
+    [
+     2018,
+     2049.0
+    ],
+    [
+     2019,
+     2090.0
+    ],
+    [
+     2020,
+     2142.0
+    ],
+    [
+     2021,
+     2257.0
+    ],
+    [
+     2022,
+     2313.0
+    ],
+    [
+     2023,
+     2571.0
+    ],
+    [
+     2024,
+     2571.0
+    ],
+    [
+     2025,
+     2704.0
+    ],
+    [
+     2026,
+     2771.0
+    ]
+   ]
+  },
+  {
+   "id": "arbeitslosenquote",
+   "thema": "arbeit",
+   "titel": "Arbeitslosenquote",
+   "einheit": "%",
+   "hinweis": "Bei der ADEM gemeldete Arbeitslose im Verhältnis zur aktiven Bevölkerung.",
+   "quelle": "STATEC – LUSTAT",
+   "lizenz": "Wiederverwendung mit Quellenangabe STATEC (Annahme: CC BY 4.0, prüfen)",
+   "url": "https://lustat.statec.lu/vis?df[id]=DF_B3100&df[ag]=LU1",
+   "werte": [
+    [
+     2004,
+     3.7
+    ],
+    [
+     2005,
+     4.1
+    ],
+    [
+     2006,
+     4.2
+    ],
+    [
+     2007,
+     4.2
+    ],
+    [
+     2008,
+     4.2
+    ],
+    [
+     2009,
+     5.5
+    ],
+    [
+     2010,
+     5.8
+    ],
+    [
+     2011,
+     5.7
+    ],
+    [
+     2012,
+     6.1
+    ],
+    [
+     2013,
+     6.8
+    ],
+    [
+     2014,
+     7.1
+    ],
+    [
+     2015,
+     6.8
+    ],
+    [
+     2016,
+     6.4
+    ],
+    [
+     2017,
+     5.9
+    ],
+    [
+     2018,
+     5.5
+    ],
+    [
+     2019,
+     5.4
+    ],
+    [
+     2020,
+     6.3
+    ],
+    [
+     2021,
+     5.7
+    ],
+    [
+     2022,
+     4.8
+    ],
+    [
+     2023,
+     5.2
+    ],
+    [
+     2024,
+     5.7
+    ],
+    [
+     2025,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "beschaeftigung",
+   "thema": "arbeit",
+   "titel": "Inlandsbeschäftigung",
+   "einheit": "Tausend Personen",
+   "hinweis": "",
+   "quelle": "STATEC – LUSTAT",
+   "lizenz": "Wiederverwendung mit Quellenangabe STATEC (Annahme: CC BY 4.0, prüfen)",
+   "url": "https://lustat.statec.lu/vis?df[id]=DF_B3100&df[ag]=LU1",
+   "werte": [
+    [
+     2004,
+     299.3
+    ],
+    [
+     2005,
+     307.5
+    ],
+    [
+     2006,
+     319.3
+    ],
+    [
+     2007,
+     333.3
+    ],
+    [
+     2008,
+     349.1
+    ],
+    [
+     2009,
+     352.5
+    ],
+    [
+     2010,
+     359
+    ],
+    [
+     2011,
+     369.6
+    ],
+    [
+     2012,
+     378.7
+    ],
+    [
+     2013,
+     385.5
+    ],
+    [
+     2014,
+     395.1
+    ],
+    [
+     2015,
+     405.2
+    ],
+    [
+     2016,
+     417.5
+    ],
+    [
+     2017,
+     432.2
+    ],
+    [
+     2018,
+     447.7
+    ],
+    [
+     2019,
+     463.3
+    ],
+    [
+     2020,
+     471.6
+    ],
+    [
+     2021,
+     485.1
+    ],
+    [
+     2022,
+     501.2
+    ],
+    [
+     2023,
+     511
+    ],
+    [
+     2024,
+     516
+    ],
+    [
+     2025,
+     522.2
+    ]
+   ]
+  },
+  {
+   "id": "grenzgaenger",
+   "thema": "mobilitaet",
+   "titel": "Grenzgänger (Einpendler)",
+   "einheit": "Tausend Personen",
+   "hinweis": "Nicht ansässige Grenzgänger, die in Luxemburg arbeiten.",
+   "quelle": "STATEC – LUSTAT",
+   "lizenz": "Wiederverwendung mit Quellenangabe STATEC (Annahme: CC BY 4.0, prüfen)",
+   "url": "https://lustat.statec.lu/vis?df[id]=DF_B3100&df[ag]=LU1",
+   "werte": [
+    [
+     2004,
+     112
+    ],
+    [
+     2005,
+     119.7
+    ],
+    [
+     2006,
+     127.7
+    ],
+    [
+     2007,
+     137.9
+    ],
+    [
+     2008,
+     148
+    ],
+    [
+     2009,
+     149.4
+    ],
+    [
+     2010,
+     152.4
+    ],
+    [
+     2011,
+     157.3
+    ],
+    [
+     2012,
+     160.8
+    ],
+    [
+     2013,
+     163.7
+    ],
+    [
+     2014,
+     168.1
+    ],
+    [
+     2015,
+     173.6
+    ],
+    [
+     2016,
+     180.6
+    ],
+    [
+     2017,
+     188
+    ],
+    [
+     2018,
+     196.5
+    ],
+    [
+     2019,
+     205.5
+    ],
+    [
+     2020,
+     209.7
+    ],
+    [
+     2021,
+     217.8
+    ],
+    [
+     2022,
+     227.1
+    ],
+    [
+     2023,
+     232.3
+    ],
+    [
+     2024,
+     235.1
+    ],
+    [
+     2025,
+     237.2
+    ]
+   ]
+  },
+  {
+   "id": "bevoelkerung",
+   "thema": "zuwanderung",
+   "titel": "Einwohner",
+   "einheit": "Personen am 31.12.",
+   "hinweis": "Bis 2015 auf Hunderter gerundet.",
+   "quelle": "STATEC – LUSTAT",
+   "lizenz": "Wiederverwendung mit Quellenangabe STATEC (Annahme: CC BY 4.0, prüfen)",
+   "url": "https://lustat.statec.lu/vis?df[id]=DF_B1100&df[ag]=LU1",
+   "werte": [
+    [
+     2004,
+     461200
+    ],
+    [
+     2005,
+     469100
+    ],
+    [
+     2006,
+     476200
+    ],
+    [
+     2007,
+     483800
+    ],
+    [
+     2008,
+     493500
+    ],
+    [
+     2009,
+     502100
+    ],
+    [
+     2010,
+     511800
+    ],
+    [
+     2011,
+     524900
+    ],
+    [
+     2012,
+     537000
+    ],
+    [
+     2013,
+     549700
+    ],
+    [
+     2014,
+     563000
+    ],
+    [
+     2015,
+     576200
+    ],
+    [
+     2016,
+     590667
+    ],
+    [
+     2017,
+     602005
+    ],
+    [
+     2018,
+     613894
+    ],
+    [
+     2019,
+     626108
+    ],
+    [
+     2020,
+     634730
+    ],
+    [
+     2021,
+     645397
+    ],
+    [
+     2022,
+     660809
+    ],
+    [
+     2023,
+     672050
+    ],
+    [
+     2024,
+     681973
+    ],
+    [
+     2025,
+     690959
+    ]
+   ]
+  },
+  {
+   "id": "auslaenderanteil",
+   "thema": "zuwanderung",
+   "titel": "Anteil ausländischer Staatsangehöriger",
+   "einheit": "% der Einwohner",
+   "hinweis": "Nach Nationalität getrennte Werte erst ab 2016 in der Reihe.",
+   "quelle": "STATEC – LUSTAT",
+   "lizenz": "Wiederverwendung mit Quellenangabe STATEC (Annahme: CC BY 4.0, prüfen)",
+   "url": "https://lustat.statec.lu/vis?df[id]=DF_B1100&df[ag]=LU1",
+   "werte": [
+    [
+     2016,
+     47.7
+    ],
+    [
+     2017,
+     47.9
+    ],
+    [
+     2018,
+     47.5
+    ],
+    [
+     2019,
+     47.4
+    ],
+    [
+     2020,
+     47.2
+    ],
+    [
+     2021,
+     47.1
+    ],
+    [
+     2022,
+     47.4
+    ],
+    [
+     2023,
+     47.3
+    ],
+    [
+     2024,
+     47.0
+    ],
+    [
+     2025,
+     46.6
+    ]
+   ]
+  },
+  {
+   "id": "nettozuwanderung",
+   "thema": "zuwanderung",
+   "titel": "Wanderungssaldo",
+   "einheit": "Personen",
+   "hinweis": "Zuzüge minus Fortzüge.",
+   "quelle": "STATEC – LUSTAT",
+   "lizenz": "Wiederverwendung mit Quellenangabe STATEC (Annahme: CC BY 4.0, prüfen)",
+   "url": "https://lustat.statec.lu/vis?df[id]=DF_B2400&df[ag]=LU1",
+   "werte": [
+    [
+     2004,
+     4392
+    ],
+    [
+     2005,
+     6110
+    ],
+    [
+     2006,
+     5351
+    ],
+    [
+     2007,
+     6001
+    ],
+    [
+     2008,
+     7700
+    ],
+    [
+     2009,
+     6583
+    ],
+    [
+     2010,
+     7660
+    ],
+    [
+     2011,
+     11004
+    ],
+    [
+     2012,
+     10036
+    ],
+    [
+     2013,
+     10348
+    ],
+    [
+     2014,
+     11049
+    ],
+    [
+     2015,
+     11159
+    ],
+    [
+     2016,
+     9446
+    ],
+    [
+     2017,
+     10548
+    ],
+    [
+     2018,
+     10659
+    ],
+    [
+     2019,
+     11075
+    ],
+    [
+     2020,
+     7620
+    ],
+    [
+     2021,
+     9376
+    ],
+    [
+     2022,
+     14206
+    ],
+    [
+     2023,
+     10376
+    ],
+    [
+     2024,
+     9281
+    ],
+    [
+     2025,
+     7844
+    ]
+   ]
+  },
+  {
+   "id": "bahn_fahrgaeste",
+   "thema": "mobilitaet",
+   "titel": "Fahrgäste CFL (Bahn und Bus)",
+   "einheit": "Tausend Fahrgäste",
+   "hinweis": "Seit März 2020 ist der öffentliche Transport gratis; Zählmethode kann sich dadurch geändert haben.",
+   "quelle": "STATEC – LUSTAT",
+   "lizenz": "Wiederverwendung mit Quellenangabe STATEC (Annahme: CC BY 4.0, prüfen)",
+   "url": "https://lustat.statec.lu/vis?df[id]=DF_D6203&df[ag]=LU1",
+   "werte": [
+    [
+     2004,
+     13685
+    ],
+    [
+     2005,
+     14054
+    ],
+    [
+     2006,
+     14793
+    ],
+    [
+     2007,
+     16442
+    ],
+    [
+     2008,
+     17676
+    ],
+    [
+     2009,
+     17039
+    ],
+    [
+     2010,
+     17995
+    ],
+    [
+     2011,
+     18200
+    ],
+    [
+     2012,
+     19834
+    ],
+    [
+     2013,
+     20714
+    ],
+    [
+     2014,
+     21503
+    ],
+    [
+     2015,
+     22496
+    ],
+    [
+     2016,
+     22459
+    ],
+    [
+     2017,
+     22930
+    ],
+    [
+     2018,
+     23331
+    ],
+    [
+     2019,
+     25016
+    ],
+    [
+     2020,
+     14527
+    ],
+    [
+     2021,
+     16595
+    ],
+    [
+     2022,
+     22038
+    ],
+    [
+     2023,
+     28688
+    ],
+    [
+     2024,
+     31263
+    ],
+    [
+     2025,
+     31441
+    ]
+   ]
+  },
+  {
+   "id": "verkehrstote",
+   "thema": "mobilitaet",
+   "titel": "Verkehrstote",
+   "einheit": "Personen",
+   "hinweis": "",
+   "quelle": "STATEC – LUSTAT",
+   "lizenz": "Wiederverwendung mit Quellenangabe STATEC (Annahme: CC BY 4.0, prüfen)",
+   "url": "https://lustat.statec.lu/vis?df[id]=DSD_ACCIDENT@DF_C4109&df[ag]=LU1",
+   "werte": [
+    [
+     2004,
+     50
+    ],
+    [
+     2005,
+     47
+    ],
+    [
+     2006,
+     43
+    ],
+    [
+     2007,
+     45
+    ],
+    [
+     2008,
+     35
+    ],
+    [
+     2009,
+     48
+    ],
+    [
+     2010,
+     32
+    ],
+    [
+     2011,
+     33
+    ],
+    [
+     2012,
+     34
+    ],
+    [
+     2013,
+     45
+    ],
+    [
+     2014,
+     35
+    ],
+    [
+     2015,
+     36
+    ],
+    [
+     2016,
+     32
+    ],
+    [
+     2017,
+     25
+    ],
+    [
+     2018,
+     36
+    ],
+    [
+     2019,
+     22
+    ],
+    [
+     2020,
+     26
+    ],
+    [
+     2021,
+     24
+    ],
+    [
+     2022,
+     36
+    ],
+    [
+     2023,
+     26
+    ],
+    [
+     2024,
+     18
+    ],
+    [
+     2025,
+     29
+    ]
+   ]
+  },
+  {
+   "id": "co2_energie",
+   "thema": "klima",
+   "titel": "CO₂-Emissionen aus Energie",
+   "einheit": "Tausend Tonnen",
+   "hinweis": "Inklusive Tanktourismus (Kraftstoffverkauf an Nicht-Ansässige).",
+   "quelle": "STATEC – LUSTAT",
+   "lizenz": "Wiederverwendung mit Quellenangabe STATEC (Annahme: CC BY 4.0, prüfen)",
+   "url": "https://lustat.statec.lu/vis?df[id]=DF_A3206&df[ag]=LU1",
+   "werte": [
+    [
+     2004,
+     11133.0
+    ],
+    [
+     2005,
+     11420.0
+    ],
+    [
+     2006,
+     11198.0
+    ],
+    [
+     2007,
+     10604.0
+    ],
+    [
+     2008,
+     10522.0
+    ],
+    [
+     2009,
+     10044.0
+    ],
+    [
+     2010,
+     10592.0
+    ],
+    [
+     2011,
+     10482.0
+    ],
+    [
+     2012,
+     10285.0
+    ],
+    [
+     2013,
+     9771.0
+    ],
+    [
+     2014,
+     9249.0
+    ],
+    [
+     2015,
+     8786.0
+    ],
+    [
+     2016,
+     8504.0
+    ],
+    [
+     2017,
+     8670.0
+    ],
+    [
+     2018,
+     8970.0
+    ],
+    [
+     2019,
+     9145.0
+    ],
+    [
+     2020,
+     7486.0
+    ],
+    [
+     2021,
+     7898.0
+    ],
+    [
+     2022,
+     6786.0
+    ],
+    [
+     2023,
+     6474.0
+    ]
+   ]
+  },
+  {
+   "id": "armutsrisiko",
+   "thema": "soziales",
+   "titel": "Armutsrisikoquote",
+   "einheit": "% der Einwohner",
+   "hinweis": "EU-SILC; Jahr = Erhebungsjahr. Methodenbruch 2025 möglich.",
+   "quelle": "STATEC – LUSTAT",
+   "lizenz": "Wiederverwendung mit Quellenangabe STATEC (Annahme: CC BY 4.0, prüfen)",
+   "url": "https://lustat.statec.lu/vis?df[id]=DSD_SILC_2@DF_C1103&df[ag]=LU1",
+   "werte": [
+    [
+     2004,
+     12.7
+    ],
+    [
+     2005,
+     13.7
+    ],
+    [
+     2006,
+     14.1
+    ],
+    [
+     2007,
+     13.5
+    ],
+    [
+     2008,
+     13.4
+    ],
+    [
+     2009,
+     14.9
+    ],
+    [
+     2010,
+     14.5
+    ],
+    [
+     2011,
+     13.6
+    ],
+    [
+     2012,
+     15.1
+    ],
+    [
+     2013,
+     15.9
+    ],
+    [
+     2014,
+     16.4
+    ],
+    [
+     2015,
+     15.3
+    ],
+    [
+     2016,
+     15.8
+    ],
+    [
+     2017,
+     16.4
+    ],
+    [
+     2018,
+     16.7
+    ],
+    [
+     2019,
+     17.5
+    ],
+    [
+     2020,
+     17.4
+    ],
+    [
+     2021,
+     18.1
+    ],
+    [
+     2022,
+     17.3
+    ],
+    [
+     2023,
+     18.8
+    ],
+    [
+     2024,
+     18.1
+    ],
+    [
+     2025,
+     14.8
+    ]
+   ]
+  },
+  {
+   "id": "staatssaldo",
+   "thema": "steuern",
+   "titel": "Finanzierungssaldo des Gesamtstaats",
+   "einheit": "Mio. €",
+   "hinweis": "Einnahmen minus Ausgaben (GFS); negativ = Defizit.",
+   "quelle": "STATEC – LUSTAT",
+   "lizenz": "Wiederverwendung mit Quellenangabe STATEC (Annahme: CC BY 4.0, prüfen)",
+   "url": "https://lustat.statec.lu/vis?df[id]=DF_E3200&df[ag]=LU1",
+   "werte": [
+    [
+     2004,
+     -410.0
+    ],
+    [
+     2005,
+     -183.0
+    ],
+    [
+     2006,
+     753.0
+    ],
+    [
+     2007,
+     1534.0
+    ],
+    [
+     2008,
+     1360.0
+    ],
+    [
+     2009,
+     -190.0
+    ],
+    [
+     2010,
+     -194.0
+    ],
+    [
+     2011,
+     166.0
+    ],
+    [
+     2012,
+     217.0
+    ],
+    [
+     2013,
+     359.0
+    ],
+    [
+     2014,
+     570.0
+    ],
+    [
+     2015,
+     642.0
+    ],
+    [
+     2016,
+     1019.0
+    ],
+    [
+     2017,
+     849.0
+    ],
+    [
+     2018,
+     1939.0
+    ],
+    [
+     2019,
+     1749.0
+    ],
+    [
+     2020,
+     -1940.0
+    ],
+    [
+     2021,
+     1076.0
+    ],
+    [
+     2022,
+     198.0
+    ],
+    [
+     2023,
+     -607.0
+    ],
+    [
+     2024,
+     513.0
+    ],
+    [
+     2025,
+     -1604.0
+    ]
+   ]
+  },
+  {
+   "id": "bip_kopf",
+   "thema": "steuern",
+   "titel": "BIP pro Einwohner",
+   "einheit": "Tausend €, laufende Preise",
+   "hinweis": "",
+   "quelle": "STATEC – LUSTAT",
+   "lizenz": "Wiederverwendung mit Quellenangabe STATEC (Annahme: CC BY 4.0, prüfen)",
+   "url": "https://lustat.statec.lu/vis?df[id]=DF_E2105&df[ag]=LU1",
+   "werte": [
+    [
+     2004,
+     61.5
+    ],
+    [
+     2005,
+     65.0
+    ],
+    [
+     2006,
+     72.3
+    ],
+    [
+     2007,
+     78.3
+    ],
+    [
+     2008,
+     81.8
+    ],
+    [
+     2009,
+     78.4
+    ],
+    [
+     2010,
+     83.5
+    ],
+    [
+     2011,
+     85.3
+    ],
+    [
+     2012,
+     87.5
+    ],
+    [
+     2013,
+     90.0
+    ],
+    [
+     2014,
+     92.8
+    ],
+    [
+     2015,
+     95.1
+    ],
+    [
+     2016,
+     96.2
+    ],
+    [
+     2017,
+     97.4
+    ],
+    [
+     2018,
+     98.9
+    ],
+    [
+     2019,
+     100.4
+    ],
+    [
+     2020,
+     102.2
+    ],
+    [
+     2021,
+     113.9
+    ],
+    [
+     2022,
+     117.1
+    ],
+    [
+     2023,
+     123.0
+    ],
+    [
+     2024,
+     128.7
+    ],
+    [
+     2025,
+     132.9
+    ]
+   ]
+  }
+ ]
+}
