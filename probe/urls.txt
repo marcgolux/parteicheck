@@ -1,0 +1,5 @@
+la-liste-des-votes https://download.data.public.lu/resources/liste-des-votes-en-seances-plenieres/20261210-043011/109-votes.csv
+liste-des-motions-resolutions-interpellations-et-autres https://download.data.public.lu/resources/liste-des-motions-resolutions-interpellations-et-autres/20240715-143721/111-motionsresolutionsinterpellationsetautres.csv
+la-liste-des-deputes-actifs-a-la-chambre-des-deputes-du-luxembourg https://download.data.public.lu/resources/liste-des-deputes-actifs/20261210-043011/105-depute.csv
+la-liste-des-projets-propositions-de-lois https://download.data.public.lu/resources/la-liste-des-projets-propositions-de-lois/20240715-143833/112-texte-loi.csv
+la-liste-des-interventions-en-seances-plenieres https://download.data.public.lu/resources/la-liste-des-interventions-en-seances-plenieres/20240715-142509/108-interventions-seances-plenieres.csv
