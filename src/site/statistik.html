@@ -67,9 +67,14 @@ const T = /*I18N*/null;
 const tt=(k,f)=>(T&&T[k]!=null&&T[k]!=="")?T[k]:f;
 const THEMEN=new Proxy({},{get:(o,k)=>tt("th_"+String(k),String(k))});
 const NS="http://www.w3.org/2000/svg";
+/* Sicherheit: Fremddaten nur über esc() ins HTML; Links nur http(s), Farben nur als #hex. */
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const url=u=>/^https?:\/\/[^\s"'<>]+$/i.test(String(u??"").trim())?esc(String(u).trim()):"#";
+const col=c=>/^#[0-9a-f]{3,8}$/i.test(String(c??""))?c:"#888";
+const num=v=>typeof v==="number"&&isFinite(v)?v:NaN;
 const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
 const LOC={lb:"de-LU",de:"de-LU",fr:"fr-LU"}[document.documentElement.lang]||"de-LU";
-const fmt=(v,d)=>v.toLocaleString(LOC,{maximumFractionDigits:d,minimumFractionDigits:0});
+const fmt=(v,d)=>esc(num(v).toLocaleString(LOC,{maximumFractionDigits:d,minimumFractionDigits:0}));
 const dz=s=>{const d=new Date(s+"T00:00:00Z");return d.getUTCFullYear()+(d-Date.UTC(d.getUTCFullYear(),0,1))/31557600000};
 let D,P={},X0=2004,X1;
 
@@ -97,16 +102,16 @@ function budgetReihen(){
 function minister(r,g){
   if(!r.ressort||!B||!B.rs||!g)return "";
   const l=(B.rs.regierungen[g.id]||{})[r.ressort];
-  return l?"<br>"+tt("resp","Zuständig")+": "+l.map(([n,p])=>n+" ("+P[p].name+")").join(", "):"";
+  return l?"<br>"+esc(tt("resp","Zuständig"))+": "+l.map(([n,p])=>esc(n)+" ("+esc(P[p]?.name)+")").join(", "):"";
 }
 
 function regAt(x){return D.regierungen.find(g=>dz(g.von)<=x&&(!g.bis||x<dz(g.bis)))}
-function parteiChips(ids){return ids.map(i=>`<span class="chip" style="background:${P[i].farbe}"></span>${P[i].name}`).join(" ")}
+function parteiChips(ids){return ids.map(i=>`<span class="chip" style="background:${col(P[i]?.farbe)}"></span>${esc(P[i]?.name)}`).join(" ")}
 
 function init(){
   D.parteien.forEach(p=>P[p.id]=p);
   X1=new Date().getFullYear()+1;
-  document.getElementById("hinweis").innerHTML="<b>"+tt("warn_b","Zuordnung, keine Ursache:")+"</b> "+tt("kausal",D.hinweis);
+  document.getElementById("hinweis").innerHTML="<b>"+esc(tt("warn_b","Zuordnung, keine Ursache:"))+"</b> "+esc(tt("kausal",D.hinweis));
   leiste();
   const f=document.getElementById("filter");
   const themen=[...new Set(D.reihen.map(r=>r.thema))];
@@ -114,7 +119,7 @@ function init(){
   const q=location.hash.slice(1);
   zeigen(themen.includes(q)?q:"alle");
   if(themen.includes(q))f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.textContent===THEMEN[q]));
-  document.getElementById("fuss").innerHTML=tt("footer","Stand der Daten: {d}.").replace("{d}",D.stand);
+  document.getElementById("fuss").textContent=tt("footer","Stand der Daten: {d}.").replace("{d}",D.stand);
 }
 
 function bands(svg,x,top,h,stripe){
@@ -122,7 +127,7 @@ function bands(svg,x,top,h,stripe){
     const a=Math.max(dz(g.von),X0),b=Math.min(g.bis?dz(g.bis):X1,X1);if(b<=a)return;
     if(i%2===0)el("rect",{x:x(a),y:top,width:x(b)-x(a),height:h,fill:"var(--band)"},svg);
     const hh=stripe/g.parteien.length;
-    g.parteien.forEach((pid,k)=>el("rect",{x:x(a)+.5,y:top-stripe+k*hh,width:Math.max(x(b)-x(a)-1,1),height:hh,fill:P[pid].farbe},svg));
+    g.parteien.forEach((pid,k)=>el("rect",{x:x(a)+.5,y:top-stripe+k*hh,width:Math.max(x(b)-x(a)-1,1),height:hh,fill:col(P[pid]?.farbe)},svg));
   });
 }
 
@@ -152,7 +157,7 @@ function karte(r,o={}){
   const c=document.createElement("article");c.className="card";
   const v=r.werte,dec=Math.max(...v.map(w=>(String(w[1]).split(".")[1]||"").length));
   const first=v[0],last=v[v.length-1];
-  c.innerHTML=`<h3>${tt("ser_"+r.id,r.titel)}</h3><div class="unit">${tt("unit_"+r.id,r.einheit)}</div><p class="kpi">${first[0]}: <b>${fmt(first[1],dec)}</b> → ${last[0]}: <b>${fmt(last[1],dec)}</b></p>`;
+  c.innerHTML=`<h3>${esc(tt("ser_"+r.id,r.titel))}</h3><div class="unit">${esc(tt("unit_"+r.id,r.einheit))}</div><p class="kpi">${esc(first[0])}: <b>${fmt(first[1],dec)}</b> → ${esc(last[0])}: <b>${fmt(last[1],dec)}</b></p>`;
   const W=o.W||360,H=o.H||190,L=o.W?56:44,R=8,T=16,B=22;
   const x=y=>L+(y+.5-X0)/(X1-X0)*(W-L-R);
   let lo=Math.min(...v.map(w=>w[1])),hi=Math.max(...v.map(w=>w[1]));
@@ -181,18 +186,18 @@ function karte(r,o={}){
     const g=regAt(best[0]+.5);
     cross.setAttribute("x1",x(best[0]));cross.setAttribute("x2",x(best[0]));cross.setAttribute("visibility","visible");
     dot.setAttribute("cx",x(best[0]));dot.setAttribute("cy",y(best[1]));dot.setAttribute("visibility","visible");
-    tip.innerHTML=`<b>${best[0]}: ${fmt(best[1],dec)}</b><br>${g?(tt("gov","Regierung")+" "+g.name+": "+g.parteien.map(p=>P[p].name).join(", ")):""}${minister(r,g)}`;
+    tip.innerHTML=`<b>${esc(best[0])}: ${fmt(best[1],dec)}</b><br>${g?esc(tt("gov","Regierung")+" "+g.name+": "+g.parteien.map(p=>P[p]?.name).join(", ")):""}${minister(r,g)}`;
     const cr=c.getBoundingClientRect();tip.style.display="block";const tw=tip.offsetWidth/2;tip.style.left=Math.min(Math.max(x(best[0])*pt.width/W+pt.left-cr.left,tw),cr.width-tw)+"px";tip.style.top=(y(best[1])*pt.height/H+pt.top-cr.top)+"px";tip.style.display="block";
   };
   hit.addEventListener("pointermove",move);hit.addEventListener("pointerdown",move);
   hit.addEventListener("pointerleave",()=>{tip.style.display="none";cross.setAttribute("visibility","hidden");dot.setAttribute("visibility","hidden")});
   // Tabellenansicht
-  const rows=v.map(w=>{const g=regAt(w[0]+.5);return `<tr><td>${w[0]}</td><td>${fmt(w[1],dec)}</td><td>${g?g.name:""}</td></tr>`}).join("");
-  const det=document.createElement("details");det.innerHTML=`<summary>${tt("table","Tabelle")}</summary><table><tr><th>${tt("year","Jahr")}</th><th>${tt("value","Wert")}</th><th>${tt("gov_mid","Regierung (Jahresmitte)")}</th></tr>${rows}</table>`;
+  const rows=v.map(w=>{const g=regAt(w[0]+.5);return `<tr><td>${esc(w[0])}</td><td>${fmt(w[1],dec)}</td><td>${esc(g?g.name:"")}</td></tr>`}).join("");
+  const det=document.createElement("details");det.innerHTML=`<summary>${esc(tt("table","Tabelle"))}</summary><table><tr><th>${esc(tt("year","Jahr"))}</th><th>${esc(tt("value","Wert"))}</th><th>${esc(tt("gov_mid","Regierung (Jahresmitte)"))}</th></tr>${rows}</table>`;
   c.appendChild(det);
   const src=document.createElement("div");src.className="src";
   const hw=r.ressort||r.thema==="ausgaben"?r.hinweis:tt("note_"+r.id,r.hinweis)+(/nur \d Quartal/.test(r.hinweis)&&T&&T["note_"+r.id]?" "+tt("partial",""):"");
-  src.innerHTML=`${hw?hw+"<br>":""}${tt("source","Quelle")}: <a href="${r.url}" rel="noopener">${r.quelle}</a>. ${tt("license","Lizenz")}: ${r.lizenz}.`;
+  src.innerHTML=`${hw?esc(hw)+"<br>":""}${esc(tt("source","Quelle"))}: <a href="${url(r.url)}" rel="noopener">${esc(r.quelle)}</a>. ${esc(tt("license","Lizenz"))}: ${esc(r.lizenz)}.`;
   c.appendChild(src);
   return c;
 }
@@ -204,10 +209,10 @@ function ministerTabelle(){
   const liste=Object.values(grp).sort((a,b)=>b.eur-a.eur);
   const g=regAt(+j+.5),rg=(B.rs&&g&&B.rs.regierungen[g.id])||{};
   const tot=liste.reduce((a,m)=>a+m.eur,0);
-  d.innerHTML=`<h3>${tt("min_h","Ist-Ausgaben {j} je Ministerium (Zentralstaat)").replace("{j}",j)}</h3><div class="unit">${tt("sum","Summe")} ${fmt(tot/1e6,0)} Mio. €. ${tt("gov","Regierung")} ${g?g.name:""}. ${tt("min_resp","Zuständige Minister nach Ressort-Zuordnung.")}</div>
-  <table><tr><th>${tt("ministry","Ministerium")}</th><th>Mio. €</th><th>${tt("share","Anteil")}</th><th style="text-align:left">${tt("resp","Zuständig")}</th></tr>${liste.map(m=>{const l=rg[m.ressort]||[];
-   return `<tr><td>${m.name}</td><td>${fmt(m.eur/1e6,1)}</td><td>${fmt(m.eur/tot*100,1)} %</td><td style="text-align:left">${l.map(([n,p])=>`<span class="chip" style="background:${P[p].farbe}"></span>${n} (${P[p].name})`).join("<br>")}</td></tr>`}).join("")}</table>
-  <div class="src">${tt("source","Quelle")}: ${B.min.quelle}. ${tt("license","Lizenz")}: ${B.min.lizenz}. ${B.rs?tt("rs_note",B.rs.hinweis):""}</div>`;
+  d.innerHTML=`<h3>${esc(tt("min_h","Ist-Ausgaben {j} je Ministerium (Zentralstaat)").replace("{j}",j))}</h3><div class="unit">${esc(tt("sum","Summe"))} ${fmt(tot/1e6,0)} Mio. €. ${esc(tt("gov","Regierung"))} ${esc(g?g.name:"")}. ${esc(tt("min_resp","Zuständige Minister nach Ressort-Zuordnung."))}</div>
+  <table><tr><th>${esc(tt("ministry","Ministerium"))}</th><th>Mio. €</th><th>${esc(tt("share","Anteil"))}</th><th style="text-align:left">${esc(tt("resp","Zuständig"))}</th></tr>${liste.map(m=>{const l=rg[m.ressort]||[];
+   return `<tr><td>${esc(m.name)}</td><td>${fmt(m.eur/1e6,1)}</td><td>${fmt(m.eur/tot*100,1)} %</td><td style="text-align:left">${l.map(([n,p])=>`<span class="chip" style="background:${col(P[p]?.farbe)}"></span>${esc(n)} (${esc(P[p]?.name)})`).join("<br>")}</td></tr>`}).join("")}</table>
+  <div class="src">${esc(tt("source","Quelle"))}: ${esc(B.min.quelle)}. ${esc(tt("license","Lizenz"))}: ${esc(B.min.lizenz)}. ${B.rs?esc(tt("rs_note",B.rs.hinweis)):""}</div>`;
   return d;
 }
 function schuldenHero(){
@@ -221,11 +226,11 @@ function schuldenHero(){
     bip:{...R0,id:"schuld_bip",titel:tt("ser_schuld_bip","Staatsschuld im Verhältnis zur Wirtschaftsleistung"),einheit:tt("unit_schuld_bip","% des BIP"),werte:sd.pct_bip},
     kopf:{...R0,id:"schuld_kopf",titel:tt("ser_schuld_kopf","Staatsschuld pro Einwohner"),einheit:tt("unit_schuld_kopf","€ pro Einwohner (Bevölkerung am 31.12.)"),werte:kopf}};
   const le=sd.mio_eur.at(-1),lb=sd.pct_bip.at(-1),lk=kopf.at(-1),fe=sd.mio_eur[0],fk=kopf[0];
-  box.innerHTML=`<h2 style="margin-top:.6em">${tt("debt_h","Staatsverschuldung")}</h2>
+  box.innerHTML=`<h2 style="margin-top:.6em">${esc(tt("debt_h","Staatsverschuldung"))}</h2>
   <div class="kpis">
-   <div><span class="big">${fmt(le[1]/1000,1)} ${tt("bn","Mrd. €")}</span><span>${tt("debt_total","Schulden des Gesamtstaats")} ${le[0]}<br>${fe[0]}: ${fmt(fe[1]/1000,1)} ${tt("bn","Mrd. €")}</span></div>
-   <div><span class="big">${fmt(lb[1],1)} %</span><span>${tt("debt_gdp","des BIP")} ${lb[0]}<br>${sd.pct_bip[0][0]}: ${fmt(sd.pct_bip[0][1],1)} %</span></div>
-   ${lk?`<div><span class="big">${fmt(lk[1],0)} €</span><span>${tt("debt_cap","pro Einwohner")} ${lk[0]}<br>${fk[0]}: ${fmt(fk[1],0)} €</span></div>`:""}
+   <div><span class="big">${fmt(le[1]/1000,1)} ${esc(tt("bn","Mrd. €"))}</span><span>${esc(tt("debt_total","Schulden des Gesamtstaats"))} ${esc(le[0])}<br>${esc(fe[0])}: ${fmt(fe[1]/1000,1)} ${esc(tt("bn","Mrd. €"))}</span></div>
+   <div><span class="big">${fmt(lb[1],1)} %</span><span>${esc(tt("debt_gdp","des BIP"))} ${esc(lb[0])}<br>${esc(sd.pct_bip[0][0])}: ${fmt(sd.pct_bip[0][1],1)} %</span></div>
+   ${lk?`<div><span class="big">${fmt(lk[1],0)} €</span><span>${esc(tt("debt_cap","pro Einwohner"))} ${esc(lk[0])}<br>${esc(fk[0])}: ${fmt(fk[1],0)} €</span></div>`:""}
   </div>
   <div class="filter" role="group" id="schuldwahl"></div><div id="schuldkarte"></div>`;
   const wahl=box.querySelector("#schuldwahl"),ziel=box.querySelector("#schuldkarte");

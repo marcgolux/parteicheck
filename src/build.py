@@ -5,11 +5,12 @@ Sprachen: Lëtzebuergesch (Standard), Deutsch, Französisch. Ausgabe:
   /<lang>/<seite>.html        aus src/site/<seite>.html, wenn die Seite {{t:...}}-Platzhalter enthält
   /<seite>.html               sonst unverändert (alte, noch nicht übersetzte Seiten)
   /data/..., /logo.png, /robots.txt, /index.html (Weiterleitung auf die gewählte bzw. Standardsprache)
+  /<lang>/<seite>.js          ausgelagerte Seiten-Skripte (keine Inline-Skripte, siehe CSP unten und src/site/.htaccess)
 
 Platzhalter in Seiten: {{t:schluessel}}, {{lang}}, {{langswitch}}, {{link:seite.html}}, {{ifpage:seite.html}}…{{/ifpage}} (nur wenn die Seite existiert); im Script /*I18N*/null.
 Übersetzungen: src/i18n/common.<lang>.json und src/i18n/<seite>.<lang>.json (Seitendatei gewinnt), Fallback Deutsch.
 """
-import json, sys, pathlib, shutil, re, html
+import json, sys, pathlib, shutil, re, html, hashlib
 
 SRC = pathlib.Path(__file__).resolve().parent
 OUT = pathlib.Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
@@ -42,21 +43,43 @@ PAGES = i18n_pages() | {'index.html'}
 
 def langswitch(page, lang):
     links = ''.join(
-        f'<a href="../{l}/{page}" hreflang="{l}" lang="{l}" title="{NAME[l]}"{" aria-current=\"true\"" if l == lang else ""} '
-        f'onclick="try{{localStorage.setItem(\'pc_lang\',\'{l}\')}}catch(e){{}};this.href=this.href.split(\'#\')[0]+location.hash">{LABEL[l]}</a>'
+        f'<a href="../{l}/{page}" hreflang="{l}" lang="{l}" title="{NAME[l]}"{" aria-current=\"true\"" if l == lang else ""}>{LABEL[l]}</a>'
         for l in LANGS)
     return ('<nav class="langsw" aria-label="Sprooch / Sprache / Langue" style="display:flex;gap:6px;margin-top:10px">' + links + '</nav>'
             '<style>.langsw a{font:600 13px/1 system-ui,sans-serif;padding:5px 8px;border:1px solid currentColor;border-radius:4px;color:inherit;text-decoration:none;opacity:.75}'
             '.langsw a[aria-current]{opacity:1;background:#fff;color:#482a7a}</style>')
 
 
-# Besucherzähler (siehe src/site/z.php): ohne Cookies; zählt nicht bei Do-Not-Track/GPC
-# und nicht in Browsern, in denen die interne Statistik geöffnet wurde (localStorage pc_nostat).
-ZAEHLER = ('<script>(function(){try{if(navigator.globalPrivacyControl||navigator.doNotTrack==="1"||localStorage.getItem("pc_nostat"))return}catch(e){}'
-           'var last="",first=1;function s(){var h=location.hash.slice(1),t=/^thema-[a-z0-9-]+$/.test(h)?h.slice(6):"",k=location.pathname+"|"+t;'
-           'if(k===last)return;last=k;var r="";if(first){first=0;try{var u=new URL(document.referrer);if(u.host!==location.host)r=u.host}catch(e){}}'
-           'var b=JSON.stringify({p:location.pathname,t:t,r:r,w:innerWidth});try{navigator.sendBeacon("/z.php",b)}catch(e){}}'
-           's();addEventListener("hashchange",s)})()</script>')
+# Sicherheit: keine Inline-Skripte (Content-Security-Policy script-src 'self'). Seiten-Skripte werden beim Bauen
+# in eigene Dateien ausgelagert; Sprachumschalter und Besucherzähler stehen in src/site/assets/site.js.
+# Dieselbe Richtlinie steht zusätzlich (mit frame-ancestors) als HTTP-Header in src/site/.htaccess.
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; "
+       "connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'")
+CSP_META = f'<meta http-equiv="Content-Security-Policy" content="{CSP}">'
+
+
+def ver(path):
+    return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()[:10]
+
+
+SITE_JS = f'<script src="/assets/site.js?v={ver(SRC / "site/assets/site.js")}" defer></script>'
+
+
+def auslagern(text, lang, page):
+    """Inline-<script>-Blöcke nach /<lang>/<seite>.js auslagern (weitere: <seite>-2.js …)."""
+    n = 0
+
+    def rep(m):
+        nonlocal n
+        n += 1
+        name = page.rsplit('.', 1)[0] + ('' if n == 1 else f'-{n}') + '.js'
+        body = m.group(1).strip() + '\n'
+        (OUT / lang / name).write_text(body, encoding='utf-8')
+        return f'<script src="{name}?v={hashlib.sha256(body.encode()).hexdigest()[:10]}"></script>'
+    text = re.sub(r'<script>(.*?)</script>', rep, text, flags=re.S)
+    assert not re.search(r'<script(?![^>]*\bsrc=)', text), f'{lang}/{page}: Inline-Skript übrig'
+    assert not re.search(r'<[^>]*\son[a-z]+\s*=', text), f'{lang}/{page}: Inline-Ereignis (on…=) im HTML'
+    return text
 
 
 def render(text, page, lang):
@@ -74,8 +97,10 @@ def render(text, page, lang):
     text = re.sub(r'\{\{link:([\w.-]+)\}\}', lambda m: m.group(1) if m.group(1) in PAGES else '../' + m.group(1), text)
     text = text.replace('/*I18N*/null', json.dumps(T, ensure_ascii=False).replace('</', '<\\/'))
     alt = ''.join(f'<link rel="alternate" hreflang="{l}" href="https://parteicheck.lu/{l}/{page}">' for l in LANGS)
-    text = text.replace('</head>', alt + '\n</head>', 1)
-    text = text.replace('</body>', ZAEHLER + '\n</body>', 1)
+    text = text.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + CSP_META, 1)
+    assert CSP_META in text, page
+    text = text.replace('</head>', alt + '\n' + SITE_JS + '\n</head>', 1)
+    text = auslagern(text, lang, page)
     if missing:
         print(f'  {lang}/{page}: {len(missing)} Schlüssel fehlen:', ', '.join(sorted(missing))[:300])
     return text
@@ -122,8 +147,8 @@ if site.exists():
 def redirect(page):
     return f'''<!DOCTYPE html><html lang="lb"><head><meta charset="utf-8"><title>Parteicheck</title>
 <meta name="robots" content="noindex"><link rel="canonical" href="https://parteicheck.lu/{DEFAULT}/{page}">
-<script>var l='{DEFAULT}';try{{var s=localStorage.getItem('pc_lang');if(['lb','de','fr'].indexOf(s)>=0)l=s}}catch(e){{}}
-location.replace(l+'/{page}'+location.search+location.hash);</script>
+{CSP_META}
+<script src="/assets/weiter.js?v={ver(SRC / 'site/assets/weiter.js')}"></script>
 <meta http-equiv="refresh" content="0; url={DEFAULT}/{page}"></head>
 <body><p><a href="lb/{page}">Lëtzebuergesch</a> · <a href="de/{page}">Deutsch</a> · <a href="fr/{page}">Français</a></p></body></html>'''
 
