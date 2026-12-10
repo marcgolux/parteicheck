@@ -96,6 +96,26 @@ button.ghost{background:transparent;color:var(--teal);border:1px solid var(--tea
 details summary{cursor:pointer}
 footer{border-top:1px solid var(--line)}
 @media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}.gov{grid-template-columns:76px minmax(0,1fr)}.mx thead small{display:none}.mx th,.mx td{padding:7px 3px}.dot{width:22px;height:22px}}
+
+/* Stëmmcheck-Teaser */
+.sc{background:linear-gradient(135deg,#482a7a,#6b3fa0 60%,#8a5cc4);color:#fff;border-radius:18px;padding:clamp(20px,4vw,40px);display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(18px,3vw,36px);align-items:center;box-shadow:0 10px 30px rgba(72,42,122,.25)}
+.sc h2{color:#fff;font-size:clamp(26px,4vw,40px);margin:4px 0 10px}
+.sc .kick{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.18);padding:3px 10px;border-radius:999px}
+.sc p{color:#f1eafb;max-width:60ch}
+.sc ol{margin:12px 0 18px;padding:0;list-style:none;display:grid;gap:8px}
+.sc ol li{display:flex;gap:10px;align-items:flex-start}
+.sc ol li b{flex:none;width:26px;height:26px;border-radius:50%;background:#fff;color:#482a7a;display:grid;place-items:center;font-size:14px}
+.sc .cta{display:inline-block;background:#fff;color:#482a7a;font-weight:800;font-size:18px;text-decoration:none;padding:12px 26px;border-radius:999px}
+.sc .cta:hover{transform:translateY(-1px)}
+.sc .mock{background:rgba(255,255,255,.96);color:#1d1330;border-radius:14px;padding:18px;transform:rotate(1.5deg)}
+.sc .mock .mq{font-weight:800;font-size:18px;line-height:1.3;margin:6px 0 12px}
+.sc .mock .bt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sc .mock .bt span{border:2px solid;border-radius:999px;text-align:center;padding:6px 0;font-weight:600;font-size:14px}
+.sc .mock .res{margin-top:12px;display:grid;gap:5px;font-size:13px}
+.sc .mock .res div{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:center}
+.sc .mock .res i{display:block;height:9px;border-radius:4px}
+@media (max-width:760px){.sc{grid-template-columns:1fr}.sc .mock{transform:none}}
+.nav a.hot{font-weight:800;background:#fff;color:#482a7a;border-radius:999px;padding:2px 10px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -106,8 +126,19 @@ footer{border-top:1px solid var(--line)}
 <p class="pub">Sensibilité Politique Piraten · Chambre des Députés</p>
 <h1>{{t:h1}}</h1>
 <p class="note">{{t:lead}} {{t:stand_prog}} <span id="stand"></span>, {{t:stand_chd}} <span id="chdstand">{{t:loading_short}}</span>.</p>
-<nav class="nav">{{ifpage:stemmcheck.html}}<a href="{{link:stemmcheck.html}}">{{t:nav_stemmcheck}}</a>{{/ifpage}}<a href="#themen">{{t:nav_themen}}</a><a href="#chamber">{{t:nav_chamber}}</a><a href="#abstimmungen">{{t:nav_votes}}</a><a href="#aktiv">{{t:nav_aktiv}}</a><a href="#motion">{{t:nav_motion}}</a><a href="{{link:statistik.html}}">{{t:nav_stat}}</a>{{ifpage:gemeinden.html}}<a href="{{link:gemeinden.html}}">{{t:nav_gemeinden}}</a>{{/ifpage}}<a href="#impressum">{{t:nav_impressum}}</a></nav>{{langswitch}}
+<nav class="nav">{{ifpage:stemmcheck.html}}<a class="hot" href="{{link:stemmcheck.html}}">★ {{t:nav_stemmcheck}}</a>{{/ifpage}}<a href="#themen">{{t:nav_themen}}</a><a href="#chamber">{{t:nav_chamber}}</a><a href="#abstimmungen">{{t:nav_votes}}</a><a href="#aktiv">{{t:nav_aktiv}}</a><a href="#motion">{{t:nav_motion}}</a><a href="{{link:statistik.html}}">{{t:nav_stat}}</a>{{ifpage:gemeinden.html}}<a href="{{link:gemeinden.html}}">{{t:nav_gemeinden}}</a>{{/ifpage}}<a href="#impressum">{{t:nav_impressum}}</a></nav>{{langswitch}}
 </div></div></header>
+{{ifpage:stemmcheck.html}}<section class="band" style="padding-bottom:0"><div class="wrap"><div class="sc">
+<div><span class="kick">{{t:sc_t_kick}}</span>
+<h2>{{t:sc_t_h}}</h2>
+<p>{{t:sc_t_lead}}</p>
+<ol><li><b>1</b><span>{{t:sc_t_1}}</span></li><li><b>2</b><span>{{t:sc_t_2}}</span></li><li><b>3</b><span>{{t:sc_t_3}}</span></li></ol>
+<a class="cta" href="{{link:stemmcheck.html}}">{{t:sc_t_cta}} →</a></div>
+<div class="mock" aria-hidden="true"><div class="note" style="color:#5b5070">{{t:sc_t_mock_n}}</div>
+<div class="mq">{{t:sc_t_mock_q}}</div>
+<div class="bt"><span style="border-color:#2e7d32">{{t:sc_t_yes}}</span><span style="border-color:#a07a00">{{t:sc_t_neu}}</span><span style="border-color:#c62828">{{t:sc_t_no}}</span></div>
+<div class="res"><div><span>Partei A</span><i style="width:82%;background:#6b3fa0"></i></div><div><span>Partei B</span><i style="width:64%;background:#9b8ab8"></i></div><div><span>Partei C</span><i style="width:41%;background:#c9bde0"></i></div></div></div>
+</div></div></section>{{/ifpage}}
 
 <section class="band" id="themen"><div class="wrap">
 <h2>{{t:nav_themen}}</h2>
