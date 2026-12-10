@@ -80,6 +80,8 @@ for p in d['positionen']:
     assert p['quelle'] in qids, p['id']
     assert set(p['instrumente']) <= {i['id'] for i in t['instrumente']}, p['id']
 data_js = json.dumps(d, ensure_ascii=False).replace('</', '<\\/')
+# Stammdaten für Unterseiten (Platzhalter /*STAMM*/null): Parteien, Themen mit Stichworten, Legislaturen
+stamm_js = json.dumps({k: d[k] for k in ('parteien', 'themen', 'legislaturen')}, ensure_ascii=False).replace('</', '<\\/')
 
 # ---------- Seiten je Sprache
 tpl = (SRC / 'template.html').read_text(encoding='utf-8').replace('/*DATA*/null', data_js)
@@ -88,7 +90,7 @@ for lang in LANGS:
     (OUT / lang).mkdir(exist_ok=True)
     (OUT / lang / 'index.html').write_text(render(tpl, 'index.html', lang), encoding='utf-8')
     for page in sorted(PAGES - {'index.html'}):
-        (OUT / lang / page).write_text(render((site / page).read_text(encoding='utf-8'), page, lang), encoding='utf-8')
+        (OUT / lang / page).write_text(render((site / page).read_text(encoding='utf-8').replace('/*STAMM*/null', stamm_js), page, lang), encoding='utf-8')
 
 # ---------- Statisches
 shutil.copy(SRC / 'logo.png', OUT / 'logo.png')

@@ -41,7 +41,7 @@
  "gm_com_nat": "Commune / Chambre",
  "gm_cmp_counts": "{k} décisions commune, {n} votes Chambre",
  "gm_diff_t": "Écart d'au moins 30 points de pourcentage",
- "gm_cmp_note": "◆ = écart d'au moins 30 points. Chambre : majorité des voix de chaque parti, votes depuis le 8.11.2023 avec mots-clés correspondants dans le titre (Chambre des Députés, Open Data, CC0). Peu de cas, peu de portée.",
+ "gm_cmp_note": "Chambre : majorité des voix de chaque parti sur les projets de loi (hors motions) depuis le 8.11.2023, mots-clés correspondants dans le titre (Chambre des Députés, Open Data, CC0). Au conseil communal, il s'agit presque toujours de propositions du collège échevinal, à la Chambre de projets du gouvernement. ◆ = écart d'au moins 30 points. Peu de cas, peu de portée.",
  "gm_votes_h": "Décisions non unanimes",
  "gm_all_topics": "Tous les thèmes",
  "gm_all_parties": "Tous les partis",

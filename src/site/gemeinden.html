@@ -90,12 +90,13 @@ const pname = id => P[id]?.name || ({kpl:'KPL',fokus:'FOKUS',konservativ:'Déi K
 const pcol = id => P[id]?.farbe || '#999';
 const sortP = arr => arr.slice().sort((a,b) => (ORDER.indexOf(a)+99*(ORDER.indexOf(a)<0)) - (ORDER.indexOf(b)+99*(ORDER.indexOf(b)<0)));
 
+const LANG = document.documentElement.lang;
+S = /*STAMM*/null;
 Promise.all([
-  fetch('../data/stammdaten.json').then(r => r.json()),
   fetch('../data/gemeinden/wahlen2023.json').then(r => r.json()),
   fetch('../data/gemeinden/petange.json').then(r => r.json()),
-]).then(([s, w, g]) => {
-  S = s; W = w; G = {petange: g};
+]).then(([w, g]) => {
+  W = w; G = {petange: g};
   S.parteien.forEach(p => P[p.id] = p);
   start();
   fetch('../data/chd/abstimmungen.json').then(r => r.json()).then(c => { C = c; detail('petange'); }).catch(() => {});
@@ -106,7 +107,7 @@ function start() {
     [T.gm_rule_src, T.gm_rule_infer, T.gm_rule_theme, T.gm_rule_cmp].map(x => '<li>' + x + '</li>').join('') + '</ul>';
   document.getElementById('wahlinfo').innerHTML = f(T.gm_wahl_lead, {n: W.gemeinden.filter(g => sitzePir(g) > 0).length}) +
     ' <span class="src"><a href="' + esc(W.quelle) + '">elections.public.lu</a></span>';
-  const gs = W.gemeinden.slice().sort((a, b) => sitzePir(b) - sitzePir(a) || a.name.localeCompare(b.name));
+  const gs = W.gemeinden.slice().sort((a, b) => sitzePir(b) - sitzePir(a) || (a['name_' + LANG] || a.name).localeCompare(b['name_' + LANG] || b.name));
   document.getElementById('gemeinden').innerHTML = gs.map(karte).join('');
   detail('petange');
 }
@@ -117,10 +118,10 @@ function karte(g) {
   const bar = ls.filter(l => l.sitze).map(l => `<span title="${esc(l.liste)}: ${l.sitze}" style="width:${100 * l.sitze / g.sitze}%;background:${pcol(l.partei)}"></span>`).join('');
   const pir = g.listen.find(l => l.partei === 'piraten');
   const hat = G[g.slug];
-  return `<div class="card${hat ? ' sel' : ''}"><h3>${esc(g.name)}</h3>
-  <div class="sub">${f(T.gm_seats, {n: g.sitze})} · ${pir ? f(T.gm_pir_seats, {n: pir.sitze, p: pir.prozent?.toLocaleString('de-DE')}) : ''}</div>
+  return `<div class="card${hat ? ' sel' : ''}"><h3>${esc(g['name_' + LANG] || g.name)}</h3>
+  <div class="sub">${f(T.gm_seats, {n: g.sitze})} · ${pir ? f(T.gm_pir_seats, {n: pir.sitze, p: pir.prozent?.toLocaleString(LANG === 'fr' ? 'fr-FR' : 'de-DE')}) : ''}</div>
   <div class="bar">${bar}</div>
-  <ul class="lst">${ls.map(l => `<li class="${l.partei === 'piraten' ? 'pir' : ''}"><span><i class="chip" style="background:${pcol(l.partei)}"></i>${esc(l.liste)}</span><span>${l.sitze} · ${l.prozent?.toLocaleString('de-DE')} %</span></li>`).join('')}</ul>
+  <ul class="lst">${ls.map(l => `<li class="${l.partei === 'piraten' ? 'pir' : ''}"><span><i class="chip" style="background:${pcol(l.partei)}"></i>${esc(l.liste)}</span><span>${l.sitze} · ${l.prozent?.toLocaleString(LANG === 'fr' ? 'fr-FR' : 'de-DE')} %</span></li>`).join('')}</ul>
   ${pir && pir.gewaehlt.length ? `<div class="sub" style="margin-top:6px">${T.gm_elected}: ${pir.gewaehlt.map(esc).join(', ')}</div>` : ''}
   <div class="src" style="margin-top:6px"><a href="${esc(g.url)}">${T.gm_src_result}</a> · ${hat ? `<a href="#detail">${T.gm_council_ok}</a>` : T.gm_council_soon}</div></div>`;
 }
@@ -153,7 +154,7 @@ function detail(slug) {
   mitHaltung.forEach(p => Object.entries(p.parteien).forEach(([id, h]) => { if (stat[id]) { stat[id].n++; stat[id][h]++; } }));
 
   // Themenvergleich kommunal / national
-  const ab = C ? C.filter(v => v.datum >= '2023-11-08') : null;
+  const ab = C ? C.filter(v => v.datum >= '2023-11-08' && v.art === 'Gesetz') : null;
   const themen = S.themen.filter(th => mitHaltung.some(p => p.themen.includes(th.id)));
   const cmpRows = themen.map(th => {
     const kom = mitHaltung.filter(p => p.themen.includes(th.id));
@@ -191,7 +192,7 @@ function detail(slug) {
   <h3>${T.gm_cmp_h}</h3>
   <p class="lead">${T.gm_cmp_lead}</p>
   ${C ? `<div class="wrap"><table><thead><tr><th>${T.gm_topic}</th>${parteien.map(id => `<th>${esc(pname(id))}<br><span class="role">${T.gm_com_nat}</span></th>`).join('')}</tr></thead><tbody>
-  ${cmpRows.map(r => `<tr><td><a href="{{link:index.html}}#thema-${r.th.id}">${esc(r.th.name)}</a><div class="role">${f(T.gm_cmp_counts, {k: r.kom, n: r.nat})}</div></td>
+  ${cmpRows.map(r => `<tr><td><a href="{{link:index.html}}#thema-${r.th.id}">${esc(r.th['name_' + LANG] || r.th.name)}</a><div class="role">${f(T.gm_cmp_counts, {k: r.kom, n: r.nat})}</div></td>
    ${r.cells.map(c => `<td class="${c.id === 'piraten' ? 'pir' : ''}" style="${c.id === 'piraten' ? 'background:var(--pir)' : ''}">${c.k ? pct(c.kn, c.k) + ' %' : '–'} / ${c.n ? pct(c.nn, c.n) + ' %' : '–'}${c.k && c.n && Math.abs(pct(c.kn, c.k) - pct(c.nn, c.n)) >= 30 ? ' <b title="' + T.gm_diff_t + '">◆</b>' : ''}</td>`).join('')}</tr>`).join('')}
   </tbody></table></div><p class="src">${T.gm_cmp_note}</p>` : `<p>${T.chd_loading}</p>`}
 
@@ -202,7 +203,7 @@ function detail(slug) {
   document.getElementById('detail').innerHTML = h;
 
   const fth = document.getElementById('fth');
-  fth.innerHTML = `<button data-t="" aria-pressed="${!filt.thema}">${T.gm_all_topics}</button>` + themen.map(th => `<button data-t="${th.id}" aria-pressed="${filt.thema === th.id}">${esc(th.name)}</button>`).join('');
+  fth.innerHTML = `<button data-t="" aria-pressed="${!filt.thema}">${T.gm_all_topics}</button>` + themen.map(th => `<button data-t="${th.id}" aria-pressed="${filt.thema === th.id}">${esc(th['name_' + LANG] || th.name)}</button>`).join('');
   fth.onclick = e => { const b = e.target.closest('button'); if (!b) return; filt.thema = b.dataset.t || null; detail(slug); };
   const fpa = document.getElementById('fpa');
   fpa.innerHTML = `<button data-p="" aria-pressed="${!filt.partei}">${T.gm_all_parties}</button>` + parteien.map(id => `<button data-p="${id}" aria-pressed="${filt.partei === id}" style="${id === 'piraten' ? 'font-weight:800' : ''}">${esc(f(T.gm_party_no, {p: pname(id)}))}</button>`).join('');

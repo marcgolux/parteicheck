@@ -41,7 +41,7 @@
  "gm_com_nat": "Gemeng / Chamber",
  "gm_cmp_counts": "{k} Beschlëss Gemeng, {n} Ofstëmmungen Chamber",
  "gm_diff_t": "Ënnerscheed vun op d'mannst 30 Prozentpunkten",
- "gm_cmp_note": "◆ = Ënnerscheed vun op d'mannst 30 Prozentpunkten. Chamber: Majoritéit vun de Stëmme pro Partei, Ofstëmmungen ab dem 8.11.2023 mat passende Stéchwierder am Titel (Chambre des Députés, Open Data, CC0). Wéineg Fäll soen net vill aus.",
+ "gm_cmp_note": "Chamber: Majoritéit vun de Stëmme pro Partei bei Gesetzesprojeten (ouni Motiounen) ab dem 8.11.2023 mat passende Stéchwierder am Titel (Chambre des Députés, Open Data, CC0). Am Gemengerot sinn et bal ëmmer Virlage vum Schäfferot, an der Chamber Virlage vun der Regierung. ◆ = Ënnerscheed vun op d'mannst 30 Prozentpunkten. Wéineg Fäll soen net vill aus.",
  "gm_votes_h": "Net eestëmmeg Beschlëss",
  "gm_all_topics": "All Themen",
  "gm_all_parties": "All Parteien",

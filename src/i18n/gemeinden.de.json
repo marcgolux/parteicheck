@@ -41,7 +41,7 @@
  "gm_com_nat": "Gemeinde / Chamber",
  "gm_cmp_counts": "{k} Beschlüsse Gemeinde, {n} Abstimmungen Chamber",
  "gm_diff_t": "Unterschied von mindestens 30 Prozentpunkten",
- "gm_cmp_note": "◆ = Unterschied von mindestens 30 Prozentpunkten. Chamber: Mehrheit der Stimmen je Partei, Abstimmungen ab 8.11.2023 mit passenden Stichworten im Titel (Chambre des Députés, Open Data, CC0). Wenige Fälle sagen wenig aus.",
+ "gm_cmp_note": "Chamber: Mehrheit der Stimmen je Partei bei Gesetzentwürfen (ohne Motionen) ab 8.11.2023 mit passenden Stichworten im Titel (Chambre des Députés, Open Data, CC0). Im Gemeinderat sind es fast immer Vorlagen des Schöffenrats, in der Chamber Vorlagen der Regierung. ◆ = Unterschied von mindestens 30 Prozentpunkten. Wenige Fälle sagen wenig aus.",
  "gm_votes_h": "Nicht einstimmige Beschlüsse",
  "gm_all_topics": "Alle Themen",
  "gm_all_parties": "Alle Parteien",

@@ -99,6 +99,14 @@ def wahlen2023():
         if not re.search(r'suffrages-id-[^"]*pirat', h, re.I):
             continue
         g = wahl_gemeinde(s)
+        for lang in ('fr', 'lb'):  # Gemeindename in der jeweiligen Sprache
+            try:
+                hl = get(f'{WAHL}/{lang}/elections-communales/2023/resultats/communes/{s}.html')
+                m = re.search(r'<h1[^>]*>\s*([^<]+?)\s*</h1>', hl.split('<main', 1)[-1])
+                if m:
+                    g['name_' + lang] = html.unescape(m.group(1))
+            except Exception as e:  # noqa: BLE001
+                print('Name', lang, s, e, file=sys.stderr)
         res.append(g)
         p = next((l for l in g['listen'] if l['partei'] == 'piraten'), None)
         print(' ', g['name'], 'Piraten:', p and p['sitze'], 'Sitze')
@@ -230,6 +238,21 @@ def themen_fuer(titel, themen):
     return out
 
 
+_N = r"[A-ZÀ-Ý][\wÀ-ÿ'’-]*(?:\s+(?:[A-ZÀ-Ý][\wÀ-ÿ'’-]*|d[aeo]s?|De|Da|Do|Van|von))*"
+NAME_RE = re.compile(r"\b(M\.|Mme\.?|MM\.|Mmes|Monsieur|Madame)\s+" + _N + r"(?:\s+et\s+(?!de\b|d’|la\b|le\b)" + _N + r")?")
+
+
+def ohne_privatnamen(titel):
+    """Namen von Privatpersonen (Grundstücksgeschäfte u. ä.) im Titel durch Platzhalter ersetzen.
+    Firmen bleiben; Gemeinderatsmitglieder ("conseiller M. …") bleiben."""
+    def rep(m):
+        if re.search(r'(conseill\w*|échevin\w*|bourgmestre)\s*$', titel[:m.start()], re.I):
+            return m.group(0)
+        return '[Privatperson]'
+    t = NAME_RE.sub(rep, titel)
+    return re.sub(r'\[Privatperson\](?:\s*(?:,|et|et de)\s*\[Privatperson\])+', '[Privatpersonen]', t)
+
+
 PERSONAL = re.compile(r'nomination|démission|classement|avancement|promotion|réduction de la durée|service provisoire|réaffectation|dérogation au règlement d.occupation|engagement|mise à la retraite|personnel enseignant|liste d.ancienneté', re.I)
 
 
@@ -306,7 +329,7 @@ def petange(themen, jahre):
         for it in s['punkte']:
             if not it['titel'] or re.match(r'Lecteur audio', it['titel']):
                 continue
-            it['titel'] = re.sub(r'\s*[–-]\s*(décisions?|information|avis)\.?\s*$', '', it['titel'])
+            it['titel'] = ohne_privatnamen(re.sub(r'\s*[–-]\s*(décisions?|information|avis)\.?\s*$', '', it['titel']))
             e = it['entscheidung']
             personal = it.get('rubrik') and re.search(r'personnel', it['rubrik'], re.I) or PERSONAL.search(it['titel'])
             if personal:
@@ -369,7 +392,7 @@ def main():
         'schoeffenrat_parteien': mehrheit,
         'annahmen': [
             'Einstimmige Beschlüsse tragen keine Parteiliste: alle in der Sitzung anwesenden Parteien gelten als Ja (Feld anwesend).',
-            'Personalentscheidungen werden ohne Namen übernommen und nicht ausgewertet.',
+            'Personalentscheidungen werden ohne Namen übernommen und nicht ausgewertet; Namen von Privatpersonen in Titeln (z. B. Grundstücksgeschäfte) sind durch [Privatperson] ersetzt.',
             'Haltung je Partei: Wenn der Bericht eine Partei bei Nein oder Enthaltung nennt, gilt das für sie; alle übrigen anwesenden Parteien werden als Ja gezählt (bei abgelehnten Anträgen umgekehrt).',
             'Schöffenrat und Gemeinderat werden aus der Anwesenheitsliste der jüngsten Sitzung abgeleitet.',
             'Themenzuordnung nach Stichworten im Titel des Tagesordnungspunkts (wie bei den Chamber-Abstimmungen, ergänzt um kommunale Begriffe).',
