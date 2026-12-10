@@ -1,0 +1,159 @@
+"""Suchkorpus für den KI-Chat checki (src/site/checki.php).
+
+Schreibt <out>/data/checki/<typ>.tsv, eine Zeile je Fundstelle:
+  partei(en, Komma)\tjahr\tnormalisierter Suchtext\tJSON (Anzeige: typ, datum, partei, text, url, …)
+Das PHP-Skript durchsucht diese Dateien zeilenweise, ohne alles auf einmal zu laden.
+Die Normalisierung (norm) muss mit checki_norm() in checki.php übereinstimmen.
+"""
+import json, re, pathlib
+
+MAP = str.maketrans({'à': 'a', 'á': 'a', 'â': 'a', 'ä': 'a', 'ã': 'a', 'å': 'a', 'æ': 'ae', 'ç': 'c', 'è': 'e', 'é': 'e', 'ê': 'e', 'ë': 'e',
+                     'ì': 'i', 'í': 'i', 'î': 'i', 'ï': 'i', 'ñ': 'n', 'ò': 'o', 'ó': 'o', 'ô': 'o', 'ö': 'o', 'õ': 'o', 'œ': 'oe', 'ù': 'u',
+                     'ú': 'u', 'û': 'u', 'ü': 'u', 'ý': 'y', 'ÿ': 'y', 'ß': 'ss'})
+
+
+def norm(s):
+    return ' '.join(re.sub(r'[^a-z0-9]+', ' ', str(s).lower().translate(MAP)).split())
+
+
+def _load(p):
+    p = pathlib.Path(p)
+    return json.loads(p.read_text(encoding='utf-8')) if p.exists() else None
+
+
+def _clean(s):
+    return re.sub(r'[\t\r\n]+', ' ', str(s or '')).strip()
+
+
+def build(src, out, d):
+    """src: Ordner src/, out: Ausgabeordner der Seite (enthält data/chd, data/reden … aus dem täglichen Lauf), d: Stammdaten inkl. quellen/positionen/koalition."""
+    data = out / 'data'
+    ziel = data / 'checki'
+    ziel.mkdir(parents=True, exist_ok=True)
+    files = {}
+    info = {}   # je Typ: gemeinsame Angaben (Quelle, Hinweis, Link), nicht in jeder Zeile wiederholt
+
+    def add(typ, parteien, datum, suchtext, doc):
+        doc = {k: v for k, v in doc.items() if v not in (None, '', [])}
+        if datum:
+            doc['datum'] = datum
+        jahr = (datum or '')[:4]
+        p = ','.join(x for x in (parteien if isinstance(parteien, list) else [parteien]) if x)
+        line = f"{p}\t{jahr}\t{norm(suchtext)}\t{json.dumps(doc, ensure_ascii=False)}\n"
+        files.setdefault(typ, []).append(line)
+
+    themen = {t['id']: t for t in d['themen']}
+    quellen = {q['id']: q for q in d['quellen']}
+
+    def seite_url(url, seite):
+        return f"{url}#page={seite}" if url and seite and url.lower().split('#')[0].endswith('.pdf') else url
+
+    # Wahlprogramme
+    for p in d['positionen']:
+        q = quellen[p['quelle']]
+        add('programm', q['partei'], str(q.get('datum') or q.get('jahr')), ' '.join([p['zitat'], p.get('kurz', ''), p.get('kurz_lb', ''), p.get('kurz_fr', ''), themen[p['thema']]['name']]),
+            {'partei': q['partei'], 'thema': p['thema'], 'quelle': f"{q['typ']} {q['jahr']}: {q['titel']}", 'seite': p.get('seite'),
+             'text': _clean(p['zitat']), 'kurz': p.get('kurz'), 'url': seite_url(q.get('url'), p.get('seite'))})
+
+    # Koalitionsabkommen / Regierungserklärungen
+    for a in d.get('koalition', []):
+        for i in a['items']:
+            add('koalition', a['parteien'], a['legislatur'][:4], ' '.join([i['zitat'], i.get('kurz', ''), i.get('kurz_lb', ''), i.get('kurz_fr', ''), themen[i['thema']]['name']]),
+                {'partei': a['parteien'], 'legislatur': a['legislatur'], 'art': 'Koalitionsabkommen' if a['typ'] == 'koalition' else 'Regierungserklärung',
+                 'thema': i['thema'], 'seite': i.get('seite'), 'text': _clean(i['zitat']), 'kurz': i.get('kurz'), 'url': seite_url(a.get('url'), i.get('seite'))})
+
+    # Chamber: Abstimmungen
+    meta = _load(data / 'chd/meta.json') or {}
+    for v in _load(data / 'chd/abstimmungen.json') or []:
+        stimmen = '; '.join(f"{p}: " + ', '.join(f"{n} {k}" for k, n in s.items()) for p, s in (v.get('parteien') or {}).items())
+        url = f"https://www.chd.lu/fr/dossier/{v['dossier']}" if v.get('dossier') else f"https://www.chd.lu/fr/agenda?startDate={v['datum']}&endDate={v['datum']}"
+        add('abstimmung', list((v.get('parteien') or {}).keys()), v['datum'], f"{v.get('titel', '')} {v.get('code', '')} {v.get('art', '')}",
+            {'titel': _clean(v.get('titel')), 'code': v.get('code'), 'art': v.get('art'), 'ergebnis': v.get('ergebnis'), 'stimmen': stimmen, 'url': url})
+
+    # Motionen, Resolutionen, Interpellationen
+    for m in _load(data / 'chd/motionen.json') or []:
+        dossier = re.sub(r'\D', '', m.get('dossier') or '')
+        add('motion', m.get('partei'), m.get('depot'), f"{m.get('titel', '')} {m.get('untertyp', '')} {m.get('autoren', '')}",
+            {'partei': m.get('partei'), 'art': m.get('untertyp'), 'titel': _clean(m.get('titel')), 'autoren': m.get('autoren'), 'status': m.get('status'),
+             'url': f"https://www.chd.lu/fr/dossier/{dossier}" if dossier and 'Interpellation' not in (m.get('dossier') or '') else (meta.get('motions') or {}).get('url')})
+
+    # Gesetzentwürfe
+    for g in _load(data / 'chd/gesetze.json') or []:
+        add('gesetz', '', g.get('depot'), f"{g.get('titel', '')} {g.get('nr', '')} {g.get('autoren', '')}",
+            {'nr': g.get('nr'), 'art': g.get('typ'), 'titel': _clean(g.get('titel')), 'autoren': g.get('autoren'), 'status': g.get('status'),
+             'erledigt': g.get('erledigt'), 'url': f"https://www.chd.lu/fr/dossier/{g['nr']}" if g.get('nr') else None})
+
+    # Parlamentarische Fragen (nur Titel, kein Wortlaut)
+    akt = _load(data / 'chd/aktivitaet.json') or {}
+    qurl = ((akt.get('quellen') or {}).get('fragen') or {}).get('url')
+    for f in _load(data / 'chd/fragen.json') or []:
+        add('frage', f.get('parteien') or [], f.get('datum'), f"{f.get('titel', '')} {' '.join(f.get('autoren') or [])} {' '.join(f.get('an') or [])} {f.get('typ', '')}",
+            {'partei': f.get('parteien'), 'nr': f.get('nr'), 'art': f.get('typ'), 'titel': _clean(f.get('titel')), 'autoren': f.get('autoren'), 'an': f.get('an'),
+             'beantwortet': f.get('antwort')})
+    info['frage'] = {'quelle': 'Chamber, Liste der parlamentarischen Fragen (data.public.lu), nur Titel, kein Wortlaut', 'url': qurl}
+    if akt.get('qp_jahr'):
+        for p, jahre in akt['qp_jahr'].items():
+            add('statistik', p, '', f"parlamentarische fragen anzahl aktivitat question parlementaire {p}",
+                {'partei': p, 'titel': 'Anzahl parlamentarischer Fragen je Jahr', 'werte': jahre, 'url': qurl})
+
+    # Reden (Auszüge aus dem Chamberblietchen)
+    for f in sorted((data / 'reden').glob('*.json')) if (data / 'reden').exists() else []:
+        if f.stem in ('meta', 'personen'):
+            continue
+        for r in _load(f) or []:
+            add('rede', r.get('partei'), r.get('datum'), f"{r.get('auszug', '')} {r.get('name', '')} {themen.get(f.stem, {}).get('name', '')}",
+                {'partei': r.get('partei'), 'thema': f.stem, 'redner': r.get('name'), 'rolle': r.get('rolle'), 'text': _clean(r.get('auszug'))[:700], 'url': r.get('pdf'),
+                 'video': f"https://www.chd.lu/lb/agenda?startDate={r['datum']}&endDate={r['datum']}" if r.get('datum') else None})
+
+    # Gemeinderäte mit Piraten-Vertretung
+    for f in sorted((data / 'gemeinden').glob('*.json')) if (data / 'gemeinden').exists() else []:
+        g = _load(f)
+        if not isinstance(g, dict) or 'sitzungen' not in g:
+            continue
+        for s in g['sitzungen']:
+            for p in s.get('punkte', []):
+                if p.get('personal'):
+                    continue
+                add('gemeinde', list((p.get('parteien') or {}).keys()), s.get('datum'), f"{g['gemeinde']} {p.get('rubrik', '')} {p.get('titel', '')} {p.get('entscheidung', '')}",
+                    {'gemeinde': g['gemeinde'], 'titel': _clean(p.get('titel')), 'rubrik': p.get('rubrik'), 'entscheidung': _clean(p.get('entscheidung')),
+                     'stimmen_parteien': p.get('parteien'), 'ergebnis': p.get('ergebnis'), 'url': s.get('url')})
+    w = _load(data / 'gemeinden/wahlen2023.json')
+    if w:
+        for g in w.get('gemeinden', []):
+            add('gemeinde', [l.get('partei') for l in g.get('listen', [])], '2023-06-11', f"{g['name']} gemeindewahlen 2023 elections communales resultat",
+                {'gemeinde': g['name'], 'titel': 'Gemeindewahlen 2023, Ergebnis', 'listen': [{k: l.get(k) for k in ('liste', 'partei', 'prozent', 'sitze')} for l in g.get('listen', [])], 'url': g.get('url')})
+
+    # STATEC-/Observatoire-Zeitreihen
+    st = _load(data / 'statec/reihen.json')
+    if st:
+        for r in st.get('reihen', []):
+            add('statistik', '', '', f"{r.get('titel', '')} {r.get('einheit', '')} {themen.get(r.get('thema'), {}).get('name', '')} {r.get('quelle', '')} statec statistik",
+                {'titel': r.get('titel'), 'thema': r.get('thema'), 'einheit': r.get('einheit'), 'hinweis': r.get('hinweis'), 'quelle': r.get('quelle'),
+                 'werte': r.get('werte'), 'url': r.get('url')})
+
+    # Staatsfinanzen
+    for name, titel in (('cofog', 'Staatsausgaben nach Aufgabe (COFOG)'), ('schulden', 'Staatsschulden')):
+        b = _load(data / f'budget/{name}.json')
+        if not b:
+            continue
+        if name == 'cofog':
+            for r in b.get('reihen', []):
+                add('budget', '', '', f"{r.get('titel', '')} ausgaben depenses budget staatshaushalt cofog {themen.get(r.get('thema'), {}).get('name', '')}",
+                    {'titel': f"{titel}: {r.get('titel')}", 'einheit': 'Mio. EUR', 'werte': r.get('mio_eur'), 'quelle': b.get('quelle'), 'hinweis': b.get('hinweis'), 'url': b.get('url')})
+        else:
+            add('budget', '', '', 'staatsschulden schulden dette publique verschuldung maastricht',
+                {'titel': titel, 'mio_eur': b.get('mio_eur'), 'pct_bip': b.get('pct_bip'), 'quelle': b.get('quelle'), 'url': b.get('url')})
+    mi = _load(data / 'budget/ministerien.json')
+    if mi:
+        for art in ('ist', 'budget'):
+            for jahr, j in (mi.get(art) or {}).items():
+                for m in j.get('ministerien', []):
+                    add('budget', '', f"{jahr}", f"{m.get('name', '')} {m.get('ressort', '')} ministere ministerium budget ausgaben depenses",
+                        {'titel': f"{m.get('name')} ({'Ist-Ausgaben' if art == 'ist' else 'Budget'} {jahr})", 'eur': m.get('eur')})
+        info['budget_ministerien'] = {'quelle': mi.get('quelle'), 'hinweis': mi.get('hinweis'), 'url': 'https://data.public.lu/fr/datasets/?q=budget'}
+
+    for typ, lines in files.items():
+        (ziel / f'{typ}.tsv').write_text(''.join(lines), encoding='utf-8')
+    stand = {k: len(v) for k, v in files.items()}
+    (ziel / 'stand.json').write_text(json.dumps({'typen': stand, 'info': info, 'chd': meta.get('importiert')}, ensure_ascii=False), encoding='utf-8')
+    return stand

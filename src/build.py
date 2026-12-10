@@ -10,6 +10,7 @@ Platzhalter in Seiten: {{t:schluessel}}, {{lang}}, {{langswitch}}, {{link:seite.
 Übersetzungen: src/i18n/common.<lang>.json und src/i18n/<seite>.<lang>.json (Seitendatei gewinnt), Fallback Deutsch.
 """
 import json, sys, pathlib, shutil, re, html
+import checki_korpus
 
 SRC = pathlib.Path(__file__).resolve().parent
 OUT = pathlib.Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
@@ -59,6 +60,10 @@ ZAEHLER = ('<script>(function(){try{if(navigator.globalPrivacyControl||navigator
            's();addEventListener("hashchange",s)})()</script>')
 
 
+# KI-Chat checki (src/site/checki.js, checki.css, checki.php): schwebender Knopf auf allen übersetzten Seiten
+CHECKI_HEAD = '<link rel="stylesheet" href="/checki.css"><script src="/checki.js" defer></script>'
+
+
 def render(text, page, lang):
     T = strings(page.rsplit('.', 1)[0], lang)
     missing = set()
@@ -75,6 +80,7 @@ def render(text, page, lang):
     text = text.replace('/*I18N*/null', json.dumps(T, ensure_ascii=False).replace('</', '<\\/'))
     alt = ''.join(f'<link rel="alternate" hreflang="{l}" href="https://parteicheck.lu/{l}/{page}">' for l in LANGS)
     text = text.replace('</head>', alt + '\n</head>', 1)
+    text = text.replace('</head>', CHECKI_HEAD + '\n</head>', 1)
     text = text.replace('</body>', ZAEHLER + '\n</body>', 1)
     if missing:
         print(f'  {lang}/{page}: {len(missing)} Schlüssel fehlen:', ', '.join(sorted(missing))[:300])
@@ -113,7 +119,7 @@ shutil.copy(SRC / 'logo.png', OUT / 'logo.png')
 (OUT / 'data').mkdir(exist_ok=True)   # Programmaussagen auch als Datei, z. B. für stemmcheck.html
 for n in ('positionen', 'quellen', 'stammdaten'):
     shutil.copy(SRC / 'data' / f'{n}.json', OUT / 'data' / f'{n}.json')
-(OUT / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /intern/\nDisallow: /z.php\nSitemap: https://parteicheck.lu/sitemap.xml\n')
+(OUT / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /intern/\nDisallow: /z.php\nDisallow: /checki.php\nDisallow: /data/checki/\nSitemap: https://parteicheck.lu/sitemap.xml\n')
 if site.exists():
     for p in site.iterdir():
         if p.is_dir():
@@ -130,6 +136,10 @@ location.replace(l+'/{page}'+location.search+location.hash);</script>
 <meta http-equiv="refresh" content="0; url={DEFAULT}/{page}"></head>
 <body><p><a href="lb/{page}">Lëtzebuergesch</a> · <a href="de/{page}">Deutsch</a> · <a href="fr/{page}">Français</a></p></body></html>'''
 
+
+# Suchkorpus für checki, nach dem Kopieren von src/site/data (Reden, Gemeinden, Statistik) und neben data/chd aus dem täglichen Import
+stand = checki_korpus.build(SRC, OUT, d)
+print('checki-Korpus:', ', '.join(f'{k} {v}' for k, v in sorted(stand.items())))
 
 for page in PAGES:
     (OUT / page).write_text(redirect(page), encoding='utf-8')

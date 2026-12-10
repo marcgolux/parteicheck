@@ -1,0 +1,44 @@
+/* checki – KI-Chat von parteicheck.lu (checki.js) */
+.ck-btn{position:fixed;right:18px;bottom:18px;z-index:1000;display:flex;align-items:center;gap:8px;padding:6px 16px 6px 6px;border:0;border-radius:999px;background:#482a7a;color:#fff;font:700 15px/1 "Libre Franklin",system-ui,sans-serif;box-shadow:0 6px 20px rgba(40,20,70,.35);cursor:pointer}
+.ck-btn img{width:40px;height:40px;background:#fff;border-radius:50%;padding:2px}
+.ck-btn:hover,.ck-btn:focus-visible{background:#5b3896;outline:3px solid #c4a8f0;outline-offset:2px}
+.ck-btn[hidden]{display:none}
+.ck{--ck-bg:#fdfbff;--ck-ink:#1d1330;--ck-mute:#5b5070;--ck-line:#ddd2ef;--ck-me:#ece4f8;--ck-bot:#fff;--ck-link:#482a7a;
+  position:fixed;right:18px;bottom:18px;z-index:1001;width:min(410px,calc(100vw - 24px));height:min(640px,calc(100vh - 36px));display:flex;flex-direction:column;
+  background:var(--ck-bg);color:var(--ck-ink);border:1px solid var(--ck-line);border-radius:14px;box-shadow:0 12px 40px rgba(40,20,70,.35);overflow:hidden;font:15px/1.45 "Libre Franklin",system-ui,sans-serif}
+.ck[hidden]{display:none}
+@media (prefers-color-scheme:dark){.ck{--ck-bg:#1b1524;--ck-ink:#efe9f7;--ck-mute:#b3a8c6;--ck-line:#3a2e4d;--ck-me:#33264a;--ck-bot:#251d31;--ck-link:#c4a8f0}}
+@media (max-width:560px){.ck{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0;border:0}.ck-btn{right:12px;bottom:12px}}
+.ck-head{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#482a7a;color:#fff}
+.ck-head img{width:42px;height:42px;background:#fff;border-radius:50%;padding:2px;flex:none}
+.ck-head b{display:block;font-size:18px;font-weight:800;letter-spacing:.01em}
+.ck-head small{display:block;font-size:12px;opacity:.85;line-height:1.3}
+.ck-head div{flex:1;min-width:0}
+.ck-head button{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:6px;padding:5px 8px;font:600 12px/1 system-ui,sans-serif;cursor:pointer}
+.ck-head button:hover{background:rgba(255,255,255,.15)}
+.ck-log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.ck-m{max-width:92%;padding:9px 12px;border-radius:12px;overflow-wrap:anywhere}
+.ck-m p{margin:0 0 .55em}.ck-m p:last-child,.ck-m ul:last-child,.ck-m ol:last-child{margin-bottom:0}
+.ck-m ul,.ck-m ol{margin:0 0 .55em;padding-left:1.25em}.ck-m li{margin:.15em 0}
+.ck-m a{color:var(--ck-link);font-weight:600}
+.ck-u{align-self:flex-end;background:var(--ck-me);border-bottom-right-radius:4px}
+.ck-a{align-self:flex-start;background:var(--ck-bot);border:1px solid var(--ck-line);border-bottom-left-radius:4px}
+.ck-err{align-self:center;color:#a3123f;font-size:14px;text-align:center}
+@media (prefers-color-scheme:dark){.ck-err{color:#f08aa8}}
+.ck-wait{align-self:flex-start;color:var(--ck-mute);font-size:14px;display:flex;align-items:center;gap:8px}
+.ck-wait i{width:8px;height:8px;border-radius:50%;background:#7d5cb6;animation:ck-p 1s infinite alternate}
+.ck-wait i:nth-child(2){animation-delay:.2s}.ck-wait i:nth-child(3){animation-delay:.4s}
+@keyframes ck-p{from{opacity:.25;transform:translateY(0)}to{opacity:1;transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.ck-wait i{animation:none}}
+.ck-ex{display:flex;flex-wrap:wrap;gap:6px}
+.ck-ex button{background:none;border:1px solid var(--ck-line);color:var(--ck-ink);border-radius:999px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer;text-align:left}
+.ck-ex button:hover{border-color:#7d5cb6}
+.ck-form{display:flex;gap:8px;padding:10px 12px 6px;border-top:1px solid var(--ck-line)}
+.ck-form textarea{flex:1;resize:none;min-height:42px;max-height:120px;padding:9px 10px;border:1px solid var(--ck-line);border-radius:8px;background:var(--ck-bot);color:var(--ck-ink);font:inherit}
+.ck-form textarea:focus{outline:2px solid #7d5cb6;border-color:transparent}
+.ck-form button{flex:none;border:0;border-radius:8px;padding:0 14px;background:#482a7a;color:#fff;font:700 14px/1 system-ui,sans-serif;cursor:pointer}
+.ck-form button:disabled{opacity:.5;cursor:default}
+.ck-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ck-foot{padding:0 12px 9px;font-size:11.5px;color:var(--ck-mute);line-height:1.35}
+.ck-foot a{color:inherit}
+@media print{.ck,.ck-btn{display:none!important}}
