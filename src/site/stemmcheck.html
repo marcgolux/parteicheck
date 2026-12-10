@@ -87,8 +87,12 @@ const T = /*I18N*/null;
 const S = /*STAMM*/null;
 S.herausgeber = S.herausgeber || 'piraten';
 const LANG = document.documentElement.lang;
+/* Sicherheit: Fremddaten nur über esc() ins HTML; fh() = f() mit maskierten Werten; Links nur http(s), Farben nur als #hex. */
 const f = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fh = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => esc(o[k] ?? ''));
+const url = u => /^https?:\/\/[^\s"'<>]+$/i.test(String(u ?? '').trim()) ? esc(String(u).trim()) : '#';
+const col = c => /^#[0-9a-f]{3,8}$/i.test(String(c ?? '')) ? c : '#999';
 const fmtD = d => d.split('-').reverse().join('.');
 const tx = (o, k) => o[k + '_' + LANG] || o[k];
 const P = {}; S.parteien.forEach(p => P[p.id] = p);
@@ -110,7 +114,8 @@ function regierung(datum) {
   return l ? l.regierung : [];
 }
 function voteLink(v) {
-  return v.dossier ? `https://www.chd.lu/fr/dossier/${v.dossier}` : `https://www.chd.lu/de/agenda?startDate=${v.datum}&endDate=${v.datum}`;
+  const e = encodeURIComponent;
+  return esc(v.dossier ? `https://www.chd.lu/fr/dossier/${e(v.dossier)}` : `https://www.chd.lu/de/agenda?startDate=${e(v.datum)}&endDate=${e(v.datum)}`);
 }
 
 let A, POS, Q, THESEN = [], antw = {}, gew = {}, idx = 0, view = 'start';
@@ -196,7 +201,7 @@ function zeigen() {
   if (view === 'start') {
     const nAuto = THESEN.filter(t => t.auto).length;
     el.innerHTML = `<h1>${T.sc_h1}</h1><p class="lead">${T.sc_lead}</p>
-    <div class="card"><p style="margin-top:0">${f(T.sc_intro, {n: THESEN.length, a: nAuto, d: fmtD(A.map(a => a.datum).sort().at(-1))})}</p>
+    <div class="card"><p style="margin-top:0">${fh(T.sc_intro, {n: THESEN.length, a: nAuto, d: fmtD(A.map(a => a.datum).sort().at(-1))})}</p>
     <p class="src">${T.sc_privacy}</p>
     <div class="row"><button class="btn pri" id="go">${T.sc_start}</button></div></div>`;
     document.getElementById('go').onclick = () => { view = 'frage'; idx = 0; zeigen(); };
@@ -207,12 +212,12 @@ function zeigen() {
     const th = t.thema && THEMA[t.thema];
     const beantwortet = Object.values(antw).filter(x => x !== 'skip').length;
     el.innerHTML = `<div class="card">
-    <div class="meta"><span>${f(T.sc_counter, {i: idx + 1, n: THESEN.length})}</span>
+    <div class="meta"><span>${fh(T.sc_counter, {i: idx + 1, n: THESEN.length})}</span>
       <span>${th ? `<span class="tag">${esc(tx(th, 'name'))}</span>` : `<span class="tag">${T.sc_other_topic}</span>`}${t.auto ? `<span class="tag auto" title="${esc(T.sc_auto_t)}">${T.sc_auto_tag}</span>` : ''}</span></div>
     <div class="prog"><i style="width:${100 * idx / THESEN.length}%"></i></div>
     <div class="these">${esc(tx(t, 'text'))}</div>
     <details><summary>${T.sc_context}</summary><p>${esc(tx(t, 'info'))}</p>
-      <p class="src">${t.votes.map(v => `<a href="${voteLink(v.a)}" rel="noopener">${esc(v.a.code)}, ${fmtD(v.a.datum)}</a>`).join(' · ')}</p></details>
+      <p class="src">${t.votes.map(v => `<a href="${voteLink(v.a)}" rel="noopener">${esc(v.a.code)}, ${esc(fmtD(v.a.datum))}</a>`).join(' · ')}</p></details>
     <div class="ans">
       <button class="btn ja${u === 1 ? ' sel' : ''}" data-v="1">${T.sc_yes}</button>
       <button class="btn neu${u === 0 ? ' sel' : ''}" data-v="0">${T.sc_neutral}</button>
@@ -242,10 +247,10 @@ function zeigen() {
     const v = t.pos[q.partei], k = t.id + '|' + q.partei;
     if (v !== null && v !== undefined && v !== x.richtung && !seenD.has(k)) { seenD.add(k); diffs[q.partei] = (diffs[q.partei] || 0) + 1; } }));
   const lbl = v => v === 1 ? T.sc_yes : v === -1 ? T.sc_no : v === 0 ? T.sc_neutral : '–';
-  el.innerHTML = `<h1>${T.sc_res_h}</h1><p class="lead">${f(T.sc_res_lead, {n})}</p>
-  ${pir ? `<div class="pirbox"><span class="chip" style="background:${P[pir.id].farbe}"></span>${esc(P[pir.id].name)}: <b>${pir.pct} %</b> · ${f(T.sc_rank, {r: platz(pir), n: rangliste.length})}</div>` : ''}
-  <ul class="res">${rangliste.map(x => `<li class="${x.id === S.herausgeber ? 'pir' : ''}"><span>${platz(x)}.</span><span><span class="chip" style="background:${P[x.id].farbe}"></span>${esc(P[x.id].name)}</span>
-    <span class="bar"><i style="width:${x.pct}%;background:${P[x.id].farbe}"></i></span><span class="n">${x.pct} %</span>${x.n < nMax || diffs[x.id] ? `<span class="role" style="grid-column:2/5;margin-top:-4px">${[x.n < nMax ? f(T.sc_basis, {n: x.n}) : '', diffs[x.id] ? f(T.sc_ndiff, {n: diffs[x.id]}) : ''].filter(Boolean).join(' · ')}</span>` : ''}</li>`).join('')}</ul>
+  el.innerHTML = `<h1>${T.sc_res_h}</h1><p class="lead">${fh(T.sc_res_lead, {n})}</p>
+  ${pir ? `<div class="pirbox"><span class="chip" style="background:${col(P[pir.id].farbe)}"></span>${esc(P[pir.id].name)}: <b>${esc(pir.pct)} %</b> · ${fh(T.sc_rank, {r: platz(pir), n: rangliste.length})}</div>` : ''}
+  <ul class="res">${rangliste.map(x => `<li class="${x.id === S.herausgeber ? 'pir' : ''}"><span>${platz(x)}.</span><span><span class="chip" style="background:${col(P[x.id].farbe)}"></span>${esc(P[x.id].name)}</span>
+    <span class="bar"><i style="width:${x.pct}%;background:${col(P[x.id].farbe)}"></i></span><span class="n">${x.pct} %</span>${x.n < nMax || diffs[x.id] ? `<span class="role" style="grid-column:2/5;margin-top:-4px">${[x.n < nMax ? fh(T.sc_basis, {n: x.n}) : '', diffs[x.id] ? fh(T.sc_ndiff, {n: diffs[x.id]}) : ''].filter(Boolean).join(' · ')}</span>` : ''}</li>`).join('')}</ul>
   <p class="src">${T.sc_res_note}</p>
   <div class="row"><button class="btn small" id="edit">${T.sc_edit}</button><button class="btn small" id="reset">${T.sc_reset}</button></div>
   <h2>${T.sc_detail_h}</h2><p class="src">${T.sc_detail_lead}</p>
@@ -255,9 +260,9 @@ function zeigen() {
     const prog = {};
     (t.programm || []).forEach(x => { const p = POS[x.pos]; if (!p) return; const q = Q[p.quelle]; if (!q) return; (prog[q.partei] = prog[q.partei] || []).push({p, q, r: x.richtung}); });
     return `<tr><td>${esc(tx(t, 'text'))}${t.auto ? ` <span class="tag auto">${T.sc_auto_tag}</span>` : ''}${t.pruefen ? ` <span class="tag" title="${esc(T.sc_check_t)}">${T.sc_check}</span>` : ''}
-      <div class="src">${t.votes.map(v => `<a href="${voteLink(v.a)}" rel="noopener">${esc(v.a.code)}</a> (${fmtD(v.a.datum)}, ${T['r_' + v.a.ergebnis] || v.a.ergebnis})`).join(' · ')}</div>
+      <div class="src">${t.votes.map(v => `<a href="${voteLink(v.a)}" rel="noopener">${esc(v.a.code)}</a> (${esc(fmtD(v.a.datum))}, ${esc(T['r_' + v.a.ergebnis] || v.a.ergebnis)})`).join(' · ')}</div>
       ${Object.keys(prog).length ? `<details><summary>${T.sc_said}</summary>${ORDER.filter(id => prog[id]).map(id => prog[id].map(({p, q}) =>
-        `<div class="src"><b>${esc(P[id].name)}</b>, ${esc(tx(q, 'titel'))}${p.seite ? ' ' + T.page_abbr + ' ' + esc(p.seite) : ''}: <a href="${esc(q.url)}" rel="noopener">${esc(tx(p, 'kurz'))}</a></div>`).join('')).join('')}</details>` : ''}</td>
+        `<div class="src"><b>${esc(P[id].name)}</b>, ${esc(tx(q, 'titel'))}${p.seite ? ' ' + T.page_abbr + ' ' + esc(p.seite) : ''}: <a href="${url(q.url)}" rel="noopener">${esc(tx(p, 'kurz'))}</a></div>`).join('')).join('')}</details>` : ''}</td>
      <td>${antw[t.id] === undefined || antw[t.id] === 'skip' ? '–' : lbl(antw[t.id])}${gew[t.id] ? ' ★' : ''}</td>
      <td>${ORDER.map(id => {
         const v = t.pos[id]; if (v === null) return '';
