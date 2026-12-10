@@ -15,6 +15,9 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: src, path: srcrepo }
       - name: Chamber-Daten importieren
+        # data.public.lu zeitweise nicht erreichbar: dann mit den Daten vom Vortag bauen
+        continue-on-error: true
+        timeout-minutes: 20
         run: python3 srcrepo/pipeline/import_chd.py site/data/chd
       - name: Seite bauen
         run: python3 srcrepo/src/build.py site
