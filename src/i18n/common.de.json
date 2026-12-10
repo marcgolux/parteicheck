@@ -129,5 +129,6 @@
  "mission": "Auslandsmission",
  "aktiv_src": "Quellen: Chambre des Députés Open Data (CC0): Liste des questions parlementaires (Stand {a}), Liste des présences en séances publiques (Stand {b}, deckt {z} ab), Liste des votes (Stand {c}). Partei der Fragesteller über Abstimmungslisten, QP-Volltexte und Sitzungsprotokolle zugeordnet.",
  "chdstand": "Abstimmungen {a}, Gesetze/Motionen {b}",
- "unavailable": "nicht verfügbar"
+ "unavailable": "nicht verfügbar",
+ "nav_gemeinden": "Gemeinden"
 }
