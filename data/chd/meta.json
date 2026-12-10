@@ -1,0 +1,15 @@
+{
+ "votes": {
+  "url": "https://download.data.public.lu/resources/liste-des-votes-en-seances-plenieres/20261210-043011/109-votes.csv",
+  "stand": "2026-12-10T04:30:13+00:00"
+ },
+ "lois": {
+  "url": "https://download.data.public.lu/resources/la-liste-des-projets-propositions-de-lois/20240715-143833/112-texte-loi.csv",
+  "stand": "2024-07-15T14:38:35.877000+00:00"
+ },
+ "motions": {
+  "url": "https://download.data.public.lu/resources/liste-des-motions-resolutions-interpellations-et-autres/20240715-143721/111-motionsresolutionsinterpellationsetautres.csv",
+  "stand": "2024-07-15T14:37:23.778000+00:00"
+ },
+ "importiert": "2026-12-10T13:47:08Z"
+}
