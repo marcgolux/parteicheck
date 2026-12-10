@@ -62,14 +62,39 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 </main>
 <footer id="fuss"></footer>
 <script>
-const THEMEN={wohnen:"Wohnen",kaufkraft:"Kaufkraft und Index",arbeit:"Arbeit",zuwanderung:"Bevölkerung und Zuwanderung",mobilitaet:"Mobilität",klima:"Klima und Energie",soziales:"Soziales",steuern:"Staatsfinanzen und Wirtschaft"};
+const THEMEN={wohnen:"Wohnen",kaufkraft:"Kaufkraft und Index",arbeit:"Arbeit",zuwanderung:"Bevölkerung und Zuwanderung",mobilitaet:"Mobilität",klima:"Klima und Energie",soziales:"Soziales",steuern:"Staatsfinanzen und Wirtschaft",ausgaben:"Staatsausgaben nach Aufgabe",ministerien:"Ausgaben je Ministerium"};
 const NS="http://www.w3.org/2000/svg";
 const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
 const fmt=(v,d)=>v.toLocaleString("de-LU",{maximumFractionDigits:d,minimumFractionDigits:0});
 const dz=s=>{const d=new Date(s+"T00:00:00Z");return d.getUTCFullYear()+(d-Date.UTC(d.getUTCFullYear(),0,1))/31557600000};
 let D,P={},X0=2004,X1;
 
-fetch("data/statec/reihen.json").then(r=>r.json()).then(d=>{D=d;init()}).catch(()=>{document.getElementById("inhalt").textContent="Daten konnten nicht geladen werden."});
+let B=null;
+const opt=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
+Promise.all([fetch("data/statec/reihen.json").then(r=>r.json()),opt("data/budget/cofog.json"),opt("data/budget/ministerien.json"),opt("data/budget/ressorts.json")])
+ .then(([d,c,m,rs])=>{D=d;B={cofog:c,min:m,rs};budgetReihen();init()})
+ .catch(()=>{document.getElementById("inhalt").textContent="Daten konnten nicht geladen werden."});
+
+function budgetReihen(){
+  const rs=B.rs;
+  if(B.cofog){B.cofog.reihen.forEach(r=>D.reihen.push({id:r.id,thema:"ausgaben",titel:r.titel,einheit:"Mio. €, Gesamtstaat",werte:r.mio_eur,
+    ressort:rs&&rs.cofog_ressort[r.cofog],quelle:B.cofog.quelle,lizenz:B.cofog.lizenz,url:B.cofog.url,
+    hinweis:"Anteil an allen Staatsausgaben "+r.anteil_pct.at(-1)[0]+": "+fmt(r.anteil_pct.at(-1)[1],1)+" %. "+B.cofog.hinweis}))}
+  if(B.min&&rs){
+    const sum={};
+    for(const [j,e] of Object.entries(B.min.ist))e.ministerien.forEach(m=>{if(m.ressort==="andere")return;(sum[m.ressort]??={})[j]=(sum[m.ressort][j]||0)+m.eur});
+    Object.keys(rs.ressorts).forEach(k=>{if(!sum[k])return;
+      D.reihen.push({id:"min_"+k,thema:"ministerien",titel:rs.ressorts[k],einheit:"Mio. €, Ist-Ausgaben Zentralstaat",ressort:k,
+        werte:Object.entries(sum[k]).map(([j,v])=>[+j,Math.round(v/1e5)/10]).sort((a,b)=>a[0]-b[0]),
+        quelle:B.min.quelle,lizenz:B.min.lizenz,url:(B.min.quellen.at(-1)||{}).seite||"https://data.public.lu/fr/datasets/budget-2026/",
+        hinweis:B.min.hinweis+" Ministerien mit mehreren Ressorts sind dem zuerst passenden zugeordnet."})});
+  }
+}
+function minister(r,g){
+  if(!r.ressort||!B||!B.rs||!g)return "";
+  const l=(B.rs.regierungen[g.id]||{})[r.ressort];
+  return l?"<br>Zuständig: "+l.map(([n,p])=>n+" ("+P[p].name+")").join(", "):"";
+}
 
 function regAt(x){return D.regierungen.find(g=>dz(g.von)<=x&&(!g.bis||x<dz(g.bis)))}
 function parteiChips(ids){return ids.map(i=>`<span class="chip" style="background:${P[i].farbe}"></span>${P[i].name}`).join(" ")}
@@ -85,7 +110,7 @@ function init(){
   const q=location.hash.slice(1);
   zeigen(themen.includes(q)?q:"alle");
   if(themen.includes(q))f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.textContent===THEMEN[q]));
-  document.getElementById("fuss").innerHTML=`Stand der Daten: ${D.stand}. Quellen: STATEC (lustat.statec.lu), Observatoire de l'Habitat (data.public.lu). Regierungsdaten: Vereidigungsdaten der Regierungen. Herausgeber: Sensibilité Politique Piraten. Alle Parteien nach denselben Regeln.`;
+  document.getElementById("fuss").innerHTML=`Stand der Daten: ${D.stand}. Quellen: STATEC (lustat.statec.lu), Observatoire de l'Habitat und Ministère des Finances (data.public.lu), Eurostat (COFOG). Regierungsdaten: Vereidigungsdaten der Regierungen. Herausgeber: Sensibilité Politique Piraten. Alle Parteien nach denselben Regeln.`;
 }
 
 function bands(svg,x,top,h,stripe){
@@ -115,6 +140,7 @@ function zeigen(thema){
     const h=document.createElement("h2");h.textContent=THEMEN[t]||t;h.id="t-"+t;box.appendChild(h);
     const g=document.createElement("div");g.className="grid";box.appendChild(g);
     D.reihen.filter(r=>r.thema===t).forEach(r=>g.appendChild(karte(r)));
+    if(t==="ministerien")box.appendChild(ministerTabelle());
   });
 }
 
@@ -151,8 +177,8 @@ function karte(r){
     const g=regAt(best[0]+.5);
     cross.setAttribute("x1",x(best[0]));cross.setAttribute("x2",x(best[0]));cross.setAttribute("visibility","visible");
     dot.setAttribute("cx",x(best[0]));dot.setAttribute("cy",y(best[1]));dot.setAttribute("visibility","visible");
-    tip.innerHTML=`<b>${best[0]}: ${fmt(best[1],dec)}</b><br>${g?("Regierung "+g.name+": "+g.parteien.map(p=>P[p].name).join(", ")):""}`;
-    const cr=c.getBoundingClientRect();tip.style.left=(x(best[0])*pt.width/W+pt.left-cr.left)+"px";tip.style.top=(y(best[1])*pt.height/H+pt.top-cr.top)+"px";tip.style.display="block";
+    tip.innerHTML=`<b>${best[0]}: ${fmt(best[1],dec)}</b><br>${g?("Regierung "+g.name+": "+g.parteien.map(p=>P[p].name).join(", ")):""}${minister(r,g)}`;
+    const cr=c.getBoundingClientRect();tip.style.display="block";const tw=tip.offsetWidth/2;tip.style.left=Math.min(Math.max(x(best[0])*pt.width/W+pt.left-cr.left,tw),cr.width-tw)+"px";tip.style.top=(y(best[1])*pt.height/H+pt.top-cr.top)+"px";tip.style.display="block";
   };
   hit.addEventListener("pointermove",move);hit.addEventListener("pointerdown",move);
   hit.addEventListener("pointerleave",()=>{tip.style.display="none";cross.setAttribute("visibility","hidden");dot.setAttribute("visibility","hidden")});
@@ -164,6 +190,17 @@ function karte(r){
   src.innerHTML=`${r.hinweis?r.hinweis+"<br>":""}Quelle: <a href="${r.url}" rel="noopener">${r.quelle}</a>. Lizenz: ${r.lizenz}.`;
   c.appendChild(src);
   return c;
+}
+function ministerTabelle(){
+  const d=document.createElement("div");d.className="card";d.style.marginTop="16px";
+  const jahre=Object.keys(B.min.ist).sort(),j=jahre.at(-1),liste=B.min.ist[j].ministerien.slice().sort((a,b)=>b.eur-a.eur);
+  const g=regAt(+j+.5),rg=(B.rs&&g&&B.rs.regierungen[g.id])||{};
+  const tot=liste.reduce((a,m)=>a+m.eur,0);
+  d.innerHTML=`<h3>Ist-Ausgaben ${j} je Ministerium (Zentralstaat)</h3><div class="unit">Summe ${fmt(tot/1e6,0)} Mio. €. Regierung ${g?g.name:""}. Zuständige Minister nach Ressort-Zuordnung.</div>
+  <table><tr><th>Ministerium</th><th>Mio. €</th><th>Anteil</th><th style="text-align:left">Zuständig</th></tr>${liste.map(m=>{const l=rg[m.ressort]||[];
+   return `<tr><td>${m.name}</td><td>${fmt(m.eur/1e6,1)}</td><td>${fmt(m.eur/tot*100,1)} %</td><td style="text-align:left">${l.map(([n,p])=>`<span class="chip" style="background:${P[p].farbe}"></span>${n} (${P[p].name})`).join("<br>")}</td></tr>`}).join("")}</table>
+  <div class="src">Quelle: ${B.min.quelle}. Lizenz: ${B.min.lizenz}. ${B.rs?B.rs.hinweis:""}</div>`;
+  return d;
 }
 function nice(lo,hi,n){const s=Math.pow(10,Math.floor(Math.log10((hi-lo)/n)));const st=[1,2,2.5,5,10].map(m=>m*s).find(m=>(hi-lo)/m<=n)||s*10;const out=[];for(let t=Math.ceil(lo/st)*st;t<=hi+1e-9;t+=st)out.push(+t.toFixed(6));return out}
 function kurz(v){const a=Math.abs(v);if(a>=1e6)return fmt(v/1e6,1)+" Mio";if(a>=1e4)return fmt(v/1e3,0)+"k";return fmt(v,2)}
