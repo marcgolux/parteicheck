@@ -22,7 +22,7 @@ UA = 'parteicheck.lu-import/1.0 (+https://parteicheck.lu)'
 WAHL = 'https://elections.public.lu'
 
 
-def get(url, tries=4):
+def get(url, tries=2):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'de,fr'})
@@ -34,7 +34,7 @@ def get(url, tries=4):
             if i == tries - 1:
                 raise
             print('Fehler, neuer Versuch:', url, e, file=sys.stderr)
-            time.sleep(20 * (i + 1))
+            time.sleep(10)
 
 
 def txt(s):
@@ -98,7 +98,10 @@ def wahlen2023():
     print(len(slugs), 'Gemeinden auf elections.public.lu')
     res = []
     for s in slugs:
-        h = get(f'{WAHL}/de/elections-communales/2023/resultats/communes/{s}.html')
+        try:
+            h = get(f'{WAHL}/de/elections-communales/2023/resultats/communes/{s}.html')
+        except Exception as e:  # noqa: BLE001
+            raise RuntimeError(f'elections.public.lu nicht erreichbar ({s}): {e}')
         if not re.search(r'suffrages-id-[^"]*pirat', h, re.I):
             continue
         g = wahl_gemeinde(s)
@@ -380,14 +383,19 @@ def main():
     heute = datetime.date.today().isoformat()
 
     wf = OUT / 'wahlen2023.json'
+    w = None
     if WAHLEN_NEU or not wf.exists():
-        w = wahlen2023()
+        try:
+            w = wahlen2023()
+        except Exception as e:  # noqa: BLE001
+            print('Wahlergebnisse nicht neu geladen, alte Datei bleibt:', e, file=sys.stderr)
+    if w:
         wf.write_text(json.dumps({
             'stand': heute, 'quelle': f'{WAHL}/de/elections-communales/2023/resultats.html',
             'hinweis': 'Vorläufige amtliche Ergebnisse vom 11. Juni 2023. Nur Gemeinden mit Verhältniswahl, in denen eine Piraten-Liste antrat. Spätere Wechsel im Gemeinderat (Nachrücker, Parteiwechsel) sind hier nicht enthalten.',
             'gemeinden': w}, ensure_ascii=False, indent=0))
     else:
-        print('Wahlergebnisse 2023 unverändert (neu laden mit --wahlen)')
+        print('Wahlergebnisse 2023 unverändert')
 
     jahre = list(range(2023, datetime.date.today().year + 1))
     s = petange(stamm['themen'], jahre)
