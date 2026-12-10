@@ -82,6 +82,25 @@ def cofog(ziel):
     print(len(reihen), "COFOG-Reihen")
 
 
+SCHULDEN = ("https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1"
+            "?format=JSON&lang=en&geo=LU&sector=S13&na_item=GD&unit={unit}&sinceTimePeriod=2004")
+
+
+def schulden(ziel):
+    """Maastricht-Schuldenstand des Gesamtstaats (Eurostat gov_10dd_edpt1), Mio. € und % BIP."""
+    out = {"stand": datetime.date.today().isoformat(),
+           "quelle": "Eurostat, gov_10dd_edpt1 (Bruttoschuldenstand nach Maastricht, Gesamtstaat S.13)",
+           "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table",
+           "lizenz": "Eurostat: Wiederverwendung mit Quellenangabe (CC BY 4.0)"}
+    for unit, key in (("MIO_EUR", "mio_eur"), ("PC_GDP", "pct_bip")):
+        j = json.loads(get(SCHULDEN.format(unit=unit)))
+        zeit = {v: k for k, v in j["dimension"]["time"]["category"]["index"].items()}
+        n = j["size"][-1]
+        out[key] = sorted([int(zeit[int(pos) % n]), round(v, 1)] for pos, v in j["value"].items())
+    (ziel / "schulden.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
+    print("Schulden:", out["mio_eur"][-1], out["pct_bip"][-1])
+
+
 def tabellen_vorschau(name, inhalt):
     """Blätter und erste Zeilen einer xls/xlsx/csv-Datei (für das Inventar)."""
     blaetter = []
@@ -256,7 +275,7 @@ def main():
     ziel.mkdir(parents=True, exist_ok=True)
     ablage.mkdir(parents=True, exist_ok=True)
     fehler = 0
-    schritte = (("cofog", lambda: cofog(ziel)), ("budget", lambda: budget_inventar(ablage)),
+    schritte = (("cofog", lambda: cofog(ziel)), ("cofog", lambda: schulden(ziel)), ("budget", lambda: budget_inventar(ablage)),
                 ("budget", lambda: budget_ministerien(ablage, ziel)), ("budget", lambda: ressorts_einbetten(ablage, ziel)))
     for name, fn in schritte:
         if a.nur and a.nur != name:
@@ -266,7 +285,7 @@ def main():
         except Exception as e:
             fehler += 1
             print("FEHLER", name, repr(e), file=sys.stderr)
-    sys.exit(1 if fehler >= 3 else 0)
+    sys.exit(1 if fehler >= 4 else 0)
 
 
 if __name__ == "__main__":
