@@ -53,5 +53,7 @@
  "sc_org_jugendrot": "Nationaler Jugendrat",
  "sc_org_chambre-commerce": "Handelskammer",
  "sc_neu_h": "Neu in der Chamber, noch nicht ausgewertet",
- "sc_neu_lead": "Umstrittene Gesetzesabstimmungen der letzten 12 Monate, zu denen es noch keine These gibt. Sie kommen erst in den Stëmmcheck, wenn Inhalt und Kritik aus dem Dossier aufbereitet sind."
+ "sc_neu_lead": "Umstrittene Gesetzesabstimmungen der letzten 12 Monate, zu denen es noch keine These gibt. Sie kommen erst in den Stëmmcheck, wenn Inhalt und Kritik aus dem Dossier aufbereitet sind.",
+ "sc_rede": "Rede in der Chamber, {name}, {d}, S. {s}",
+ "sc_folgt": "Begründung folgt mit Veröffentlichung des Protokolls der Sitzung."
 }

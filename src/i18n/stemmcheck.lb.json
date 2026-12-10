@@ -53,5 +53,7 @@
  "sc_org_jugendrot": "Nationale Jugendrot",
  "sc_org_chambre-commerce": "Handelskummer",
  "sc_neu_h": "Nei an der Chamber, nach net ausgewäert",
- "sc_neu_lead": "Ëmstridde Gesetzesofstëmmunge vun de leschten 12 Méint, zu deenen et nach keng These gëtt. Si kommen eréischt an de Stëmmcheck, wann Inhalt a Kritik aus dem Dossier opbereet sinn."
+ "sc_neu_lead": "Ëmstridde Gesetzesofstëmmunge vun de leschten 12 Méint, zu deenen et nach keng These gëtt. Si kommen eréischt an de Stëmmcheck, wann Inhalt a Kritik aus dem Dossier opbereet sinn.",
+ "sc_rede": "Ried an der Chamber, {name}, {d}, S. {s}",
+ "sc_folgt": "Begrënnung follegt, soubal de Compte rendu vun der Sëtzung publizéiert ass."
 }

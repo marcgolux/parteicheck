@@ -53,5 +53,7 @@
  "sc_org_jugendrot": "Conseil national de la jeunesse",
  "sc_org_chambre-commerce": "Chambre de commerce",
  "sc_neu_h": "Nouveau à la Chambre, pas encore analysé",
- "sc_neu_lead": "Votes contestés des 12 derniers mois sans thèse pour l’instant. Ils n’entrent dans le Stëmmcheck qu’une fois contenu et critiques tirés du dossier."
+ "sc_neu_lead": "Votes contestés des 12 derniers mois sans thèse pour l’instant. Ils n’entrent dans le Stëmmcheck qu’une fois contenu et critiques tirés du dossier.",
+ "sc_rede": "Intervention à la Chambre, {name}, {d}, p. {s}",
+ "sc_folgt": "Justification à suivre dès la publication du compte rendu de la séance."
 }

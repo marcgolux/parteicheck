@@ -50,7 +50,17 @@
     }
    ],
    "programm": [],
-   "piraten_offen": true
+   "piraten_offen": true,
+   "rede_stichworte": [
+    "8535",
+    "abordabel",
+    "abordable",
+    "Logement abordable",
+    "bezuelbare",
+    "Wunnengsbau",
+    "Bauträger",
+    "Promoteur"
+   ]
   },
   {
    "id": "wohnen-steuern",
@@ -291,7 +301,16 @@
     }
    ],
    "programm": [],
-   "piraten_offen": true
+   "piraten_offen": true,
+   "rede_stichworte": [
+    "sozial Netzwierker",
+    "réseaux sociaux",
+    "Social Media",
+    "Jugendlecher",
+    "Mannerjäreg",
+    "TikTok",
+    "Instagram"
+   ]
   },
   {
    "id": "e-voting",
@@ -317,7 +336,14 @@
    ],
    "kritik": [],
    "programm": [],
-   "piraten_offen": true
+   "piraten_offen": true,
+   "rede_stichworte": [
+    "elektronesch",
+    "vote électronique",
+    "E-Voting",
+    "Testplattform",
+    "plateforme"
+   ]
   },
   {
    "id": "referendum-jaehrlich",
@@ -487,7 +513,14 @@
     }
    ],
    "programm": [],
-   "piraten_offen": true
+   "piraten_offen": true,
+   "rede_stichworte": [
+    "8590",
+    "Carried Interest",
+    "carried interest",
+    "Fongen",
+    "Fondsmanager"
+   ]
   },
   {
    "id": "rentenreform",
@@ -621,7 +654,17 @@
    ],
    "kritik": [],
    "programm": [],
-   "piraten_offen": true
+   "piraten_offen": true,
+   "rede_stichworte": [
+    "8456",
+    "8472",
+    "Sonndesaarbecht",
+    "Sonndeg",
+    "dimanche",
+    "Ëffnungszäiten",
+    "heures d'ouverture",
+    "Commerce"
+   ]
   },
   {
    "id": "tripartite-stahl",
@@ -686,7 +729,15 @@
     }
    ],
    "programm": [],
-   "piraten_offen": true
+   "piraten_offen": true,
+   "rede_stichworte": [
+    "8333",
+    "Tubak",
+    "tabac",
+    "Nikotin",
+    "nicotine",
+    "Snus"
+   ]
   },
   {
    "id": "rgtr-bus",
@@ -716,7 +767,15 @@
    ],
    "kritik": [],
    "programm": [],
-   "piraten_offen": true
+   "piraten_offen": true,
+   "rede_stichworte": [
+    "8727",
+    "RGTR",
+    "Bus",
+    "Autobus",
+    "Busser",
+    "Concessioun"
+   ]
   },
   {
    "id": "schulbus",
@@ -751,7 +810,15 @@
     }
    ],
    "programm": [],
-   "piraten_offen": true
+   "piraten_offen": true,
+   "rede_stichworte": [
+    "8632",
+    "Schoulbus",
+    "Schülertransport",
+    "transport scolaire",
+    "Schoultransport",
+    "Bus"
+   ]
   },
   {
    "id": "alphabetisierung-fr",
@@ -794,7 +861,15 @@
     }
    ],
    "programm": [],
-   "piraten_offen": true
+   "piraten_offen": true,
+   "rede_stichworte": [
+    "8587",
+    "Alphabetiséierung",
+    "alphabétisation",
+    "Franséisch",
+    "Lëtzebuergesch",
+    "Däitsch"
+   ]
   },
   {
    "id": "schule-schifflange",

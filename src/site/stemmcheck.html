@@ -121,12 +121,13 @@ function voteLink(v) {
   return esc(v.dossier ? `https://www.chd.lu/fr/dossier/${e(v.dossier)}` : `https://www.chd.lu/de/agenda?startDate=${e(v.datum)}&endDate=${e(v.datum)}`);
 }
 
-let A, POS, Q, NEU = [], THESEN = [], antw = {}, gew = {}, idx = 0, view = 'start';
+let BG = {}, A, POS, Q, NEU = [], THESEN = [], antw = {}, gew = {}, idx = 0, view = 'start';
 
 Promise.all(['../data/kompass/thesen.json', '../data/chd/abstimmungen.json', '../data/positionen.json', '../data/quellen.json']
   .map(u => fetch(u).then(r => r.json()))).then(([th, ab, pos, qu]) => {
   A = ab; POS = Object.fromEntries(pos.map(p => [p.id, p])); Q = Object.fromEntries(qu.map(q => [q.id, q]));
   aufbauen(th.thesen); zeigen();
+  fetch('../data/reden/begruendungen.json').then(r => r.ok ? r.json() : {}).then(b => { BG = b || {}; }).catch(() => {});
 }).catch(e => { document.getElementById('app').textContent = T.load_err || 'Fehler'; console.error(e); });
 
 function finde(v) {
@@ -186,8 +187,15 @@ function stimmen(t) {   // „Dafür: …; Dagegen: …; Enthalten: …“ aus d
 function kritikName(k) { return P[k] ? P[k].name : (T['sc_org_' + k] || k); }
 function kontext(t) {
   const kr = (t.kritik || []).slice().sort((a, b) => (b.partei === S.herausgeber) - (a.partei === S.herausgeber));
+  const li = kr.map(k => `<li class="${k.partei === S.herausgeber ? 'pir' : ''}"><b>${esc(kritikName(k.partei))}:</b> ${esc(tx(k, 'text'))} <a class="src" href="${url(k.url)}" rel="noopener">${esc(k.quelle)}</a></li>`);
+  if (t.piraten_offen && !kr.some(k => k.partei === S.herausgeber)) {
+    const pn = esc(kritikName(S.herausgeber)), rd = BG[t.id] || [];
+    li.unshift(rd.length
+      ? rd.map(r => `<li class="pir"><b>${pn}:</b> „${esc(r.auszug)}“ <a class="src" href="${url(r.pdf)}" rel="noopener">${fh(T.sc_rede, {name: r.name, d: fmtD(r.datum), s: r.seite})}</a></li>`).join('')
+      : `<li class="pir"><b>${pn}:</b> <i>${T.sc_folgt}</i></li>`);
+  }
   return `<p>${esc(tx(t, 'info'))}</p><p class="src">${stimmen(t)}</p>
-  ${kr.length ? `<div class="krit"><b>${T.sc_kritik}</b><ul>${kr.map(k => `<li class="${k.partei === S.herausgeber ? 'pir' : ''}"><b>${esc(kritikName(k.partei))}:</b> ${esc(tx(k, 'text'))} <a class="src" href="${url(k.url)}" rel="noopener">${esc(k.quelle)}</a></li>`).join('')}</ul></div>` : ''}
+  ${li.length ? `<div class="krit"><b>${T.sc_kritik}</b><ul>${li.join('')}</ul></div>` : ''}
   <p class="src">${T.sc_sources}: ${t.votes.map(v => `<a href="${voteLink(v.a)}" rel="noopener">${esc(v.a.code)}, ${esc(fmtD(v.a.datum))}</a>`).concat((t.quellen || []).map(q => `<a href="${url(q.url)}" rel="noopener">${esc(q.titel)}</a>`)).join(' · ')}</p>`;
 }
 function wertung() {
