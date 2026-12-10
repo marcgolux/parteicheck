@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="{{lang}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Statistik und Regierungen – Parteicheck</title>
-<meta name="description" content="Amtliche Zeitreihen von STATEC und Observatoire de l'Habitat seit 2004 (Wohnpreise, Inflation, Arbeit, Bevölkerung, Verkehr, Klima), mit den jeweils regierenden Koalitionen hinterlegt.">
+<title>{{t:st_title}} – Parteicheck</title>
+<meta name="description" content="{{t:st_meta}}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -48,52 +48,55 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 </head>
 <body>
 <header><div class="in">
-<a href="index.html"><img src="logo.png" alt="Sensibilité Politique Piraten"></a>
-<div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem">Statistik und Regierungen</div></div>
-<nav><a href="index.html">Start</a><a href="statistik.html" aria-current="page">Statistik</a></nav>
+<a href="{{link:index.html}}"><img src="../logo.png" alt="Sensibilité Politique Piraten"></a>
+<div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem">{{t:st_title}}</div>{{langswitch}}</div>
+<nav><a href="{{link:index.html}}">{{t:st_start}}</a><a href="{{link:statistik.html}}" aria-current="page">{{t:nav_stat}}</a></nav>
 </div></header>
 <main>
-<h1>Was ist unter welcher Regierung passiert?</h1>
-<p class="lead">Amtliche Zeitreihen seit 2004 von STATEC und Observatoire de l'Habitat. Im Hintergrund jedes Diagramms liegen die Regierungsperioden, oben im Band die Farben der Koalitionsparteien.</p>
+<h1>{{t:st_h1}}</h1>
+<p class="lead">{{t:st_lead}}</p>
 <div class="warn" id="hinweis"></div>
-<div class="leiste" id="leiste" aria-label="Regierungen seit 2004"></div>
-<div class="filter" id="filter" role="group" aria-label="Thema wählen"></div>
+<div class="leiste" id="leiste" aria-label="{{t:st_govs}}"></div>
+<div class="filter" id="filter" role="group" aria-label="{{t:st_choose}}"></div>
 <div id="inhalt"></div>
 </main>
 <footer id="fuss"></footer>
 <script>
-const THEMEN={wohnen:"Wohnen",kaufkraft:"Kaufkraft und Index",arbeit:"Arbeit",zuwanderung:"Bevölkerung und Zuwanderung",mobilitaet:"Mobilität",klima:"Klima und Energie",soziales:"Soziales",steuern:"Staatsfinanzen und Wirtschaft",ausgaben:"Staatsausgaben nach Aufgabe",ministerien:"Ausgaben je Ministerium"};
+const T = /*I18N*/null;
+const tt=(k,f)=>(T&&T[k]!=null&&T[k]!=="")?T[k]:f;
+const THEMEN=new Proxy({},{get:(o,k)=>tt("th_"+String(k),String(k))});
 const NS="http://www.w3.org/2000/svg";
 const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
-const fmt=(v,d)=>v.toLocaleString("de-LU",{maximumFractionDigits:d,minimumFractionDigits:0});
+const LOC={lb:"de-LU",de:"de-LU",fr:"fr-LU"}[document.documentElement.lang]||"de-LU";
+const fmt=(v,d)=>v.toLocaleString(LOC,{maximumFractionDigits:d,minimumFractionDigits:0});
 const dz=s=>{const d=new Date(s+"T00:00:00Z");return d.getUTCFullYear()+(d-Date.UTC(d.getUTCFullYear(),0,1))/31557600000};
 let D,P={},X0=2004,X1;
 
 let B=null;
 const opt=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
-Promise.all([fetch("data/statec/reihen.json").then(r=>r.json()),opt("data/budget/cofog.json"),opt("data/budget/ministerien.json"),opt("data/budget/ressorts.json")])
+Promise.all([fetch("../data/statec/reihen.json").then(r=>r.json()),opt("../data/budget/cofog.json"),opt("../data/budget/ministerien.json"),opt("../data/budget/ressorts.json")])
  .then(([d,c,m,rs])=>{D=d;B={cofog:c,min:m,rs};budgetReihen();init()})
- .catch(()=>{document.getElementById("inhalt").textContent="Daten konnten nicht geladen werden."});
+ .catch(()=>{document.getElementById("inhalt").textContent=tt("load_err","Daten konnten nicht geladen werden.")});
 
 function budgetReihen(){
   const rs=B.rs;
-  if(B.cofog){B.cofog.reihen.forEach(r=>D.reihen.push({id:r.id,thema:"ausgaben",titel:r.titel,einheit:"Mio. €, Gesamtstaat",werte:r.mio_eur,
+  if(B.cofog){B.cofog.reihen.forEach(r=>D.reihen.push({id:r.id,thema:"ausgaben",titel:r.titel,einheit:tt("u_cofog","Mio. €, Gesamtstaat"),werte:r.mio_eur,
     ressort:rs&&rs.cofog_ressort[r.cofog],quelle:B.cofog.quelle,lizenz:B.cofog.lizenz,url:B.cofog.url,
-    hinweis:"Anteil an allen Staatsausgaben "+r.anteil_pct.at(-1)[0]+": "+fmt(r.anteil_pct.at(-1)[1],1)+" %. "+B.cofog.hinweis}))}
+    hinweis:tt("cofog_share","Anteil an allen Staatsausgaben")+" "+r.anteil_pct.at(-1)[0]+": "+fmt(r.anteil_pct.at(-1)[1],1)+" %. "+tt("cofog_note",B.cofog.hinweis)}))}
   if(B.min&&rs){
     const sum={};
     for(const [j,e] of Object.entries(B.min.ist))e.ministerien.forEach(m=>{if(m.ressort==="andere")return;(sum[m.ressort]??={})[j]=(sum[m.ressort][j]||0)+m.eur});
     Object.keys(rs.ressorts).forEach(k=>{if(!sum[k])return;
-      D.reihen.push({id:"min_"+k,thema:"ministerien",titel:rs.ressorts[k],einheit:"Mio. €, Ist-Ausgaben Zentralstaat",ressort:k,
+      D.reihen.push({id:"min_"+k,thema:"ministerien",titel:tt("res_"+k,rs.ressorts[k]),einheit:tt("u_min","Mio. €, Ist-Ausgaben Zentralstaat"),ressort:k,
         werte:Object.entries(sum[k]).map(([j,v])=>[+j,Math.round(v/1e5)/10]).sort((a,b)=>a[0]-b[0]),
         quelle:B.min.quelle,lizenz:B.min.lizenz,url:(B.min.quellen.at(-1)||{}).seite||"https://data.public.lu/fr/datasets/budget-2026/",
-        hinweis:B.min.hinweis+" Ministerien mit mehreren Ressorts sind dem zuerst passenden zugeordnet."})});
+        hinweis:tt("min_note",B.min.hinweis+" Ministerien mit mehreren Ressorts sind dem zuerst passenden zugeordnet.")})});
   }
 }
 function minister(r,g){
   if(!r.ressort||!B||!B.rs||!g)return "";
   const l=(B.rs.regierungen[g.id]||{})[r.ressort];
-  return l?"<br>Zuständig: "+l.map(([n,p])=>n+" ("+P[p].name+")").join(", "):"";
+  return l?"<br>"+tt("resp","Zuständig")+": "+l.map(([n,p])=>n+" ("+P[p].name+")").join(", "):"";
 }
 
 function regAt(x){return D.regierungen.find(g=>dz(g.von)<=x&&(!g.bis||x<dz(g.bis)))}
@@ -102,15 +105,15 @@ function parteiChips(ids){return ids.map(i=>`<span class="chip" style="backgroun
 function init(){
   D.parteien.forEach(p=>P[p.id]=p);
   X1=new Date().getFullYear()+1;
-  document.getElementById("hinweis").innerHTML="<b>Zuordnung, keine Ursache:</b> "+D.hinweis;
+  document.getElementById("hinweis").innerHTML="<b>"+tt("warn_b","Zuordnung, keine Ursache:")+"</b> "+tt("kausal",D.hinweis);
   leiste();
   const f=document.getElementById("filter");
   const themen=[...new Set(D.reihen.map(r=>r.thema))];
-  ["alle",...themen].forEach((t,i)=>{const b=document.createElement("button");b.textContent=t==="alle"?"Alle Themen":THEMEN[t]||t;b.setAttribute("aria-pressed",i===0);b.onclick=()=>{f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));zeigen(t)};f.appendChild(b)});
+  ["alle",...themen].forEach((t,i)=>{const b=document.createElement("button");b.textContent=t==="alle"?tt("all_topics","Alle Themen"):THEMEN[t];b.setAttribute("aria-pressed",i===0);b.onclick=()=>{f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));zeigen(t)};f.appendChild(b)});
   const q=location.hash.slice(1);
   zeigen(themen.includes(q)?q:"alle");
   if(themen.includes(q))f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.textContent===THEMEN[q]));
-  document.getElementById("fuss").innerHTML=`Stand der Daten: ${D.stand}. Quellen: STATEC (lustat.statec.lu), Observatoire de l'Habitat und Ministère des Finances (data.public.lu), Eurostat (COFOG). Regierungsdaten: Vereidigungsdaten der Regierungen. Herausgeber: Sensibilité Politique Piraten. Alle Parteien nach denselben Regeln.`;
+  document.getElementById("fuss").innerHTML=tt("footer","Stand der Daten: {d}.").replace("{d}",D.stand);
 }
 
 function bands(svg,x,top,h,stripe){
@@ -124,7 +127,7 @@ function bands(svg,x,top,h,stripe){
 
 function leiste(){
   const W=1100,H=92,L=16,R=16,x=v=>L+(v-X0)/(X1-X0)*(W-L-R);
-  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Zeitleiste der Regierungen seit 2004"});
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":tt("st_govs","Regierungen seit 2004")});
   bands(svg,x,18,46,12);
   D.regierungen.forEach(g=>{const a=Math.max(dz(g.von),X0),b=Math.min(g.bis?dz(g.bis):X1,X1);if(b<=a)return;
     if(b-a>1.5){const t=el("text",{x:(x(a)+x(b))/2,y:40,"text-anchor":"middle","font-size":13,"font-weight":700,fill:"var(--ink)"},svg);t.textContent=g.name;
@@ -137,7 +140,7 @@ function zeigen(thema){
   const box=document.getElementById("inhalt");box.innerHTML="";
   const themen=thema==="alle"?[...new Set(D.reihen.map(r=>r.thema))]:[thema];
   themen.forEach(t=>{
-    const h=document.createElement("h2");h.textContent=THEMEN[t]||t;h.id="t-"+t;box.appendChild(h);
+    const h=document.createElement("h2");h.textContent=THEMEN[t];h.id="t-"+t;box.appendChild(h);
     const g=document.createElement("div");g.className="grid";box.appendChild(g);
     D.reihen.filter(r=>r.thema===t).forEach(r=>g.appendChild(karte(r)));
     if(t==="ministerien")box.appendChild(ministerTabelle());
@@ -148,14 +151,14 @@ function karte(r){
   const c=document.createElement("article");c.className="card";
   const v=r.werte,dec=Math.max(...v.map(w=>(String(w[1]).split(".")[1]||"").length));
   const first=v[0],last=v[v.length-1];
-  c.innerHTML=`<h3>${r.titel}</h3><div class="unit">${r.einheit}</div><p class="kpi">${first[0]}: <b>${fmt(first[1],dec)}</b> → ${last[0]}: <b>${fmt(last[1],dec)}</b></p>`;
+  c.innerHTML=`<h3>${tt("ser_"+r.id,r.titel)}</h3><div class="unit">${tt("unit_"+r.id,r.einheit)}</div><p class="kpi">${first[0]}: <b>${fmt(first[1],dec)}</b> → ${last[0]}: <b>${fmt(last[1],dec)}</b></p>`;
   const W=360,H=190,L=44,R=8,T=16,B=22;
   const x=y=>L+(y+.5-X0)/(X1-X0)*(W-L-R);
   let lo=Math.min(...v.map(w=>w[1])),hi=Math.max(...v.map(w=>w[1]));
   if(lo>0&&lo/hi<.5)lo=0; if(hi<0)hi=0;
   const pad=(hi-lo)*.08||1;lo=lo===0?0:lo-pad;hi+=pad;
   const y=val=>T+(1-(val-lo)/(hi-lo))*(H-T-B);
-  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":`${r.titel}, ${first[0]} bis ${last[0]}`});
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":`${tt("ser_"+r.id,r.titel)}, ${first[0]}–${last[0]}`});
   const xb=v2=>L+(v2-X0)/(X1-X0)*(W-L-R);
   bands(svg,xb,T,H-T-B,6);
   const ticks=nice(lo,hi,4);
@@ -177,17 +180,18 @@ function karte(r){
     const g=regAt(best[0]+.5);
     cross.setAttribute("x1",x(best[0]));cross.setAttribute("x2",x(best[0]));cross.setAttribute("visibility","visible");
     dot.setAttribute("cx",x(best[0]));dot.setAttribute("cy",y(best[1]));dot.setAttribute("visibility","visible");
-    tip.innerHTML=`<b>${best[0]}: ${fmt(best[1],dec)}</b><br>${g?("Regierung "+g.name+": "+g.parteien.map(p=>P[p].name).join(", ")):""}${minister(r,g)}`;
+    tip.innerHTML=`<b>${best[0]}: ${fmt(best[1],dec)}</b><br>${g?(tt("gov","Regierung")+" "+g.name+": "+g.parteien.map(p=>P[p].name).join(", ")):""}${minister(r,g)}`;
     const cr=c.getBoundingClientRect();tip.style.display="block";const tw=tip.offsetWidth/2;tip.style.left=Math.min(Math.max(x(best[0])*pt.width/W+pt.left-cr.left,tw),cr.width-tw)+"px";tip.style.top=(y(best[1])*pt.height/H+pt.top-cr.top)+"px";tip.style.display="block";
   };
   hit.addEventListener("pointermove",move);hit.addEventListener("pointerdown",move);
   hit.addEventListener("pointerleave",()=>{tip.style.display="none";cross.setAttribute("visibility","hidden");dot.setAttribute("visibility","hidden")});
   // Tabellenansicht
   const rows=v.map(w=>{const g=regAt(w[0]+.5);return `<tr><td>${w[0]}</td><td>${fmt(w[1],dec)}</td><td>${g?g.name:""}</td></tr>`}).join("");
-  const det=document.createElement("details");det.innerHTML=`<summary>Tabelle</summary><table><tr><th>Jahr</th><th>Wert</th><th>Regierung (Jahresmitte)</th></tr>${rows}</table>`;
+  const det=document.createElement("details");det.innerHTML=`<summary>${tt("table","Tabelle")}</summary><table><tr><th>${tt("year","Jahr")}</th><th>${tt("value","Wert")}</th><th>${tt("gov_mid","Regierung (Jahresmitte)")}</th></tr>${rows}</table>`;
   c.appendChild(det);
   const src=document.createElement("div");src.className="src";
-  src.innerHTML=`${r.hinweis?r.hinweis+"<br>":""}Quelle: <a href="${r.url}" rel="noopener">${r.quelle}</a>. Lizenz: ${r.lizenz}.`;
+  const hw=r.ressort||r.thema==="ausgaben"?r.hinweis:tt("note_"+r.id,r.hinweis)+(/nur \d Quartal/.test(r.hinweis)&&T&&T["note_"+r.id]?" "+tt("partial",""):"");
+  src.innerHTML=`${hw?hw+"<br>":""}${tt("source","Quelle")}: <a href="${r.url}" rel="noopener">${r.quelle}</a>. ${tt("license","Lizenz")}: ${r.lizenz}.`;
   c.appendChild(src);
   return c;
 }
@@ -196,10 +200,10 @@ function ministerTabelle(){
   const jahre=Object.keys(B.min.ist).sort(),j=jahre.at(-1),liste=B.min.ist[j].ministerien.slice().sort((a,b)=>b.eur-a.eur);
   const g=regAt(+j+.5),rg=(B.rs&&g&&B.rs.regierungen[g.id])||{};
   const tot=liste.reduce((a,m)=>a+m.eur,0);
-  d.innerHTML=`<h3>Ist-Ausgaben ${j} je Ministerium (Zentralstaat)</h3><div class="unit">Summe ${fmt(tot/1e6,0)} Mio. €. Regierung ${g?g.name:""}. Zuständige Minister nach Ressort-Zuordnung.</div>
-  <table><tr><th>Ministerium</th><th>Mio. €</th><th>Anteil</th><th style="text-align:left">Zuständig</th></tr>${liste.map(m=>{const l=rg[m.ressort]||[];
+  d.innerHTML=`<h3>${tt("min_h","Ist-Ausgaben {j} je Ministerium (Zentralstaat)").replace("{j}",j)}</h3><div class="unit">${tt("sum","Summe")} ${fmt(tot/1e6,0)} Mio. €. ${tt("gov","Regierung")} ${g?g.name:""}. ${tt("min_resp","Zuständige Minister nach Ressort-Zuordnung.")}</div>
+  <table><tr><th>${tt("ministry","Ministerium")}</th><th>Mio. €</th><th>${tt("share","Anteil")}</th><th style="text-align:left">${tt("resp","Zuständig")}</th></tr>${liste.map(m=>{const l=rg[m.ressort]||[];
    return `<tr><td>${m.name}</td><td>${fmt(m.eur/1e6,1)}</td><td>${fmt(m.eur/tot*100,1)} %</td><td style="text-align:left">${l.map(([n,p])=>`<span class="chip" style="background:${P[p].farbe}"></span>${n} (${P[p].name})`).join("<br>")}</td></tr>`}).join("")}</table>
-  <div class="src">Quelle: ${B.min.quelle}. Lizenz: ${B.min.lizenz}. ${B.rs?B.rs.hinweis:""}</div>`;
+  <div class="src">${tt("source","Quelle")}: ${B.min.quelle}. ${tt("license","Lizenz")}: ${B.min.lizenz}. ${B.rs?tt("rs_note",B.rs.hinweis):""}</div>`;
   return d;
 }
 function nice(lo,hi,n){const s=Math.pow(10,Math.floor(Math.log10((hi-lo)/n)));const st=[1,2,2.5,5,10].map(m=>m*s).find(m=>(hi-lo)/m<=n)||s*10;const out=[];for(let t=Math.ceil(lo/st)*st;t<=hi+1e-9;t+=st)out.push(+t.toFixed(6));return out}
