@@ -60,6 +60,9 @@ th{font-weight:600;color:var(--mute);font-size:.8rem}
 .st.pir{font-weight:800;border-color:var(--acc)}
 .st.diff{outline:2px dashed var(--acc)}
 .role{font-size:.72rem;color:var(--mute)}
+details p{margin:.5em 0}
+.krit{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.9rem}
+.krit ul{margin:.3em 0 0 1.1em;padding:0}.krit li{margin:3px 0}.krit li.pir{background:var(--pir);border-radius:4px;padding:2px 6px;list-style-position:inside;margin-left:-1.1em}
 footer{max-width:860px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
 </style>
 <link rel="alternate" hreflang="lb" href="https://parteicheck.lu/lb/stemmcheck.html"><link rel="alternate" hreflang="de" href="https://parteicheck.lu/de/stemmcheck.html"><link rel="alternate" hreflang="fr" href="https://parteicheck.lu/fr/stemmcheck.html">
@@ -80,12 +83,12 @@ footer{max-width:860px;margin:30px auto;padding:0 20px;color:var(--mute);font-si
 <li>Chaque thèse est liée à un ou plusieurs votes nominatifs de la Chambre (Open Data de la Chambre des Députés, CC0). Oui à la thèse signifie : oui lors de ce vote.</li>
 <li>Position d’un parti = majorité des voix de ses députés présents. Abstention ou groupe divisé = neutre. Si un parti n’a pas voté, la thèse ne compte pas pour lui.</li>
 <li>Points par thèse : 2 pour la même réponse, 1 si l’un des deux est neutre, 0 en cas d’opposition ; les thèses à poids double comptent deux fois. Le calcul est identique pour tous les partis.</li>
-<li>Les thèses sont mises à jour en continu : les nouveaux votes contestés des 12 derniers mois s’ajoutent automatiquement lors de l’import quotidien, classés selon les sujets du Politmonitor RTL/Wort.</li>
+<li>Les thèses décrivent le contenu réel d’une loi ou d’une motion (dossier, rapport de commission, texte de la motion), pas son intitulé. Les nouveaux votes contestés apparaissent d’abord dans une liste après l’import quotidien, puis sont analysés.</li>
 <li>Les motions sont souvent rejetées pour des raisons formelles (p. ex. parce que le gouvernement met déjà la demande en œuvre). Un non ne signifie pas toujours un rejet du fond.</li>
-<li>Les déclarations des programmes (dit) ne sont pour l’instant saisies que pour le logement ; elles seront étendues.</li>
+<li>Chaque thèse indique les arguments et critiques des partis avec source (débat, procès-verbal de commission, presse). Les programmes électoraux ne sont saisis pour l’instant que pour le logement.</li>
 </ul></div>
 </main>
 <footer>Le Stëmmcheck est une offre de la Sensibilité Politique Piraten. Tous les partis sont évalués selon les mêmes règles.</footer>
-<script src="stemmcheck.js?v=6e14b22cff"></script>
+<script src="stemmcheck.js?v=11bc3516f3"></script>
 </body>
 </html>

@@ -2,14 +2,75 @@
  "stand": "2026-12-10",
  "thesen": [
   {
+   "id": "wohnen-abordable",
+   "thema": "wohnen",
+   "text": "Die Reform des Gesetzes über bezahlbaren Wohnraum (2026) ist der richtige Weg: mehr Geld für soziale Bauträger, Partnerschaften mit Privatfirmen, neue Vergabe- und Kündigungsregeln.",
+   "text_lb": "D’Reform vum Gesetz iwwer bezuelbare Wunnraum (2026) ass de richtege Wee: méi Geld fir sozial Bauträger, Partenariater mat Privatfirmen, nei Reegele fir d’Vergab an d’Kënnegung.",
+   "text_fr": "La réforme de la loi sur le logement abordable (2026) est la bonne voie : plus de moyens pour les promoteurs sociaux, partenariats avec le privé, nouvelles règles d’attribution et de résiliation.",
+   "info": "Regierungsentwurf von Wohnungsbauminister Claude Meisch (DP). Er ändert das Gesetz von 2023: Zuschuss für tiefe energetische Sanierung, Beteiligung an indirekten Kosten der Sozialbauträger, Grundstücksförderung je nach Lage der Gemeinde, Public-Private-Partnership, angepasste Vergabekriterien und mehr Kündigungsgründe. Er ändert vor allem Förder- und Vergaberegeln; eine Zahl zusätzlicher Wohnungen nennt der Entwurf nicht. Die Handwerkskammer schreibt, es brauche zusätzlich Maßnahmen, die das Angebot erhöhen.",
+   "info_lb": "Regierungsprojet vum Wunnengsbauminister Claude Meisch (DP). En ännert d’Gesetz vun 2023: Zouschoss fir déif energetesch Sanéierung, Bedeelegung un indirekte Käschte vun de soziale Bauträger, Terrainsfërderung jee no der Lag vun der Gemeng, Public-Private-Partnership, nei Vergabkritären a méi Kënnegungsgrënn. Et ännert virun allem Fërder- a Vergabreegelen; eng Zuel vun zousätzleche Wunnenge steet net am Projet. D’Handwierkerkummer schreift, et bräicht zousätzlech Mesuren, déi d’Offer erhéijen.",
+   "info_fr": "Projet du ministre du Logement Claude Meisch (DP). Il modifie la loi de 2023 : aide à la rénovation énergétique profonde, participation aux frais indirects des promoteurs sociaux, aide foncière modulée selon la commune, partenariat public-privé, critères d’attribution adaptés et motifs de résiliation élargis. Il change surtout les règles d’aide et d’attribution ; il ne chiffre pas de logements supplémentaires. La Chambre des métiers juge nécessaires des mesures augmentant l’offre.",
+   "abstimmungen": [
+    {
+     "datum": "2026-07-15",
+     "code": "PL 8535 - Logements abordables",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Dossier 8535, Resumé (chd.lu)",
+     "url": "https://wdocs-pub.chd.lu/docs/Dossiers_parlementaires/8535/20260708_Resume.pdf"
+    },
+    {
+     "titel": "Kommissionsbericht 8535",
+     "url": "https://wdocs-pub.chd.lu/docs/Dossiers_parlementaires/8535/20260710_RapportCommission.pdf"
+    },
+    {
+     "titel": "Kommissionsprotokoll 11.06.2026",
+     "url": "https://wdocs-pub.chd.lu/docs/Reunions/2023_LAT/a0OMz00000Fo0sEMAR/20260611_PV.pdf"
+    }
+   ],
+   "kritik": [
+    {
+     "partei": "lenk",
+     "text": "David Wagner: Das neue „freie Kontingent“ von 50 % für große Sozialbauträger benachteiligt die bedürftigsten Mieter.",
+     "text_lb": "David Wagner: Dat neit „fräit Kontingent“ vu 50 % fir grouss Sozialbauträger benodeelegt déi bedierftegst Locataires.",
+     "text_fr": "David Wagner : le nouveau « contingent libre » de 50 % pour les grands promoteurs sociaux désavantage les locataires les plus vulnérables.",
+     "url": "https://wdocs-pub.chd.lu/docs/Reunions/2023_LAT/a0OMz00000Fo0sEMAR/20260611_PV.pdf",
+     "quelle": "Kommissionsprotokoll 11.06.2026"
+    },
+    {
+     "partei": "greng",
+     "text": "Meris Sehovic: Die PPP-Ausschreibung hatte kaum Erfolg, das Modell ist für Privatfirmen weniger lukrativ als behauptet.",
+     "text_lb": "Meris Sehovic: D’PPP-Ausschreiwung hat kaum Erfolleg, de Modell ass fir Privatfirme manner lukrativ wéi behaapt.",
+     "text_fr": "Meris Sehovic : l’appel PPP a eu peu de succès, le modèle est moins lucratif pour le privé qu’annoncé.",
+     "url": "https://wdocs-pub.chd.lu/docs/Reunions/2023_LAT/a0OMz00000Fo0sEMAR/20260611_PV.pdf",
+     "quelle": "Kommissionsprotokoll 11.06.2026"
+    }
+   ],
+   "programm": [],
+   "piraten_offen": true,
+   "rede_stichworte": [
+    "8535",
+    "abordabel",
+    "abordable",
+    "Logement abordable",
+    "bezuelbare",
+    "Wunnengsbau",
+    "Bauträger",
+    "Promoteur"
+   ]
+  },
+  {
    "id": "wohnen-steuern",
    "thema": "wohnen",
-   "text": "Der Kauf von Wohnungen und Investitionen in den Wohnungsbau sollen mit Steuererleichterungen gefördert werden.",
-   "text_lb": "De Kaf vu Wunnengen an Investissementer an de Wunnengsbau solle mat Steiererliichterunge gefërdert ginn.",
-   "text_fr": "L'achat de logements et l'investissement dans la construction doivent être soutenus par des allègements fiscaux.",
-   "info": "Gesetzespaket der Regierung (Mai 2024) zur Belebung des Wohnungsmarkts (u. a. höherer Bëllegen Akt, steuerliche Vorteile für Investoren).",
-   "info_lb": "Gesetzespak vun der Regierung (Mee 2024) fir de Wunnengsmaart unzekuerbelen (ënner anerem méi héije Bëllegen Akt, steierlech Virdeeler fir Investisseuren).",
-   "info_fr": "Paquet législatif du gouvernement (mai 2024) pour relancer le marché du logement (notamment Bëllegen Akt relevé, avantages fiscaux pour investisseurs).",
+   "text": "Der Staat soll den Wohnungsmarkt mit Steuervorteilen für Käufer und Investoren ankurbeln.",
+   "text_lb": "De Staat soll de Wunnengsmaart mat Steiervirdeeler fir Keefer an Investisseuren ukuerbelen.",
+   "text_fr": "L’État doit relancer le marché du logement par des avantages fiscaux pour acheteurs et investisseurs.",
+   "info": "Gesetzespaket der Regierung Frieden vom Mai 2024 zur Belebung des Wohnungsmarkts, unter anderem mit höherem Steuerkredit „Bëllegen Akt“ beim Kauf und steuerlichen Vorteilen für Investoren in Mietwohnungen.",
+   "info_lb": "Gesetzespak vun der Regierung Frieden vum Mee 2024 fir de Wunnengsmaart unzekuerbelen, ënner anerem mat méi héijem Steierkredit „Bëllegen Akt“ beim Kaf a steierleche Virdeeler fir Investisseuren a Locatiounswunnengen.",
+   "info_fr": "Paquet du gouvernement Frieden de mai 2024 pour relancer le marché du logement, notamment avec un crédit d’impôt « Bëllegen Akt » relevé et des avantages fiscaux pour les investisseurs locatifs.",
    "abstimmungen": [
     {
      "datum": "2024-05-14",
@@ -17,6 +78,13 @@
      "richtung": 1
     }
    ],
+   "quellen": [
+    {
+     "titel": "Dossier 8353 (chd.lu)",
+     "url": "https://www.chd.lu/fr/dossier/8353"
+    }
+   ],
+   "kritik": [],
    "programm": [
     {
      "pos": "csv23-1",
@@ -39,53 +107,17 @@
      "richtung": 1
     }
    ],
-   "pruefen": false
-  },
-  {
-   "id": "wohnen-abordable",
-   "thema": "wohnen",
-   "text": "Der Staat soll deutlich mehr bezahlbare Wohnungen bauen und fördern.",
-   "text_lb": "De Staat soll däitlech méi bezuelbar Wunnenge bauen a fërderen.",
-   "text_fr": "L'État doit construire et soutenir nettement plus de logements abordables.",
-   "info": "Abstimmung über das Gesetz zum bezahlbaren Wohnraum (Juli 2026). Eine Enthaltung kann auch Kritik an Details bedeuten.",
-   "info_lb": "Ofstëmmung iwwer d'Gesetz zum bezuelbare Wunnraum (Juli 2026). Eng Abstentioun ka och Kritik un Detailer bedeiten.",
-   "info_fr": "Vote sur la loi relative au logement abordable (juillet 2026). Une abstention peut aussi exprimer une critique de détails.",
-   "abstimmungen": [
-    {
-     "datum": "2026-07-15",
-     "code": "PL 8535 - Logements abordables",
-     "richtung": 1
-    }
-   ],
-   "programm": [
-    {
-     "pos": "dp23-1",
-     "richtung": 1
-    },
-    {
-     "pos": "lsap23-1",
-     "richtung": 1
-    },
-    {
-     "pos": "greng23-1",
-     "richtung": 1
-    },
-    {
-     "pos": "pir23-1",
-     "richtung": 1
-    }
-   ],
-   "pruefen": false
+   "piraten_offen": false
   },
   {
    "id": "asylpakt",
    "thema": "zuwanderung",
-   "text": "Luxemburg soll den EU-Migrations- und Asylpakt umsetzen.",
-   "text_lb": "Lëtzebuerg soll den EU-Migratiouns- an Asylpakt ëmsetzen.",
-   "text_fr": "Le Luxembourg doit mettre en œuvre le pacte européen sur la migration et l'asile.",
-   "info": "Umsetzungsgesetz zum EU-Pakt (Juni 2026): schnellere Verfahren an den Außengrenzen, Verteilung der Schutzsuchenden in der EU.",
-   "info_lb": "Ëmsetzungsgesetz zum EU-Pakt (Juni 2026): méi séier Prozeduren un de Baussegrenzen, Verdeelung vun de Schutzsichenden an der EU.",
-   "info_fr": "Loi de mise en œuvre du pacte européen (juin 2026) : procédures accélérées aux frontières extérieures, répartition des demandeurs dans l'UE.",
+   "text": "Luxemburg soll den EU-Asylpakt so umsetzen: Filterzentrum mit geschlossenen Einheiten, Einspruch schiebt die Abschiebung oft nicht mehr auf, kürzere Höchsthaft.",
+   "text_lb": "Lëtzebuerg soll den EU-Asylpakt esou ëmsetzen: Filterzentrum mat zouenen Eenheeten, en Asproch hält d’Ausweisung dacks net méi op, méi kuerz Maximalhaft.",
+   "text_fr": "Le Luxembourg doit appliquer ainsi le pacte européen sur l’asile : centre de filtrage avec unités fermées, recours souvent non suspensif, rétention maximale réduite.",
+   "info": "Umsetzungsgesetz zum EU-Pakt (Regierungsentwurf, Minister Léon Gloden, CSV). Neues Filterzentrum mit offenen und geschlossenen Einheiten für etwa 350 Personen im Monat; Prüfung von Identität, Sicherheit und Gesundheit. Einsprüche haben in mehreren Fällen keine aufschiebende Wirkung mehr. Höchsthaft für Asylbewerber sinkt von 12 auf 6 Monate, für unbegleitete Minderjährige höchstens 3 Monate. Der Ombudsman überwacht die Grundrechte.",
+   "info_lb": "Ëmsetzungsgesetz zum EU-Pakt (Regierungsprojet, Minister Léon Gloden, CSV). Neit Filterzentrum mat oppenen an zouenen Eenheeten fir ronn 350 Persounen de Mount; Kontroll vun Identitéit, Sécherheet a Gesondheet. Asproch huet a verschiddene Fäll keng opschiibend Wierkung méi. Maximalhaft fir Asylsichend geet vun 12 op 6 Méint erof, fir onbegleet Mannerjäreger héchstens 3 Méint. Den Ombudsman iwwerwaacht d’Grondrechter.",
+   "info_fr": "Loi de mise en œuvre du pacte (projet du ministre Léon Gloden, CSV). Nouveau centre de filtrage avec unités ouvertes et fermées pour environ 350 personnes par mois ; contrôle d’identité, de sécurité et de santé. Dans plusieurs cas, le recours n’est plus suspensif. Rétention maximale ramenée de 12 à 6 mois, 3 mois au plus pour les mineurs non accompagnés. L’Ombudsman contrôle le respect des droits fondamentaux.",
    "abstimmungen": [
     {
      "datum": "2026-06-09",
@@ -93,18 +125,55 @@
      "richtung": 1
     }
    ],
+   "quellen": [
+    {
+     "titel": "Paperjam, Juni 2026",
+     "url": "https://paperjam.lu/article/les-regles-dasile-dominent-lactualite-entre-fiscalite-et-education"
+    },
+    {
+     "titel": "Dossier 8684 (chd.lu)",
+     "url": "https://www.chd.lu/fr/dossier/8684"
+    }
+   ],
+   "kritik": [],
    "programm": [],
-   "pruefen": false
+   "piraten_offen": false
+  },
+  {
+   "id": "asyl-arbeit",
+   "thema": "zuwanderung",
+   "text": "Asylbewerber sollen schon 4 statt 6 Monate nach ihrem Antrag arbeiten dürfen, ohne eigene Arbeitserlaubnis.",
+   "text_lb": "Asylsichend solle schonn 4 amplaz 6 Méint no hirem Undrag schaffen dierfen, ouni eegen Aarbechtserlaabnes.",
+   "text_fr": "Les demandeurs d’asile doivent pouvoir travailler 4 mois au lieu de 6 après leur demande, sans autorisation de travail.",
+   "info": "Regierungsentwurf zur Umsetzung der EU-Aufnahmerichtlinie (Teil des Asylpakts): Arbeitsmarktzugang nach 4 statt 6 Monaten, die befristete Arbeitserlaubnis entfällt, Anerkennung von Berufsabschlüssen wird geöffnet.",
+   "info_lb": "Regierungsprojet fir d’EU-Opnamrichtlinn ëmzesetzen (Deel vum Asylpakt): Zougang zum Aarbechtsmaart no 4 amplaz 6 Méint, déi befrist Aarbechtserlaabnes fält ewech, Unerkennung vu Beruffsofschlëss gëtt opgemaach.",
+   "info_fr": "Projet transposant la directive « accueil » (pacte sur l’asile) : accès au marché du travail après 4 mois au lieu de 6, suppression de l’autorisation d’occupation temporaire, ouverture de la reconnaissance des qualifications.",
+   "abstimmungen": [
+    {
+     "datum": "2026-06-09",
+     "code": "PL 8732 - Demandeurs de protection internationale",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Dossier 8732, Resumé (chd.lu)",
+     "url": "https://wdocs-pub.chd.lu/docs/Dossiers_parlementaires/8732/20260605_Resume.pdf"
+    }
+   ],
+   "kritik": [],
+   "programm": [],
+   "piraten_offen": false
   },
   {
    "id": "platzverweis",
    "thema": null,
-   "text": "Die Polizei soll Personen von bestimmten Orten wegweisen dürfen (Platzverweis).",
-   "text_lb": "D'Police soll Leit vu bestëmmte Plazen dierfe wegweisen (Platzverweis).",
-   "text_fr": "La police doit pouvoir éloigner des personnes de certains lieux (Platzverweis).",
-   "info": "Erweiterung des Platzverweises im Polizeigesetz (Juli 2026).",
-   "info_lb": "Erweiderung vum Platzverweis am Policegesetz (Juli 2026).",
-   "info_fr": "Extension de l'injonction d'éloignement (Platzverweis) dans la loi sur la police (juillet 2026).",
+   "text": "Die Polizei soll Personen nach Vorwarnung bis zu 15 Tage aus einem bestimmten Ort verbannen dürfen, ohne Entscheid des Bürgermeisters.",
+   "text_lb": "D’Police soll Leit no enger Warnung bis zu 15 Deeg vun enger bestëmmter Plaz verbanne kënnen, ouni Entscheed vum Buergermeeschter.",
+   "text_fr": "La police doit pouvoir, après avertissement, interdire à une personne un lieu précis jusqu’à 15 jours, sans décision du bourgmestre.",
+   "info": "Regierungsentwurf von Innenminister Léon Gloden (CSV). Stufen: Aufforderung zu gehen, Anordnung, Platzverweis, danach ein befristetes Ortsverbot von höchstens 15 Tagen, anfechtbar vor dem Verwaltungsgericht. Strafrechtliche Sanktionen wurden gestrichen. Der Staatsrat bemängelte mehrfach zu vage Begriffe der „öffentlichen Ordnung“.",
+   "info_lb": "Regierungsprojet vum Inneminister Léon Gloden (CSV). Etappen: Opfuerderung ze goen, Uerdnung, Platzverweis, duerno e befristte Plazverbuet vu maximal 15 Deeg, ufechtbar virum Verwaltungsgeriicht. Strofrechtlech Sanktioune goufe gestrach. De Staatsrot huet e puermol ze vague Begrëffer vun der „ëffentlecher Uerdnung“ kritiséiert.",
+   "info_fr": "Projet du ministre de l’Intérieur Léon Gloden (CSV). Étapes : invitation à partir, injonction, éloignement, puis interdiction temporaire de lieu de 15 jours maximum, attaquable devant le juge administratif. Les sanctions pénales ont été retirées. Le Conseil d’État a critiqué à plusieurs reprises la notion trop vague d’« ordre public ».",
    "abstimmungen": [
     {
      "datum": "2026-07-08",
@@ -112,18 +181,42 @@
      "richtung": 1
     }
    ],
+   "quellen": [
+    {
+     "titel": "Paperjam: Platzverweis nach Staatsrats-Gutachten",
+     "url": "https://paperjam.lu/article/platzverweis-la-reforme-revue-a-la-suite-de-lavis-du-conseil-detat"
+    }
+   ],
+   "kritik": [
+    {
+     "partei": "lsap",
+     "text": "Dan Biancalana: Die Regierung hat nur unter Druck nachgebessert, die Reform bleibt repressiv.",
+     "text_lb": "Dan Biancalana: D’Regierung huet just ënner Drock nogebessert, d’Reform bleift repressiv.",
+     "text_fr": "Dan Biancalana : le gouvernement n’a corrigé que sous la pression, la réforme reste répressive.",
+     "url": "https://paperjam.lu/article/platzverweis-la-reforme-revue-a-la-suite-de-lavis-du-conseil-detat",
+     "quelle": "Paperjam"
+    },
+    {
+     "partei": "greng",
+     "text": "Meris Sehovic: Ist ein 15-tägiger Ausschluss verhältnismäßig? Welche wirksamen Rechtsmittel haben Betroffene?",
+     "text_lb": "Meris Sehovic: Ass en Ausschloss vu 15 Deeg verhältnismässeg? Wéi eng effikass Recoursen hunn d’Betraffen?",
+     "text_fr": "Meris Sehovic : une exclusion de 15 jours est-elle proportionnée ? Quels recours effectifs pour les personnes visées ?",
+     "url": "https://paperjam.lu/article/platzverweis-la-reforme-revue-a-la-suite-de-lavis-du-conseil-detat",
+     "quelle": "Paperjam"
+    }
+   ],
    "programm": [],
-   "pruefen": false
+   "piraten_offen": false
   },
   {
    "id": "verbrenner",
    "thema": "klima",
-   "text": "Luxemburg soll sich in der EU gegen das Aus für neue Verbrennerautos ab 2035 einsetzen.",
-   "text_lb": "Lëtzebuerg soll sech an der EU géint de Stopp fir nei Verbrennerautoen ab 2035 asetzen.",
-   "text_fr": "Le Luxembourg doit s'opposer au niveau européen à la fin des voitures neuves à moteur thermique en 2035.",
-   "info": "Motion zu Verbrennungsmotoren (Oktober 2025), abgelehnt.",
-   "info_lb": "Motioun iwwer Verbrennungsmotoren (Oktober 2025), ofgeleent.",
-   "info_fr": "Motion sur les moteurs à combustion (octobre 2025), rejetée.",
+   "text": "Luxemburg soll sich in der EU dafür einsetzen, das Verbot neuer Verbrennerautos ab 2035 zurückzunehmen.",
+   "text_lb": "Lëtzebuerg soll sech an der EU dofir asetzen, d’Verbuet vun neie Verbrennerautoen ab 2035 zréckzehuelen.",
+   "text_fr": "Le Luxembourg doit plaider dans l’UE pour l’abandon de l’interdiction des voitures thermiques neuves en 2035.",
+   "info": "Motion der ADR-Fraktion (Oktober 2025). Die Regierung vertrat in Brüssel die Linie, am Ausstieg 2035 festzuhalten. Abgelehnt.",
+   "info_lb": "Motioun vun der ADR-Fraktioun (Oktober 2025). D’Regierung huet zu Bréissel d’Linn vertrueden, um Ausstig 2035 festzehalen. Ofgeleent.",
+   "info_fr": "Motion du groupe ADR (octobre 2025). Le gouvernement défendait à Bruxelles le maintien de la sortie en 2035. Rejetée.",
    "abstimmungen": [
     {
      "datum": "2025-10-29",
@@ -131,18 +224,55 @@
      "richtung": 1
     }
    ],
+   "quellen": [
+    {
+     "titel": "Motion 4627, Text (chd.lu)",
+     "url": "https://wdocs-pub.chd.lu/docs/Motions_Resolutions/Motion_4627/20251016_Depot.pdf"
+    }
+   ],
+   "kritik": [],
    "programm": [],
-   "pruefen": true
+   "piraten_offen": false
   },
   {
-   "id": "social-media-alter",
+   "id": "energiepreise",
+   "thema": "kaufkraft",
+   "text": "Der Staat soll Strom-, Gas-, Sprit- und Heizölpreise deckeln und einen Energie-Steuerkredit wieder einführen.",
+   "text_lb": "De Staat soll d’Präisser fir Stroum, Gas, Sprit a Heizueleg deckelen an en Energie-Steierkredit erëm aféieren.",
+   "text_fr": "L’État doit plafonner les prix de l’électricité, du gaz, des carburants et du mazout et réintroduire un crédit d’impôt énergie.",
+   "info": "Motion von David Wagner (déi Lénk), März 2026, während des Preisanstiegs durch den Iran-Konflikt; dazu koordinierte EU-Notmaßnahmen und schnellere Energiewende. Abgelehnt mit 4 Ja, 35 Nein, 20 Enthaltungen.",
+   "info_lb": "Motioun vum David Wagner (déi Lénk), Mäerz 2026, wärend dem Präisopschwong duerch den Iran-Konflikt; dozou koordinéiert EU-Noutmesuren a méi séier Energiewend. Ofgeleent mat 4 Jo, 35 Nee, 20 Abstentiounen.",
+   "info_fr": "Motion de David Wagner (déi Lénk), mars 2026, pendant la hausse due au conflit iranien ; avec mesures d’urgence européennes et transition accélérée. Rejetée par 4 oui, 35 non, 20 abstentions.",
+   "abstimmungen": [
+    {
+     "datum": "2026-03-17",
+     "code": "MO 1 - Hausse prix énergie",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Motion 4757 (chd.lu)",
+     "url": "https://www.chd.lu/fr/motion_resolution/4757"
+    },
+    {
+     "titel": "Motion 4757, Text",
+     "url": "https://wdocs-pub.chd.lu/docs/Motions_Resolutions/Motion_4757/20260317_Depot.pdf"
+    }
+   ],
+   "kritik": [],
+   "programm": [],
+   "piraten_offen": false
+  },
+  {
+   "id": "social-media",
    "thema": "digital",
-   "text": "Für soziale Netzwerke soll ein Mindestalter mit Altersprüfung gelten.",
-   "text_lb": "Fir sozial Netzwierker soll e Mindestalter mat Altersiwwerpréifung gëllen.",
-   "text_fr": "Les réseaux sociaux doivent être soumis à un âge minimum avec vérification de l'âge.",
-   "info": "Motion zum Zugang Jugendlicher zu sozialen Netzwerken (Januar 2026), angenommen.",
-   "info_lb": "Motioun iwwer den Accès vu Jonken op sozial Netzwierker (Januar 2026), ugeholl.",
-   "info_fr": "Motion sur l'accès des jeunes aux réseaux sociaux (janvier 2026), adoptée.",
+   "text": "Soziale Netzwerke sollen für Minderjährige strenger reguliert werden, bis hin zu einem möglichen Nutzungsverbot.",
+   "text_lb": "Sozial Netzwierker solle fir Mannerjäreger méi streng reguléiert ginn, bis zu engem méigleche Benotzungsverbuet.",
+   "text_fr": "Les réseaux sociaux doivent être plus strictement encadrés pour les mineurs, jusqu’à une possible interdiction.",
+   "info": "Motion von Ben Polidori (LSAP), Januar 2026: strengere Regeln auf EU-Ebene (Digital Services Act), ein mögliches Verbot für Minderjährige regelmäßig prüfen, mehr psychologische Hilfe und Medienbildung. Angenommen. Parallel legte die LSAP einen Gesetzesvorschlag vor: unter 13 Jahren kein Zugang, 13 bis 15 nur mit geprüfter Zustimmung der Eltern.",
+   "info_lb": "Motioun vum Ben Polidori (LSAP), Januar 2026: méi streng Reegelen op EU-Niveau (Digital Services Act), e méiglecht Verbuet fir Mannerjäreger reegelméisseg préiwen, méi psychologesch Hëllef a Medienbildung. Ugeholl. Parallel huet d’LSAP e Gesetzesvirschlag deposéiert: ënner 13 Joer keen Zougang, 13 bis 15 just mat gepréifter Zoustëmmung vun den Elteren.",
+   "info_fr": "Motion de Ben Polidori (LSAP), janvier 2026 : règles européennes plus strictes (Digital Services Act), examen régulier d’une interdiction pour mineurs, plus d’aide psychologique et d’éducation aux médias. Adoptée. En parallèle, proposition de loi LSAP : pas d’accès avant 13 ans, accord parental vérifié de 13 à 15 ans.",
    "abstimmungen": [
     {
      "datum": "2026-01-21",
@@ -150,18 +280,215 @@
      "richtung": 1
     }
    ],
+   "quellen": [
+    {
+     "titel": "Motion 4723, Text",
+     "url": "https://wdocs-pub.chd.lu/docs/Motions_Resolutions/Motion_4723/20260121_Depot.pdf"
+    },
+    {
+     "titel": "Paperjam: LSAP-Debatte",
+     "url": "https://paperjam.lu/article/le-lsap-lance-un-debat-sur-les-mineurs-et-les-reseaux-sociaux"
+    }
+   ],
+   "kritik": [
+    {
+     "partei": "jugendrot",
+     "text": "Pauschale Altersgrenze ist unverhältnismäßig und per VPN leicht zu umgehen; besser Plattformdesign regulieren (endloses Scrollen, Push).",
+     "text_lb": "Eng pauschal Altersgrenz ass onverhältnismässeg a per VPN liicht ze ëmgoen; besser de Plattformdesign reguléieren (endlos Scrollen, Push).",
+     "text_fr": "Une limite d’âge générale est disproportionnée et contournable par VPN ; mieux vaut réguler le design des plateformes.",
+     "url": "https://paperjam.lu/article/le-lsap-lance-un-debat-sur-les-mineurs-et-les-reseaux-sociaux",
+     "quelle": "Paperjam"
+    }
+   ],
    "programm": [],
-   "pruefen": true
+   "piraten_offen": true,
+   "rede_stichworte": [
+    "sozial Netzwierker",
+    "réseaux sociaux",
+    "Social Media",
+    "Jugendlecher",
+    "Mannerjäreg",
+    "TikTok",
+    "Instagram"
+   ]
+  },
+  {
+   "id": "e-voting",
+   "thema": "demokratie",
+   "text": "Die Regierung soll ein Pilotprojekt für elektronisches Wählen vorbereiten, als Wahl zwischen digitaler und Papierstimme.",
+   "text_lb": "D’Regierung soll e Pilotprojet fir elektronescht Wielen virbereeden, als Wiel tëscht digitaler a Pabeierstëmm.",
+   "text_fr": "Le gouvernement doit préparer un projet pilote de vote électronique, au choix entre vote numérique et papier.",
+   "info": "Motion von Laurent Zeimet (CSV), Präsident der Institutionenkommission: Vorschlag, Pilotprojekt und Fahrplan zu Kosten, Technik und Garantien; noch keine Online-Wahlen. Angenommen mit 51 Ja, 4 Nein, 5 Enthaltungen (April 2026).",
+   "info_lb": "Motioun vum Laurent Zeimet (CSV), President vun der Institutiounskommissioun: Virschlag, Pilotprojet a Fuerplang zu Käschten, Technik a Garantien; nach keng Online-Wahlen. Ugeholl mat 51 Jo, 4 Nee, 5 Abstentiounen (Abrëll 2026).",
+   "info_fr": "Motion de Laurent Zeimet (CSV), président de la commission des institutions : proposition, projet pilote et feuille de route sur coûts, technique et garanties ; pas encore de vote en ligne. Adoptée par 51 oui, 4 non, 5 abstentions (avril 2026).",
+   "abstimmungen": [
+    {
+     "datum": "2026-04-28",
+     "code": "MO - Vote électronique et plateforme test",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Paperjam: Zweifel am Online-Wählen",
+     "url": "https://paperjam.lu/article/les-projets-de-vote-en-ligne-suscitent-des-doutes-politiques"
+    }
+   ],
+   "kritik": [],
+   "programm": [],
+   "piraten_offen": true,
+   "rede_stichworte": [
+    "elektronesch",
+    "vote électronique",
+    "E-Voting",
+    "Testplattform",
+    "plateforme"
+   ]
+  },
+  {
+   "id": "referendum-jaehrlich",
+   "thema": "demokratie",
+   "text": "Es soll jedes Jahr mindestens ein Referendum zu einer wichtigen politischen Frage geben.",
+   "text_lb": "Et soll all Joer mindestens e Referendum zu enger wichteger politescher Fro ginn.",
+   "text_fr": "Il doit y avoir chaque année au moins un référendum sur une question politique importante.",
+   "info": "Motion von Marc Goergen (Piraten) nach seiner Interpellation zur Bürgerbeteiligung (Dezember 2025): mindestens ein beratendes oder verbindliches Referendum pro Jahr. Abgelehnt.",
+   "info_lb": "Motioun vum Marc Goergen (Piraten) no senger Interpellatioun iwwer Biergerbedeelegung (Dezember 2025): mindestens e konsultativt oder bindend Referendum pro Joer. Ofgeleent.",
+   "info_fr": "Motion de Marc Goergen (Piraten) après son interpellation sur la participation citoyenne (décembre 2025) : au moins un référendum consultatif ou contraignant par an. Rejetée.",
+   "abstimmungen": [
+    {
+     "datum": "2025-12-04",
+     "code": "MO1 - I - Participation citoyenne référendum",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Motion 4686, Text",
+     "url": "https://wdocs-pub.chd.lu/docs/Motions_Resolutions/Motion_4686/20251204_Depot.pdf"
+    }
+   ],
+   "kritik": [
+    {
+     "partei": "piraten",
+     "text": "Marc Goergen: Wichtige gesellschaftliche Entscheidungen sollen regelmäßig direkt von den Bürgern getroffen werden.",
+     "text_lb": "Marc Goergen: Wichteg gesellschaftlech Decisioune solle reegelméisseg direkt vun de Bierger geholl ginn.",
+     "text_fr": "Marc Goergen : les grandes décisions de société doivent régulièrement être prises directement par les citoyens.",
+     "url": "https://wdocs-pub.chd.lu/docs/Motions_Resolutions/Motion_4686/20251204_Depot.pdf",
+     "quelle": "Motion 4686"
+    }
+   ],
+   "programm": [],
+   "piraten_offen": false
+  },
+  {
+   "id": "lgbtiq",
+   "thema": "demokratie",
+   "text": "Luxemburg soll einen nationalen Aktionsplan zur Förderung der Rechte von LGBTIQ+-Personen umsetzen.",
+   "text_lb": "Lëtzebuerg soll en nationalen Aktiounsplang fir d’Rechter vu LGBTIQ+-Persounen ëmsetzen.",
+   "text_fr": "Le Luxembourg doit mettre en œuvre un plan d’action national pour les droits des personnes LGBTIQ+.",
+   "info": "Motion von Claire Delcourt (LSAP), Februar 2026. Angenommen mit 54 Ja, 5 Nein.",
+   "info_lb": "Motioun vun der Claire Delcourt (LSAP), Februar 2026. Ugeholl mat 54 Jo, 5 Nee.",
+   "info_fr": "Motion de Claire Delcourt (LSAP), février 2026. Adoptée par 54 oui, 5 non.",
+   "abstimmungen": [
+    {
+     "datum": "2026-02-12",
+     "code": "MO - Plan d'action national LGBTIQ+",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Motion 4735 (chd.lu)",
+     "url": "https://www.chd.lu/fr/motion_resolution/4735"
+    }
+   ],
+   "kritik": [],
+   "programm": [],
+   "piraten_offen": false
+  },
+  {
+   "id": "ivg-verfassung",
+   "thema": "demokratie",
+   "text": "Die Freiheit zum Schwangerschaftsabbruch soll in der Verfassung garantiert werden.",
+   "text_lb": "D’Fräiheet fir eng Schwangerschaft ofzebriechen soll an der Verfassung garantéiert ginn.",
+   "text_fr": "La liberté de recourir à l’IVG doit être garantie par la Constitution.",
+   "info": "Verfassungsänderung (Artikel 15), eingebracht von Marc Baum (déi Lénk). Die Bedingungen regelt weiter das Gesetz; das geltende Recht ändert sich nicht, künftige Einschränkungen werden schwerer. Zweite Abstimmung Juni 2026: 51 Ja, 6 Nein, 2 Enthaltungen.",
+   "info_lb": "Verfassungsännerung (Artikel 15), deposéiert vum Marc Baum (déi Lénk). D’Konditioune reegelt weider d’Gesetz; dat aktuellt Recht ännert sech net, zukünfteg Aschränkunge ginn awer méi schwéier. Zweet Ofstëmmung Juni 2026: 51 Jo, 6 Nee, 2 Abstentiounen.",
+   "info_fr": "Révision de l’article 15, déposée par Marc Baum (déi Lénk). La loi continue de fixer les conditions ; le droit actuel ne change pas, mais de futures restrictions seront plus difficiles. Second vote en juin 2026 : 51 oui, 6 non, 2 abstentions.",
+   "abstimmungen": [
+    {
+     "datum": "2026-03-03",
+     "code": "PPC 8379 - Interruption volontaire de grossesse",
+     "richtung": 1
+    },
+    {
+     "datum": "2026-06-16",
+     "code": "PPC 8379 - Interruption volontaire de grossesse",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Paperjam: IVG in der Verfassung",
+     "url": "https://paperjam.lu/article/le-luxembourg-accorde-une-protection-constitutionnelle-a-livg"
+    }
+   ],
+   "kritik": [
+    {
+     "partei": "adr",
+     "text": "Fred Keup: Gegner der Abtreibung würden als Extremisten dargestellt, obwohl die Haltung in der Gesellschaft verbreitet sei.",
+     "text_lb": "Fred Keup: Géigner vun der Ofdreiwung géifen als Extremiste duergestallt, obschonn déi Haltung an der Gesellschaft verbreet wier.",
+     "text_fr": "Fred Keup : les opposants à l’avortement seraient présentés comme extrémistes alors que cette position est répandue.",
+     "url": "https://paperjam.lu/article/le-luxembourg-accorde-une-protection-constitutionnelle-a-livg",
+     "quelle": "Paperjam"
+    },
+    {
+     "partei": "csv",
+     "text": "Laurent Zeimet: Gewissensfreiheit für die Abgeordneten; warnt vor einer Banalisierung des Abbruchs.",
+     "text_lb": "Laurent Zeimet: Gewëssensfräiheet fir d’Deputéierten; warnt virun enger Banaliséierung vum Ofbroch.",
+     "text_fr": "Laurent Zeimet : liberté de conscience des députés ; met en garde contre une banalisation de l’IVG.",
+     "url": "https://paperjam.lu/article/le-luxembourg-accorde-une-protection-constitutionnelle-a-livg",
+     "quelle": "Paperjam"
+    }
+   ],
+   "programm": [],
+   "piraten_offen": false
+  },
+  {
+   "id": "ivg-referendum",
+   "thema": "demokratie",
+   "text": "Über die Aufnahme der Abtreibungsfreiheit in die Verfassung soll das Volk per Referendum entscheiden.",
+   "text_lb": "Iwwer d’Ophuele vun der Ofdreiwungsfräiheet an d’Verfassung soll d’Vollek per Referendum entscheeden.",
+   "text_fr": "L’inscription de la liberté d’avorter dans la Constitution doit être soumise à référendum.",
+   "info": "Motion von Fred Keup (ADR), März 2026. Abgelehnt.",
+   "info_lb": "Motioun vum Fred Keup (ADR), Mäerz 2026. Ofgeleent.",
+   "info_fr": "Motion de Fred Keup (ADR), mars 2026. Rejetée.",
+   "abstimmungen": [
+    {
+     "datum": "2026-03-03",
+     "code": "MO 1 - PPC 8379",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Motion 4747, Text",
+     "url": "https://wdocs-pub.chd.lu/docs/Motions_Resolutions/Motion_4747/20260303_Depot.pdf"
+    }
+   ],
+   "kritik": [],
+   "programm": [],
+   "piraten_offen": false
   },
   {
    "id": "carried-interest",
    "thema": "steuern",
-   "text": "Gewinnbeteiligungen von Fondsmanagern (Carried Interest) sollen steuerlich günstiger behandelt werden, um den Finanzplatz zu stärken.",
-   "text_lb": "Gewënnbedeelegunge vu Fongemanager (Carried Interest) solle steierlech méi gënschteg behandelt ginn, fir d'Finanzplaz ze stäerken.",
-   "text_fr": "Les parts de bénéfices des gestionnaires de fonds (carried interest) doivent être imposées plus favorablement pour renforcer la place financière.",
-   "info": "Gesetz zur Besteuerung von Carried Interest (Januar 2026).",
-   "info_lb": "Gesetz iwwer d'Besteierung vum Carried Interest (Januar 2026).",
-   "info_fr": "Loi sur l'imposition du carried interest (janvier 2026).",
+   "text": "Gewinnbeteiligungen von Fondsmanagern (Carried Interest) sollen dauerhaft nur mit einem Viertel des normalen Steuersatzes besteuert werden.",
+   "text_lb": "Gewënnbedeelegunge vu Fongemanager (Carried Interest) solle permanent just mat engem Véierel vum normale Steiersaz besteiert ginn.",
+   "text_fr": "Le carried interest des gestionnaires de fonds doit être imposé durablement au quart du taux normal.",
+   "info": "Regierungsentwurf von Finanzminister Gilles Roth (CSV): Der Satz von einem Viertel gilt dauerhaft statt zehn Jahre, auch für selbstständige Manager, Berater und Verwaltungsräte. Laut Finanzbericht keine Kosten für den Haushalt. Angenommen mit 40 Stimmen, dazu eine Motion, die Wirkung nach zwei Jahren zu prüfen.",
+   "info_lb": "Regierungsprojet vum Finanzminister Gilles Roth (CSV): De Saz vun engem Véierel gëllt permanent amplaz zéng Joer, och fir selbststänneg Manager, Beroder a Verwaltungsréit. Laut Finanzbericht keng Käschte fir de Budget. Ugeholl mat 40 Stëmmen, dozou eng Motioun, fir d’Wierkung no zwee Joer ze préiwen.",
+   "info_fr": "Projet du ministre des Finances Gilles Roth (CSV) : le taux d’un quart devient permanent au lieu de dix ans et s’étend aux gérants indépendants, conseillers et administrateurs. Sans coût budgétaire selon la fiche financière. Adopté par 40 voix, avec une motion d’évaluation après deux ans.",
    "abstimmungen": [
     {
      "datum": "2026-01-22",
@@ -169,18 +496,41 @@
      "richtung": 1
     }
    ],
+   "quellen": [
+    {
+     "titel": "Paperjam: Carried Interest",
+     "url": "https://paperjam.lu/article/les-deputes-valident-la-modernisation-du-carried-interest"
+    }
+   ],
+   "kritik": [
+    {
+     "partei": "opposition",
+     "text": "LSAP, déi gréng, déi Lénk und Piraten stimmten dagegen: Steuerungerechtigkeit zugunsten von Spitzenverdienern, keine Folgenabschätzung, ob neue Aktivität entsteht.",
+     "text_lb": "LSAP, déi gréng, déi Lénk a Piraten hu dogéint gestëmmt: Steierongerechtegkeet zugonschte vu Spëtzeverdénger, keng Folgenofschätzung, ob nei Aktivitéit entsteet.",
+     "text_fr": "LSAP, déi gréng, déi Lénk et Piraten contre : injustice fiscale au profit des hauts revenus, pas d’étude d’impact sur une activité nouvelle.",
+     "url": "https://paperjam.lu/article/les-deputes-valident-la-modernisation-du-carried-interest",
+     "quelle": "Paperjam"
+    }
+   ],
    "programm": [],
-   "pruefen": true
+   "piraten_offen": true,
+   "rede_stichworte": [
+    "8590",
+    "Carried Interest",
+    "carried interest",
+    "Fongen",
+    "Fondsmanager"
+   ]
   },
   {
    "id": "rentenreform",
    "thema": "renten",
-   "text": "Die Rentenreform der Regierung (höhere Beiträge, für manche später in Rente) ist richtig.",
-   "text_lb": "D'Pensiounsreform vun der Regierung (méi héich Bäiträg, fir verschiddener méi spéit a Pensioun) ass richteg.",
-   "text_fr": "La réforme des pensions du gouvernement (cotisations plus élevées, départ plus tardif pour certains) est juste.",
-   "info": "Rentenreform, verabschiedet im Dezember 2025.",
-   "info_lb": "Pensiounsreform, gestëmmt am Dezember 2025.",
-   "info_fr": "Réforme des pensions, votée en décembre 2025.",
+   "text": "Die Rentenreform ist richtig: Beiträge von 24 auf 25,5 %, und wer mit 60 nach 40 Jahren gehen will, muss bis zu 8 Monate länger einzahlen.",
+   "text_lb": "D’Pensiounsreform ass richteg: Bäiträg vun 24 op 25,5 %, a wien mat 60 no 40 Joer wëll goen, muss bis zu 8 Méint méi laang abezuelen.",
+   "text_fr": "La réforme des pensions est juste : cotisations de 24 à 25,5 %, et jusqu’à 8 mois de cotisation en plus pour partir à 60 ans après 40 ans.",
+   "info": "Regierungsentwurf von Sozialministerin Martine Deprez (CSV), in Kraft seit Januar 2026. Rentenalter bleibt 65. Beitrag je 8,5 % für Beschäftigte, Arbeitgeber und Staat (bis 2032). Neu: gleitender Übergang in die Rente, Studienjahre ohne Altersgrenze 27. Angenommen mit 34 Ja, 25 Nein.",
+   "info_lb": "Regierungsprojet vun der Sozialministesch Martine Deprez (CSV), a Kraaft zënter Januar 2026. Pensiounsalter bleift 65. Bäitrag je 8,5 % fir Salariéen, Patronen a Staat (bis 2032). Nei: gleidenden Iwwergang an d’Pensioun, Studiejoren ouni Altersgrenz 27. Ugeholl mat 34 Jo, 25 Nee.",
+   "info_fr": "Projet de la ministre Martine Deprez (CSV), en vigueur depuis janvier 2026. Âge légal maintenu à 65 ans. Cotisation de 8,5 % chacun pour salariés, employeurs et État (jusqu’en 2032). Nouveau : pension progressive, années d’études sans limite d’âge de 27 ans. Adoptée par 34 oui, 25 non.",
    "abstimmungen": [
     {
      "datum": "2025-12-18",
@@ -188,18 +538,66 @@
      "richtung": 1
     }
    ],
+   "quellen": [
+    {
+     "titel": "lesfrontaliers.lu: Rentenreform verabschiedet",
+     "url": "https://www.lesfrontaliers.lu/emploi/reforme-des-retraites-au-luxembourg-apres-la-tempete-la-loi-est-adoptee/"
+    }
+   ],
+   "kritik": [
+    {
+     "partei": "piraten",
+     "text": "Sven Clement: Gleitende Rente und Studienjahre sind gut, die Beitragserhöhung tragbar. Aber keine nachhaltige Lösung und von oben durchgesetzt.",
+     "text_lb": "Sven Clement: Gleidend Pensioun a Studiejore si gutt, d’Bäitragserhéijung ass droobar. Mee keng nohalteg Léisung a vun uewen duerchgesat.",
+     "text_fr": "Sven Clement : pension progressive et années d’études sont positives, la hausse des cotisations supportable. Mais pas de solution durable, imposée d’en haut.",
+     "url": "https://www.lesfrontaliers.lu/emploi/reforme-des-retraites-au-luxembourg-apres-la-tempete-la-loi-est-adoptee/",
+     "quelle": "lesfrontaliers.lu"
+    },
+    {
+     "partei": "lsap",
+     "text": "Mars Di Bartolomeo: Dialog mit den Sozialpartnern wurde zum Monolog; die Reform behandelt die Diagnose „mit Globuli“.",
+     "text_lb": "Mars Di Bartolomeo: Den Dialog mat de Sozialpartner gouf e Monolog; d’Reform behandelt d’Diagnos „mat Globulien“.",
+     "text_fr": "Mars Di Bartolomeo : le dialogue social est devenu monologue ; le patient est soigné « avec des globules ».",
+     "url": "https://www.lesfrontaliers.lu/emploi/reforme-des-retraites-au-luxembourg-apres-la-tempete-la-loi-est-adoptee/",
+     "quelle": "lesfrontaliers.lu"
+    },
+    {
+     "partei": "greng",
+     "text": "Djuna Bernard: Gegen die Pflicht, 8 Monate länger zu arbeiten; Beitragserhöhung vertretbar; kurzfristig gedacht.",
+     "text_lb": "Djuna Bernard: Géint d’Flicht, 8 Méint méi laang ze schaffen; Bäitragserhéijung vertriedbar; kuerzfristeg geduecht.",
+     "text_fr": "Djuna Bernard : contre l’obligation de travailler 8 mois de plus ; hausse des cotisations acceptable ; vision à court terme.",
+     "url": "https://www.lesfrontaliers.lu/emploi/reforme-des-retraites-au-luxembourg-apres-la-tempete-la-loi-est-adoptee/",
+     "quelle": "lesfrontaliers.lu"
+    },
+    {
+     "partei": "adr",
+     "text": "Alexandra Schoos: Mutlos, nur ein Pflaster für das Rentensystem.",
+     "text_lb": "Alexandra Schoos: Mutlos, just e Plooschter fir de Pensiounssystem.",
+     "text_fr": "Alexandra Schoos : manque de courage, un simple pansement.",
+     "url": "https://www.lesfrontaliers.lu/emploi/reforme-des-retraites-au-luxembourg-apres-la-tempete-la-loi-est-adoptee/",
+     "quelle": "lesfrontaliers.lu"
+    },
+    {
+     "partei": "lenk",
+     "text": "Marc Baum: Beschäftigte müssen länger arbeiten, nur um nichts zu verlieren; Fragen zu Gesundheit im Alter bleiben offen.",
+     "text_lb": "Marc Baum: Salariéë mussen méi laang schaffen, just fir näischt ze verléieren; Froen zur Gesondheet am Alter bleiwen op.",
+     "text_fr": "Marc Baum : travailler plus longtemps juste pour ne rien perdre ; la santé des seniors reste sans réponse.",
+     "url": "https://www.lesfrontaliers.lu/emploi/reforme-des-retraites-au-luxembourg-apres-la-tempete-la-loi-est-adoptee/",
+     "quelle": "lesfrontaliers.lu"
+    }
+   ],
    "programm": [],
-   "pruefen": false
+   "piraten_offen": false
   },
   {
    "id": "renten-referendum",
    "thema": "renten",
-   "text": "Über die Rentenreform soll eine Volksabstimmung stattfinden.",
-   "text_lb": "Iwwer d'Pensiounsreform soll e Referendum ofgehale ginn.",
-   "text_fr": "La réforme des pensions doit être soumise à un référendum.",
-   "info": "Motion für ein Referendum zur Rentenreform (Juni 2025), abgelehnt.",
-   "info_lb": "Motioun fir e Referendum iwwer d'Pensiounsreform (Juni 2025), ofgeleent.",
-   "info_fr": "Motion pour un référendum sur la réforme des pensions (juin 2025), rejetée.",
+   "text": "Über die Rentenreform soll ein Referendum stattfinden.",
+   "text_lb": "Iwwer d’Pensiounsreform soll e Referendum ofgehale ginn.",
+   "text_fr": "La réforme des pensions doit être soumise à référendum.",
+   "info": "Motion von Marc Goergen (Piraten), Juni 2025: Referendum, um die Rentenreform demokratisch zu legitimieren. Abgelehnt.",
+   "info_lb": "Motioun vum Marc Goergen (Piraten), Juni 2025: Referendum, fir d’Pensiounsreform demokratesch ze legitiméieren. Ofgeleent.",
+   "info_fr": "Motion de Marc Goergen (Piraten), juin 2025 : référendum pour légitimer démocratiquement la réforme. Rejetée.",
    "abstimmungen": [
     {
      "datum": "2025-06-26",
@@ -207,18 +605,34 @@
      "richtung": 1
     }
    ],
+   "quellen": [
+    {
+     "titel": "Motion 4590, Text",
+     "url": "https://wdocs-pub.chd.lu/docs/Motions_Resolutions/Motion_4590/20250624_Depot.pdf"
+    }
+   ],
+   "kritik": [
+    {
+     "partei": "piraten",
+     "text": "Marc Goergen: Eine Reform, die alle betrifft, braucht die direkte Zustimmung der Bürger.",
+     "text_lb": "Marc Goergen: Eng Reform, déi jiddereen betrëfft, brauch d’direkt Zoustëmmung vun de Bierger.",
+     "text_fr": "Marc Goergen : une réforme qui concerne tout le monde nécessite l’accord direct des citoyens.",
+     "url": "https://wdocs-pub.chd.lu/docs/Motions_Resolutions/Motion_4590/20250624_Depot.pdf",
+     "quelle": "Motion 4590"
+    }
+   ],
    "programm": [],
-   "pruefen": false
+   "piraten_offen": false
   },
   {
-   "id": "sonntagsarbeit",
+   "id": "oeffnungszeiten",
    "thema": "kaufkraft",
-   "text": "Geschäfte sollen länger öffnen und Beschäftigte sonntags länger arbeiten dürfen.",
-   "text_lb": "Butteker solle méi laang op hunn a Salariéë sonndes méi laang dierfe schaffen.",
-   "text_fr": "Les commerces doivent pouvoir ouvrir plus longtemps et les salariés travailler plus longtemps le dimanche.",
-   "info": "Gesetze zu Sonntagsarbeit und Öffnungszeiten im Handel (Dezember 2025).",
-   "info_lb": "Gesetzer iwwer Sonndesaarbecht an Ëffnungszäiten am Commerce (Dezember 2025).",
-   "info_fr": "Lois sur le travail dominical et les heures d'ouverture dans le commerce (décembre 2025).",
+   "text": "Geschäfte sollen täglich ab 5 Uhr, werktags bis 21 Uhr und sonntags bis 19 Uhr öffnen dürfen, dazu zweimal im Jahr 24 Stunden am Stück.",
+   "text_lb": "Butteker sollen all Dag vu 5 Auer, wochendes bis 21 Auer a sonndes bis 19 Auer op hunn dierfen, dozou zweemol am Joer 24 Stonnen um Stéck.",
+   "text_fr": "Les commerces doivent pouvoir ouvrir dès 5 h, jusqu’à 21 h en semaine et 19 h le dimanche, plus deux fois par an 24 h d’affilée.",
+   "info": "Zwei Regierungsentwürfe vom Dezember 2025 zu Öffnungszeiten und Sonntagsarbeit (Mittelstandsminister Lex Delles, DP). Geschlossen bleibt am 1. Januar, 1. Mai und 25. Dezember (Ausnahmen u. a. Bäckereien). Weitere Öffnungen nur per Kollektivvertrag.",
+   "info_lb": "Zwee Regierungsprojete vum Dezember 2025 iwwer Ëffnungszäiten a Sonndesaarbecht (Mëttelstandsminister Lex Delles, DP). Zou bleift et den 1. Januar, 1. Mee an 25. Dezember (Ausnamen ënner anerem Bäckereien). Weider Ëffnungen nëmme per Kollektivvertrag.",
+   "info_fr": "Deux projets de décembre 2025 sur les heures d’ouverture et le travail dominical (ministre Lex Delles, DP). Fermeture le 1er janvier, le 1er mai et le 25 décembre (sauf boulangeries etc.). Autres ouvertures seulement par convention collective.",
    "abstimmungen": [
     {
      "datum": "2025-12-18",
@@ -232,118 +646,35 @@
      "richtung": 1
     }
    ],
-   "programm": [],
-   "pruefen": false
-  },
-  {
-   "id": "tabak",
-   "thema": "gesundheit",
-   "text": "Für Tabak und E-Zigaretten sollen strengere Regeln gelten.",
-   "text_lb": "Fir Tubak an E-Zigarette solle méi streng Reegele gëllen.",
-   "text_fr": "Le tabac et les cigarettes électroniques doivent être soumis à des règles plus strictes.",
-   "info": "Änderung des Anti-Tabak-Gesetzes (Oktober 2025).",
-   "info_lb": "Ännerung vum Anti-Tubaksgesetz (Oktober 2025).",
-   "info_fr": "Modification de la loi antitabac (octobre 2025).",
-   "abstimmungen": [
+   "quellen": [
     {
-     "datum": "2025-10-30",
-     "code": "PL 8333 - Lutte antitabac",
-     "richtung": 1
+     "titel": "Regierung: Gesetz zu Öffnungszeiten",
+     "url": "https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2025/12-decembre/18-loi-ouverture-commerce.html"
     }
    ],
+   "kritik": [],
    "programm": [],
-   "pruefen": false
+   "piraten_offen": true,
+   "rede_stichworte": [
+    "8456",
+    "8472",
+    "Sonndesaarbecht",
+    "Sonndeg",
+    "dimanche",
+    "Ëffnungszäiten",
+    "heures d'ouverture",
+    "Commerce"
+   ]
   },
   {
-   "id": "ivg-verfassung",
-   "thema": "demokratie",
-   "text": "Die Freiheit zum Schwangerschaftsabbruch soll in der Verfassung stehen.",
-   "text_lb": "D'Fräiheet fir eng Schwangerschaft ofzebriechen soll an der Verfassung stoen.",
-   "text_fr": "La liberté de recourir à l'interruption volontaire de grossesse doit figurer dans la Constitution.",
-   "info": "Verfassungsänderung, in zwei Lesungen angenommen (März und Juni 2026).",
-   "info_lb": "Verfassungsännerung, an zwou Liesungen ugeholl (Mäerz a Juni 2026).",
-   "info_fr": "Révision constitutionnelle adoptée en deux lectures (mars et juin 2026).",
-   "abstimmungen": [
-    {
-     "datum": "2026-03-03",
-     "code": "PPC 8379 - Interruption volontaire de grossesse",
-     "richtung": 1
-    },
-    {
-     "datum": "2026-06-16",
-     "code": "PPC 8379 - Interruption volontaire de grossesse",
-     "richtung": 1
-    }
-   ],
-   "programm": [],
-   "pruefen": false
-  },
-  {
-   "id": "referendum-buerger",
-   "thema": "demokratie",
-   "text": "Bürgerinnen und Bürger sollen leichter Volksabstimmungen anstoßen können.",
-   "text_lb": "Bierger solle méi einfach Referenden ustoussen kënnen.",
-   "text_fr": "Les citoyens doivent pouvoir déclencher plus facilement des référendums.",
-   "info": "Motion nach einer Interpellation zu Bürgerbeteiligung und Referenden (Dezember 2025), abgelehnt.",
-   "info_lb": "Motioun no enger Interpellatioun iwwer Bierger­bedeelegung a Referenden (Dezember 2025), ofgeleent.",
-   "info_fr": "Motion à la suite d'une interpellation sur la participation citoyenne et le référendum (décembre 2025), rejetée.",
-   "abstimmungen": [
-    {
-     "datum": "2025-12-04",
-     "code": "MO1 - I - Participation citoyenne référendum",
-     "richtung": 1
-    }
-   ],
-   "programm": [],
-   "pruefen": true
-  },
-  {
-   "id": "alphabetisierung-fr",
-   "thema": "bildung",
-   "text": "Kinder sollen in der Grundschule auch auf Französisch lesen und schreiben lernen können.",
-   "text_lb": "Kanner solle an der Grondschoul och op Franséisch liesen a schreiwe léiere kënnen.",
-   "text_fr": "Les enfants doivent pouvoir apprendre à lire et à écrire aussi en français à l'école fondamentale.",
-   "info": "Gesetz zur Wahl der Alphabetisierungssprache (Dezember 2025).",
-   "info_lb": "Gesetz iwwer d'Wiel vun der Alphabetiséierungssprooch (Dezember 2025).",
-   "info_fr": "Loi sur le choix de la langue d'alphabétisation (décembre 2025).",
-   "abstimmungen": [
-    {
-     "datum": "2025-12-03",
-     "code": "PL 8587 - Langue d'alphabétisation",
-     "richtung": 1
-    }
-   ],
-   "programm": [],
-   "pruefen": false
-  },
-  {
-   "id": "creche-lb",
-   "thema": "bildung",
-   "text": "In Kinderkrippen soll mehr Luxemburgisch gesprochen werden.",
-   "text_lb": "An de Crèchë soll méi Lëtzebuergesch geschwat ginn.",
-   "text_fr": "Il faut parler davantage luxembourgeois dans les crèches.",
-   "info": "Motion zum Luxemburgischen in Kinderkrippen (März 2026), abgelehnt.",
-   "info_lb": "Motioun iwwer d'Lëtzebuergescht an de Crèchen (Mäerz 2026), ofgeleent.",
-   "info_fr": "Motion sur le luxembourgeois dans les crèches (mars 2026), rejetée.",
-   "abstimmungen": [
-    {
-     "datum": "2026-03-03",
-     "code": "MO - Luxembourgeois dans crèches",
-     "richtung": 1
-    }
-   ],
-   "programm": [],
-   "pruefen": true
-  },
-  {
-   "id": "arcelor-tripartite",
+   "id": "tripartite-stahl",
    "thema": "kaufkraft",
-   "text": "Wegen der Stellenpläne bei ArcelorMittal soll eine Tripartite (Regierung, Gewerkschaften, Patronat) einberufen werden.",
-   "text_lb": "Wéinst de Plange vun ArcelorMittal soll eng Tripartite (Regierung, Gewerkschaften, Patronat) aberuff ginn.",
-   "text_fr": "Au vu des projets d'ArcelorMittal, une tripartite (gouvernement, syndicats, patronat) doit être convoquée.",
-   "info": "Motion zu einer Tripartite ArcelorMittal (März 2026), abgelehnt.",
-   "info_lb": "Motioun fir eng Tripartite ArcelorMittal (Mäerz 2026), ofgeleent.",
-   "info_fr": "Motion pour une tripartite ArcelorMittal (mars 2026), rejetée.",
+   "text": "Wegen drohender Stellenstreichungen bei ArcelorMittal soll die Regierung sofort eine Stahl-Tripartite einberufen.",
+   "text_lb": "Wéinst dreiende Plazenofbau bei ArcelorMittal soll d’Regierung direkt eng Stol-Tripartite aberuffen.",
+   "text_fr": "Face aux suppressions d’emplois chez ArcelorMittal, le gouvernement doit convoquer sans délai une tripartite sidérurgie.",
+   "info": "Motion von Mars Di Bartolomeo (LSAP), März 2026: Tripartite mit den Sozialpartnern über die Zukunft der Branche, Arbeitsplätze und Standorte. Abgelehnt. Die Regierung unterzeichnete am 20. März 2026 mit ArcelorMittal die Vereinbarung „Lux2029“.",
+   "info_lb": "Motioun vum Mars Di Bartolomeo (LSAP), Mäerz 2026: Tripartite mat de Sozialpartner iwwer d’Zukunft vun der Branche, d’Aarbechtsplazen an d’Standuerter. Ofgeleent. D’Regierung huet den 20. Mäerz 2026 mat ArcelorMittal d’Accord „Lux2029“ ënnerschriwwen.",
+   "info_fr": "Motion de Mars Di Bartolomeo (LSAP), mars 2026 : tripartite sur l’avenir du secteur, les emplois et les sites. Rejetée. Le gouvernement a signé le 20 mars 2026 l’accord « Lux2029 » avec ArcelorMittal.",
    "abstimmungen": [
     {
      "datum": "2026-03-05",
@@ -351,65 +682,241 @@
      "richtung": 1
     }
    ],
+   "quellen": [
+    {
+     "titel": "Motion 4737, Text",
+     "url": "https://wdocs-pub.chd.lu/docs/Motions_Resolutions/Motion_4737/20260212_Depot.pdf"
+    },
+    {
+     "titel": "Regierung: Lux2029",
+     "url": "https://gouvernement.lu/en/actualites/toutes_actualites/communiques/2026/03-mars/20-signature-lux2029-siderurgie.html"
+    }
+   ],
+   "kritik": [],
    "programm": [],
-   "pruefen": true
+   "piraten_offen": false
   },
   {
-   "id": "energiepreise",
-   "thema": "kaufkraft",
-   "text": "Der Staat soll mit zusätzlichen Maßnahmen gegen die steigenden Energiepreise eingreifen.",
-   "text_lb": "De Staat soll mat zousätzleche Mesuren géint déi klammend Energiepräisser agräifen.",
-   "text_fr": "L'État doit intervenir avec des mesures supplémentaires contre la hausse des prix de l'énergie.",
-   "info": "Motion zu steigenden Energiepreisen (März 2026), abgelehnt.",
-   "info_lb": "Motioun iwwer klammend Energiepräisser (Mäerz 2026), ofgeleent.",
-   "info_fr": "Motion sur la hausse des prix de l'énergie (mars 2026), rejetée.",
+   "id": "tabak",
+   "thema": "gesundheit",
+   "text": "Nikotinbeutel sollen wie Tabak behandelt werden: Werbe- und Jugendverbot, Nikotin-Obergrenze; Aromen für Tabakerhitzer werden verboten.",
+   "text_lb": "Nikotinsäckelcher solle wéi Tubak behandelt ginn: Reklamms- a Jugendverbuet, Nikotin-Plafong; Aromen fir Tubakserhëtzer ginn verbueden.",
+   "text_fr": "Les sachets de nicotine doivent être traités comme le tabac : interdiction de publicité et de vente aux mineurs, plafond de nicotine ; arômes interdits pour le tabac chauffé.",
+   "info": "Regierungsentwurf von Gesundheitsministerin Martine Deprez (CSV), Umsetzung der EU-Richtlinie 2022/2100. Nikotin höchstens 0,048 mg pro Beutel oder Gramm, keine Zusätze wie Koffein oder CBD, Konsumverbot an Orten für Jugendliche, Automaten ohne Werbung, Zigaretten nur in Vielfachen von fünf. Unterstützt von Fondation Cancer, Collège médical und Okaju.",
+   "info_lb": "Regierungsprojet vun der Gesondheetsministesch Martine Deprez (CSV), Ëmsetzung vun der EU-Richtlinn 2022/2100. Nikotin héchstens 0,048 mg pro Säckelchen oder Gramm, keng Zousätz wéi Koffein oder CBD, Konsumverbuet op Plazen fir Jonker, Automate ouni Reklamm, Zigaretten nëmmen a Multiple vu fënnef.",
+   "info_fr": "Projet de la ministre Martine Deprez (CSV), transposition de la directive 2022/2100. Nicotine limitée à 0,048 mg par sachet ou gramme, pas d’additifs (caféine, CBD), interdiction de consommation dans les lieux fréquentés par les jeunes, distributeurs sans publicité, paquets par multiples de cinq.",
    "abstimmungen": [
     {
-     "datum": "2026-03-17",
-     "code": "MO 1 - Hausse prix énergie",
+     "datum": "2025-10-30",
+     "code": "PL 8333 - Lutte antitabac",
      "richtung": 1
     }
    ],
-   "programm": [],
-   "pruefen": true
-  },
-  {
-   "id": "e-voting",
-   "thema": "demokratie",
-   "text": "Luxemburg soll elektronisches Wählen über eine Testplattform erproben.",
-   "text_lb": "Lëtzebuerg soll elektronescht Wielen iwwer eng Testplattform ausprobéieren.",
-   "text_fr": "Le Luxembourg doit tester le vote électronique au moyen d'une plateforme pilote.",
-   "info": "Motion zu elektronischem Wählen und einer Testplattform (April 2026), angenommen.",
-   "info_lb": "Motioun iwwer elektronescht Wielen an eng Testplattform (Abrëll 2026), ugeholl.",
-   "info_fr": "Motion sur le vote électronique et une plateforme de test (avril 2026), adoptée.",
-   "abstimmungen": [
+   "quellen": [
     {
-     "datum": "2026-04-28",
-     "code": "MO - Vote électronique et plateforme test",
-     "richtung": 1
+     "titel": "Paperjam: Nikotinbeutel",
+     "url": "https://paperjam.lu/article/le-luxembourg-encadre-les-sachets-de-nicotine"
+    }
+   ],
+   "kritik": [
+    {
+     "partei": "chambre-commerce",
+     "text": "Übererfüllung der EU-Vorgaben („gold-plating“), Nikotingrenze wirkt wie ein Verbot, Gefahr von Schwarzmarkt und Grenzeinkäufen.",
+     "text_lb": "Iwwererfëllung vun den EU-Virgaben („gold-plating“), d’Nikotingrenz wierkt wéi e Verbuet, Gefor vu Schwaarzmaart a Grenzakeef.",
+     "text_fr": "Surtransposition (« gold-plating »), plafond équivalent à une interdiction, risque de marché noir et d’achats frontaliers.",
+     "url": "https://paperjam.lu/article/le-luxembourg-encadre-les-sachets-de-nicotine",
+     "quelle": "Paperjam"
     }
    ],
    "programm": [],
-   "pruefen": true
+   "piraten_offen": true,
+   "rede_stichworte": [
+    "8333",
+    "Tubak",
+    "tabac",
+    "Nikotin",
+    "nicotine",
+    "Snus"
+   ]
   },
   {
-   "id": "lgbtiq",
-   "thema": "demokratie",
-   "text": "Luxemburg soll einen nationalen Aktionsplan für LGBTIQ+-Personen weiterführen.",
-   "text_lb": "Lëtzebuerg soll en nationalen Aktiounsplang fir LGBTIQ+-Persoune weiderféieren.",
-   "text_fr": "Le Luxembourg doit poursuivre un plan d'action national pour les personnes LGBTIQ+.",
-   "info": "Motion zum nationalen LGBTIQ+-Aktionsplan (Februar 2026), angenommen.",
-   "info_lb": "Motioun iwwer den nationalen LGBTIQ+-Aktiounsplang (Februar 2026), ugeholl.",
-   "info_fr": "Motion sur le plan d'action national LGBTIQ+ (février 2026), adoptée.",
+   "id": "rgtr-bus",
+   "thema": "mobilitaet",
+   "text": "Der Staat soll bis 2038 bis zu 4,4 Milliarden Euro für das Regionalbusnetz RGTR bereitstellen.",
+   "text_lb": "De Staat soll bis 2038 bis zu 4,4 Milliarden Euro fir de Regionalbusnetz RGTR zur Verfügung stellen.",
+   "text_fr": "L’État doit consacrer jusqu’à 4,4 milliards d’euros au réseau de bus régional RGTR d’ici 2038.",
+   "info": "Regierungsentwurf von Mobilitätsministerin Yuriko Backes (DP). Das Budget von 2021 (1,3 Mrd. €) reichte nicht: 1,21 Mrd. € Lücke, weil die Laufzeit ohne Geld verlängert wurde (festgestellt von der Finanzinspektion). Neu: 3,0 Mrd. € für Verträge 2032 bis 2038. Jährliche Kosten steigen von etwa 280 Mio. € (2026) auf über 514 Mio. € (2038). Ziel: emissionsfreie Busse bis 2030. Die Busse fahren private Betreiber.",
+   "info_lb": "Regierungsprojet vun der Mobilitéitsministesch Yuriko Backes (DP). De Budget vun 2021 (1,3 Mrd. €) huet net duergereecht: 1,21 Mrd. € Lach, well d’Laafzäit ouni Suen verlängert gouf (festgestallt vun der Finanzinspektioun). Nei: 3,0 Mrd. € fir Kontrakter 2032 bis 2038. Joreskäschte klammen vu ronn 280 Mio. € (2026) op iwwer 514 Mio. € (2038). Zil: emissiounsfräi Bussen bis 2030. D’Busse fueren privat Betreiber.",
+   "info_fr": "Projet de la ministre Yuriko Backes (DP). Le budget de 2021 (1,3 milliard) ne suffisait pas : trou de 1,21 milliard, la durée ayant été prolongée sans crédits (relevé par l’IGF). Nouveau : 3,0 milliards pour les contrats 2032-2038. Coût annuel de 280 millions (2026) à plus de 514 millions (2038). Objectif : bus zéro émission en 2030. Exploitation par des opérateurs privés.",
    "abstimmungen": [
     {
-     "datum": "2026-02-12",
-     "code": "MO - Plan d'action national LGBTIQ+",
+     "datum": "2026-07-15",
+     "code": "PL 8727 - Services publics autobus",
      "richtung": 1
     }
    ],
+   "quellen": [
+    {
+     "titel": "Paperjam: 4,4 Mrd. für den Bus",
+     "url": "https://paperjam.lu/article/le-financement-du-bus-porte-a-4-4-milliards-jusquen-2038"
+    },
+    {
+     "titel": "Dossier 8727, Resumé",
+     "url": "https://wdocs-pub.chd.lu/docs/Dossiers_parlementaires/8727/20260707_Resume.pdf"
+    }
+   ],
+   "kritik": [],
    "programm": [],
-   "pruefen": true
+   "piraten_offen": true,
+   "rede_stichworte": [
+    "8727",
+    "RGTR",
+    "Bus",
+    "Autobus",
+    "Busser",
+    "Concessioun"
+   ]
+  },
+  {
+   "id": "schulbus",
+   "thema": "mobilitaet",
+   "text": "Der Staat soll die Schulbus-Verträge bis 2031 verlängern und dafür bis zu 281 Millionen Euro ausgeben.",
+   "text_lb": "De Staat soll d’Schoulbus-Kontrakter bis 2031 verlängeren an dofir bis zu 281 Millioune Euro ausginn.",
+   "text_fr": "L’État doit prolonger les contrats de transport scolaire jusqu’en 2031 pour un maximum de 281 millions d’euros.",
+   "info": "Regierungsentwurf (Mobilitätsministerium), April 2026: Höchstbetrag 280,97 Mio. €, davon 43,8 Mio. € Mehrkosten bis 2028 und 207,6 Mio. € für die Verlängerung. Die Handelskammer kritisiert, dass der Kilometerpreis im Süden 3,7-mal höher ist, ohne Erklärung.",
+   "info_lb": "Regierungsprojet (Mobilitéitsministère), Abrëll 2026: Maximalbetrag 280,97 Mio. €, dovun 43,8 Mio. € Méikäschte bis 2028 an 207,6 Mio. € fir d’Verlängerung. D’Handelskummer kritiséiert, datt de Kilometerpräis am Süden 3,7-mol méi héich ass, ouni Erklärung.",
+   "info_fr": "Projet du ministère de la Mobilité, avril 2026 : plafond de 280,97 millions, dont 43,8 millions de surcoût jusqu’en 2028 et 207,6 millions pour la prolongation. La Chambre de commerce relève un prix au kilomètre 3,7 fois plus élevé dans le Sud, sans explication.",
+   "abstimmungen": [
+    {
+     "datum": "2026-04-29",
+     "code": "PL 8632 Transports scolaires",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Kommissionsbericht 8632",
+     "url": "https://wdocs-pub.chd.lu/docs/Dossiers_parlementaires/8632/20260420_RapportCommission.pdf"
+    }
+   ],
+   "kritik": [
+    {
+     "partei": "chambre-commerce",
+     "text": "Kilometerpreis im Süden 3,7-mal höher, fehlende Begründung.",
+     "text_lb": "Kilometerpräis am Süden 3,7-mol méi héich, Begrënnung feelt.",
+     "text_fr": "Prix au km 3,7 fois plus élevé dans le Sud, sans justification.",
+     "url": "https://wdocs-pub.chd.lu/docs/Dossiers_parlementaires/8632/20260420_RapportCommission.pdf",
+     "quelle": "Kommissionsbericht"
+    }
+   ],
+   "programm": [],
+   "piraten_offen": true,
+   "rede_stichworte": [
+    "8632",
+    "Schoulbus",
+    "Schülertransport",
+    "transport scolaire",
+    "Schoultransport",
+    "Bus"
+   ]
+  },
+  {
+   "id": "alphabetisierung-fr",
+   "thema": "bildung",
+   "text": "Eltern sollen wählen können, ob ihr Kind in der Grundschule auf Deutsch oder auf Französisch lesen, schreiben und rechnen lernt.",
+   "text_lb": "Elteren solle kënne wielen, ob hiert Kand an der Grondschoul op Däitsch oder op Franséisch liesen, schreiwen a rechne léiert.",
+   "text_fr": "Les parents doivent pouvoir choisir si leur enfant apprend à lire, écrire et calculer en allemand ou en français.",
+   "info": "Regierungsentwurf von Bildungsminister Claude Meisch (DP), nach einem Pilotprojekt in vier Schulen seit 2022. Ab 2026/27 schrittweise landesweit, bis 2032 ganze Grundschule. Die Kinder bleiben in ihrer Klasse und werden nur für Sprache und Mathe gruppiert; Luxemburgisch bleibt Schulsprache. Angenommen mit 52 Ja, 5 Nein, 2 Enthaltungen.",
+   "info_lb": "Regierungsprojet vum Bildungsminister Claude Meisch (DP), no engem Pilotprojet a véier Schoulen zënter 2022. Ab 2026/27 lues a lues am ganze Land, bis 2032 déi ganz Grondschoul. D’Kanner bleiwen an hirer Klass a ginn nëmme fir Sprooch a Mathé gruppéiert; Lëtzebuergesch bleift Schoulsprooch. Ugeholl mat 52 Jo, 5 Nee, 2 Abstentiounen.",
+   "info_fr": "Projet du ministre Claude Meisch (DP), après un projet pilote dans quatre écoles depuis 2022. Généralisation progressive dès 2026/27, tout le fondamental d’ici 2032. Les enfants restent dans leur classe et ne sont regroupés que pour la langue et les maths ; le luxembourgeois reste langue de l’école. Adopté par 52 oui, 5 non, 2 abstentions.",
+   "abstimmungen": [
+    {
+     "datum": "2025-12-03",
+     "code": "PL 8587 - Langue d'alphabétisation",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Paperjam: Alphabetisierung auf Französisch",
+     "url": "https://paperjam.lu/article/le-francais-pour-apprendre-a-lire-ecrire-et-calculer-au-fondamental"
+    }
+   ],
+   "kritik": [
+    {
+     "partei": "adr",
+     "text": "Fred Keup: „Französisierung“ auf Kosten von Deutsch und Luxemburgisch, Gefahr von Parallelgesellschaften, Pilotschulen nicht repräsentativ.",
+     "text_lb": "Fred Keup: „Franséiséierung“ op Käschte vum Däitschen a Lëtzebuergeschen, Gefor vu Parallelgesellschaften, Pilotschoulen net representativ.",
+     "text_fr": "Fred Keup : « francisation » au détriment de l’allemand et du luxembourgeois, risque de sociétés parallèles, écoles pilotes non représentatives.",
+     "url": "https://paperjam.lu/article/le-francais-pour-apprendre-a-lire-ecrire-et-calculer-au-fondamental",
+     "quelle": "Paperjam"
+    },
+    {
+     "partei": "lsap",
+     "text": "Francine Closener: Idee gut für Kinder mit Schwierigkeiten, aber Bedenken bei Umsetzung, Personalmangel und Segregation.",
+     "text_lb": "Francine Closener: Iddi gutt fir Kanner mat Schwieregkeeten, mee Bedenken bei der Ëmsetzung, beim Personalmanktem a bei der Segregatioun.",
+     "text_fr": "Francine Closener : bonne idée pour les élèves en difficulté, mais doutes sur la mise en œuvre, la pénurie de personnel et la ségrégation.",
+     "url": "https://paperjam.lu/article/le-francais-pour-apprendre-a-lire-ecrire-et-calculer-au-fondamental",
+     "quelle": "Paperjam"
+    }
+   ],
+   "programm": [],
+   "piraten_offen": true,
+   "rede_stichworte": [
+    "8587",
+    "Alphabetiséierung",
+    "alphabétisation",
+    "Franséisch",
+    "Lëtzebuergesch",
+    "Däitsch"
+   ]
+  },
+  {
+   "id": "schule-schifflange",
+   "thema": "bildung",
+   "text": "Der Staat soll in Schifflange ein öffentliches Lyzeum mit integrierter Europaschule eröffnen (Unterricht auf Französisch und Englisch, kostenlos).",
+   "text_lb": "De Staat soll zu Schëffleng en ëffentleche Lycée mat integréierter Europaschoul opmaachen (Unterrecht op Franséisch an Englesch, gratis).",
+   "text_fr": "L’État doit ouvrir à Schifflange un lycée public intégrant une école européenne agréée (enseignement en français et anglais, gratuit).",
+   "info": "Regierungsentwurf von Bildungsminister Claude Meisch (DP): Vorschule bis Sekundarschule im europäischen System, Luxemburgisch als Pflicht-Integrationssprache. Betriebskosten bei voller Auslastung rund 21,4 Mio. € im Jahr; die Baukosten stehen nicht im Finanzbericht. Die Beamtenkammer warnt vor einem Parallelsystem zum luxemburgischen Schulwesen.",
+   "info_lb": "Regierungsprojet vum Bildungsminister Claude Meisch (DP): Spillschoul bis Lycée am europäesche System, Lëtzebuergesch als obligatoresch Integratiounssprooch. Bedreiwungskäschte bei voller Auslaaschtung ronn 21,4 Mio. € d’Joer; d’Baukäschte stinn net am Finanzbericht. D’Beamtekummer warnt virun engem Parallelsystem.",
+   "info_fr": "Projet du ministre Claude Meisch (DP) : du préscolaire au secondaire selon le système européen, luxembourgeois obligatoire comme langue d’intégration. Frais de fonctionnement d’environ 21,4 millions par an à pleine capacité ; coûts de construction absents de la fiche financière. La CHFEP met en garde contre un système parallèle.",
+   "abstimmungen": [
+    {
+     "datum": "2026-06-17",
+     "code": "PL8702 - Lycée à Schifflange",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Dossier 8702, Resumé",
+     "url": "https://wdocs-pub.chd.lu/docs/Dossiers_parlementaires/8702/20260609_Resume.pdf"
+    },
+    {
+     "titel": "Paperjam: Schule Schifflange",
+     "url": "https://paperjam.lu/article/lecole-de-schifflange-cristallise-les-tensions-du-systeme-educatif"
+    }
+   ],
+   "kritik": [
+    {
+     "partei": "adr",
+     "text": "Fred Keup: Luxemburgisch verliert an Bedeutung, Schüler werden nach Sprache oder Herkunft getrennt.",
+     "text_lb": "Fred Keup: Lëtzebuergesch verléiert u Bedeitung, Schüler gi no Sprooch oder Hierkonft getrennt.",
+     "text_fr": "Fred Keup : le luxembourgeois perd en importance, les élèves sont séparés selon la langue ou l’origine.",
+     "url": "https://paperjam.lu/article/lecole-de-schifflange-cristallise-les-tensions-du-systeme-educatif",
+     "quelle": "Paperjam"
+    },
+    {
+     "partei": "lsap",
+     "text": "Francine Closener: Bedarf ist da, die Schule ist aber nur eine Übergangslösung.",
+     "text_lb": "Francine Closener: De Besoin ass do, d’Schoul ass awer just eng Iwwergangsléisung.",
+     "text_fr": "Francine Closener : le besoin existe, mais l’école n’est qu’une solution transitoire.",
+     "url": "https://paperjam.lu/article/lecole-de-schifflange-cristallise-les-tensions-du-systeme-educatif",
+     "quelle": "Paperjam"
+    }
+   ],
+   "programm": [],
+   "piraten_offen": false
   }
  ]
 }
