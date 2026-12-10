@@ -112,7 +112,11 @@ function start() {
     ' <span class="src"><a href="' + esc(W.quelle) + '">elections.public.lu</a></span>';
   const gs = W.gemeinden.slice().sort((a, b) => sitzePir(b) - sitzePir(a) || (a['name_' + LANG] || a.name).localeCompare(b['name_' + LANG] || b.name));
   const aktiv = new Set(ST && ST.aktiv ? ST.aktiv : gs.filter(g => sitzePir(g) > 0).map(g => g.slug));
-  document.getElementById('gemeinden').innerHTML = gs.filter(g => aktiv.has(g.slug)).map(karte).join('');
+  const mw = (ST && ST.mehrheitswahl || []).filter(g => aktiv.has(g.slug));
+  document.getElementById('gemeinden').innerHTML = gs.filter(g => aktiv.has(g.slug)).map(karte).join('') + mw.map(g => `<div class="card"><h3>${esc(g['name_' + LANG] || g.name)}</h3>
+  <div class="sub">${f(T.gm_seats, {n: g.sitze})} · ${T.gm_majority}</div>
+  <p class="sub" style="margin-top:8px">${g.piraten && g.piraten.length ? T.gm_pir_members + ': ' + g.piraten.map(esc).join(', ') : T.gm_majority_note}</p>
+  <div class="src"><a href="${esc(g.url)}">${T.gm_src_result}</a> · ${T.gm_council_soon}</div></div>`).join('');
   const rest = gs.filter(g => !aktiv.has(g.slug));
   if (rest.length) {
     document.getElementById('weitere_h').hidden = false;

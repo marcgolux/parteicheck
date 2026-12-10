@@ -59,6 +59,9 @@
  "gm_commune": "Gemeng",
  "gm_pir_2023": "Piraten 2023 (Sëtz · %)",
  "gm_status": "Stand haut",
- "gm_st_left": "keng Piraten méi am Gemengerot",
- "gm_st_noseat": "2023 ugetrueden, kee Sëtz"
+ "gm_st_left": "haut net méi fir d'Piraten am Gemengerot",
+ "gm_st_noseat": "2023 ugetrueden, kee Sëtz",
+ "gm_majority": "Majorzwal (Persounewal, keng Lëschten)",
+ "gm_majority_note": "Piratemember am Gemengerot; als Persoun gewielt, dat offiziellt Resultat nennt keng Partei.",
+ "gm_pir_members": "Piraten am Gemengerot"
 }

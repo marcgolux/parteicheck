@@ -59,6 +59,9 @@
  "gm_commune": "Gemeinde",
  "gm_pir_2023": "Piraten 2023 (Sitze · %)",
  "gm_status": "Stand heute",
- "gm_st_left": "keine Piraten mehr im Gemeinderat",
- "gm_st_noseat": "2023 angetreten, kein Sitz"
+ "gm_st_left": "heute nicht mehr für die Piraten im Gemeinderat",
+ "gm_st_noseat": "2023 angetreten, kein Sitz",
+ "gm_majority": "Mehrheitswahl (Personenwahl, keine Listen)",
+ "gm_majority_note": "Piraten-Mitglied im Gemeinderat; gewählt als Person, das amtliche Ergebnis nennt keine Partei.",
+ "gm_pir_members": "Piraten im Gemeinderat"
 }
