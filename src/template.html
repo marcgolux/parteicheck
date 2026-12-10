@@ -7,8 +7,7 @@
 <meta name="claude:search" content="Parteicheck vergleicht die Positionen der luxemburgischen Parteien nach Themen: Wahlprogramm-Zitate, Abstimmungen der Chamber, Regierung und Opposition seit 2004 und ein Motions-Check. Herausgegeben von der Sensibilité Politique Piraten, lila Zeitungsgrafik-Stil.">
 <meta name="description" content="{{t:meta_desc}}">
 <link rel="icon" href="../logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="/fonts/libre-franklin.css" rel="stylesheet">
 <style>
 /* VOICE work: a politics desk comparing parties, every claim sourced
    IDEA the comparison grid and vote tally a newspaper prints before an election
@@ -68,6 +67,7 @@ details.pirbox>summary{background:var(--pir)}
 .badge.m{color:var(--claret);border-color:var(--claret)}.badge.ok{color:var(--teal);border-color:var(--teal)}
 .badge.opp{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .badge.her{background:var(--hd);color:#fff;border-color:var(--hd)}
+.q.ka{--c:#8a8a8a}
 .ums{margin-top:6px;font-size:14px;border-top:1px dashed var(--line);padding-top:6px}
 .vt{width:100%;font-size:14px}
 .vt th,.vt td{border-bottom:1px solid var(--line);padding:7px 5px;text-align:center;white-space:nowrap}
@@ -157,6 +157,7 @@ footer{border-top:1px solid var(--line)}
 <p><b>{{t:publisher}}:</b> Sensibilité Politique Piraten, Chambre des Députés<br><span id="adresse">1a, rue de Luxembourg, L-8184 Kopstal · ahoi@piraten.lu · +352 20 33 37</span><br><b>{{t:dev}}:</b> Marc Goergen</p>
 <p class="note"><b>{{t:rules_h}}.</b> {{t:rules}}</p>
 <p class="note"><b>{{t:sources_h}}.</b> {{t:sources}}</p>
+<p class="note"><b>{{t:privacy_h}}.</b> {{t:privacy}}</p>
 </div></footer>
 
 <script>
@@ -191,7 +192,7 @@ const quoteHTML = x => {
   return `<div class="q ${x.p.id === HER ? 'pir' : ''}" style="--c:${esc(x.p.farbe)}"><blockquote>„${esc(x.zitat)}“</blockquote><div>${esc(L(x, 'kurz'))}</div>
 <div class="meta"><b>${esc(x.p.name)}</b>${x.p.id === HER ? `<span class="badge her">${tx('publisher')}</span>` : ''} · <a href="${esc(x.q.url)}" target="_blank" rel="noopener">${esc(L(x.q, 'typ'))} ${esc(x.q.jahr)}</a>${x.seite ? ' · ' + tx('page_abbr') + ' ' + esc(x.seite) : ''}
 <span class="badge ${roleAt(x.p.id, x.q.jahr) === 'Opposition' ? 'opp' : ''}">${tx(roleAt(x.p.id, x.q.jahr) === 'Opposition' ? 'written_opp' : 'written_gov')}</span>
-<span class="badge ${x.wortlaut === 'geprueft' ? 'ok' : 'm'}">${tx(x.wortlaut === 'geprueft' ? 'verbatim_ok' : 'machine')}</span></div>${ums}</div>`;
+<span class="badge ${x.wortlaut === 'geprueft' ? 'ok' : 'm'}">${tx(x.wortlaut === 'geprueft' ? 'verbatim_ok' : 'machine')}</span></div>${ums}${kaHint(x)}</div>`;
 };
 const instWords = x => { const t = D.themen.find(t => t.id === x.thema); return (t?.instrumente || []).filter(i => x.instrumente.includes(i.id)).flatMap(i => i.stichworte).filter(w => w.length > 4); };
 const candHTML = (x, later) => {
@@ -203,6 +204,26 @@ const candHTML = (x, later) => {
   CHD.votes.forEach(v => { if (v.datum >= from && v.art === 'Gesetz' && ok(norm(v.code + ' ' + v.titel)) && !hits.some(h => h.t.startsWith('PL ' + v.dossier + ':'))) hits.push({t: `PL ${v.dossier}: ${v.titel || v.code}`, d: v.datum}); });
   if (!hits.length) return ` <span class="note">${tx('no_gov_bill')}</span>`;
   return `<details><summary class="note">${tx('cands', {n: hits.length})}</summary><ul class="note">${hits.slice(0, 6).map(h => `<li>${esc(h.d)} · ${esc(h.t.slice(0, 220))}</li>`).join('')}</ul></details>`;
+};
+
+/* Koalitionsabkommen */
+const KA = D.koalition || [];
+const kaLeg = a => leg.find(l => l.id === a.legislatur);
+const kaItems = (thema, inst, legId) => KA.filter(a => !legId || a.legislatur === legId).flatMap(a => a.items.filter(i => i.thema === thema && (!inst || i.instrumente.some(x => inst.includes(x)))).map(i => ({...i, a})));
+const kaSrc = a => `<a href="${esc(a.url)}" target="_blank" rel="noopener">${tx(a.typ === 'erklaerung' ? 'ka_decl' : 'ka_agr')} ${esc(a.legislatur)}</a>`;
+const kaParties = a => parties.filter(p => a.parteien.includes(p.id)).map(p => `<span style="color:${esc(p.farbe)}">●</span> ${esc(p.name)}`).join(', ');
+const kaHTML = i => `<div class="q ka"><blockquote>„${esc(i.zitat)}“</blockquote><div>${esc(L(i, 'kurz'))}</div><div class="meta">${kaParties(i.a)} · ${kaSrc(i.a)}${i.seite ? ' · ' + tx('page_abbr') + ' ' + esc(i.seite) : ''} <span class="badge m">${tx('machine')}</span></div></div>`;
+const kaHint = x => {
+  const ls = leg.filter(l => l.von >= x.q.jahr && l.von <= x.q.jahr + 1 && l.regierung.includes(x.p.id));
+  const hits = ls.flatMap(l => kaItems(x.thema, x.instrumente, l.id));
+  if (!hits.length) return '';
+  return `<div class="ums"><b>${tx('ka_h')}</b> ${tx('ka_hint', {p: esc(x.p.name)})}<ul class="note">${hits.map(i => `<li>„${esc(i.zitat)}“ (${kaSrc(i.a)}${i.seite ? ', ' + tx('page_abbr') + ' ' + esc(i.seite) : ''})</li>`).join('')}</ul></div>`;
+};
+const kaSection = th => {
+  const its = kaItems(th.id);
+  if (!its.length) return '';
+  const groups = KA.slice().sort((a, b) => b.legislatur.localeCompare(a.legislatur)).map(a => [a, its.filter(i => i.a === a)]).filter(g => g[1].length);
+  return `<h3>${tx('ka_sec_h')}</h3><p class="note">${tx('ka_sec_note')}</p>` + groups.map(([a, l], k) => `<details class="legblock"${k ? '' : ' open'}><summary><b>${tx('leg_label')} ${esc(a.legislatur)}</b> · ${kaParties(a)} · ${tx('n_promises', {n: l.length})}</summary>${l.map(kaHTML).join('')}</details>`).join('');
 };
 
 /* Votes */
@@ -229,6 +250,7 @@ const renderTopic = id => {
     h += `<h3>${tx('who_h')}</h3><p class="note">${tx('who_note')}</p><div class="scroll"><table class="mx"><thead><tr><th>${tx('instrument')}</th>${parties.map(p => `<th class="${p.id === HER ? 'pir' : ''}"><span style="color:${esc(p.farbe)}">●</span> ${esc(p.name)}<small>${esc(RL(roleAt(p.id, 2023)))}</small></th>`).join('')}</tr></thead><tbody>${ins.map(i => `<tr><th scope="row">${esc(L(i, 'name'))}</th>${parties.map(p => { const n = cell(i.id, p.id).length; return `<td class="${p.id === HER ? 'pir' : ''}">${n ? `<button class="dot" type="button" style="background:${esc(p.farbe)}" data-i="${esc(i.id)}" data-p="${esc(p.id)}" aria-label="${esc(p.name)}: ${esc(L(i, 'name'))}">${n}</button>` : th.ausgewertet.includes(p.id) ? `<span class="none" title="${tx('no_statement')}"></span>` : `<span class="na">${tx('open')}</span>`}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div><div class="detail" id="detail"><p class="note">${tx('choose_dot')}</p></div>`;
     h += `<h3>${tx('all_quotes')}</h3>${tp.slice().sort((a, b) => byParty(a, b) || b.q.jahr - a.q.jahr).map(quoteHTML).join('')}`;
   } else h += `<p>${tx('quotes_pending')}</p>`;
+  h += kaSection(th);
   const tv = topicVotes(th), tm = topicMotions(th);
   h += `<h3>${tx('topic_votes_h')}</h3>${tv.length ? `<div class="scroll">${voteRows(tv)}</div><p class="note">${tx('topic_votes_note', {n: tv.length})}</p>` : '<p class="note">' + tx(CHD.votes.length ? 'no_votes' : 'chd_loading') + '</p>'}`;
   if (tm.length) h += `<h3>${tx('topic_motions_h')}</h3><details><summary>${tx('n_motions', {n: tm.length, d: esc(CHD.meta?.motions?.stand?.slice(0, 10) || '')})}</summary>${motionList(tm.slice(0, 60))}</details>`;
@@ -237,7 +259,7 @@ const renderTopic = id => {
   topicEl.innerHTML = h;
   loadReden(th); loadQP(th);
   const det = document.getElementById('detail');
-  topicEl.querySelector('.mx')?.addEventListener('click', e => { const b = e.target.closest('.dot'); if (!b) return; topicEl.querySelectorAll('.dot.on').forEach(d => d.classList.remove('on')); b.classList.add('on'); const i = th.instrumente.find(i => i.id === b.dataset.i); det.innerHTML = `<h3 style="margin-top:0">${esc(L(i, 'name'))}</h3>` + cell(i.id, b.dataset.p).map(quoteHTML).join(''); });
+  topicEl.querySelector('.mx')?.addEventListener('click', e => { const b = e.target.closest('.dot'); if (!b) return; topicEl.querySelectorAll('.dot.on').forEach(d => d.classList.remove('on')); b.classList.add('on'); const i = th.instrumente.find(i => i.id === b.dataset.i); const ka = kaItems(th.id, [i.id]); det.innerHTML = `<h3 style="margin-top:0">${esc(L(i, 'name'))}</h3>` + cell(i.id, b.dataset.p).map(quoteHTML).join('') + (ka.length ? `<details><summary class="note">${tx('ka_in_detail', {n: ka.length})}</summary>${ka.map(kaHTML).join('')}</details>` : ''); });
 };
 const WAHL = [['2004-2009', '2004-06-13'], ['2009-2013', '2009-06-07'], ['2013-2018', '2013-10-20'], ['2018-2023', '2018-10-14'], ['2023-2028', '2023-10-08']];
 const legIdAt = d => WAHL.filter(w => d >= w[1]).pop()?.[0];
@@ -264,7 +286,7 @@ const redeHTML = (r, p) => { const role = roleAtDate(p.id, r.datum);
 const motionList = ms => `<ul>${ms.slice().sort((a, b) => (a.partei === HER ? -1 : 0) - (b.partei === HER ? -1 : 0) || b.depot.localeCompare(a.depot)).map(m => `<li ${m.partei === HER ? 'style="background:var(--pir)"' : ''}><span class="note">${esc(m.depot)}</span> ${m.partei && P[m.partei] ? `<span class="pc" style="--c:${esc(P[m.partei].farbe)}">${esc(P[m.partei].name)}</span>` : ''} ${esc(m.titel)} <span class="note">(${esc(m.status)})</span></li>`).join('')}</ul>`;
 const route = () => { const h = location.hash; if (h.startsWith('#thema-')) { renderTopic(h.slice(7)); document.getElementById('themen').scrollIntoView(); } else if (!document.getElementById('topic').innerHTML || h === '#themen') renderTopic(''); };
 window.addEventListener('hashchange', route);
-route();
+setTimeout(route, 0);
 
 /* Chamber */
 const hs = document.getElementById('hs'), legs = document.getElementById('legs');
