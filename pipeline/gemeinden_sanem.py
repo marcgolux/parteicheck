@@ -51,8 +51,8 @@ def mitglieder(get, txt, partei_id, wahl):
             nach = nach.split(' VVE')[0]
             n = norm(nach.split()[0]) if nach else ''
             if n and not any(n in b.split() or b.startswith(n) for b in bekannt):
-                vor = ' '.join(t for t in g.split() if not t.isupper())
-                m.append((n, f'{nach.title()} {vor}'.strip(), liste['partei'], 'ausgeschieden'))
+                vor = next((t for t in g.split() if not t.isupper()), '')
+                m.append((n, f'{nach.split()[0].title()} {vor}'.strip(), liste['partei'], 'ausgeschieden'))
     return m
 
 
@@ -82,20 +82,23 @@ def finde(text, mg):
     return [x for x in mg if f' {x[0]} ' in t]
 
 
-ITEM = re.compile(r'^\s{2,}(\d{1,3})\.\s*(?:([a-z])\.\s*)?(\S.*)$')
-SUB = re.compile(r'^\s{6,}([a-z])\.\s+(\S.*)$')
-KOPF = re.compile(r'Vote\(s\) positif|Vote\(s\) n[ée]gatif|Abstention')
+ITEM = re.compile(r'^\s{2,}(\d{1,3})(?:\.\s*([a-z])\.|([a-z])\.|\.)\s*(\S.*)$')
+SUB = re.compile(r'^\s{3,}([a-z])[.)]\s+(\S.*)$')
+POS = r'(?:Vote\(s\)|Votes?)\s+positif\(?s?\)?'
+NEG = r'(?:(?:Vote\(s\)|Votes?)\s+)?N[ée]gatif\(?s?\)?'
+ABS = r'Abstention\(?s?\)?'
+KOPF = re.compile(POS, re.I)
 
 
 def spalten(kopf, block):
     """Namensblock unter der Kopfzeile nach Spaltenposition aufteilen."""
-    starts = [(m.start(), k) for m, k in ((re.search(p, kopf), k) for p, k in
-              ((r'Vote\(s\) positif', 'ja'), (r'Vote\(s\) n[ée]gatif', 'nein'), (r'Abstention', 'enthaltung'))) if m]
-    zahlen = {}
-    for p, k in ((r'positif\(s\)\s*:\s*(\d*)', 'ja'), (r'n[ée]gatif\(s\)\s*:\s*(\d*)', 'nein'), (r'Abstention\(s\)\s*:\s*(\d*)', 'enthaltung')):
-        m = re.search(p, kopf)
+    starts, zahlen = [], {}
+    for p, k in ((POS, 'ja'), (NEG, 'nein'), (ABS, 'enthaltung')):
+        m = re.search(p + r'\s*:?\s*(\d*)', kopf, re.I)
         if m:
+            starts.append((m.start(), k))
             zahlen[k] = int(m.group(1) or 0)
+    starts.sort()
     teile = {k: [] for _, k in starts}
     for z in block:
         for w in re.finditer(r'\S+', z):
@@ -125,6 +128,7 @@ def parse_pv(text, mg):
                 for x in finde(anw_txt, mg)]
     punkte, it, rubrik, aktiv, huis, letzte = [], None, None, False, False, 0
     eltern = buchst = None
+    vorab, vorab_kontext = [], ''
     j = i
     while j < len(zeilen):
         z = zeilen[j]
@@ -133,26 +137,49 @@ def parse_pv(text, mg):
         if not s or re.match(r'Page \d+ sur \d+', s):
             continue
         if re.match(r'S[ée]ance (?:à huis clos|publique)', s):
+            if not aktiv:
+                it = None
             aktiv, huis, rubrik = True, 'huis clos' in s, None
             continue
-        if not aktiv:
-            continue
         m = ITEM.match(z)
-        if m and (int(m.group(1)) > letzte or (int(m.group(1)) == letzte and m.group(2))) and int(m.group(1)) <= letzte + 3:
+        bst = m and (m.group(2) or m.group(3))
+        if not aktiv and m and m.group(1) == '1' and bst in (None, 'a') and not re.search(r'Motion', m.group(4)):
+            aktiv, it = True, None  # ältere PVs ohne Überschrift "Séance publique"
+        if not aktiv:
+            if m and 'ordre du jour' in vorab_kontext:
+                it = {'nr': 'TO' + m.group(1) + (bst or ''), 'rubrik': 'Tagesordnung', 'titel': m.group(4).strip(),
+                      'entscheidung': '', 'ergebnis': None, 'einstimmig': False, 'tagesordnung': True}
+                vorab.append(it)
+            elif re.search(r'ordre du jour', s, re.I):
+                vorab_kontext = 'ordre du jour'
+            elif it is not None and re.match(r'Vote unanime', s):
+                it.update(ergebnis='angenommen', einstimmig=True)
+            elif it is not None and KOPF.search(s):
+                pass  # wird unten gelesen
+            else:
+                continue
+            if not (it is not None and KOPF.search(s)):
+                continue
+        if m and (int(m.group(1)) > letzte or (int(m.group(1)) == letzte and bst)) and int(m.group(1)) <= letzte + 3:
             letzte = int(m.group(1))
-            titel = m.group(3).strip()
+            titel = m.group(4).strip()
             while j < len(zeilen) and zeilen[j].startswith('      ') and zeilen[j].strip() and not KOPF.search(zeilen[j]) \
                     and not ITEM.match(zeilen[j]) and not SUB.match(zeilen[j]) and len(titel) < 400:
                 titel += ' ' + zeilen[j].strip()
                 j += 1
-            it = {'nr': m.group(1) + (m.group(2) or ''), 'rubrik': rubrik, 'titel': re.sub(r'\s+', ' ', titel),
+            it = {'nr': m.group(1) + (bst or ''), 'rubrik': rubrik, 'titel': re.sub(r'\s+', ' ', titel),
                   'entscheidung': '', 'ergebnis': None, 'einstimmig': False}
             if huis:
                 it['nicht_oeffentlich'] = True
             punkte.append(it)
-            eltern, buchst = (dict(it), '`') if not m.group(2) and titel.rstrip().endswith(':') else (None, None)
+            eltern, buchst = (dict(it), '`') if not bst and titel.rstrip().endswith(':') else (None, None)
             continue
         m = SUB.match(z)
+        if m and it is not None and eltern is None and m.group(1) == 'a' and ')' in z[:z.find(m.group(2))]:
+            # "a) Motion …" ohne Oberpunkt: gehört zum nächsten Punkt
+            letzte += 1
+            eltern, buchst = {'nr': str(letzte), 'rubrik': rubrik, 'titel': '', 'entscheidung': '', 'ergebnis': None,
+                              'einstimmig': False}, '`'
         if m and it is not None and eltern is not None and m.group(1) == chr(ord(buchst) + 1):
             buchst = m.group(1)
             titel = m.group(2).strip()
@@ -161,7 +188,7 @@ def parse_pv(text, mg):
                 titel += ' ' + zeilen[j].strip()
                 j += 1
             kopf = re.sub(r'\s*:\s*$', '', eltern['titel'])
-            it = dict(eltern, nr=eltern['nr'] + buchst, titel=re.sub(r'\s+', ' ', f'{kopf}: {titel}'))
+            it = dict(eltern, nr=eltern['nr'] + buchst, titel=re.sub(r'\s+', ' ', f'{kopf}: {titel}' if kopf else titel))
             if eltern in punkte:
                 punkte.remove(eltern)
             punkte.append(it)
@@ -169,7 +196,17 @@ def parse_pv(text, mg):
         if it is not None and re.match(r'Vote unanime', s):
             it.update(ergebnis='angenommen', einstimmig=True)
             continue
-        if it is not None and KOPF.search(s) and 'positif' in s:
+        if it is not None and KOPF.search(s):
+            vorher = ' '.join(x for x in zeilen[max(0, j - 6):j - 1]).lower()
+            if 'amendement' in vorher and 'soumis au vote' in vorher:
+                basis = it
+                it = {k: v for k, v in basis.items() if k in ('nr', 'rubrik', 'nicht_oeffentlich')}
+                it.update(nr=basis['nr'] + '*', titel=basis['titel'], entscheidung='', ergebnis=None,
+                          einstimmig=False, amendement=True)
+                punkte.insert(punkte.index(basis), it)
+                naechstes = basis
+            else:
+                naechstes = None
             blk = []
             while j < len(zeilen) and zeilen[j].strip() and not ITEM.match(zeilen[j]) and not re.match(r'\s*Page \d', zeilen[j]):
                 blk.append(zeilen[j])
@@ -191,12 +228,15 @@ def parse_pv(text, mg):
                 it['stimmen_partei'] = {p: pro[p] for p in gespalten}
             if sum(len(v) for v in namen.values()) != sum(st.values()):
                 it['pruefen'] = 'Namen und Stimmenzahl stimmen nicht überein'
+            if naechstes is not None:
+                it = naechstes
             continue
         if it is not None and re.match(r'Est nomm|Sont nomm|Néant', s):
             continue
         if not z.startswith(' ') and len(s) < 60 and naechste_ist_punkt(zeilen, j):
             rubrik = s
-    return anwesend, punkte
+    # Vorab-Abstimmungen nur behalten, wenn strittig (einstimmige Ergänzungen der Tagesordnung sind Formsache)
+    return anwesend, [v for v in vorab if v.get('parteien')] + punkte
 
 
 def sanem(get, txt, partei_id, wahl, themen_fuer, ohne_privatnamen, PERSONAL, themen, jahre, ua):

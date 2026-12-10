@@ -53,7 +53,7 @@
  "gm_video": "Vidéo",
  "gm_named": "cité dans le compte rendu",
  "gm_inferred": "déduit",
- "gm_votes_note": "* déduit : non cité dans le compte rendu, compté comme vote pour.",
+ "gm_votes_note": "* déduit : non cité dans le compte rendu, compté comme vote pour. ½ = les membres d’un parti ont voté différemment (majorité affichée).",
  "gm_none": "Aucune décision pour cette sélection.",
  "gm_other_h": "Autres communes avec une liste Pirates en 2023",
  "gm_commune": "Commune",
@@ -63,5 +63,12 @@
  "gm_st_noseat": "liste en 2023, sans siège",
  "gm_majority": "Scrutin majoritaire (vote nominatif, sans listes)",
  "gm_majority_note": "Membre des Pirates au conseil communal ; élu à titre personnel, le résultat officiel n'indique pas de parti.",
- "gm_pir_members": "Pirates au conseil communal"
+ "gm_pir_members": "Pirates au conseil communal",
+ "gm_assumptions": "Hypothèses pour cette commune",
+ "gm_agenda_add": "Ajout à l’ordre du jour",
+ "gm_amend": "Amendement",
+ "gm_counts": "{ja} oui · {nein} non · {enthaltung} abstention(s)",
+ "gm_check": "à vérifier",
+ "gm_check_t": "Le nombre de voix et les noms reconnus dans le procès-verbal ne concordent pas (p. ex. saut de page). Voir le rapport.",
+ "gm_split": "groupe divisé"
 }
