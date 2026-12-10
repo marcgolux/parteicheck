@@ -86,3 +86,10 @@ json.dump(sorted(motions, key=lambda x: x['depot'], reverse=True), open(OUT / 'm
 meta['importiert'] = datetime.datetime.utcnow().isoformat(timespec='seconds') + 'Z'
 json.dump(meta, open(OUT / 'meta.json', 'w'), ensure_ascii=False, indent=1)
 print(len(votes), 'Abstimmungen,', len(lois), 'Gesetze,', len(motions), 'Motionen')
+# --- Parlamentarische Fragen und Anwesenheit (eigene Datei, Fehler dort stoppen den Import nicht)
+try:
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import aktivitaet_import
+    aktivitaet_import.run(OUT)
+except Exception as e:
+    print('Aktivität/QP-Import fehlgeschlagen:', repr(e))

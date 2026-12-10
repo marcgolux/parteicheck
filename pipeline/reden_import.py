@@ -147,6 +147,7 @@ def main():
     for r in reden:
         if r['partei']:
             pmap[r['name']][r['partei']] += 1
+    json.dump({n: c.most_common(1)[0][0] for n, c in sorted(pmap.items())}, open(OUT / 'personen.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     for r in reden:
         if not r['partei'] and pmap.get(r['name']):
             r['partei'] = pmap[r['name']].most_common(1)[0][0]
