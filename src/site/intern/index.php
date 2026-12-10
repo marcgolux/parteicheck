@@ -92,6 +92,11 @@ for ($i = $tage - 1; $i >= 0; $i--) {
     foreach ($d['m'] ?? [] as $m => $o) { $ck['m'][$m]['n'] = ($ck['m'][$m]['n'] ?? 0) + $o['n']; $ck['m'][$m]['usd'] = ($ck['m'][$m]['usd'] ?? 0) + $o['usd']; }
 }
 $ckUsd = array_sum(array_column($ck['m'], 'usd'));
+$ckCfg = @include dirname(__DIR__, 2) . '/private/checki-config.php';
+$ckBudget = (float)((is_array($ckCfg) ? $ckCfg : [])['budget_monat_usd'] ?? 30);
+$ckMon = 0.0;
+foreach ((json_decode((string)@file_get_contents("$CK/s-" . gmdate('Y-m') . '.json'), true) ?: []) as $d) foreach ($d['m'] ?? [] as $o) $ckMon += $o['usd'];
+$ckPct = $ckBudget > 0 ? min(100, round(100 * $ckMon / $ckBudget)) : 0;
 $THEMEN = [];
 foreach ((json_decode((string)@file_get_contents(dirname(__DIR__) . '/data/stammdaten.json'), true) ?: [])['themen'] ?? [] as $t) $THEMEN[$t['id']] = $t['name'];
 $PN = ['piraten' => 'Piraten', 'csv' => 'CSV', 'dp' => 'DP', 'lsap' => 'LSAP', 'adr' => 'ADR', 'greng' => 'Déi Gréng', 'lenk' => 'Déi Lénk'];
@@ -105,10 +110,14 @@ foreach ($ck['m'] as $m => $o) $ckModelle[$m . ' · ' . number_format($o['usd'],
 $checki = '<h2 style="margin-top:28px;font-size:18px">checki (KI-Chat)</h2>'
     . '<div class="kpi"><div><b>' . $ck['n'] . '</b>Fragen</div><div><b>' . $ck['c'] . '</b>aus Zwischenspeicher (kostenlos)</div><div><b>' . number_format($ckUsd, 2, ',', '.') . ' $</b>API-Kosten (geschätzt)</div><div><b>'
     . number_format($ck['n'] - $ck['c'] > 0 ? 100 * $ckUsd / ($ck['n'] - $ck['c']) : 0, 1, ',', '.') . ' ¢</b>je neue Frage</div></div>'
+    . '<section><h2>Monatsbudget ' . gmdate('m/Y') . '</h2><p><b>' . number_format($ckMon, 2, ',', '.') . ' $</b> von ' . number_format($ckBudget, 2, ',', '.') . ' $ (' . $ckPct . ' %)'
+    . ($ckPct >= 100 ? ' · <b class="err">checki pausiert bis Monatsende</b>' : ($ckPct >= 80 ? ' · <b class="err">über 80 %</b>' : '')) . '</p>'
+    . '<div class="pc" style="width:100%"><span style="width:' . $ckPct . '%;height:14px;' . ($ckPct >= 80 ? 'background:#b00020' : 'background:var(--l)') . '"></span></div>'
+    . '<p class="muted">Budget und Warn-Mail in private/checki-config.php (budget_monat_usd, warn_mail). Geschätzt aus Token-Zahlen; zusätzlich ein hartes Limit in der Anthropic-Konsole setzen.</p></section>'
     . '<div class="grid">' . $ckTab($ck['t'], 'Themen der Fragen', 'Fragen', $THEMEN + ['(ohne)' => 'ohne festes Thema']) . $ckTab($ck['p'], 'Genannte Parteien', 'Fragen', $PN)
     . $ckTab($ck['s'], 'Schwierigkeit (Modellwahl)', 'Fragen', ['einfach' => 'einfach (Haiku)', 'mittel' => 'mittel (Sonnet)', 'komplex' => 'komplex (Opus)', 'abseits' => 'ohne Politikbezug'])
     . $ckTab($ck['l'], 'Sprache der Seite', 'Fragen', $NAMES['l']) . $ckTab($ckModelle, 'Modellaufrufe und Kosten', 'Aufrufe')
-    . $ckTab($ck['x'], 'Abgelehnt', 'Anfragen', ['besucherlimit' => 'Tageslimit je Besucher', 'tageslimit' => 'Tageslimit gesamt']) . '</div>'
+    . $ckTab($ck['x'], 'Abgelehnt', 'Anfragen', ['besucherlimit' => 'Tageslimit je Besucher', 'tageslimit' => 'Tageslimit gesamt', 'budget' => 'Monatsbudget erreicht']) . '</div>'
     . '<p class="muted">Gespeichert werden nur Zählungen (Thema, Partei, Schwierigkeit, Sprache, Token), nie der Wortlaut der Fragen. Kosten sind aus den Token-Zahlen geschätzt; maßgeblich ist die Abrechnung in der Anthropic-Konsole.' . ($ck['e'] ? ' Fehlgeschlagene Antworten: ' . $ck['e'] . '.' : '') . '</p>';
 $sel = implode(' ', array_map(fn($t) => $t === $tage ? "<b>$t Tage</b>" : "<a href=\"?d=$t\">$t Tage</a>", [7, 30, 90, 365]));
 $today = $days[gmdate('Y-m-d')] ?? [0, 0];

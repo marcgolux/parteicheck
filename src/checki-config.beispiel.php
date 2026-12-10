@@ -4,6 +4,8 @@
 // (Ordner „private“ neben „httpdocs“, NICHT im Webordner und NIE ins Repo).
 return [
     'api_key' => 'sk-ant-...',                    // API-Schlüssel aus console.anthropic.com
+    'budget_monat_usd' => 30,                    // ab 100 % Pause bis Monatsende; Mail bei 80 % und 100 %
+    'warn_mail' => '',                             // deine Mailadresse für die Budget-Warnungen
     // Optional, Standardwerte stehen in checki.php:
     // 'modelle' => ['einfach' => 'claude-haiku-5-5', 'mittel' => 'claude-sonnet-5-5', 'komplex' => 'claude-opus-5-5'],
     // 'fragen_pro_besucher_tag' => 20,

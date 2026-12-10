@@ -39,6 +39,8 @@ $cfg = array_replace([
     'fragen_gesamt_tag' => 400,                    // danach Pause bis Mitternacht (UTC), schützt das Budget
     'pow_bits' => 16,                              // Schwierigkeit der Rechenaufgabe im Browser
     'cache_tage' => 7,
+    'budget_monat_usd' => 30.0,                    // ab 100 % macht checki bis Monatsende Pause; zusätzlich Limit in der Anthropic-Konsole setzen
+    'warn_mail' => '',                             // Adresse für Warnungen bei 80 % und 100 % des Monatsbudgets (leer = keine Mail)
     'api_url' => 'https://api.anthropic.com/v1/messages',
     // US-Dollar je Million Token: Eingabe, Ausgabe, Cache lesen, Cache schreiben (nur für die interne Kostenanzeige)
     'preise' => [
@@ -121,6 +123,7 @@ $statf = "$DIR/s-" . substr($tag, 0, 7) . '.json';
 $stat = is_file($statf) ? (json_decode((string)file_get_contents($statf), true) ?: []) : [];
 $heute = $stat[$tag] ?? [];
 if (($bes[$wer] ?? 0) >= (int)$cfg['fragen_pro_besucher_tag']) { statistik(['abgelehnt' => 'besucherlimit']); flock($lock, LOCK_UN); raus(429, ['fehler' => 'limit_besucher']); }
+if (monatskosten($stat) >= (float)$cfg['budget_monat_usd']) { statistik(['abgelehnt' => 'budget']); flock($lock, LOCK_UN); raus(503, ['fehler' => 'budget']); }
 if (($heute['n'] ?? 0) - ($heute['c'] ?? 0) >= (int)$cfg['fragen_gesamt_tag']) { statistik(['abgelehnt' => 'tageslimit']); flock($lock, LOCK_UN); raus(429, ['fehler' => 'limit_gesamt']); }
 $bes[$wer] = ($bes[$wer] ?? 0) + 1;
 file_put_contents($bf, json_encode($bes));
@@ -223,9 +226,10 @@ for ($runde = 0; $runde < 5; $runde++) {
     }
     $messages[] = ['role' => 'user', 'content' => $ergebnisse];
 }
-if ($antwort === '') { statistik(['fehler' => true, 'lang' => $lang, 'kosten' => $kosten] + $meta); raus(502, ['fehler' => 'ki']); }
+if ($antwort === '') { statistik(['fehler' => true, 'lang' => $lang, 'kosten' => $kosten] + $meta); budgetwarnung($cfg); raus(502, ['fehler' => 'ki']); }
 
 statistik(['lang' => $lang, 'kosten' => $kosten] + $meta);
+budgetwarnung($cfg);
 if ($cachef) file_put_contents($cachef, json_encode(['antwort' => $antwort, 'meta' => $meta], JSON_UNESCAPED_UNICODE));
 raus(200, ['antwort' => $antwort, 'gecached' => false, 'rest' => $rest]);
 
@@ -413,4 +417,33 @@ function statistik(array $e): void
     file_put_contents("$f.tmp", json_encode($all, JSON_UNESCAPED_UNICODE));
     rename("$f.tmp", $f);
     flock($l, LOCK_UN);
+}
+
+function monatskosten(array $stat): float
+{
+    $usd = 0.0;
+    foreach ($stat as $d) foreach ($d['m'] ?? [] as $o) $usd += (float)($o['usd'] ?? 0);
+    return $usd;
+}
+
+/** Mail an warn_mail, sobald die geschätzten Kosten des Monats 80 % bzw. 100 % des Budgets erreichen (je Stufe einmal pro Monat). */
+function budgetwarnung(array $cfg): void
+{
+    global $DIR, $tag;
+    $mon = substr($tag, 0, 7);
+    $stat = json_decode((string)@file_get_contents("$DIR/s-$mon.json"), true) ?: [];
+    $usd = monatskosten($stat); $budget = max(0.01, (float)$cfg['budget_monat_usd']);
+    foreach ([100, 80] as $pct) {
+        if ($usd < $budget * $pct / 100) continue;
+        $flag = "$DIR/warnung-$mon-$pct";
+        if (!is_file($flag) && @fopen($flag, 'x')) {
+            if ($cfg['warn_mail'] !== '' && filter_var($cfg['warn_mail'], FILTER_VALIDATE_EMAIL)) {
+                $text = sprintf("checki hat im %s geschätzt %.2f $ von %.2f $ Monatsbudget verbraucht (%d %%).\n\n", $mon, $usd, $budget, round(100 * $usd / $budget))
+                    . ($pct >= 100 ? "checki macht bis Monatsende Pause. Budget erhöhen: budget_monat_usd in private/checki-config.php.\n" : "Bei 100 % macht checki bis Monatsende Pause.\n")
+                    . "Details: https://parteicheck.lu/intern/\n";
+                @mail($cfg['warn_mail'], "parteicheck.lu: checki-Budget zu $pct % verbraucht", $text, "From: checki <noreply@parteicheck.lu>\r\nContent-Type: text/plain; charset=UTF-8");
+            }
+        }
+        break;
+    }
 }

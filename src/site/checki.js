@@ -13,7 +13,7 @@
       ph: 'Deng Fro …', send: 'Schécken', wait: 'checki sicht an den Donnéeën …',
       foot: 'KI kann Feeler maachen, kuck d’Quellen no. Deng Fro gëtt fir d’Äntwert un Anthropic (Claude) geschéckt; mir späicheren de Wortlaut net.', dsgvo: 'Dateschutz',
       rest: 'Nach {n} Froen haut.', cache: '',
-      err: { limit_besucher: 'Du hues haut d’Limit vu Froen erreecht. Muer geet et weider.', limit_gesamt: 'checki mécht fir haut Paus, well vill Froe gestallt goufen. Muer geet et weider.', nicht_eingerichtet: 'checki gëtt grad nach agericht. Probéier et geschwënn nees.', laenge: 'Deng Fro ass ze kuerz oder ze laang.', x: 'Dat huet net geklappt. Probéier et w.e.g. nach eng Kéier.' }
+      err: { limit_besucher: 'Du hues haut d’Limit vu Froen erreecht. Muer geet et weider.', limit_gesamt: 'checki mécht fir haut Paus, well vill Froe gestallt goufen. Muer geet et weider.', budget: 'checki mécht Paus bis Enn vum Mount. Merci fir däin Interessi!', nicht_eingerichtet: 'checki gëtt grad nach agericht. Probéier et geschwënn nees.', laenge: 'Deng Fro ass ze kuerz oder ze laang.', x: 'Dat huet net geklappt. Probéier et w.e.g. nach eng Kéier.' }
     },
     de: {
       btn: 'Frag checki', sub: 'KI-Assistent · antwortet aus den Daten von parteicheck.lu', neu: 'Neu', zu: 'Schließen',
@@ -22,7 +22,7 @@
       ph: 'Deine Frage …', send: 'Senden', wait: 'checki sucht in den Daten …',
       foot: 'KI kann Fehler machen, prüfe die Quellen. Deine Frage wird für die Antwort an Anthropic (Claude) übermittelt; wir speichern den Wortlaut nicht.', dsgvo: 'Datenschutz',
       rest: 'Noch {n} Fragen heute.',
-      err: { limit_besucher: 'Du hast heute die Höchstzahl an Fragen erreicht. Morgen geht es weiter.', limit_gesamt: 'checki macht für heute Pause, weil sehr viele Fragen gestellt wurden. Morgen geht es weiter.', nicht_eingerichtet: 'checki wird gerade noch eingerichtet. Versuch es bald wieder.', laenge: 'Deine Frage ist zu kurz oder zu lang.', x: 'Das hat nicht geklappt. Bitte versuch es noch einmal.' }
+      err: { limit_besucher: 'Du hast heute die Höchstzahl an Fragen erreicht. Morgen geht es weiter.', limit_gesamt: 'checki macht für heute Pause, weil sehr viele Fragen gestellt wurden. Morgen geht es weiter.', budget: 'checki macht bis Monatsende Pause. Danke für dein Interesse!', nicht_eingerichtet: 'checki wird gerade noch eingerichtet. Versuch es bald wieder.', laenge: 'Deine Frage ist zu kurz oder zu lang.', x: 'Das hat nicht geklappt. Bitte versuch es noch einmal.' }
     },
     fr: {
       btn: 'Demande à checki', sub: 'Assistant IA · répond à partir des données de parteicheck.lu', neu: 'Nouveau', zu: 'Fermer',
@@ -31,7 +31,7 @@
       ph: 'Ta question …', send: 'Envoyer', wait: 'checki cherche dans les données …',
       foot: 'L’IA peut se tromper, vérifie les sources. Ta question est transmise à Anthropic (Claude) pour la réponse ; nous n’en conservons pas le texte.', dsgvo: 'Protection des données',
       rest: 'Encore {n} questions aujourd’hui.',
-      err: { limit_besucher: 'Tu as atteint le nombre maximal de questions pour aujourd’hui. À demain !', limit_gesamt: 'checki fait une pause pour aujourd’hui, beaucoup de questions ont été posées. À demain !', nicht_eingerichtet: 'checki est encore en cours d’installation. Réessaie bientôt.', laenge: 'Ta question est trop courte ou trop longue.', x: 'Cela n’a pas marché. Réessaie, s’il te plaît.' }
+      err: { limit_besucher: 'Tu as atteint le nombre maximal de questions pour aujourd’hui. À demain !', limit_gesamt: 'checki fait une pause pour aujourd’hui, beaucoup de questions ont été posées. À demain !', budget: 'checki fait une pause jusqu’à la fin du mois. Merci de ton intérêt !', nicht_eingerichtet: 'checki est encore en cours d’installation. Réessaie bientôt.', laenge: 'Ta question est trop courte ou trop longue.', x: 'Cela n’a pas marché. Réessaie, s’il te plaît.' }
     }
   }[lang];
   var KEY = 'checki_verlauf';
