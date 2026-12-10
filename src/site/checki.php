@@ -13,7 +13,7 @@ header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex');
 header('X-Content-Type-Options: nosniff');
 
-const CHECKI_TYPEN = ['programm', 'koalition', 'abstimmung', 'motion', 'gesetz', 'frage', 'rede', 'gemeinde', 'statistik', 'budget'];
+const CHECKI_TYPEN = ['programm', 'koalition', 'abstimmung', 'motion', 'gesetz', 'frage', 'rede', 'gemeinde', 'statistik', 'budget', 'abgeordneter'];
 const CHECKI_PARTEIEN = ['piraten', 'csv', 'dp', 'lsap', 'adr', 'greng', 'lenk'];
 const CHECKI_LANGS = ['lb', 'de', 'fr'];
 
@@ -381,7 +381,7 @@ Parteien (IDs): piraten = Piratepartei, csv = CSV, dp = DP, lsap = LSAP, adr = A
 Legislaturen:
 $leg
 Themen auf der Seite: $themen.
-Links zur Seite: https://parteicheck.lu/<lb|de|fr>/#thema-<thema-id> (Themenseite), /<sprache>/stemmcheck.html (Wahlkompass), /<sprache>/statistik.html, /<sprache>/gemeinden.html.
+Links zur Seite: https://parteicheck.lu/<lb|de|fr>/#thema-<thema-id> (Themenseite), /<sprache>/stemmcheck.html (Wahlkompass), /<sprache>/statistik.html, /<sprache>/gemeinden.html, /<sprache>/abgeordnete.html#<id> (Profil eines Abgeordneten, Typ „abgeordneter“: Kennzahlen je Legislatur).
 Datenbestand (Fundstellen je Typ): $typen. Wahlprogramme bisher nur 2023 und nur ausgewählte Themen; Motionen und Gesetzentwürfe nur bis Juli 2024; Reden bis ca. Juni 2025; Abstimmungen und Fragen aktuell (täglich).
 TXT;
 }

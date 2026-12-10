@@ -159,5 +159,7 @@
  "sc_t_mock_q": "Die Polizei soll Personen von bestimmten Orten wegweisen dürfen.",
  "sc_t_yes": "Ja",
  "sc_t_neu": "Neutral",
- "sc_t_no": "Nein"
+ "sc_t_no": "Nein",
+ "ab_link": "Profile aller Abgeordneten →",
+ "ab_nav": "Abgeordnete"
 }

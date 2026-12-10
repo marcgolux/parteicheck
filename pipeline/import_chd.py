@@ -93,3 +93,9 @@ try:
     aktivitaet_import.run(OUT)
 except Exception as e:
     print('Aktivität/QP-Import fehlgeschlagen:', repr(e))
+# --- Profile aller Abgeordneten (nach QP/Motionen, weil es deren Dateien liest; Fehler stoppen den Import nicht)
+try:
+    import abgeordnete_import
+    abgeordnete_import.run(OUT)
+except Exception as e:
+    print('Abgeordnetenprofile fehlgeschlagen:', repr(e))

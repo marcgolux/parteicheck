@@ -126,7 +126,7 @@ footer{border-top:1px solid var(--line)}
 <p class="pub">Sensibilité Politique Piraten · Chambre des Députés</p>
 <h1>{{t:h1}}</h1>
 <p class="note">{{t:lead}} {{t:stand_prog}} <span id="stand"></span>, {{t:stand_chd}} <span id="chdstand">{{t:loading_short}}</span>.</p>
-<nav class="nav">{{ifpage:stemmcheck.html}}<a class="hot" href="{{link:stemmcheck.html}}">★ {{t:nav_stemmcheck}}</a>{{/ifpage}}<a href="#themen">{{t:nav_themen}}</a><a href="#chamber">{{t:nav_chamber}}</a><a href="#abstimmungen">{{t:nav_votes}}</a><a href="#aktiv">{{t:nav_aktiv}}</a><a href="#motion">{{t:nav_motion}}</a><a href="{{link:statistik.html}}">{{t:nav_stat}}</a>{{ifpage:gemeinden.html}}<a href="{{link:gemeinden.html}}">{{t:nav_gemeinden}}</a>{{/ifpage}}<a href="#impressum">{{t:nav_impressum}}</a></nav>{{langswitch}}
+<nav class="nav">{{ifpage:stemmcheck.html}}<a class="hot" href="{{link:stemmcheck.html}}">★ {{t:nav_stemmcheck}}</a>{{/ifpage}}<a href="#themen">{{t:nav_themen}}</a><a href="#chamber">{{t:nav_chamber}}</a><a href="#abstimmungen">{{t:nav_votes}}</a><a href="#aktiv">{{t:nav_aktiv}}</a>{{ifpage:abgeordnete.html}}<a href="{{link:abgeordnete.html}}">{{t:ab_nav}}</a>{{/ifpage}}<a href="#motion">{{t:nav_motion}}</a><a href="{{link:statistik.html}}">{{t:nav_stat}}</a>{{ifpage:gemeinden.html}}<a href="{{link:gemeinden.html}}">{{t:nav_gemeinden}}</a>{{/ifpage}}<a href="#impressum">{{t:nav_impressum}}</a></nav>{{langswitch}}
 </div></div></header>
 {{ifpage:stemmcheck.html}}<section class="band" style="padding-bottom:0"><div class="wrap"><div class="sc">
 <div><span class="kick">{{t:sc_t_kick}}</span>
@@ -155,6 +155,7 @@ footer{border-top:1px solid var(--line)}
 <h3>{{t:gov_h}}</h3>
 <div id="gov"></div>
 <p class="note" id="govnote"></p>
+{{ifpage:abgeordnete.html}}<p><a class="b" href="{{link:abgeordnete.html}}" style="text-decoration:none;display:inline-block">{{t:ab_link}}</a></p>{{/ifpage}}
 </div></section>
 
 <section class="band" id="abstimmungen" style="padding-top:0"><div class="wrap">
@@ -395,6 +396,7 @@ const loadQP = t => {
   J('../data/chd/fragen.json').then(f => { FRAGEN = f; show(); }).catch(() => { el.innerHTML = `<p class="note">${tx('load_err')}</p>`; });
 };
 const qpList = fs => `<ul class="note">${fs.map(q => { const pir = q.parteien.includes(HER); return `<li ${pir ? 'style="background:var(--pir)"' : ''}>${esc(dt(q.datum))} · QP ${esc(q.nr)} (${esc(tx('qt_' + q.typ))}) · ${q.autoren.map((a, i) => esc(a) + (q.parteien[i] && P[q.parteien[i]] ? ` <span class="pc" style="--c:${col(P[q.parteien[i]].farbe)}">${esc(P[q.parteien[i]].name)}</span>` : '')).join(', ')}<br><b>${esc(q.titel)}</b>${q.an.length ? ' · ' + tx('to') + ' ' + esc(q.an.join(', ')) : ''} · ${q.antwort ? tx('answered', {d: esc(dt(q.antwort))}) : tx('no_answer')}</li>`; }).join('')}</ul>`;
+const abSlug = x => String(x || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/["'’-]/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const LEGNAME = id => esc(String(id).replace('-', '–'));
 const govOf = id => { const l = leg.find(l => l.id === id); return l ? l.regierung.map(x => P[x]?.name || x).join(', ') : ''; };
 const renderAktiv = a => {
@@ -416,7 +418,7 @@ const renderAktiv = a => {
   h += `<h3>${tx('deputies')}</h3><p class="note">${tx('deputies_note')}</p>`;
   h += Object.keys(LG).sort().reverse().map((id, k) => { const L0 = LG[id], ps = persOf(id);
     const body = parties.map(p => { const xs = ps.filter(x => x.partei === p.id).sort((x, y) => y.qp - x.qp); if (!xs.length) return '';
-      return `<details ${p.id === HER ? 'open' : ''} class="${p.id === HER ? 'pirbox' : ''}"><summary><span style="color:${col(p.farbe)}">●</span> <b>${esc(p.name)}</b> <span class="note">${tx(leg.find(l => l.id === id)?.regierung.includes(p.id) ? 'gov' : 'opp')} · ${tx('n_persons', {n: xs.length})}</span></summary><div class="scroll"><table class="vt"><thead><tr><th>${tx('name')}</th><th>QP</th><th>${tx('present')}</th><th>${tx('excused')}</th><th>${tx('mission')}</th><th>${tx('nav_votes')}</th></tr></thead><tbody>${xs.map(x => `<tr><td>${esc(x.n)}</td><td>${esc(x.qp)}</td><td>${presTot(x) ? `${esc(x.sitzungen.PRESENT || 0)} (${esc(sitzQuote([x]))})` : '–'}</td><td>${presTot(x) ? esc(x.sitzungen.EXCUSED || 0) : '–'}</td><td>${presTot(x) ? esc(x.sitzungen.FOREIGN_MISSION || 0) : '–'}</td><td>${x.abstimmungen ? `${esc(x.abstimmungen.abgestimmt)}/${esc(x.abstimmungen.moeglich)} (${esc(pct(x.abstimmungen.abgestimmt, x.abstimmungen.moeglich))})` : '–'}</td></tr>`).join('')}</tbody></table></div></details>`; }).join('');
+      return `<details ${p.id === HER ? 'open' : ''} class="${p.id === HER ? 'pirbox' : ''}"><summary><span style="color:${col(p.farbe)}">●</span> <b>${esc(p.name)}</b> <span class="note">${tx(leg.find(l => l.id === id)?.regierung.includes(p.id) ? 'gov' : 'opp')} · ${tx('n_persons', {n: xs.length})}</span></summary><div class="scroll"><table class="vt"><thead><tr><th>${tx('name')}</th><th>QP</th><th>${tx('present')}</th><th>${tx('excused')}</th><th>${tx('mission')}</th><th>${tx('nav_votes')}</th></tr></thead><tbody>${xs.map(x => `<tr><td><a href="{{link:abgeordnete.html}}#${esc(abSlug(x.n))}">${esc(x.n)}</a></td><td>${esc(x.qp)}</td><td>${presTot(x) ? `${esc(x.sitzungen.PRESENT || 0)} (${esc(sitzQuote([x]))})` : '–'}</td><td>${presTot(x) ? esc(x.sitzungen.EXCUSED || 0) : '–'}</td><td>${presTot(x) ? esc(x.sitzungen.FOREIGN_MISSION || 0) : '–'}</td><td>${x.abstimmungen ? `${esc(x.abstimmungen.abgestimmt)}/${esc(x.abstimmungen.moeglich)} (${esc(pct(x.abstimmungen.abgestimmt, x.abstimmungen.moeglich))})` : '–'}</td></tr>`).join('')}</tbody></table></div></details>`; }).join('');
     return `<details class="legblock" ${k === 0 ? 'open' : ''}><summary><b>${tx('leg_label', {l: LEGNAME(id)})}</b> <span class="note">${tx('gov')}: ${esc(govOf(id))} · ${tx('cover', {p: esc(span(L0.praesenz_zeitraum)), v: esc(span(L0.abstimmungen_zeitraum))})}</span></summary>${body}</details>`; }).join('');
   h += `<p class="note">${tx('aktiv_src2', {a: esc((a.quellen.fragen?.stand || '').slice(0, 10)), b: esc((a.quellen.praesenz?.stand || '').slice(0, 10)), c: esc((a.quellen.votes?.stand || '').slice(0, 10))})}</p>`;
   el.innerHTML = h;

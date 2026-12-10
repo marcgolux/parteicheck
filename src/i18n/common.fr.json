@@ -159,5 +159,7 @@
  "sc_t_mock_q": "La police doit pouvoir éloigner des personnes de certains lieux.",
  "sc_t_yes": "Oui",
  "sc_t_neu": "Neutre",
- "sc_t_no": "Non"
+ "sc_t_no": "Non",
+ "ab_link": "Profils de tous les députés →",
+ "ab_nav": "Députés"
 }

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{t:ab_title}} – Parteicheck</title>
+<meta name="description" content="{{t:ab_meta}}">
+<link href="/fonts/libre-franklin.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4effb,#15101d);--card:light-dark(#fdfbff,#211a2c);--ink:light-dark(#1d1330,#efe9f7);--mute:light-dark(#5b5070,#b3a8c6);--line:light-dark(#ddd2ef,#3a2e4d);--acc:light-dark(#482a7a,#c4a8f0);--pir:light-dark(#efe6fb,#2f2342);--hd:#482a7a;--ja:light-dark(#3f8f4a,#6cc479);--nein:light-dark(#c2413b,#f07a72);--enth:light-dark(#d49a12,#f0c050);--abw:light-dark(#b9b0c9,#5d5270)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif}
+header{background:var(--hd);color:#fff;padding:18px 20px}
+header .in{max-width:1180px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header img{height:44px;width:auto;background:#fff;border-radius:6px;padding:3px}
+header a{color:#fff}
+header nav.main{margin-left:auto;display:flex;gap:14px;font-weight:600;flex-wrap:wrap}
+main{max-width:1180px;margin:0 auto;padding:20px}
+h1{font-weight:800;font-size:clamp(1.6rem,3.5vw,2.4rem);line-height:1.15;margin:.2em 0 .3em}
+h2{font-weight:800;font-size:1.3rem;margin:1.6em 0 .5em;border-bottom:2px solid var(--acc);padding-bottom:4px}
+h3{font-size:1.05rem;margin:1.2em 0 .4em}
+a{color:var(--acc)}
+.lead{max-width:780px;color:var(--mute);margin:0 0 14px}
+.note,.src{font-size:.8rem;color:var(--mute)}
+.src a{color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.tools input{font:inherit;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-width:260px;flex:1;max-width:420px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills button{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 13px;cursor:pointer;min-height:36px}
+.pills button[aria-pressed=true]{background:var(--acc);color:light-dark(#fff,#15101d);border-color:var(--acc)}
+.grp{margin:18px 0 6px;display:flex;align-items:center;gap:8px;font-weight:800}
+.grp.pir{background:var(--pir);border-radius:8px;padding:6px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.card{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:inherit;border-left:5px solid var(--c,#999)}
+.card:hover,.card:focus-visible{outline:2px solid var(--acc)}
+.card.pir{background:var(--pir)}
+.card b{display:block;line-height:1.25}
+.card small{color:var(--mute);display:block;font-size:.78rem}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;background:var(--c,#999);font-size:.95rem}
+.av.big{width:84px;height:84px;font-size:1.7rem}
+.mini{display:flex;gap:3px;margin-top:4px}
+.mini i{display:block;height:5px;border-radius:3px;background:var(--line);flex:1;overflow:hidden;position:relative}
+.mini i span{position:absolute;inset:0 auto 0 0;background:var(--c,#999)}
+.hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;border-top:6px solid var(--c,#999)}
+.hero.pir{background:var(--pir)}
+.hero h1{margin:0}
+.badge{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--c,#999);color:#fff;margin-right:6px}
+.badge.out{background:none;color:var(--ink);border:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .v{font-size:1.7rem;font-weight:800;line-height:1.1;color:var(--acc);font-variant-numeric:tabular-nums}
+.kpi .l{font-size:.8rem;color:var(--mute)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+svg text{fill:var(--ink);font:12px "Libre Franklin",system-ui,sans-serif}
+svg .m{fill:var(--mute)}
+.leg-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.leg-tabs button{font:inherit;font-weight:700;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;min-height:40px}
+.leg-tabs button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:light-dark(#fff,#15101d)}
+.leg-tabs button small{display:block;font-weight:400;font-size:.72rem;opacity:.85}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;margin-top:6px}
+.lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--k);border:2px solid var(--acc);vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:5px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:.8rem}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto;max-height:520px;overflow-y:auto}
+.st{display:inline-block;font-size:.75rem;padding:1px 7px;border-radius:4px;font-weight:700;white-space:nowrap;color:#fff}
+.st.j{background:var(--ja)}.st.n{background:var(--nein)}.st.e{background:var(--enth)}.st.a{background:var(--abw);color:var(--ink)}
+.dev{font-size:.72rem;font-weight:700;color:var(--nein);white-space:nowrap}
+ul.plain{list-style:none;margin:0;padding:0}
+ul.plain li{padding:6px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+ul.plain li:last-child{border:0}
+.tl-wrap{overflow-x:auto}
+details summary{cursor:pointer;font-weight:700;padding:4px 0}
+.btn{display:inline-block;font:inherit;font-weight:600;padding:8px 14px;border-radius:8px;border:1px solid var(--acc);color:var(--acc);text-decoration:none;background:var(--card);cursor:pointer}
+footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
+@media print{header nav,.tools,.leg-tabs{display:none}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a href="{{link:index.html}}"><img src="../logo.png" alt="Sensibilité Politique Piraten"></a>
+<div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem">{{t:ab_title}}</div></div>
+<nav class="main"><a href="{{link:index.html}}">{{t:ab_nav_start}}</a><a href="{{link:index.html}}#chamber">{{t:nav_chamber}}</a>{{ifpage:stemmcheck.html}}<a href="{{link:stemmcheck.html}}">{{t:nav_stemmcheck}}</a>{{/ifpage}}<a href="{{link:abgeordnete.html}}" aria-current="page">{{t:ab_nav}}</a></nav>
+{{langswitch}}
+</div></header>
+<main id="app"><p class="note">{{t:loading}}</p></main>
+<footer id="fuss"></footer>
+<script>
+const T = /*I18N*/null;
+const S = /*STAMM*/null;
+const LANG = document.documentElement.lang;
+/* Sicherheit: kein innerHTML. Alles wird über h()/s() als DOM-Knoten gebaut, Fremddaten nur als Textknoten.
+   Links nur http(s) oder interne Sprungmarken, Farben nur als #hex. */
+const tx = (k, o = {}) => String(T[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => o[x] ?? '');
+const col = c => /^#[0-9a-f]{3,8}$/i.test(String(c ?? '')) ? c : '#8a8a8a';
+const safeUrl = u => /^https?:\/\/[^\s"'<>]+$/i.test(String(u ?? '').trim()) ? String(u).trim() : null;
+function h(tag, a, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(a || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'href') { const u = /^(#|\.\.\/|\/(?!\/))[\w\/.#%-]*$/.test(String(v)) ? v : safeUrl(v); if (u) e.setAttribute('href', u); }
+    else if (k === 'style') e.style.cssText = v;
+    else if (k === 'click') e.addEventListener('click', v);
+    else if (k.startsWith('--')) e.style.setProperty(k, v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat(9)) if (c != null && c !== false) e.append(c instanceof Node ? c : String(c));
+  return e;
+}
+const NS = 'http://www.w3.org/2000/svg';
+function s(tag, a, ...kids) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(a || {})) if (v != null) e.setAttribute(k, v);
+  for (const c of kids.flat(9)) if (c != null && c !== false) e.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return e;
+}
+const norm = x => String(x || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/["'’-]/g, ' ').replace(/\s+/g, ' ').trim();
+const slug = x => norm(x).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const NF = new Intl.NumberFormat(LANG === 'fr' ? 'fr-FR' : 'de-DE');
+const dt = d => d ? String(d).slice(0, 10).split('-').reverse().join('.') : '';
+const pct = (a, b) => b ? Math.round(100 * a / b) : null;
+const pctS = (a, b) => b ? pct(a, b) + ' %' : '–';
+const P = {}; (S.parteien || []).forEach(p => P[p.id] = p);
+const XP = {unabh: {name: tx('ab_unabh'), farbe: '#8a8a8a'}, fraiheet: {name: 'Liberté – Fräiheet!', farbe: '#2b6cb0'}, fokus: {name: 'Fokus', farbe: '#00a0b0'}, kpl: {name: 'KPL', farbe: '#b00000'}};
+const pname = id => P[id]?.name || XP[id]?.name || id || '–';
+const pcol = id => col(P[id]?.farbe || XP[id]?.farbe);
+const HER = S.herausgeber || 'piraten';
+const ORDER = [HER, ...(S.parteien || []).map(p => p.id).filter(x => x !== HER), 'fokus', 'fraiheet', 'kpl', 'unabh'];
+const ord = id => { const i = ORDER.indexOf(id); return i < 0 ? 99 : i; };
+const LEGS = (S.legislaturen || []);
+const legInfo = id => LEGS.find(l => l.id === id);
+const inGov = (p, id) => !!legInfo(id)?.regierung?.includes(p);
+const LEGNAME = id => String(id).replace('-', '–');
+const init = n => n.split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+const J = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+const app = document.getElementById('app');
+let IDX = null, VOTES = null, filt = {q: '', modus: 'aktiv'};
+const cache = {};
+
+J('../data/chd/abgeordnete.json').then(d => { IDX = d; route(); addEventListener('hashchange', route); fuss(); })
+  .catch(() => { app.replaceChildren(h('p', {class: 'note'}, tx('load_err'))); });
+
+function route() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id) return liste();
+  const hit = IDX.personen.find(p => p.id === id) || IDX.personen.find(p => slug(p.name) === slug(id))
+    || IDX.personen.find(p => norm(p.nachname) && norm(id.replace(/-/g, ' ')).includes(norm(p.nachname)) && norm(id.replace(/-/g, ' ')).includes(norm(p.name).split(' ')[0]));
+  if (!hit) { filt.q = id.replace(/-/g, ' '); filt.modus = 'alle'; return liste(); }
+  if (cache[hit.id]) return profil(cache[hit.id]);
+  app.replaceChildren(h('p', {class: 'note'}, tx('loading')));
+  J('../data/chd/abg/' + encodeURIComponent(hit.id) + '.json').then(p => { cache[hit.id] = p; profil(p); scrollTo(0, 0); })
+    .catch(() => app.replaceChildren(h('p', {class: 'note'}, tx('load_err'))));
+}
+
+/* ---------------- Übersicht */
+function liste() {
+  document.title = tx('ab_title') + ' – Parteicheck';
+  const box = h('div');
+  const inp = h('input', {type: 'search', placeholder: tx('ab_search'), 'aria-label': tx('ab_search'), value: filt.q});
+  const pills = h('div', {class: 'pills', role: 'group', 'aria-label': tx('ab_filter')});
+  const modi = [['aktiv', tx('ab_f_aktiv')], ['alle', tx('ab_f_alle')], ...LEGS.slice().reverse().map(l => [l.id, LEGNAME(l.id)]), ['regierung', tx('ab_f_reg')], ['wechsel', tx('ab_f_wechsel')]];
+  const draw = () => {
+    pills.replaceChildren(...modi.map(([k, l]) => h('button', {type: 'button', 'aria-pressed': String(filt.modus === k), click: () => { filt.modus = k; draw(); }}, l)));
+    const q = norm(filt.q);
+    let xs = IDX.personen.filter(p => !q || norm(p.name).includes(q) || norm(pname(p.partei)).includes(q) || norm(p.wahlbezirk).includes(q));
+    xs = xs.filter(p => filt.modus === 'alle' ? true : filt.modus === 'aktiv' ? p.aktiv : filt.modus === 'regierung' ? p.regierung : filt.modus === 'wechsel' ? p.wechsel > 0 : p.legs.includes(filt.modus));
+    const byP = {};
+    xs.forEach(p => (byP[p.partei || 'unabh'] ||= []).push(p));
+    const ps = Object.keys(byP).sort((a, b) => ord(a) - ord(b));
+    box.replaceChildren(h('p', {class: 'note'}, tx('ab_count', {n: xs.length})), ...ps.map(pid => [
+      h('div', {class: 'grp' + (pid === HER ? ' pir' : '')}, h('span', {class: 'av', '--c': pcol(pid), style: 'width:22px;height:22px;font-size:0'}, ''), pname(pid), h('span', {class: 'note'}, '(' + byP[pid].length + ')'),
+        pid === HER ? h('span', {class: 'badge', '--c': pcol(pid)}, tx('publisher')) : null),
+      h('div', {class: 'grid'}, byP[pid].sort((a, b) => b.aktiv - a.aktiv || a.nachname.localeCompare(b.nachname)).map(karte))
+    ]));
+  };
+  inp.addEventListener('input', () => { filt.q = inp.value; draw(); });
+  app.replaceChildren(
+    h('h1', {}, tx('ab_h1')), h('p', {class: 'lead'}, tx('ab_lead')),
+    h('div', {class: 'tools'}, inp), pills, box,
+    h('p', {class: 'src'}, tx('ab_src_list', {d: dt(IDX.stand)})));
+  draw();
+}
+function karte(p) {
+  const c = pcol(p.partei);
+  const ab = p.abst ? pct(p.abst[0], p.abst[1]) : null, pr = p.praesenz ? pct(p.praesenz[0], p.praesenz[1]) : null;
+  return h('a', {class: 'card' + (p.partei === HER ? ' pir' : ''), href: '#' + p.id, '--c': c},
+    h('span', {class: 'av', '--c': c, 'aria-hidden': 'true'}, init(p.name)),
+    h('span', {style: 'flex:1;min-width:0'}, h('b', {}, p.name),
+      h('small', {}, [pname(p.partei), p.aktiv ? tx('ab_active') : tx('ab_former'), p.legs.map(LEGNAME).join(', ')].join(' · ')),
+      h('small', {}, [ab != null ? tx('ab_k_part_s', {p: ab}) : null, pr != null ? tx('ab_k_pres_s', {p: pr}) : null, tx('ab_k_qp_s', {n: p.qp})].filter(Boolean).join(' · ')),
+      (ab != null || pr != null) ? h('span', {class: 'mini', 'aria-hidden': 'true'}, [ab, pr].filter(x => x != null).map(v => h('i', {}, h('span', {style: 'width:' + v + '%'})))) : null));
+}
+
+/* ---------------- Profil */
+let akLeg = null;
+function profil(p) {
+  document.title = p.name + ' – ' + tx('ab_title') + ' – Parteicheck';
+  const legs = Object.keys(p.legislaturen).sort();
+  if (!akLeg || !legs.includes(akLeg) || akLeg._p !== p.id) akLeg = Object.assign(String(legs[legs.length - 1]), {_p: p.id});
+  const c = pcol(p.partei);
+  const sum = f => legs.reduce((s, l) => s + (p.legislaturen[l][f] || 0), 0);
+  const ab = legs.map(l => p.legislaturen[l].abstimmungen).filter(Boolean);
+  const abG = ab.reduce((s, a) => s + a.gesamt, 0), abT = ab.reduce((s, a) => s + a.gesamt - a.abwesend, 0), abD = ab.reduce((s, a) => s + a.abweichend, 0);
+  const prz = {}; legs.forEach(l => Object.entries(p.legislaturen[l].praesenz || {}).forEach(([k, v]) => prz[k] = (prz[k] || 0) + v));
+  const prT = Object.values(prz).reduce((a, b) => a + b, 0);
+  const rolle = l => p.parteien.length ? (inGov(parteiIn(p, l), l) ? tx('gov') : tx('opp')) : '';
+  const kp = (v, l, t) => h('div', {class: 'kpi', title: t || null}, h('div', {class: 'v'}, v), h('div', {class: 'l'}, l));
+  const view = h('div');
+  app.replaceChildren(
+    h('p', {}, h('a', {href: '#'}, '← ' + tx('ab_back'))),
+    h('div', {class: 'hero' + (p.partei === HER ? ' pir' : ''), '--c': c},
+      h('span', {class: 'av big', '--c': c, 'aria-hidden': 'true'}, init(p.name)),
+      h('div', {style: 'flex:1;min-width:240px'},
+        h('h1', {}, p.name),
+        h('div', {}, h('span', {class: 'badge', '--c': c}, pname(p.partei)), h('span', {class: 'badge out'}, p.aktiv ? tx('ab_active') : tx('ab_former')),
+          p.regierung.length ? h('span', {class: 'badge out'}, tx('ab_ex_gov')) : null),
+        h('div', {class: 'note', style: 'margin-top:6px'}, [p.wahlbezirk, p.jahrgang ? tx('ab_born', {y: p.jahrgang}) : null, tx('ab_legs_n', {n: legs.length, l: legs.map(LEGNAME).join(', ')})].filter(Boolean).join(' · ')),
+        p.chd_url ? h('div', {class: 'note'}, h('a', {href: p.chd_url, rel: 'noopener'}, tx('ab_chd_profile'))) : null)),
+    h('div', {class: 'kpis'},
+      kp(legs.length, tx('ab_k_legs')),
+      kp(abG ? pctS(abT, abG) : '–', tx('ab_k_part'), tx('ab_k_part_t', {a: NF.format(abT), b: NF.format(abG)})),
+      kp(prT ? pctS(prz.PRESENT || 0, prT) : '–', tx('ab_k_pres'), tx('ab_k_pres_t')),
+      kp(NF.format(p.fragen.length), tx('ab_k_qp')),
+      kp(NF.format(p.motionen.length), tx('ab_k_mot')),
+      kp(NF.format(p.reden.length), tx('ab_k_reden'), tx('ab_k_reden_t')),
+      kp(abG ? NF.format(abD) : '–', tx('ab_k_dev'), tx('ab_k_dev_t')),
+      kp(p.finanzen.erklaerungen.length || (p.chd_id ? '0' : '–'), tx('ab_k_decl'))),
+    h('h2', {}, tx('ab_tl_h')), h('div', {class: 'panel tl-wrap'}, zeitleiste(p)),
+    p.wechsel.length ? h('div', {class: 'panel'}, h('b', {}, tx('ab_switch_h')), h('ul', {class: 'plain'}, p.wechsel.map(w => h('li', {}, tx('ab_switch', {d: dt(w.datum), a: pname(w.von), b: pname(w.zu)}))))) : null,
+    p.regierung.length ? h('div', {class: 'panel'}, h('b', {}, tx('ab_gov_h')), h('ul', {class: 'plain'}, p.regierung.map(r => h('li', {}, h('b', {}, r.amt), r.ressort ? ' – ' + r.ressort : '', h('span', {class: 'note'}, ' · ' + (r.von ? dt(r.von) : '…') + ' – ' + (r.bis ? dt(r.bis) : tx('ab_today'))))))) : null,
+    h('h2', {}, tx('ab_leg_h')),
+    h('p', {class: 'note'}, tx('ab_leg_note')),
+    h('div', {class: 'leg-tabs', role: 'group', 'aria-label': tx('leg_choose')}, legs.slice().reverse().map(l => h('button', {type: 'button', 'aria-pressed': String(l === String(akLeg)),
+      click: () => { akLeg = Object.assign(String(l), {_p: p.id}); profil(p); document.getElementById('legview')?.scrollIntoView({block: 'start'}); }},
+      LEGNAME(l), h('small', {}, pname(parteiIn(p, l)) + ' · ' + rolle(l))))),
+    view,
+    h('h2', {}, tx('ab_fin_h')), finanzen(p),
+    h('p', {class: 'src'}, tx('ab_src', {d: dt(IDX.stand)})));
+  legView(p, String(akLeg), view);
+}
+const parteiIn = (p, l) => {
+  const li = legInfo(l); const von = li ? li.von + '-12-31' : '', bis = li ? li.bis + '-10-01' : '';
+  const m = p.legislaturen[l]?.mandat?.[0]?.partei;
+  const seg = p.parteien.filter(x => x.bis >= von && x.von <= bis);
+  return seg.length ? seg[seg.length - 1].partei : (m || p.partei);
+};
+
+/* Zeitleiste 2004–2028: Legislaturen (Regierung/Opposition der Partei), Mandate nach Partei, Regierungsämter */
+function zeitleiste(p) {
+  const W = 1000, x0 = 120, x1 = W - 10, y0 = 2004.45, y1 = 2028.9;
+  const X = d => x0 + (x1 - x0) * ((typeof d === 'number' ? d : jahr(d)) - y0) / (y1 - y0);
+  const rows = [[tx('ab_tl_leg'), 'leg'], [tx('ab_tl_mandat'), 'mand'], [tx('ab_tl_partei'), 'part']];
+  if (p.regierung.length) rows.push([tx('ab_tl_gov'), 'gov']);
+  const ch = rows.length * 34 + 30;
+  const g = s('svg', {viewBox: `0 0 ${W} ${ch}`, width: '100%', role: 'img', 'aria-label': tx('ab_tl_h'), style: 'min-width:680px'});
+  for (let y = 2005; y <= 2028; y++) {
+    g.append(s('line', {x1: X(y), x2: X(y), y1: 4, y2: ch - 22, stroke: 'currentColor', 'stroke-opacity': y % 5 ? .06 : .18}));
+    if (y % 2 === 0) g.append(s('text', {x: X(y), y: ch - 6, 'text-anchor': 'middle', class: 'm'}, y));
+  }
+  rows.forEach(([lab, k], i) => {
+    const y = 8 + i * 34;
+    g.append(s('text', {x: 0, y: y + 17}, lab));
+    if (k === 'leg') LEGS.forEach(l => {
+      const st = WAHL[l.id] || l.von + '-06-15', en = WAHLE(l.id);
+      const pa = parteiIn(p, l.id), dabei = !!p.legislaturen[l.id], gov = dabei && inGov(pa, l.id);
+      g.append(s('rect', {x: X(st), y, width: Math.max(2, X(en) - X(st) - 2), height: 24, rx: 4, fill: dabei ? (gov ? pcol(pa) : 'none') : 'currentColor', 'fill-opacity': dabei ? (gov ? .85 : 0) : .05, stroke: dabei ? pcol(pa) : 'none', 'stroke-width': 2},
+        s('title', {}, LEGNAME(l.id) + (dabei ? ' · ' + pname(pa) + ': ' + (gov ? tx('gov') : tx('opp')) : ''))));
+      if (dabei) g.append(s('text', {x: X(st) + 6, y: y + 16, style: 'font-weight:700;' + (gov ? 'fill:#fff' : '')}, LEGNAME(l.id) + ' · ' + (gov ? tx('gov') : tx('opp'))));
+    });
+    if (k === 'mand') p.mandate.forEach(m => g.append(s('rect', {x: X(m.von), y: y + 4, width: Math.max(3, X(m.bis || HEUTE) - X(m.von)), height: 16, rx: 3, fill: pcol(m.partei)},
+      s('title', {}, dt(m.von) + ' – ' + (m.bis ? dt(m.bis) : tx('ab_today')) + ' · ' + pname(m.partei)))));
+    if (k === 'part') p.parteien.forEach((x, j) => {
+      const bis = p.parteien[j + 1]?.von || (p.aktiv ? HEUTE : x.bis);
+      g.append(s('rect', {x: X(x.von), y: y + 4, width: Math.max(3, X(bis) - X(x.von)), height: 16, rx: 3, fill: pcol(x.partei)}, s('title', {}, pname(x.partei) + ': ' + dt(x.von) + ' – ' + dt(bis))));
+      if (X(bis) - X(x.von) > 60) g.append(s('text', {x: X(x.von) + 5, y: y + 16, style: 'fill:#fff;font-weight:700'}, pname(x.partei)));
+    });
+    if (k === 'gov') {
+      const per = [...new Map(p.regierung.filter(r => r.von).map(r => [r.von + (r.bis || ''), r])).values()];
+      per.forEach(r => g.append(s('rect', {x: X(r.von), y: y + 4, width: Math.max(3, X(r.bis || HEUTE) - X(r.von)), height: 16, rx: 3, fill: 'var(--acc)'},
+        s('title', {}, p.regierung.filter(z => z.von === r.von).map(z => z.amt + (z.ressort ? ' – ' + z.ressort : '')).join('\n') + '\n' + dt(r.von) + ' – ' + (r.bis ? dt(r.bis) : tx('ab_today'))))));
+    }
+  });
+  const lg = h('div', {class: 'lg'}, h('span', {'--k': 'var(--acc)'}, tx('ab_tl_lg_gov')), h('span', {'--k': 'transparent'}, tx('ab_tl_lg_opp')));
+  return [g, lg, h('p', {class: 'note'}, tx('ab_tl_note'))];
+}
+const WAHL = {'2004-2009': '2004-06-13', '2009-2013': '2009-06-07', '2013-2018': '2013-10-20', '2018-2023': '2018-10-14', '2023-2028': '2023-10-08'};
+const WAHLE = id => { const ks = Object.keys(WAHL); const i = ks.indexOf(id); return i >= 0 && i < ks.length - 1 ? WAHL[ks[i + 1]] : '2028-10-08'; };
+const HEUTE = new Date().toISOString().slice(0, 10);
+const jahr = d => { const [y, m, t] = String(d || HEUTE).split('-').map(Number); return y + ((m || 1) - 1) / 12 + ((t || 1) - 1) / 365; };
+
+/* Eine Legislatur */
+function legView(p, l, box) {
+  const L = p.legislaturen[l] || {};
+  const pa = parteiIn(p, l), gov = inGov(pa, l);
+  const A = L.abstimmungen, PZ = L.praesenz;
+  const charts = h('div', {class: 'cols'});
+  if (A) charts.append(h('div', {class: 'panel'}, h('b', {}, tx('ab_votes_h')), donut([[A.ja, 'var(--ja)', tx('ab_r_j')], [A.nein, 'var(--nein)', tx('ab_r_n')], [A.enthaltung, 'var(--enth)', tx('ab_r_e')], [A.abwesend, 'var(--abw)', tx('ab_absent')]], pctS(A.gesamt - A.abwesend, A.gesamt), tx('ab_part_short')),
+    h('p', {class: 'note'}, tx('ab_votes_note', {n: NF.format(A.gesamt), a: dt(A.zeitraum[0]), b: dt(A.zeitraum[1]), d: NF.format(A.abweichend), q: pctS(A.abweichend, A.gesamt - A.abwesend)}))));
+  if (PZ) { const t = Object.values(PZ).reduce((a, b) => a + b, 0);
+    charts.append(h('div', {class: 'panel'}, h('b', {}, tx('ab_pres_h')), donut([[PZ.PRESENT || 0, 'var(--ja)', tx('ab_present')], [PZ.EXCUSED || 0, 'var(--enth)', tx('excused')], [PZ.FOREIGN_MISSION || 0, '#5b8bd0', tx('mission')], [t - (PZ.PRESENT || 0) - (PZ.EXCUSED || 0) - (PZ.FOREIGN_MISSION || 0), 'var(--abw)', tx('ab_other')]], pctS(PZ.PRESENT || 0, t), tx('ab_present')),
+      h('p', {class: 'note'}, tx('ab_pres_note', {n: NF.format(t)})))); }
+  const yrs = Object.keys(p.praesenz_jahr || {}).filter(y => { const li = legInfo(l); return li && +y >= li.von && +y <= li.bis; });
+  const qpY = {}; p.fragen.filter(q => legOf(q[1]) === l).forEach(q => qpY[q[1].slice(0, 4)] = (qpY[q[1].slice(0, 4)] || 0) + 1);
+  if (Object.keys(qpY).length) charts.append(h('div', {class: 'panel'}, h('b', {}, tx('ab_qp_year')), bars(Object.entries(qpY).sort(), pcol(pa))));
+  if (yrs.length > 1) charts.append(h('div', {class: 'panel'}, h('b', {}, tx('ab_pres_year')), bars(yrs.map(y => { const o = p.praesenz_jahr[y]; const t = Object.values(o).reduce((a, b) => a + b, 0); return [y, pct(o.PRESENT || 0, t)]; }), 'var(--ja)', '%', 100)));
+  if (!A && !PZ) charts.append(h('div', {class: 'panel note'}, tx('ab_no_votes_data')));
+  const qs = p.fragen.filter(q => legOf(q[1]) === l), ms = p.motionen.filter(m => legOf(m[0]) === l), rs = p.reden.filter(r => legOf(r[0]) === l);
+  const vs = p.abstimmungen.filter(v => legOf(v[0]) === l);
+  const org = p.organe.filter(o => o.von && legOf(o.von) === l);
+  box.replaceChildren(h('div', {id: 'legview'},
+    h('h3', {}, tx('leg_label', {l: LEGNAME(l)}) + ' · ' + pname(pa) + ' · ' + (gov ? tx('gov') : tx('opp'))),
+    h('div', {class: 'kpis'},
+      [[A ? pctS(A.gesamt - A.abwesend, A.gesamt) : '–', tx('ab_k_part')], [PZ ? pctS(PZ.PRESENT || 0, Object.values(PZ).reduce((a, b) => a + b, 0)) : '–', tx('ab_k_pres')], [qs.length, tx('ab_k_qp')], [ms.length, tx('ab_k_mot')], [rs.length, tx('ab_k_reden')], [org.length, tx('ab_k_org')]]
+        .map(([v, k]) => h('div', {class: 'kpi'}, h('div', {class: 'v'}, v), h('div', {class: 'l'}, k)))),
+    charts,
+    vs.length ? stimmTabelle(vs) : null,
+    qs.length ? h('details', {class: 'panel'}, h('summary', {}, tx('ab_qp_list', {n: qs.length})), h('ul', {class: 'plain'}, qs.slice(0, 300).map(q => h('li', {}, h('span', {class: 'note'}, dt(q[1]) + ' · QP ' + q[0] + ' · ' + tx('qt_' + q[2])), h('br'), h('b', {}, q[3]), q[4].length ? h('span', {class: 'note'}, ' · ' + tx('to') + ' ' + q[4].join(', ')) : null, h('span', {class: 'note'}, ' · ' + (q[5] ? tx('answered', {d: dt(q[5])}) : tx('no_answer')))))),
+      qs.length > 300 ? h('p', {class: 'note'}, tx('ab_more', {n: qs.length - 300})) : null) : null,
+    ms.length ? h('details', {class: 'panel'}, h('summary', {}, tx('ab_mot_list', {n: ms.length})), h('ul', {class: 'plain'}, ms.map(m => h('li', {}, h('span', {class: 'note'}, dt(m[0]) + ' · ' + m[2] + ' · ' + m[4]), h('br'), h('b', {}, m[3]), m[5].includes(',') ? h('span', {class: 'note'}, ' · ' + m[5]) : null)))) : null,
+    rs.length ? h('details', {class: 'panel'}, h('summary', {}, tx('ab_reden_list', {n: rs.length})), h('ul', {class: 'plain'}, rs.slice(0, 120).map(r => h('li', {}, h('span', {class: 'note'}, dt(r[0]) + ' · ' + themaName(r[1]) + ' · '), safeUrl(r[3]) ? h('a', {href: r[3], rel: 'noopener'}, tx('ab_pdf')) : null, h('br'), '„' + r[2] + '“')))) : null,
+    org.length ? h('details', {class: 'panel'}, h('summary', {}, tx('ab_org_list', {n: org.length})), h('ul', {class: 'plain'}, org.map(o => h('li', {}, h('b', {}, o.rolle), ' – ', safeUrl(o.url) ? h('a', {href: o.url, rel: 'noopener'}, o.organ) : o.organ, o.zusatz ? h('span', {class: 'note'}, ' (' + o.zusatz + ')') : null, h('span', {class: 'note'}, ' · ' + dt(o.von) + ' – ' + (o.bis ? dt(o.bis) : tx('ab_today'))))))) : null));
+}
+const legOf = d => { let c = null; for (const [k, v] of Object.entries(WAHL)) if (d >= v) c = k; return c; };
+const themaName = id => { const t = (S.themen || []).find(t => t.id === id); return t ? (t['name_' + LANG] || t.name || id) : id; };
+
+function stimmTabelle(vs) {
+  const wrap = h('div', {class: 'panel'});
+  let nurAbw = false, q = '';
+  const tb = h('tbody');
+  const inp = h('input', {type: 'search', placeholder: tx('ab_vote_search'), 'aria-label': tx('ab_vote_search'), style: 'font:inherit;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);flex:1;max-width:360px'});
+  const btn = h('button', {type: 'button', 'aria-pressed': 'false'}, tx('ab_only_dev'));
+  const titel = v => { const x = VOTES && VOTES.get(v[0] + '|' + v[1]); return x && x.titel ? x.titel : ''; };
+  const draw = () => {
+    const nq = norm(q);
+    const xs = vs.filter(v => (!nurAbw || v[4]) && (!nq || norm(v[1] + ' ' + titel(v)).includes(nq)));
+    tb.replaceChildren(...xs.slice(0, 400).map(v => h('tr', {}, h('td', {class: 'n'}, dt(v[0])), h('td', {}, h('b', {}, v[1]), titel(v) ? h('div', {class: 'note'}, titel(v)) : null),
+      h('td', {}, h('span', {class: 'st ' + v[2]}, tx('ab_r_' + v[2]))), h('td', {}, v[3] ? h('span', {class: 'st ' + v[3], style: 'opacity:.75'}, tx('ab_r_' + v[3])) : '–', v[4] ? h('div', {class: 'dev'}, tx('ab_dev')) : null))));
+    cnt.textContent = tx('ab_vote_count', {n: xs.length, m: vs.length});
+  };
+  const cnt = h('span', {class: 'note'});
+  btn.addEventListener('click', () => { nurAbw = !nurAbw; btn.setAttribute('aria-pressed', String(nurAbw)); draw(); });
+  inp.addEventListener('input', () => { q = inp.value; draw(); });
+  wrap.append(h('b', {}, tx('ab_vote_list')), h('div', {class: 'tools'}, inp, h('span', {class: 'pills'}, btn), cnt),
+    h('div', {class: 'scroll'}, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, tx('ab_date')), h('th', {}, tx('ab_vote_obj')), h('th', {}, tx('ab_vote_own')), h('th', {}, tx('ab_vote_line')))), tb)),
+    h('p', {class: 'note'}, tx('ab_vote_note')));
+  draw();
+  if (!VOTES) J('../data/chd/abstimmungen.json').then(a => { VOTES = new Map(a.map(v => [v.datum + '|' + v.code, v])); draw(); }).catch(() => {});
+  return wrap;
+}
+
+/* Diagramme */
+function donut(parts, mitte, sub) {
+  const tot = parts.reduce((a, [v]) => a + v, 0) || 1, R = 60, r = 38, cx = 75, cy = 75;
+  const g = s('svg', {viewBox: '0 0 330 150', width: '100%', style: 'max-width:420px', role: 'img', 'aria-label': parts.map(([v, , l]) => l + ' ' + v).join(', ')});
+  let a = -Math.PI / 2;
+  parts.forEach(([v, c, l]) => {
+    if (!v) return;
+    const b = a + 2 * Math.PI * v / tot, big = b - a > Math.PI ? 1 : 0;
+    const P1 = [cx + R * Math.cos(a), cy + R * Math.sin(a)], P2 = [cx + R * Math.cos(b), cy + R * Math.sin(b)], P3 = [cx + r * Math.cos(b), cy + r * Math.sin(b)], P4 = [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    const d = v === tot ? `M${cx - R},${cy}a${R},${R} 0 1,0 ${2 * R},0a${R},${R} 0 1,0 ${-2 * R},0M${cx - r},${cy}a${r},${r} 0 1,1 ${2 * r},0a${r},${r} 0 1,1 ${-2 * r},0`
+      : `M${P1}A${R},${R} 0 ${big} 1 ${P2}L${P3}A${r},${r} 0 ${big} 0 ${P4}Z`;
+    g.append(s('path', {d, fill: c, 'fill-rule': 'evenodd'}, s('title', {}, l + ': ' + v + ' (' + pct(v, tot) + ' %)')));
+    a = b;
+  });
+  g.append(s('text', {x: cx, y: cy + 2, 'text-anchor': 'middle', style: 'font-weight:800;font-size:18px'}, mitte), s('text', {x: cx, y: cy + 18, 'text-anchor': 'middle', class: 'm', style: 'font-size:10px'}, sub));
+  parts.forEach(([v, c, l], i) => g.append(s('rect', {x: 165, y: 22 + i * 28, width: 12, height: 12, rx: 2, fill: c}), s('text', {x: 184, y: 33 + i * 28}, l + ': ' + NF.format(v) + ' (' + (pct(v, tot) ?? 0) + ' %)')));
+  return g;
+}
+function bars(rows, c, unit = '', max) {
+  const W = 340, H = 150, n = rows.length, m = max || Math.max(1, ...rows.map(r => r[1] || 0)), bw = (W - 30) / n;
+  const g = s('svg', {viewBox: `0 0 ${W} ${H}`, width: '100%', style: 'max-width:460px', role: 'img', 'aria-label': rows.map(r => r[0] + ': ' + r[1] + unit).join(', ')});
+  rows.forEach(([k, v], i) => {
+    const hh = (H - 40) * (v || 0) / m, x = 20 + i * bw;
+    g.append(s('rect', {x: x + 3, y: H - 22 - hh, width: Math.max(4, bw - 6), height: hh, rx: 3, fill: c}, s('title', {}, k + ': ' + v + unit)),
+      s('text', {x: x + bw / 2, y: H - 26 - hh, 'text-anchor': 'middle', style: 'font-size:11px;font-weight:700'}, (v ?? '–') + unit),
+      s('text', {x: x + bw / 2, y: H - 6, 'text-anchor': 'middle', class: 'm', style: 'font-size:11px'}, k));
+  });
+  return g;
+}
+
+/* Finanzen: Erklärungen finanzieller Interessen, Berufe und andere Mandate (Angaben der Abgeordneten auf chd.lu) */
+function finanzen(p) {
+  const F = p.finanzen;
+  if (!p.chd_id) return h('div', {class: 'panel note'}, tx('ab_fin_none'));
+  const dif = F.erklaerungen.filter(e => e.art !== 'prise_en_charge'), dpc = F.erklaerungen.filter(e => e.art === 'prise_en_charge');
+  const byLeg = {}; dif.forEach(e => (byLeg[e.leg || '–'] ||= []).push(e));
+  const tl = (xs) => h('ul', {class: 'plain'}, xs.map(([z, t]) => h('li', {}, h('b', {}, t), z ? h('span', {class: 'note'}, ' · ' + z.replace(/-$/, ' – ' + tx('ab_today')).replace(/aujourd'hui/, tx('ab_today')).replace(/^Jusque/, '… –')) : null)));
+  return h('div', {class: 'cols'},
+    h('div', {class: 'panel'}, h('b', {}, tx('ab_fin_dif')), h('p', {class: 'note'}, tx('ab_fin_dif_note')),
+      Object.keys(byLeg).length ? Object.keys(byLeg).sort().reverse().map(l => [h('div', {style: 'font-weight:700;margin-top:6px'}, tx('leg_label', {l: LEGNAME(l)})),
+        h('ul', {class: 'plain'}, byLeg[l].map(e => h('li', {}, h('a', {href: e.url, rel: 'noopener'}, tx('ab_decl') + ' ' + e.titel), ' ', h('span', {class: 'note'}, '(PDF, chd.lu)'))))]) : h('p', {class: 'note'}, tx('ab_fin_no_decl')),
+      dpc.length ? [h('div', {style: 'font-weight:700;margin-top:10px'}, tx('ab_fin_dpc')), h('p', {class: 'note'}, tx('ab_fin_dpc_note')), h('ul', {class: 'plain'}, dpc.map(e => h('li', {}, h('a', {href: e.url, rel: 'noopener'}, tx('ab_decl') + ' ' + e.titel))))] : null),
+    h('div', {class: 'panel'}, h('b', {}, tx('ab_fin_jobs')), h('p', {class: 'note'}, tx('ab_fin_jobs_note')),
+      F.taetigkeiten_aktuell.length ? tl(F.taetigkeiten_aktuell) : h('p', {class: 'note'}, '–'),
+      F.taetigkeiten_frueher.length ? h('details', {}, h('summary', {}, tx('ab_fin_jobs_old', {n: F.taetigkeiten_frueher.length})), tl(F.taetigkeiten_frueher)) : null,
+      h('p', {class: 'note'}, tx('ab_fin_pay'), ' ', h('a', {href: 'https://chd.lu/sites/default/files/2022-04/Code%20de%20conduite%20deputes%2020211214.pdf', rel: 'noopener'}, 'PDF, chd.lu')),
+      F.abgerufen ? h('p', {class: 'src'}, tx('ab_fin_stand', {d: dt(F.abgerufen)})) : null));
+}
+
+function fuss() {
+  const q = IDX.quellen || {};
+  document.getElementById('fuss').replaceChildren(h('p', {}, tx('ab_foot', {v: dt((q.votes?.stand || '').slice(0, 10)), p: dt((q.praesenz?.stand || '').slice(0, 10))})),
+    h('p', {}, h('a', {href: '../' + LANG + '/index.html#impressum'}, tx('nav_impressum'))));
+}
+</script>
+</body>
+</html>
