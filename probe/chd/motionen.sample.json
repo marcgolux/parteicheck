@@ -1,0 +1,402 @@
+[
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote accepte",
+  "depot": "2024-07-11",
+  "titel": "Prise en charge des lunettes par la CNS",
+  "autoren": "Monsieur Hengel Max",
+  "partei": "csv",
+  "dossier": ""
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote refuse",
+  "depot": "2024-07-10",
+  "titel": "Financement public du Luxembourg Science Center",
+  "autoren": "Monsieur Sehovic Meris",
+  "partei": "greng",
+  "dossier": ""
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote refuse",
+  "depot": "2024-07-10",
+  "titel": "Présentation d'une évaluation indépendante de l'évolution des conditions de trvail du personnel éducatif et psycho-social",
+  "autoren": "Madame Closener Francine",
+  "partei": "lsap",
+  "dossier": "8163"
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "en commission",
+  "depot": "2024-07-10",
+  "titel": "Analyse des différentes possibilités par un institut indépendant afin d'accroître la transparence sur le marché locatif",
+  "autoren": "Madame Lenert Paulette",
+  "partei": "lsap",
+  "dossier": "7642"
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote refuse",
+  "depot": "2024-07-10",
+  "titel": "Analyse des répercussions du projet de loi avec les acteurs du terrain 24 mois après sa mise en vigueur",
+  "autoren": "Madame Schoos Alexandra",
+  "partei": "adr",
+  "dossier": "7642"
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote accepte",
+  "depot": "2024-07-10",
+  "titel": "Plafonnement des loyers",
+  "autoren": "Monsieur Bausch François",
+  "partei": "greng",
+  "dossier": "7642"
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote refuse",
+  "depot": "2024-07-10",
+  "titel": "Création d'un obligation légale selon laquelle le capital investi figure dans le contrat de location",
+  "autoren": "Monsieur Goergen Marc",
+  "partei": "piraten",
+  "dossier": "7642"
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote refuse",
+  "depot": "2024-07-10",
+  "titel": "Introduction du crédit d'impôt « Bëllegen Akt » à des fins d'investissement dans le logement locatif également pour les logements existants",
+  "autoren": "Monsieur Goergen Marc",
+  "partei": "piraten",
+  "dossier": "7642"
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote refuse",
+  "depot": "2024-07-10",
+  "titel": "Mise en place d'un gel des loyers jusqu'à l'entrée en vigueur d'une loi instaurant un plafonnement efficace et durable des loyers",
+  "autoren": "Monsieur Wagner David",
+  "partei": "lenk",
+  "dossier": "7642"
+ },
+ {
+  "typ": "Debat",
+  "untertyp": "Heure d'actualité",
+  "status": "en conference des president",
+  "depot": "2024-07-09",
+  "titel": "Impôt minimal mondial sur la fortune des milliardaires",
+  "autoren": "Sensibilité politique \"déi gréng\"",
+  "partei": "greng",
+  "dossier": ""
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote accepte",
+  "depot": "2024-07-03",
+  "titel": "Principe d'additionnalité par rapport à l'aide publique au développement",
+  "autoren": "Madame Welfring Joëlle",
+  "partei": "greng",
+  "dossier": ""
+ },
+ {
+  "typ": "Interpellation",
+  "untertyp": "Interpellation",
+  "status": "en conference des president",
+  "depot": "2024-07-02",
+  "titel": "Grande Région",
+  "autoren": "Monsieur Fayot Franz",
+  "partei": "lsap",
+  "dossier": ""
+ },
+ {
+  "typ": "Interpellation",
+  "untertyp": "Interpellation",
+  "status": "en conference des president",
+  "depot": "2024-07-01",
+  "titel": "Écoles européennes publiques",
+  "autoren": "Madame Closener Francine",
+  "partei": "lsap",
+  "dossier": ""
+ },
+ {
+  "typ": "Debat",
+  "untertyp": "Heure d'actualité",
+  "status": "en conference des president",
+  "depot": "2024-06-27",
+  "titel": "Extension du réseau de tramway prévu dans le plan national de mobilité",
+  "autoren": "Sensibilité politique \"déi gréng\", Monsieur Sehovic Meris",
+  "partei": "greng",
+  "dossier": "Heure d'actualité : 4271"
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote refuse",
+  "depot": "2024-06-27",
+  "titel": "Permission d'investir dans les types d'armes et entreprises d'armement, dans la mesure où ces types d'armes sont produits conformément aux conventions internationales",
+  "autoren": "Monsieur Weidig Tom",
+  "partei": "adr",
+  "dossier": "Heure d'actualité : 4326"
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote refuse",
+  "depot": "2024-06-27",
+  "titel": "Outil de désinscription permettant aux citoyens de décider si leur part au fonds de compensation doit être investie sur des critères ESG",
+  "autoren": "Monsieur Weidig Tom",
+  "partei": "adr",
+  "dossier": "Heure d'actualité : 4326"
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote refuse",
+  "depot": "2024-06-27",
+  "titel": "Respect de délais raisonnables, permettant une instruction approfondie des projets de lois",
+  "autoren": "Monsieur Di Bartolomeo Mars",
+  "partei": "lsap",
+  "dossier": "8394"
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote accepte",
+  "depot": "2024-06-27",
+  "titel": "Diversification appropriée des risques afin d'assurer un rendement adéquat du Fonds de compensation",
+  "autoren": "Monsieur Spautz Marc",
+  "partei": "csv",
+  "dossier": "Heure d'actualité : 4326"
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "caduque",
+  "depot": "2024-06-27",
+  "titel": "Stratégie d'investissement du Fonds de compensation en cohérence avec les objectifs climatiques de l'Accord de Paris et les critères ESG",
+  "autoren": "Monsieur Haagen Claude",
+  "partei": "lsap",
+  "dossier": "Heure d'actualité : 4326"
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote accepte",
+  "depot": "2024-06-27",
+  "titel": "Analyse des dispositions de la loi Covid actuellement d'application et présentation des résultats aux membres de la Commission de la Santé et de la Sécurité sociale avant la fin de l'année 2024",
+  "autoren": "Monsieur Hengel Max",
+  "partei": "csv",
+  "dossier": "8394"
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote accepte",
+  "depot": "2024-06-27",
+  "titel": "Poursuite des négociations pour l'élaboration d'une nouvelle convention entre l'Etat et le T.I.C.E.",
+  "autoren": "Monsieur Graas Gusty",
+  "partei": "dp",
+  "dossier": "8322"
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote refuse",
+  "depot": "2024-06-27",
+  "titel": "Ouverture des bornes de recharge CFL à tous les opérateurs de bus",
+  "autoren": "Monsieur Goergen Marc",
+  "partei": "piraten",
+  "dossier": "8322"
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote refuse",
+  "depot": "2024-06-27",
+  "titel": "Évaluation des différentes mesures prises dans le cadre de la lutte contre le Covid et élaboration d'un projet de loi permettant de réagir en cas d'une nouvelle épidémie ou pandémie",
+  "autoren": "Monsieur Di Bartolomeo Mars",
+  "partei": "lsap",
+  "dossier": "8394"
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "retire",
+  "depot": "2024-06-27",
+  "titel": "Soutien du réseau T.I.C.E., ainsi que celui des bus de la CFL",
+  "autoren": "Monsieur Goergen Marc",
+  "partei": "piraten",
+  "dossier": "8322"
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote refuse",
+  "depot": "2024-06-27",
+  "titel": "Renouvellement des bus de la flotte T.I.C.E. qu'à partir du moment où ils ne sont plus opérationnels",
+  "autoren": "Monsieur Goergen Marc",
+  "partei": "piraten",
+  "dossier": "8322"
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote accepte",
+  "depot": "2024-06-26",
+  "titel": "Information des enfants mineurs d'âge en contact avec la police, les autorités judiciaires ou les douanes ainsi que leurs représentants légaux",
+  "autoren": "Madame Tanson Sam",
+  "partei": "greng",
+  "dossier": "8326"
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote refuse",
+  "depot": "2024-06-25",
+  "titel": "Devoir d'information du Gouvernement par rapport à la Chambre des Députés",
+  "autoren": "Madame Tanson Sam",
+  "partei": "greng",
+  "dossier": ""
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Résolution",
+  "status": "en conference des president",
+  "depot": "2024-06-25",
+  "titel": "Respect du Règlement de la Chambre des Députés concernant la convocation de réunions de commissions",
+  "autoren": "Madame Bofferding Taina",
+  "partei": "lsap",
+  "dossier": ""
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote accepte",
+  "depot": "2024-06-13",
+  "titel": "Instructions vestimentaires à l'occasion de la célébration publique de l'anniversaire de la naissance de S.A.R. le Grand-Duc",
+  "autoren": "Madame Welfring Joëlle",
+  "partei": "greng",
+  "dossier": ""
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Résolution",
+  "status": "vote accepte",
+  "depot": "2024-06-13",
+  "titel": "Sondage Sortie des Urnes (SSU)",
+  "autoren": "Madame Tanson Sam",
+  "partei": "greng",
+  "dossier": ""
+ },
+ {
+  "typ": "Debat",
+  "untertyp": "Débat suivant une déclaration gouvernementale",
+  "status": "vide",
+  "depot": "2024-06-12",
+  "titel": "Débat sur l'état de la nation",
+  "autoren": "Monsieur Frieden Luc",
+  "partei": "",
+  "dossier": "Déclaration gouvernementale : 4327"
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote refuse",
+  "depot": "2024-06-12",
+  "titel": "Analyse et prise en considération de différentes mesures lors de l'élaboration de la stratégie transversale et du plan d'action national pour la prévention et la lutte contre la pauvreté",
+  "autoren": "Madame Bofferding Taina",
+  "partei": "lsap",
+  "dossier": "Débat suivant une déclaration gouvernementale : 4328"
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote refuse",
+  "depot": "2024-06-12",
+  "titel": "Adoption d'une approche humaniste et sociale et offre d'une aide et d'un soutien aux personnes en précarité et/ou sans domicile fixe",
+  "autoren": "Madame Bofferding Taina",
+  "partei": "lsap",
+  "dossier": "Débat suivant une déclaration gouvernementale : 4328"
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote refuse",
+  "depot": "2024-06-12",
+  "titel": "Maintien du régime d'aide financière \"Klimabonus Mobilitéit\"",
+  "autoren": "Monsieur Clement Sven",
+  "partei": "piraten",
+  "dossier": "Débat suivant une déclaration gouvernementale : 4328"
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote refuse",
+  "depot": "2024-06-12",
+  "titel": "Evaluation après une et trois années des acteurs qui ont le plus bénéficé des mesures du Logementsdësch (projet de loi N°8353)",
+  "autoren": "Monsieur Clement Sven",
+  "partei": "piraten",
+  "dossier": "Débat suivant une déclaration gouvernementale : 4328"
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote refuse",
+  "depot": "2024-06-12",
+  "titel": "Préparation d'une réforme fiscale écologique, sociale et équitable en vue de son implémentation pour l'année 2025",
+  "autoren": "Madame Tanson Sam",
+  "partei": "greng",
+  "dossier": "Débat suivant une déclaration gouvernementale : 4328"
+ },
+ {
+  "typ": "Debat",
+  "untertyp": "Déclaration gouvernementale",
+  "status": "vide",
+  "depot": "2024-06-11",
+  "titel": "Déclaration de politique générale sur l'état de la nation de Monsieur Luc Frieden, Premier ministre",
+  "autoren": "Monsieur Frieden Luc",
+  "partei": "",
+  "dossier": ""
+ },
+ {
+  "typ": "Debat",
+  "untertyp": "Heure d'actualité",
+  "status": "vide",
+  "depot": "2024-05-17",
+  "titel": "Fonds de compensation",
+  "autoren": "Groupe politique ADR, Monsieur Weidig Tom",
+  "partei": "adr",
+  "dossier": "Heure d'actualité : 4276"
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote accepte",
+  "depot": "2024-05-16",
+  "titel": "Conflit entre l'Arménie et l'Azerbaïdjan",
+  "autoren": "Monsieur Graas Gusty",
+  "partei": "dp",
+  "dossier": ""
+ },
+ {
+  "typ": "Motion",
+  "untertyp": "Motion",
+  "status": "vote accepte",
+  "depot": "2024-05-16",
+  "titel": "Prolongation de la durée de vie au-delà de 40 ans de la centrale de Cattenom",
+  "autoren": "Monsieur Bausch François",
+  "partei": "greng",
+  "dossier": ""
+ }
+]

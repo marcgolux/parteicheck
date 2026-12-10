@@ -1,0 +1,1272 @@
+[
+ {
+  "datum": "2021-10-20",
+  "code": "PL 7575 Révision du Chapitre VI",
+  "dossier": "7575",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "ja": 19,
+    "abwesend": 2
+   },
+   "greng": {
+    "ja": 8,
+    "abwesend": 1
+   },
+   "dp": {
+    "ja": 12
+   },
+   "lsap": {
+    "ja": 10
+   },
+   "lenk": {
+    "enthaltung": 2
+   },
+   "piraten": {
+    "ja": 2
+   },
+   "adr": {
+    "nein": 4
+   }
+  },
+  "titel": "Proposition de révision du chapitre VI. de la Constitution"
+ },
+ {
+  "datum": "2022-01-25",
+  "code": "PL 7700 Révision Chapitres de la Consitution",
+  "dossier": "7700",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "ja": 18,
+    "abwesend": 3
+   },
+   "greng": {
+    "ja": 8,
+    "abwesend": 1
+   },
+   "dp": {
+    "ja": 11,
+    "abwesend": 1
+   },
+   "lsap": {
+    "ja": 10
+   },
+   "lenk": {
+    "enthaltung": 1,
+    "abwesend": 1
+   },
+   "piraten": {
+    "ja": 2
+   },
+   "adr": {
+    "nein": 4
+   }
+  },
+  "titel": "Proposition de révision des Chapitres Ier, II, III, V, VII, VIII, IX, X, XI et XII de la Constitution"
+ },
+ {
+  "datum": "2022-03-09",
+  "code": "PL 7755 Révision chapitre II Constitution",
+  "dossier": "7755",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "ja": 16,
+    "abwesend": 5
+   },
+   "greng": {
+    "ja": 8,
+    "abwesend": 1
+   },
+   "dp": {
+    "ja": 12
+   },
+   "lsap": {
+    "ja": 8,
+    "abwesend": 2
+   },
+   "lenk": {
+    "enthaltung": 2
+   },
+   "piraten": {
+    "ja": 2
+   },
+   "adr": {
+    "nein": 4
+   }
+  },
+  "titel": "Proposition de révision du chapitre II. de la Constitution"
+ },
+ {
+  "datum": "2022-04-26",
+  "code": "Motion - IRM",
+  "dossier": "",
+  "art": "Sonstiges",
+  "ergebnis": "abgelehnt",
+  "parteien": {
+   "csv": {
+    "ja": 18
+   },
+   "dp": {
+    "nein": 11
+   },
+   "lsap": {
+    "nein": 10
+   },
+   "greng": {
+    "nein": 8
+   },
+   "lenk": {
+    "nein": 2
+   },
+   "piraten": {
+    "ja": 2
+   },
+   "adr": {
+    "ja": 1,
+    "abwesend": 2
+   }
+  },
+  "titel": ""
+ },
+ {
+  "datum": "2022-04-26",
+  "code": "PL7763 - Copropriété fonds de travaux",
+  "dossier": "7763",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "nein": 17
+   },
+   "dp": {
+    "ja": 10
+   },
+   "lsap": {
+    "ja": 7
+   },
+   "greng": {
+    "ja": 8
+   },
+   "lenk": {
+    "ja": 2
+   },
+   "piraten": {
+    "nein": 2
+   },
+   "adr": {
+    "nein": 1,
+    "abwesend": 2
+   }
+  },
+  "titel": "Projet de loi modifiant la loi modifiée du 16 mai 1975 portant statut de la copropriété des immeubles bâtis aux fins d'introduire un fonds de travaux"
+ },
+ {
+  "datum": "2022-04-26",
+  "code": "PL7821 - Prêts climatiques",
+  "dossier": "7821",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "ja": 18
+   },
+   "dp": {
+    "ja": 10
+   },
+   "lsap": {
+    "ja": 10
+   },
+   "greng": {
+    "ja": 8
+   },
+   "lenk": {
+    "nein": 2
+   },
+   "piraten": {
+    "ja": 2
+   },
+   "adr": {
+    "ja": 2
+   }
+  },
+  "titel": "Projet de loi relative aux aides à des prêts climatiques"
+ },
+ {
+  "datum": "2022-04-26",
+  "code": "PL7891 - Poursuite transfrontalière",
+  "dossier": "7891",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "ja": 20
+   },
+   "dp": {
+    "ja": 10,
+    "abwesend": 1
+   },
+   "lsap": {
+    "ja": 10
+   },
+   "greng": {
+    "ja": 8
+   },
+   "lenk": {
+    "ja": 2
+   },
+   "piraten": {
+    "ja": 2
+   },
+   "adr": {
+    "ja": 2
+   }
+  },
+  "titel": "Projet de loi portant approbation de la déclaration unilatérale du Gouvernement du Grand-Duché de Luxembourg définissant les modalités de la poursuite transfrontalière en application de l'article 41, paragraphe 9, de la Convention d'application de l'Accord de Schengen du 14 juin 1985 entre les Gouvernements des États de l'Union économique du Benelux, de la République fédérale d'Allemagne et de la "
+ },
+ {
+  "datum": "2022-04-26",
+  "code": "PL7907 - Enseignement musical",
+  "dossier": "7907",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "dp": {
+    "ja": 11
+   },
+   "csv": {
+    "ja": 15
+   },
+   "lsap": {
+    "ja": 10
+   },
+   "greng": {
+    "ja": 6
+   },
+   "lenk": {
+    "ja": 2
+   },
+   "piraten": {
+    "ja": 2
+   },
+   "adr": {
+    "enthaltung": 2
+   }
+  },
+  "titel": "Projet de loi portant : 1° organisation de l'enseignement musical dans le secteur communal ; 2° modification de la loi modifiée du 25 mars 2015 fixant le régime des traitements et les conditions et modalités d'avancement des fonctionnaires de l'Etat"
+ },
+ {
+  "datum": "2022-04-27",
+  "code": "PL7654 - Emballages et déchets emballage",
+  "dossier": "7654",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "nein": 12,
+    "enthaltung": 1,
+    "abwesend": 6
+   },
+   "dp": {
+    "ja": 11
+   },
+   "greng": {
+    "ja": 8
+   },
+   "lsap": {
+    "ja": 7
+   },
+   "lenk": {
+    "ja": 2
+   },
+   "piraten": {
+    "nein": 2
+   },
+   "adr": {
+    "nein": 2
+   }
+  },
+  "titel": "Projet de loi modifiant la loi du 21 mars 2017 relative aux emballages et aux déchets d'emballages"
+ },
+ {
+  "datum": "2022-04-27",
+  "code": "PL 7656 - Réd. incidence prod. plastique",
+  "dossier": "7656",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "ja": 14,
+    "abwesend": 4
+   },
+   "dp": {
+    "ja": 11
+   },
+   "greng": {
+    "ja": 8
+   },
+   "lsap": {
+    "ja": 7
+   },
+   "lenk": {
+    "ja": 2
+   },
+   "piraten": {
+    "ja": 2
+   },
+   "adr": {
+    "nein": 2
+   }
+  },
+  "titel": "Projet de loi relative à la réduction de l'incidence de certains produits en plastique sur l'environnement"
+ },
+ {
+  "datum": "2022-04-27",
+  "code": "PL 7659 - Fonds protection environnement",
+  "dossier": "7659",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "nein": 14,
+    "abwesend": 2
+   },
+   "dp": {
+    "ja": 11
+   },
+   "greng": {
+    "ja": 8
+   },
+   "lsap": {
+    "ja": 7
+   },
+   "lenk": {
+    "ja": 2
+   },
+   "piraten": {
+    "nein": 2
+   },
+   "adr": {
+    "enthaltung": 2
+   }
+  },
+  "titel": "Projet de loi modifiant : 1° la loi modifiée du 21 mars 2012 relative aux déchets ; 2° la loi modifiée du 31 mai 1999 portant institution d'un fonds pour la protection de l'environnement"
+ },
+ {
+  "datum": "2022-04-27",
+  "code": "PL 7699 - Déchets piles et gestion déchet",
+  "dossier": "7699",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "ja": 14,
+    "abwesend": 2
+   },
+   "dp": {
+    "ja": 11
+   },
+   "greng": {
+    "ja": 8
+   },
+   "lsap": {
+    "ja": 7
+   },
+   "lenk": {
+    "ja": 2
+   },
+   "piraten": {
+    "ja": 2
+   },
+   "adr": {
+    "ja": 2
+   }
+  },
+  "titel": "Projet de loi modifiant la loi modifiée du 19 décembre 2008 a) relative aux piles et accumulateurs ainsi qu'aux déchets de piles et d'accumulateurs b) modifiant la loi modifiée du 17 juin 1994 relative à la prévention et à la gestion des déchets"
+ },
+ {
+  "datum": "2022-04-27",
+  "code": "PL 7701 - Déchets équipements électriques",
+  "dossier": "7701",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "ja": 14,
+    "abwesend": 1
+   },
+   "dp": {
+    "ja": 11
+   },
+   "greng": {
+    "ja": 8
+   },
+   "lsap": {
+    "ja": 7
+   },
+   "lenk": {
+    "ja": 2
+   },
+   "piraten": {
+    "ja": 2
+   },
+   "adr": {
+    "ja": 2
+   }
+  },
+  "titel": "Projet de loi relative aux déchets d'équipements électriques et électroniques"
+ },
+ {
+  "datum": "2022-04-27",
+  "code": "PL7654 7656 7659 7699 et 7701",
+  "dossier": "7654",
+  "art": "Gesetz",
+  "ergebnis": "abgelehnt",
+  "parteien": {
+   "csv": {
+    "ja": 14,
+    "abwesend": 2
+   },
+   "dp": {
+    "nein": 11
+   },
+   "greng": {
+    "nein": 8
+   },
+   "lsap": {
+    "nein": 7
+   },
+   "lenk": {
+    "ja": 2
+   },
+   "piraten": {
+    "ja": 2
+   },
+   "adr": {
+    "ja": 2
+   }
+  },
+  "titel": "Projet de loi modifiant la loi du 21 mars 2017 relative aux emballages et aux déchets d'emballages"
+ },
+ {
+  "datum": "2022-04-27",
+  "code": "PL7654 7656 7659 7699 et 7701",
+  "dossier": "7654",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "ja": 14,
+    "abwesend": 3
+   },
+   "dp": {
+    "ja": 11
+   },
+   "greng": {
+    "ja": 8
+   },
+   "lsap": {
+    "ja": 7
+   },
+   "lenk": {
+    "ja": 2
+   },
+   "piraten": {
+    "nein": 2
+   },
+   "adr": {
+    "enthaltung": 2
+   }
+  },
+  "titel": "Projet de loi modifiant la loi du 21 mars 2017 relative aux emballages et aux déchets d'emballages"
+ },
+ {
+  "datum": "2022-04-27",
+  "code": "PL7654 7656 7659 7699 et 7701",
+  "dossier": "7654",
+  "art": "Gesetz",
+  "ergebnis": "abgelehnt",
+  "parteien": {
+   "csv": {
+    "nein": 14,
+    "abwesend": 1
+   },
+   "dp": {
+    "nein": 11
+   },
+   "greng": {
+    "nein": 8
+   },
+   "lsap": {
+    "nein": 7
+   },
+   "lenk": {
+    "ja": 2
+   },
+   "piraten": {
+    "nein": 2
+   },
+   "adr": {
+    "nein": 2
+   }
+  },
+  "titel": "Projet de loi modifiant la loi du 21 mars 2017 relative aux emballages et aux déchets d'emballages"
+ },
+ {
+  "datum": "2022-04-27",
+  "code": "PL 7841 - Sécurité infra. routière",
+  "dossier": "7841",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "ja": 14
+   },
+   "dp": {
+    "ja": 11
+   },
+   "greng": {
+    "ja": 8
+   },
+   "lsap": {
+    "ja": 6
+   },
+   "lenk": {
+    "ja": 2
+   },
+   "piraten": {
+    "ja": 2
+   },
+   "adr": {
+    "ja": 2
+   }
+  },
+  "titel": "Projet de loi concernant la gestion de la sécurité des infrastructures routières"
+ },
+ {
+  "datum": "2022-04-27",
+  "code": "Motion 1 - PL 7841",
+  "dossier": "7841",
+  "art": "Gesetz",
+  "ergebnis": "abgelehnt",
+  "parteien": {
+   "csv": {
+    "nein": 14
+   },
+   "dp": {
+    "nein": 10
+   },
+   "greng": {
+    "nein": 8
+   },
+   "lsap": {
+    "nein": 6
+   },
+   "lenk": {
+    "ja": 2
+   },
+   "piraten": {
+    "nein": 1
+   },
+   "adr": {
+    "nein": 2
+   }
+  },
+  "titel": "Projet de loi concernant la gestion de la sécurité des infrastructures routières"
+ },
+ {
+  "datum": "2022-04-27",
+  "code": "Motion 2 - PL 7841",
+  "dossier": "7841",
+  "art": "Gesetz",
+  "ergebnis": "abgelehnt",
+  "parteien": {
+   "csv": {
+    "nein": 14
+   },
+   "dp": {
+    "nein": 10
+   },
+   "greng": {
+    "nein": 8
+   },
+   "lsap": {
+    "nein": 6
+   },
+   "lenk": {
+    "ja": 2
+   },
+   "piraten": {
+    "nein": 1
+   },
+   "adr": {
+    "nein": 2
+   }
+  },
+  "titel": "Projet de loi concernant la gestion de la sécurité des infrastructures routières"
+ },
+ {
+  "datum": "2022-04-27",
+  "code": "PL7868 - Modification loi climat",
+  "dossier": "7868",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "ja": 14
+   },
+   "dp": {
+    "ja": 10
+   },
+   "greng": {
+    "ja": 8
+   },
+   "lsap": {
+    "ja": 5
+   },
+   "lenk": {
+    "enthaltung": 2
+   },
+   "piraten": {
+    "ja": 1
+   },
+   "adr": {
+    "ja": 2
+   }
+  },
+  "titel": "Projet de loi modifiant la loi modifiée du 15 décembre 2020 relative au climat"
+ },
+ {
+  "datum": "2022-04-27",
+  "code": "PL7980 - Frais distribution gaz naturel",
+  "dossier": "7980",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "ja": 13
+   },
+   "dp": {
+    "ja": 10
+   },
+   "greng": {
+    "ja": 7
+   },
+   "lsap": {
+    "ja": 5,
+    "abwesend": 1
+   },
+   "lenk": {
+    "ja": 2
+   },
+   "piraten": {
+    "ja": 1
+   },
+   "adr": {
+    "ja": 2
+   }
+  },
+  "titel": "Projet de loi portant prise en charge par l'Etat des frais engendrés par l'utilisation des réseaux de distribution de gaz naturel"
+ },
+ {
+  "datum": "2022-04-28",
+  "code": "Soutien Ukraine",
+  "dossier": "",
+  "art": "Sonstiges",
+  "ergebnis": "abgelehnt",
+  "parteien": {
+   "csv": {
+    "ja": 17
+   },
+   "dp": {
+    "nein": 12
+   },
+   "lsap": {
+    "nein": 9
+   },
+   "greng": {
+    "nein": 7
+   },
+   "lenk": {
+    "nein": 2
+   },
+   "piraten": {
+    "ja": 2
+   },
+   "adr": {
+    "nein": 2
+   }
+  },
+  "titel": ""
+ },
+ {
+  "datum": "2022-04-28",
+  "code": "PL7990 - Code du Travail",
+  "dossier": "7990",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "ja": 15
+   },
+   "dp": {
+    "ja": 12
+   },
+   "lsap": {
+    "ja": 8
+   },
+   "greng": {
+    "ja": 7
+   },
+   "lenk": {
+    "ja": 2
+   },
+   "piraten": {
+    "abwesend": 2
+   },
+   "adr": {
+    "ja": 2
+   }
+  },
+  "titel": "Projet de loi portant modification de la loi modifiée du 22 janvier 2021 portant : 1° modification des articles L. 234-51, L. 234-52 et L. 234-53 du Code du travail ; 2° dérogation temporaire aux dispositions des articles L. 234-51, L. 234-52 et L. 234-53 du Code du travail"
+ },
+ {
+  "datum": "2022-04-28",
+  "code": "PL7988 - Compensation prix prod. pétrol.",
+  "dossier": "7988",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "ja": 18
+   },
+   "dp": {
+    "ja": 12
+   },
+   "lsap": {
+    "ja": 9
+   },
+   "greng": {
+    "ja": 7
+   },
+   "lenk": {
+    "ja": 2
+   },
+   "piraten": {
+    "nein": 2
+   },
+   "adr": {
+    "ja": 2
+   }
+  },
+  "titel": "Projet de loi instaurant une compensation financière permettant la réduction temporaire du prix de vente de certains produits pétroliers"
+ },
+ {
+  "datum": "2022-04-28",
+  "code": "PL7982 - Mod. Art. 1 &32 CSS",
+  "dossier": "7982",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "ja": 19
+   },
+   "dp": {
+    "ja": 12
+   },
+   "lsap": {
+    "ja": 9
+   },
+   "greng": {
+    "ja": 7
+   },
+   "lenk": {
+    "ja": 2
+   },
+   "piraten": {
+    "ja": 2
+   },
+   "adr": {
+    "ja": 2
+   }
+  },
+  "titel": "Projet de loi portant modification des articles 1er et 32 du Code de la sécurité sociale"
+ },
+ {
+  "datum": "2022-04-28",
+  "code": "PL7976 - contribution temporaire",
+  "dossier": "7976",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "ja": 18
+   },
+   "dp": {
+    "ja": 11
+   },
+   "lsap": {
+    "ja": 9
+   },
+   "greng": {
+    "ja": 7
+   },
+   "lenk": {
+    "enthaltung": 2
+   },
+   "piraten": {
+    "ja": 2
+   },
+   "adr": {
+    "ja": 2
+   }
+  },
+  "titel": "Projet de loi portant modification de : 1° la loi modifiée du 19 décembre 2020 ayant pour objet la mise en place d'une contribution temporaire de l'État aux coûts non couverts de certaines entreprises ; 2° la loi modifiée du 19 décembre 2020 ayant pour objet la mise en place d'une nouvelle aide de relance"
+ },
+ {
+  "datum": "2022-05-03",
+  "code": "PL 7914 - CLT-UFA",
+  "dossier": "7914",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "ja": 19,
+    "abwesend": 2
+   },
+   "greng": {
+    "ja": 9
+   },
+   "dp": {
+    "ja": 11,
+    "abwesend": 1
+   },
+   "lsap": {
+    "ja": 9,
+    "abwesend": 1
+   },
+   "lenk": {
+    "enthaltung": 2
+   },
+   "piraten": {
+    "ja": 2
+   },
+   "adr": {
+    "ja": 4
+   }
+  },
+  "titel": "Projet de loi autorisant l'État à participer au financement de la mission de service public en matière de télévision, radio et activités digitales confiée à CLT-UFA et RTL Group pour les exercices 2024 à 2030 inclus"
+ },
+ {
+  "datum": "2022-05-03",
+  "code": "Motion - Comité Ethique",
+  "dossier": "",
+  "art": "Sonstiges",
+  "ergebnis": "abgelehnt",
+  "parteien": {
+   "dp": {
+    "nein": 10
+   },
+   "csv": {
+    "nein": 17
+   },
+   "lsap": {
+    "nein": 9
+   },
+   "greng": {
+    "nein": 8
+   },
+   "lenk": {
+    "enthaltung": 2
+   },
+   "adr": {
+    "ja": 4
+   },
+   "piraten": {
+    "enthaltung": 1
+   }
+  },
+  "titel": ""
+ },
+ {
+  "datum": "2022-05-03",
+  "code": "PL7672 - Produits Agri",
+  "dossier": "7672",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "ja": 16
+   },
+   "dp": {
+    "ja": 10
+   },
+   "lsap": {
+    "ja": 9
+   },
+   "greng": {
+    "ja": 8
+   },
+   "lenk": {
+    "ja": 2
+   },
+   "adr": {
+    "enthaltung": 3
+   },
+   "piraten": {
+    "nein": 1
+   }
+  },
+  "titel": "Projet de loi relative à l'agrément d'un système de qualité ou de certification des produits agricoles"
+ },
+ {
+  "datum": "2022-05-03",
+  "code": "Motion 2 - PL7672",
+  "dossier": "7672",
+  "art": "Gesetz",
+  "ergebnis": "abgelehnt",
+  "parteien": {
+   "csv": {
+    "ja": 16
+   },
+   "dp": {
+    "nein": 10
+   },
+   "lsap": {
+    "nein": 9
+   },
+   "greng": {
+    "nein": 8
+   },
+   "lenk": {
+    "ja": 2
+   },
+   "adr": {
+    "ja": 3
+   },
+   "piraten": {
+    "ja": 1
+   }
+  },
+  "titel": "Projet de loi relative à l'agrément d'un système de qualité ou de certification des produits agricoles"
+ },
+ {
+  "datum": "2022-05-17",
+  "code": "PL 7965 - Double imposition LU-BE",
+  "dossier": "7965",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "ja": 21
+   },
+   "dp": {
+    "ja": 12
+   },
+   "lsap": {
+    "ja": 10
+   },
+   "greng": {
+    "ja": 7
+   },
+   "lenk": {
+    "ja": 2
+   },
+   "piraten": {
+    "ja": 2
+   },
+   "adr": {
+    "ja": 4
+   }
+  },
+  "titel": "Projet de loi portant approbation de l'Avenant à la Convention entre le Grand-Duché de Luxembourg et le Royaume de Belgique en vue d'éviter les doubles impositions et de régler certaines autres questions en matière d'impôts sur le revenu et sur la fortune, et le Protocole final y relatif, signés à Luxembourg le 17 septembre 1970, tels que modifiés par les Avenants du 11 décembre 2002, du 16 juille"
+ },
+ {
+  "datum": "2022-05-17",
+  "code": "PL 7670 - Haut-Commissariat Protection nat.",
+  "dossier": "7670",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "ja": 20
+   },
+   "dp": {
+    "ja": 10
+   },
+   "lsap": {
+    "ja": 9
+   },
+   "greng": {
+    "ja": 7
+   },
+   "lenk": {
+    "ja": 2
+   },
+   "piraten": {
+    "ja": 2
+   },
+   "adr": {
+    "ja": 4
+   }
+  },
+  "titel": "Projet de loi modifiant : 1° la loi modifiée du 23 juillet 2016 portant création d'un Haut-Commissariat à la Protection nationale ; 2° la loi modifiée du 9 décembre 2005 déterminant les conditions et modalités de nomination de certains fonctionnaires occupant des fonctions dirigeantes dans les administrations et services de l'Etat ; 3° la loi modifiée du 25 mars 2015 fixant le régime des traitemen"
+ },
+ {
+  "datum": "2022-05-17",
+  "code": "Situation Ukraine",
+  "dossier": "",
+  "art": "Sonstiges",
+  "ergebnis": "abgelehnt",
+  "parteien": {
+   "csv": {
+    "nein": 19
+   },
+   "greng": {
+    "nein": 9
+   },
+   "dp": {
+    "nein": 10
+   },
+   "lsap": {
+    "nein": 10
+   },
+   "lenk": {
+    "enthaltung": 2
+   },
+   "piraten": {
+    "nein": 2
+   },
+   "adr": {
+    "ja": 3
+   }
+  },
+  "titel": ""
+ },
+ {
+  "datum": "2022-05-17",
+  "code": "Situation Ukraine",
+  "dossier": "",
+  "art": "Sonstiges",
+  "ergebnis": "abgelehnt",
+  "parteien": {
+   "csv": {
+    "nein": 19
+   },
+   "greng": {
+    "nein": 9
+   },
+   "dp": {
+    "nein": 10
+   },
+   "lsap": {
+    "nein": 10
+   },
+   "lenk": {
+    "enthaltung": 2
+   },
+   "piraten": {
+    "nein": 2
+   },
+   "adr": {
+    "ja": 3
+   }
+  },
+  "titel": ""
+ },
+ {
+  "datum": "2022-05-17",
+  "code": "Situation Ukraine",
+  "dossier": "",
+  "art": "Sonstiges",
+  "ergebnis": "abgelehnt",
+  "parteien": {
+   "csv": {
+    "nein": 19
+   },
+   "greng": {
+    "nein": 9
+   },
+   "dp": {
+    "nein": 10
+   },
+   "lsap": {
+    "nein": 10
+   },
+   "lenk": {
+    "nein": 2
+   },
+   "piraten": {
+    "nein": 2
+   },
+   "adr": {
+    "ja": 3
+   }
+  },
+  "titel": ""
+ },
+ {
+  "datum": "2022-05-17",
+  "code": "Fonds reconstruction Ukraine",
+  "dossier": "",
+  "art": "Sonstiges",
+  "ergebnis": "abgelehnt",
+  "parteien": {
+   "csv": {
+    "nein": 19
+   },
+   "greng": {
+    "nein": 9
+   },
+   "dp": {
+    "nein": 10
+   },
+   "lsap": {
+    "nein": 10
+   },
+   "lenk": {
+    "nein": 2
+   },
+   "piraten": {
+    "nein": 2
+   },
+   "adr": {
+    "ja": 3
+   }
+  },
+  "titel": ""
+ },
+ {
+  "datum": "2022-05-17",
+  "code": "Ambassade du Luxembourg à Kiev",
+  "dossier": "",
+  "art": "Sonstiges",
+  "ergebnis": "abgelehnt",
+  "parteien": {
+   "csv": {
+    "nein": 19
+   },
+   "greng": {
+    "nein": 9
+   },
+   "dp": {
+    "nein": 9
+   },
+   "lsap": {
+    "nein": 10
+   },
+   "lenk": {
+    "nein": 2
+   },
+   "piraten": {
+    "nein": 2
+   },
+   "adr": {
+    "ja": 3
+   }
+  },
+  "titel": ""
+ },
+ {
+  "datum": "2022-05-17",
+  "code": "PL 7832 - Protection invest. UE - Vietnam",
+  "dossier": "7832",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "ja": 19,
+    "abwesend": 2
+   },
+   "greng": {
+    "ja": 8,
+    "abwesend": 1
+   },
+   "dp": {
+    "ja": 11,
+    "abwesend": 1
+   },
+   "lsap": {
+    "ja": 10
+   },
+   "lenk": {
+    "nein": 2
+   },
+   "piraten": {
+    "nein": 2
+   },
+   "adr": {
+    "enthaltung": 2,
+    "abwesend": 2
+   }
+  },
+  "titel": "Projet de loi portant approbation de l'Accord de protection des investissements entre l'Union européenne et ses États membres, d'une part, et la République socialiste du Viêt Nam, d'autre part, fait à Hanoï, le 30 juin 2019"
+ },
+ {
+  "datum": "2022-05-17",
+  "code": "PL 7942 - Amendement Art.8 Statut de Rome",
+  "dossier": "7942",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "ja": 19
+   },
+   "dp": {
+    "ja": 11
+   },
+   "lsap": {
+    "ja": 10
+   },
+   "greng": {
+    "ja": 7
+   },
+   "lenk": {
+    "ja": 2
+   },
+   "piraten": {
+    "ja": 2
+   },
+   "adr": {
+    "ja": 2
+   }
+  },
+  "titel": "Projet de loi portant approbation de l'Amendement à l'article 8 du Statut de Rome de la Cour pénale internationale (fait d'affamer délibérément des civils), fait à La Haye, le 6 décembre 2019"
+ },
+ {
+  "datum": "2022-05-17",
+  "code": "PL 7953 - Extinction traités invest.",
+  "dossier": "7953",
+  "art": "Gesetz",
+  "ergebnis": "angenommen",
+  "parteien": {
+   "csv": {
+    "ja": 19
+   },
+   "dp": {
+    "ja": 11,
+    "abwesend": 1
+   },
+   "lsap": {
+    "ja": 10
+   },
+   "greng": {
+    "ja": 7
+   },
+   "piraten": {
+    "ja": 2
+   },
+   "adr": {
+    "enthaltung": 2
+   },
+   "lenk": {
+    "enthaltung": 1
+   }
+  },
+  "titel": "Projet de loi portant approbation de l'Accord portant extinction des traités bilatéraux d'investissement entre États membres de l'Union européenne, signé à Bruxelles, le 5 mai 2020"
+ }
+]
