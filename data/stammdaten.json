@@ -2,6 +2,11 @@
  "stand": "2026-12-10",
  "parteien": [
   {
+   "id": "piraten",
+   "name": "Piraten",
+   "farbe": "#6b3fa0"
+  },
+  {
    "id": "csv",
    "name": "CSV",
    "farbe": "#e5780b"
@@ -25,11 +30,6 @@
    "id": "greng",
    "name": "déi gréng",
    "farbe": "#4f9a1f"
-  },
-  {
-   "id": "piraten",
-   "name": "Piraten",
-   "farbe": "#6b3fa0"
   },
   {
    "id": "lenk",
@@ -155,8 +155,12 @@
       "bauträger",
       "wunnengsbau",
       "logements abordables",
-      "erschwinglich"
-     ]
+      "erschwinglich",
+      "logements publics",
+      "logement abordable"
+     ],
+     "name_lb": "Ëffentleche Wunnengsbau ausbauen",
+     "name_fr": "Développer le logement public"
     },
     {
      "id": "mietkauf",
@@ -166,7 +170,9 @@
       "location-vente",
       "location-accession",
       "rent-to-buy"
-     ]
+     ],
+     "name_lb": "Lounkaf (rent-to-buy)",
+     "name_fr": "Location-vente (rent-to-buy)"
     },
     {
      "id": "steuern",
@@ -178,8 +184,12 @@
       "droits d'enregistrement",
       "steuerkredit",
       "freibetrag",
-      "exonér"
-     ]
+      "exonér",
+      "crédit d'impôt",
+      "taux super-réduit"
+     ],
+     "name_lb": "Steieren an Taxe beim Kaf",
+     "name_fr": "Impôts et taxes à l’achat"
     },
     {
      "id": "mieten",
@@ -192,8 +202,11 @@
       "locataire",
       "expulsion",
       "räumung",
-      "commission des loyers"
-     ]
+      "commission des loyers",
+      "bail"
+     ],
+     "name_lb": "Loyere begrenzen, Locatairë schützen",
+     "name_fr": "Limiter les loyers, protéger les locataires"
     },
     {
      "id": "verfahren",
@@ -205,8 +218,13 @@
       "accord tacite",
       "autorisation",
       "geneemegung",
-      "60 deeg"
-     ]
+      "60 deeg",
+      "autorisation de bâtir",
+      "simplification administrative",
+      "omnibus"
+     ],
+     "name_lb": "Autorisatiounen beschleunegen",
+     "name_fr": "Accélérer les autorisations"
     },
     {
      "id": "quote",
@@ -217,8 +235,11 @@
       "prozent",
       "%",
       "anteil",
-      "mindestzuel"
-     ]
+      "mindestzuel",
+      "pourcentage de logements"
+     ],
+     "name_lb": "Flichtquote u bezuelbare Wunnengen",
+     "name_fr": "Quota obligatoire de logements abordables"
     },
     {
      "id": "finanzierung",
@@ -229,8 +250,12 @@
       "biergerfong",
       "pensiounsfong",
       "épargne",
-      "spar"
-     ]
+      "spar",
+      "fonds spécial",
+      "fonds souverain"
+     ],
+     "name_lb": "Nei Finanzéierungsfongen",
+     "name_fr": "Nouveaux fonds de financement"
     },
     {
      "id": "spekulation",
@@ -242,10 +267,612 @@
       "impôt foncier",
       "taxe",
       "bauland",
-      "terrain"
-     ]
+      "terrain",
+      "taxe de mobilisation",
+      "inoccupation",
+      "logements vacants"
+     ],
+     "name_lb": "Spekulatioun a Bauland besteieren",
+     "name_fr": "Taxer la spéculation et les terrains"
     }
-   ]
+   ],
+   "stichworte_fr": [
+    "logement",
+    "loyer",
+    "bail à usage",
+    "habitation",
+    "foncier",
+    "terrain",
+    "aides au logement",
+    "fonds du logement",
+    "snhbm",
+    "pacte logement",
+    "immobili",
+    "construction de logements",
+    "urbanisme",
+    "aménagement communal",
+    "sans-abri"
+   ],
+   "kurz": "Bezahlbarer Wohnraum, Mieten, Bauland",
+   "ausgewertet": [
+    "piraten",
+    "csv",
+    "dp",
+    "lsap",
+    "adr",
+    "greng",
+    "lenk"
+   ],
+   "stichworte_rede": [
+    "wunneng",
+    "logement",
+    "loyer",
+    "loyeren",
+    "bauland",
+    "bauterrain",
+    "baulück",
+    "mietpräis",
+    "mieter",
+    "locataire",
+    "fonds du logement",
+    "snhbm",
+    "pacte logement",
+    "immobilie",
+    "immobilier",
+    "wunnraum",
+    "sozialwunneng",
+    "logements abordables",
+    "bezuelbar wunn"
+   ],
+   "name_lb": "Wunnengsbau",
+   "kurz_lb": "Bezuelbare Wunnraum, Loyeren, Bauland",
+   "name_fr": "Logement",
+   "kurz_fr": "Logement abordable, loyers, terrains"
+  },
+  {
+   "id": "zuwanderung",
+   "name": "Zuwanderung und Integration",
+   "kurz": "Asyl, Integration, Sprache, Teilhabe",
+   "stichworte_fr": [
+    "immigration",
+    "asile",
+    "protection internationale",
+    "étranger",
+    "nationalité",
+    "intégration",
+    "réfugié",
+    "demandeurs de protection",
+    "vivre-ensemble",
+    "office national de l'accueil",
+    "séjour",
+    "migrant",
+    "migration",
+    "apatride",
+    "regroupement familial"
+   ],
+   "ausgewertet": [
+    "piraten",
+    "csv",
+    "adr",
+    "greng"
+   ],
+   "instrumente": [
+    {
+     "id": "asylverfahren",
+     "name": "Asylverfahren beschleunigen",
+     "stichworte": [
+      "asylverfahren",
+      "prozedur",
+      "procédure",
+      "délai",
+      "protection internationale",
+      "demande"
+     ],
+     "name_lb": "Asylprozedur beschleunegen",
+     "name_fr": "Accélérer la procédure d’asile"
+    },
+    {
+     "id": "arbeit",
+     "name": "Arbeitserlaubnis für Asylsuchende",
+     "stichworte": [
+      "aarbecht",
+      "arbeiten",
+      "travail",
+      "marché du travail",
+      "emploi des demandeurs"
+     ],
+     "name_lb": "Aarbechtserlaabnes fir Asylsichend",
+     "name_fr": "Permis de travail pour demandeurs d’asile"
+    },
+    {
+     "id": "rueckfuehrung",
+     "name": "Rückführung und Ausweisung",
+     "stichworte": [
+      "rückführ",
+      "retour",
+      "éloignement",
+      "ausweis",
+      "expulsion",
+      "verloossen"
+     ],
+     "name_lb": "Retour an Ausweisung",
+     "name_fr": "Retour et expulsion"
+    },
+    {
+     "id": "unterbringung",
+     "name": "Unterbringung und Verteilung",
+     "stichworte": [
+      "foyer",
+      "verteilung",
+      "quote",
+      "hébergement",
+      "structures d'accueil",
+      "unterbringung"
+     ],
+     "name_lb": "Ënnerbréngung a Verdeelung",
+     "name_fr": "Hébergement et répartition"
+    },
+    {
+     "id": "steuerung",
+     "name": "Zuwanderung steuern und auswählen",
+     "stichworte": [
+      "selektiv",
+      "punktesystem",
+      "sélective",
+      "quota d'immigration"
+     ],
+     "name_lb": "Immigratioun stéieren an auswielen",
+     "name_fr": "Piloter et sélectionner l’immigration"
+    },
+    {
+     "id": "sprache",
+     "name": "Integration über die Sprache",
+     "stichworte": [
+      "sprooch",
+      "sprache",
+      "langue luxembourgeoise",
+      "lëtzebuergesch"
+     ],
+     "name_lb": "Integratioun iwwer d’Sprooch",
+     "name_fr": "Intégration par la langue"
+    },
+    {
+     "id": "teilhabe",
+     "name": "Politische Teilhabe von Nicht-Luxemburgern",
+     "stichworte": [
+      "wahlregister",
+      "wahlrecht",
+      "droit de vote",
+      "listes électorales",
+      "staatsbürgerschaft"
+     ],
+     "name_lb": "Politesch Bedeelegung vun Net-Lëtzebuerger",
+     "name_fr": "Participation politique des non-Luxembourgeois"
+    },
+    {
+     "id": "organisation",
+     "name": "Zuständigkeit und Organisation",
+     "stichworte": [
+      "ministère",
+      "ministerium",
+      "ministère unique"
+     ],
+     "name_lb": "Zoustännegkeet an Organisatioun",
+     "name_fr": "Compétences et organisation"
+    },
+    {
+     "id": "familie",
+     "name": "Familiennachzug",
+     "stichworte": [
+      "familienzesumme",
+      "regroupement familial",
+      "familiennachzug"
+     ],
+     "name_lb": "Familljenzesummeféierung",
+     "name_fr": "Regroupement familial"
+    }
+   ],
+   "stichworte_rede": [
+    "asyl",
+    "asile",
+    "réfugié",
+    "flüchtl",
+    "protection internationale",
+    "migratioun",
+    "migration",
+    "immigratioun",
+    "immigration",
+    "integratioun",
+    "intégration",
+    "nationalitéit",
+    "nationalité",
+    "auslänner",
+    "étranger",
+    "demandeur de protection",
+    "ona",
+    "accueil des",
+    "foyer fir"
+   ],
+   "name_lb": "Immigratioun an Integratioun",
+   "kurz_lb": "Asyl, Integratioun, Sprooch, Participatioun",
+   "name_fr": "Immigration et intégration",
+   "kurz_fr": "Asile, intégration, langue, participation"
+  },
+  {
+   "id": "klima",
+   "name": "Klima und Energie",
+   "kurz": "Klimaschutz, Energiepreise, Umwelt",
+   "stichworte_fr": [
+    "climat",
+    "énergie",
+    "émissions",
+    "renouvelable",
+    "photovoltaïque",
+    "environnement",
+    "biodiversité",
+    "nature",
+    "électricité",
+    "chauffage",
+    "pompe à chaleur"
+   ],
+   "ausgewertet": [],
+   "instrumente": [],
+   "stichworte_rede": [
+    "klima",
+    "climat",
+    "klimawandel",
+    "energie",
+    "énergie",
+    "emissioun",
+    "émission",
+    "co2",
+    "erneierbar",
+    "renouvelable",
+    "photovoltai",
+    "wandmillen",
+    "éolien",
+    "biodiversit",
+    "naturschutz",
+    "pompe à chaleur",
+    "wärmepump"
+   ],
+   "name_lb": "Klima an Energie",
+   "kurz_lb": "Klimaschutz, Energiepräisser, Ëmwelt",
+   "name_fr": "Climat et énergie",
+   "kurz_fr": "Protection du climat, prix de l’énergie, environnement"
+  },
+  {
+   "id": "aussen",
+   "name": "Außenpolitik und Verteidigung",
+   "kurz": "Weltlage, Armee, Europa",
+   "stichworte_fr": [
+    "défense",
+    "armée",
+    "otan",
+    "militaire",
+    "coopération au développement",
+    "affaires étrangères",
+    "sanctions",
+    "ukraine",
+    "union européenne"
+   ],
+   "ausgewertet": [],
+   "instrumente": [],
+   "stichworte_rede": [
+    "ukrain",
+    "russland",
+    "russie",
+    "nato",
+    "otan",
+    "arméi",
+    "armée",
+    "verdeedegung",
+    "défense",
+    "gaza",
+    "israel",
+    "palestin",
+    "entwécklungshëllef",
+    "coopération au développement",
+    "sanktioun",
+    "sanction",
+    "aussepolitik",
+    "politique étrangère"
+   ],
+   "name_lb": "Aussepolitik a Verteidegung",
+   "kurz_lb": "Weltlag, Arméi, Europa",
+   "name_fr": "Politique étrangère et défense",
+   "kurz_fr": "Situation internationale, armée, Europe"
+  },
+  {
+   "id": "demokratie",
+   "name": "Demokratie und Extremismus",
+   "kurz": "Rechtsstaat, Beteiligung, Extremismus",
+   "stichworte_fr": [
+    "constitution",
+    "démocratie",
+    "extrémisme",
+    "racisme",
+    "élections",
+    "référendum",
+    "discrimination",
+    "participation citoyenne",
+    "liberté de la presse"
+   ],
+   "ausgewertet": [],
+   "instrumente": [],
+   "stichworte_rede": [
+    "demokratie",
+    "démocratie",
+    "extremis",
+    "extrémis",
+    "rassis",
+    "racis",
+    "constitutioun",
+    "constitution",
+    "verfassung",
+    "referendum",
+    "référendum",
+    "walrecht",
+    "wahlrecht",
+    "droit de vote",
+    "diskrimin",
+    "discrimin",
+    "pressefräiheet",
+    "liberté de la presse"
+   ],
+   "name_lb": "Demokratie an Extremismus",
+   "kurz_lb": "Rechtsstaat, Bedeelegung, Extremismus",
+   "name_fr": "Démocratie et extrémisme",
+   "kurz_fr": "État de droit, participation, extrémisme"
+  },
+  {
+   "id": "digital",
+   "name": "KI und Digitales",
+   "kurz": "Künstliche Intelligenz, Daten, Verwaltung",
+   "stichworte_fr": [
+    "intelligence artificielle",
+    "numérique",
+    "données",
+    "cybersécurité",
+    "digital",
+    "télécommunications",
+    "protection des données"
+   ],
+   "ausgewertet": [],
+   "instrumente": [],
+   "stichworte_rede": [
+    "kënschtlech intelligenz",
+    "intelligence artificielle",
+    "digitalis",
+    "numérique",
+    "cyber",
+    "donnéeën",
+    "données personnelles",
+    "datenschutz",
+    "protection des données",
+    "algorithm",
+    "plattform",
+    "5g",
+    "glasfaser"
+   ],
+   "name_lb": "KI an Digitales",
+   "kurz_lb": "Kënschtlech Intelligenz, Donnéeën, Verwaltung",
+   "name_fr": "IA et numérique",
+   "kurz_fr": "Intelligence artificielle, données, administration"
+  },
+  {
+   "id": "steuern",
+   "name": "Steuern",
+   "kurz": "Steuerreform, individuelle Besteuerung",
+   "stichworte_fr": [
+    "impôt",
+    "fiscal",
+    "imposition individuelle",
+    "tva",
+    "accises",
+    "crédit d'impôt",
+    "barème"
+   ],
+   "ausgewertet": [],
+   "instrumente": [],
+   "stichworte_rede": [
+    "steier",
+    "impôt",
+    "fiscal",
+    "fiskal",
+    "tva",
+    "besteierung",
+    "imposition",
+    "steierreform",
+    "réforme fiscale",
+    "steierklass",
+    "classe d’impôt",
+    "classe d'impôt",
+    "barème"
+   ],
+   "name_lb": "Steieren",
+   "kurz_lb": "Steierreform, individuell Besteierung",
+   "name_fr": "Impôts",
+   "kurz_fr": "Réforme fiscale, imposition individuelle"
+  },
+  {
+   "id": "renten",
+   "name": "Renten",
+   "kurz": "Rentenreform, Pensionskasse",
+   "stichworte_fr": [
+    " pension",
+    "retraite",
+    "assurance pension",
+    "fonds de compensation"
+   ],
+   "ausgewertet": [],
+   "instrumente": [],
+   "stichworte_rede": [
+    "pensioun",
+    "pension",
+    "retraite",
+    "rentereform",
+    "pensiounsreform",
+    "fonds de compensation",
+    "pensiounsalter",
+    "âge de la retraite",
+    "pensiounssystem"
+   ],
+   "name_lb": "Pensiounen",
+   "kurz_lb": "Pensiounsreform, Pensiounskeess",
+   "name_fr": "Pensions",
+   "kurz_fr": "Réforme des pensions, caisse de pension"
+  },
+  {
+   "id": "kaufkraft",
+   "name": "Kaufkraft und Index",
+   "kurz": "Index, Tripartite, Mindestlohn, Preise",
+   "stichworte_fr": [
+    "indexation",
+    "salaire social minimum",
+    "tripartite",
+    "pouvoir d'achat",
+    "allocation de vie chère",
+    "carburant"
+   ],
+   "ausgewertet": [],
+   "instrumente": [],
+   "stichworte_rede": [
+    "index",
+    "indexatioun",
+    "indexation",
+    "kafkraaft",
+    "kaafkraaft",
+    "pouvoir d’achat",
+    "pouvoir d'achat",
+    "mindestloun",
+    "salaire social minimum",
+    "tripartite",
+    "inflatioun",
+    "inflation",
+    "deierecht",
+    "allocation de vie chère",
+    "teuerung"
+   ],
+   "name_lb": "Kafkraaft an Index",
+   "kurz_lb": "Index, Tripartite, Mindestloun, Präisser",
+   "name_fr": "Pouvoir d’achat et index",
+   "kurz_fr": "Index, tripartite, salaire minimum, prix"
+  },
+  {
+   "id": "gesundheit",
+   "name": "Gesundheit",
+   "kurz": "Krankenkasse, Spitäler, Pflege",
+   "stichworte_fr": [
+    "santé",
+    "hôpita",
+    "cns",
+    "assurance maladie",
+    "médecin",
+    "soins",
+    "pharmac",
+    "dépendance"
+   ],
+   "ausgewertet": [],
+   "instrumente": [],
+   "stichworte_rede": [
+    "gesondheet",
+    "santé",
+    "spidol",
+    "hôpital",
+    "cns",
+    "dokter",
+    "médecin",
+    "pfleeg",
+    "soins",
+    "medikament",
+    "médicament",
+    "krankekeess",
+    "assurance maladie",
+    "urgence"
+   ],
+   "name_lb": "Gesondheet",
+   "kurz_lb": "Krankekeess, Spideeler, Fleeg",
+   "name_fr": "Santé",
+   "kurz_fr": "Assurance maladie, hôpitaux, soins"
+  },
+  {
+   "id": "mobilitaet",
+   "name": "Mobilität",
+   "kurz": "Öffentlicher Transport, Straßen, Tram",
+   "stichworte_fr": [
+    "transport",
+    "mobilité",
+    "tram",
+    "route",
+    "chemins de fer",
+    "cfl",
+    "autobus",
+    "vélo",
+    "circulation",
+    "stationnement"
+   ],
+   "ausgewertet": [],
+   "instrumente": [],
+   "stichworte_rede": [
+    "mobilitéit",
+    "mobilité",
+    "tram",
+    "cfl",
+    "zuch",
+    "zich",
+    "vëlo",
+    "autobunn",
+    "autoroute",
+    "stau",
+    "transport public",
+    "gratis transport",
+    "transports en commun",
+    "bus",
+    "parking"
+   ],
+   "name_lb": "Mobilitéit",
+   "kurz_lb": "Ëffentlechen Transport, Stroossen, Tram",
+   "name_fr": "Mobilité",
+   "kurz_fr": "Transports publics, routes, tram"
+  },
+  {
+   "id": "bildung",
+   "name": "Bildung und Sprachen",
+   "kurz": "Schule, Alphabetisierung, Sprachen",
+   "stichworte_fr": [
+    "enseignement",
+    "école",
+    "éducation",
+    "lycée",
+    "université",
+    "formation professionnelle",
+    "alphabétisation",
+    "élèves"
+   ],
+   "ausgewertet": [],
+   "instrumente": [],
+   "stichworte_rede": [
+    "schoul",
+    "école",
+    "enseignement",
+    "léierpersonal",
+    "enseignant",
+    "bildung",
+    "éducation",
+    "lycée",
+    "universitéit",
+    "université",
+    "alphabetis",
+    "sproochen",
+    "schüler",
+    "élève",
+    "formation professionnelle"
+   ],
+   "name_lb": "Bildung a Sproochen",
+   "kurz_lb": "Schoul, Alphabetiséierung, Sproochen",
+   "name_fr": "Éducation et langues",
+   "kurz_fr": "École, alphabétisation, langues"
   }
  ],
  "sitzordnung": [
@@ -256,5 +883,8 @@
   "dp",
   "csv",
   "adr"
- ]
+ ],
+ "herausgeber": "piraten",
+ "legislaturen_hinweis_lb": "Koalitiounen a Sëtzzuelen no Walresultat, aus allgemengem Wëssen; virun der Verëffentlechung géint elections.public.lu préiwen. Fraktiounswiessel während der Legislatur sinn net beréckiichtegt.",
+ "legislaturen_hinweis_fr": "Coalitions et nombre de sièges selon le résultat électoral, de mémoire ; à vérifier avec elections.public.lu. Les changements de groupe en cours de législature ne sont pas pris en compte."
 }
