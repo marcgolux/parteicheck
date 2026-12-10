@@ -1,0 +1,30 @@
+R 2023-2028.pdf 42836371 2025-06-17T08:49:08.382000+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250617-084851/2023-2028.pdf
+R 2021-2022.pdf 98891973 2025-05-21T11:17:04+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111658/2021-2022.pdf
+R 2001-2002.pdf 21275300 2025-05-21T11:17:04.625000+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111652/2023-2028.pdf
+R 2022-2023.pdf 61047536 2025-05-21T11:16:44+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111641/2022-2023.pdf
+R 2020-2021.pdf 65777610 2025-05-21T11:16:22+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111618/2020-2021.pdf
+R 2017-2018.pdf 79751041 2025-05-21T11:16:06+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111601/2017-2018.pdf
+R 2019-2020.pdf 60477250 2025-05-21T11:15:57+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111554/2019-2020.pdf
+R 2018-2019.pdf 44751228 2025-05-21T11:15:34+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111532/2018-2019.pdf
+R 2016-2017.pdf 41495929 2025-05-21T11:15:17+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111515/2016-2017.pdf
+R 2014-2015.pdf 50751743 2025-05-21T11:15:12+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111509/2014-2015.pdf
+R 2015-2016.pdf 57960288 2025-05-21T11:15:01+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111457/2015-2016.pdf
+R 2013-2014.pdf 43493172 2025-05-21T11:14:40+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111438/2013-2014.pdf
+R 2012-2013.pdf 32824980 2025-05-21T11:14:39+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111437/2012-2013.pdf
+R 2011-2012.pdf 25700710 2025-05-21T11:14:25+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111423/2011-2012.pdf
+R 2009-2010.pdf 34899093 2025-05-21T11:14:17+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111415/2009-2010.pdf
+R 2010-2011.pdf 38149290 2025-05-21T11:14:15+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111413/2010-2011.pdf
+R 2008-2009.pdf 24720718 2025-05-21T11:14:00+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111359/2008-2009.pdf
+R 2009-2009.pdf 1362881 2025-05-21T11:13:55+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111355/2009-2009.pdf
+R 2007-2008.pdf 29287624 2025-05-21T11:13:53+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111352/2007-2008.pdf
+R 2006-2007.pdf 29898699 2025-05-21T11:13:48+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111346/2006-2007.pdf
+R 2005-2006.pdf 36364814 2025-05-21T11:13:42+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111340/2005-2006.pdf
+R 2005-2005.pdf 1028095 2025-05-21T11:13:29+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111329/2005-2005.pdf
+R 2003-2004.pdf 22724509 2025-05-21T11:13:28+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111327/2003-2004.pdf
+R 2004-2005.pdf 21807022 2025-05-21T11:13:28+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111326/2004-2005.pdf
+R 2002-2003.pdf 22188154 2025-05-21T11:13:20+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111319/2002-2003.pdf
+R 2001-2002.pdf 144363 2025-05-21T11:13:13+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111313/2001-2002.pdf
+DS chamberblietchen-globalise-par-session-legislative 26
+got https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250617-084851/2023-2028.pdf
+chars 21476971
+speakerlines 431

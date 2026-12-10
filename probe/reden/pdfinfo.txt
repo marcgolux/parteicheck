@@ -1,0 +1,19 @@
+Author:          Damien GHIELMINI
+Creator:         Microsoft® Word pour Microsoft 365
+Producer:        Microsoft® Word pour Microsoft 365
+CreationDate:    Tue Jun 17 05:57:22 2025 UTC
+ModDate:         Tue Jun 17 05:57:33 2025 UTC
+Custom Metadata: no
+Metadata Stream: yes
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           1602
+Encrypted:       no
+Page size:       595.32 x 841.92 pts (A4)
+Page rot:        0
+File size:       42836371 bytes
+Optimized:       no
+PDF version:     1.7
