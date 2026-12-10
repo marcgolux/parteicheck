@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Probe Reden
-        run: python3 pipeline/probe_reden.py probe/reden || true
+        run: sudo apt-get install -y poppler-utils >/dev/null; python3 pipeline/probe_reden.py probe/reden || true
       - name: Commit
         run: |
           git config user.name "parteicheck-bot"; git config user.email "actions@users.noreply.github.com"
