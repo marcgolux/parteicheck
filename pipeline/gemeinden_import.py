@@ -6,18 +6,21 @@ Aufruf: python3 pipeline/gemeinden_import.py [ausgabeordner] [--wahlen]   (Stand
 Schreibt
   wahlen2023.json  – alle Gemeinden mit Verhältniswahl, in denen eine Piraten-Liste antrat (Listen, Sitze, Gewählte)
   petange.json     – Sitzungen des Gemeinderats Pétange seit 2023 mit Beschlüssen, Stimmverhältnis je Partei, Audio, Video
+  sanem.json       – Sitzungen des Gemeinderats Sanem seit Juli 2023 (Procès-verbal des votes, PDF; Stimmen je Mitglied)
 
 Quellen: elections.public.lu (Ergebnisse, amtlich, vorläufig); petange.lu (Rubrik "Séances du conseil communal").
 robots.txt beider Seiten erlaubt den Abruf. Abruf höflich: eine Anfrage nach der anderen, Pause dazwischen.
 Annahmen sind im JSON markiert (Feld "annahmen").
 """
 import datetime, html, json, pathlib, re, sys, time, urllib.request
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
 OUT = pathlib.Path(ARGS[0]) if ARGS else ROOT / 'src/site/data/gemeinden'
 WAHLEN_NEU = '--wahlen' in sys.argv
+NUR = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--nur=')), None)  # z. B. --nur=sanem
 UA = 'parteicheck.lu-import/1.0 (+https://parteicheck.lu)'
 WAHL = 'https://elections.public.lu'
 
@@ -377,6 +380,35 @@ def petange(themen, jahre):
     return sitzungen
 
 
+def sanem_schreiben(stamm, heute, jahre, w):
+    import gemeinden_sanem as S
+    if not w:
+        w = json.loads((OUT / 'wahlen2023.json').read_text())
+    wahl = next((g for g in w.get('gemeinden', w) if g['slug'] == 'sanem'), None)
+    mg, exe, sitz = S.sanem(get, txt, partei_id, wahl, themen_fuer, ohne_privatnamen, PERSONAL, stamm['themen'], jahre, UA)
+    if not sitz:
+        raise RuntimeError('keine Sitzungen gelesen')
+    (OUT / 'sanem.json').write_text(json.dumps({
+        'stand': heute, 'gemeinde': 'Sanem', 'slug': 'sanem',
+        'quelle': S.BASIS + '/fr/seance-year/' + str(jahre[-1]) + '/',
+        'quelle_rat': S.RAT,
+        'schoeffenrat_parteien': exe,
+        'mitglieder': [{'name': x[1], 'partei': x[2], 'rolle': x[3]} for x in mg],
+        'annahmen': [
+            'Grundlage ist das "Procès-verbal des votes" je Sitzung (PDF der Gemeinde). Es nennt bei nicht einstimmigen Punkten jedes Ratsmitglied mit Ja, Nein oder Enthaltung.',
+            'Parteizugehörigkeit: aktuelle Mitglieder laut Seite "Le conseil communal", ausgeschiedene laut Wahlergebnis 2023 (Feld mitglieder).',
+            'Haltung je Partei = Mehrheit ihrer Mitglieder; stimmen Mitglieder einer Partei unterschiedlich, steht die Partei unter "gespalten".',
+            'Einstimmige Beschlüsse tragen keine Namensliste: alle anwesenden Parteien gelten als Ja.',
+            'Erfasst ab Juli 2023 (Amtszeit des 2023 gewählten Gemeinderats).',
+            'Personalentscheidungen und nicht öffentliche Punkte werden nicht ausgewertet; Namen von Privatpersonen in Titeln sind ersetzt.',
+            'Text aus PDF maschinell gelesen; Punkte mit Feld "pruefen" haben eine Abweichung zwischen Stimmenzahl und erkannten Namen.'],
+        'sitzungen': sitz}, ensure_ascii=False, separators=(',', ':')))
+    n = sum(len(x['punkte']) for x in sitz)
+    k = sum(1 for x in sitz for p in x['punkte'] if p.get('parteien'))
+    f = sum(1 for x in sitz for p in x['punkte'] if p.get('pruefen'))
+    print('Sanem:', len(sitz), 'Sitzungen,', n, 'Punkte,', k, 'mit Namensliste,', f, 'zu prüfen; Schöffenrat:', exe)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     stamm = json.loads((ROOT / 'src/data/stammdaten.json').read_text())
@@ -398,6 +430,13 @@ def main():
         print('Wahlergebnisse 2023 unverändert')
 
     jahre = list(range(2023, datetime.date.today().year + 1))
+    if NUR in (None, 'sanem'):
+        try:
+            sanem_schreiben(stamm, heute, jahre, w)
+        except Exception as e:  # noqa: BLE001
+            print('Sanem nicht aktualisiert, alte Datei bleibt:', e, file=sys.stderr)
+    if NUR not in (None, 'petange'):
+        return
     s = petange(stamm['themen'], jahre)
     letzte = next((x for x in reversed(s) if x['anwesend']), None)
     mehrheit = sorted({a['partei'] for a in (letzte or {}).get('anwesend', []) if a['rolle'] in ('Bürgermeister', 'Schöffe')})
