@@ -1,0 +1,98 @@
+ORG 627e56d3a9bc6b2dd946a3ea chambre-des-deputes-du-grand-duche-de-luxembourg
+DS liste-des-deputes-actifs | Liste des Députés actifs | 2026-12-10T04:30:11.343000+00:00
+   R csv 12871 2026-12-10T04:30:12+00:00 https://download.data.public.lu/resources/liste-des-deputes-actifs/20261210-043011/105-depute.csv
+DS liste-des-anciens-deputes | Liste des anciens Députés | 2026-05-05T06:15:39.337000+00:00
+   R zip 13283 2025-03-28T13:58:20.369000+00:00 https://download.data.public.lu/resources/la-liste-des-anciens-deputes-de-la-chambre-des-deputes-du-luxembourg/20250328-135817/106-ancien-depute.zip
+   R xml 79961 2025-03-28T13:58:32.983000+00:00 https://download.data.public.lu/resources/la-liste-des-anciens-deputes-de-la-chambre-des-deputes-du-luxembourg/20250328-135829/106-ancien-depute.xml
+   R csv 19673 2025-03-28T13:58:45.259000+00:00 https://download.data.public.lu/resources/la-liste-des-anciens-deputes-de-la-chambre-des-deputes-du-luxembourg/20250328-135842/106-ancien-depute.csv
+   R xlsx 18745 2025-03-28T13:58:56.653000+00:00 https://download.data.public.lu/resources/la-liste-des-anciens-deputes-de-la-chambre-des-deputes-du-luxembourg/20250328-135854/106-ancien-depute.xlsx
+DS liste-des-petitions | Liste des pétitions | 2026-05-05T06:13:22.686000+00:00
+   R zip 1260718 2025-03-28T13:53:00.792000+00:00 https://download.data.public.lu/resources/la-liste-des-petitions/20250328-135257/102-petition.zip
+   R xml 4547253 2025-03-28T13:53:13.898000+00:00 https://download.data.public.lu/resources/la-liste-des-petitions/20250328-135311/102-petition.xml
+   R csv 3631978 2025-03-28T13:53:26.720000+00:00 https://download.data.public.lu/resources/la-liste-des-petitions/20250328-135324/102-petition.csv
+   R xlsx 1287261 2025-03-28T13:53:39.636000+00:00 https://download.data.public.lu/resources/la-liste-des-petitions/20250328-135336/102-petition.xlsx
+DS liste-des-questions-parlementaires | Liste des questions parlementaires | 2026-12-10T04:30:10.426000+00:00
+   R csv 10647132 2026-12-10T04:30:11+00:00 https://download.data.public.lu/resources/liste-des-questions-parlementaires/20261210-043009/103-question-parlementaire.csv
+DS liste-des-presences-en-seances-publiques | Liste des présences en séances publiques | 2026-05-05T06:16:00.837000+00:00
+   R zip 381816 2025-03-28T13:59:24.630000+00:00 https://download.data.public.lu/resources/la-liste-des-presences-en-seances-publiques/20250328-135922/107-presence-seance-publique.zip
+   R xml 8358674 2025-03-28T13:59:40.151000+00:00 https://download.data.public.lu/resources/la-liste-des-presences-en-seances-publiques/20250328-135937/107-presence-seance-publique.xml
+   R csv 1994917 2025-03-28T13:59:54.140000+00:00 https://download.data.public.lu/resources/la-liste-des-presences-en-seances-publiques/20250328-135951/107-presence-seance-publique.csv
+   R xlsx 737966 2025-03-28T14:00:18.721000+00:00 https://download.data.public.lu/resources/la-liste-des-presences-en-seances-publiques/20250328-140016/107-presence-seance-publique.xlsx
+DS liste-organes-commissions-et-delegations | Liste organes, commissions et délégations | 2026-12-10T04:30:10.995000+00:00
+   R zip 87017 2025-03-28T13:55:48.724000+00:00 https://download.data.public.lu/resources/la-liste-differents-organes-commissions-et-delegations-de-la-chambre-des-deputes-du-luxembourg/20250328-135546/104-commission-delegation-organe.zip
+   R xml 1554602 2025-03-28T13:56:00.906000+00:00 https://download.data.public.lu/resources/la-liste-differents-organes-commissions-et-delegations-de-la-chambre-des-deputes-du-luxembourg/20250328-135558/104-commission-delegation-organe.xml
+   R csv 874551 2026-12-10T04:30:11+00:00 https://download.data.public.lu/resources/liste-organes-commissions-et-delegations/20261210-043010/104-commission-delegation-organe.csv
+   R xlsx 162451 2025-03-28T13:56:21.634000+00:00 https://download.data.public.lu/resources/la-liste-differents-organes-commissions-et-delegations-de-la-chambre-des-deputes-du-luxembourg/20250328-135619/104-commission-delegation-organe.xlsx
+DS liste-des-interventions-en-seances-plenieres | Liste des interventions en séances plénières  | 2026-05-05T06:16:24.058000+00:00
+   R xml 20668043 2024-07-15T14:24:39.924000+00:00 https://download.data.public.lu/resources/la-liste-des-interventions-en-seances-plenieres/20240715-142436/108-interventions-seances-plenieres.xml
+   R zip 1268501 2024-07-15T14:24:49.719000+00:00 https://download.data.public.lu/resources/la-liste-des-interventions-en-seances-plenieres/20240715-142448/108-interventions-seances-plenieres.zip
+   R xlsx 1258962 2024-07-15T14:24:58.749000+00:00 https://download.data.public.lu/resources/la-liste-des-interventions-en-seances-plenieres/20240715-142456/108-interventions-seances-plenieres.xlsx
+   R csv 14052097 2024-07-15T14:25:13.079000+00:00 https://download.data.public.lu/resources/la-liste-des-interventions-en-seances-plenieres/20240715-142509/108-interventions-seances-plenieres.csv
+DS liste-des-votes-en-seances-plenieres | Liste des votes en séances plénières | 2026-12-10T04:30:12.247000+00:00
+   R zip 949097 2024-07-15T14:31:04.734000+00:00 https://download.data.public.lu/resources/la-liste-des-votes/20240715-143102/109-votes.zip
+   R xml 14256754 2024-07-15T14:31:17.545000+00:00 https://download.data.public.lu/resources/la-liste-des-votes/20240715-143114/109-votes.xml
+   R xlsx 1510945 2024-07-15T14:31:30.141000+00:00 https://download.data.public.lu/resources/la-liste-des-votes/20240715-143127/109-votes.xlsx
+   R csv 11930075 2026-12-10T04:30:13+00:00 https://download.data.public.lu/resources/liste-des-votes-en-seances-plenieres/20261210-043011/109-votes.csv
+DS liste-des-reunions-de-commissions | Liste des réunions de commissions | 2026-05-05T06:18:06.783000+00:00
+   R zip 44661 2024-07-15T14:35:45.675000+00:00 https://download.data.public.lu/resources/la-liste-des-reunions-de-commissions/20240715-143539/110-reunion-commission.zip
+   R xml 886989 2024-07-15T14:36:10.390000+00:00 https://download.data.public.lu/resources/la-liste-des-reunions-de-commissions/20240715-143608/110-reunion-commission.xml
+   R xlsx 77443 2024-07-15T14:36:20.176000+00:00 https://download.data.public.lu/resources/la-liste-des-reunions-de-commissions/20240715-143618/110-reunion-commission.xlsx
+   R csv 455533 2024-07-15T14:36:28.819000+00:00 https://download.data.public.lu/resources/la-liste-des-reunions-de-commissions/20240715-143627/110-reunion-commission.csv
+DS liste-des-motions-resolutions-interpellations-et-autres | Liste des motions, résolutions, interpellations et autres | 2026-05-05T06:18:46.896000+00:00
+   R zip 253132 2024-07-15T14:36:54.320000+00:00 https://download.data.public.lu/resources/liste-des-motions-resolutions-interpellations-et-autres/20240715-143652/111-motionsresolutionsinterpellationsetautres.zip
+   R xml 1409259 2024-07-15T14:37:06.383000+00:00 https://download.data.public.lu/resources/liste-des-motions-resolutions-interpellations-et-autres/20240715-143703/111-motionsresolutionsinterpellationsetautres.xml
+   R xlsx 253486 2024-07-15T14:37:15.413000+00:00 https://download.data.public.lu/resources/liste-des-motions-resolutions-interpellations-et-autres/20240715-143713/111-motionsresolutionsinterpellationsetautres.xlsx
+   R csv 1609756 2024-07-15T14:37:23.778000+00:00 https://download.data.public.lu/resources/liste-des-motions-resolutions-interpellations-et-autres/20240715-143721/111-motionsresolutionsinterpellationsetautres.csv
+DS liste-des-projets-et-propositions-de-lois | Liste des projets et propositions de lois | 2026-05-05T06:19:12.264000+00:00
+   R zip 629978 2024-07-15T14:38:00.137000+00:00 https://download.data.public.lu/resources/la-liste-des-projets-propositions-de-lois/20240715-143758/112-texte-loi.zip
+   R xml 4076127 2024-07-15T14:38:11.183000+00:00 https://download.data.public.lu/resources/la-liste-des-projets-propositions-de-lois/20240715-143808/112-texte-loi.xml
+   R xlsx 614822 2024-07-15T14:38:25.431000+00:00 https://download.data.public.lu/resources/la-liste-des-projets-propositions-de-lois/20240715-143823/112-texte-loi.xlsx
+   R csv 4546489 2024-07-15T14:38:35.877000+00:00 https://download.data.public.lu/resources/la-liste-des-projets-propositions-de-lois/20240715-143833/112-texte-loi.csv
+DS liste-des-directives-europeennes-et-transpositions-nationales | Liste des directives européennes et transpositions nationales | 2026-05-05T06:19:41.765000+00:00
+   R zip 205929 2024-07-15T14:39:22.016000+00:00 https://download.data.public.lu/resources/la-liste-de-directives-europeennes-et-transposition-nationale/20240715-143920/113-docpaeuro.zip
+   R xml 1974634 2024-07-15T14:39:30.296000+00:00 https://download.data.public.lu/resources/la-liste-de-directives-europeennes-et-transposition-nationale/20240715-143928/113-docpaeuro.xml
+   R xlsx 239477 2024-07-15T14:39:39.892000+00:00 https://download.data.public.lu/resources/la-liste-de-directives-europeennes-et-transposition-nationale/20240715-143938/113-docpaeuro.xlsx
+   R csv 982080 2024-07-15T14:39:49.520000+00:00 https://download.data.public.lu/resources/la-liste-de-directives-europeennes-et-transposition-nationale/20240715-143947/113-docpaeuro.csv
+DS elections-legislatives-1994-resultats-officiels | Elections législatives 1994 (résultats officiels) | 2026-05-05T06:21:30.518000+00:00
+   R pdf 537466 2023-05-17T09:03:04.444000+00:00 https://download.data.public.lu/resources/elections-legislatives-1994-resultats-officiels/20230517-090118/pv-recensement-general-sud-1994.pdf
+   R pdf 595340 2023-05-17T09:03:18.373000+00:00 https://download.data.public.lu/resources/elections-legislatives-1994-resultats-officiels/20230517-090054/pv-recensement-general-nord-1994.pdf
+   R pdf 718506 2023-05-17T09:03:31.304000+00:00 https://download.data.public.lu/resources/elections-legislatives-1994-resultats-officiels/20230517-090011/pv-recensement-general-est-1994.pdf
+   R pdf 1005266 2023-05-17T09:03:43.526000+00:00 https://download.data.public.lu/resources/elections-legislatives-1994-resultats-officiels/20230517-085931/pv-recensement-general-centre-1994.pdf
+DS elections-legislatives-1999-resultats-officiels | Elections législatives 1999 (résultats officiels) | 2026-05-05T06:21:12.253000+00:00
+   R pdf 500143 2023-05-17T09:16:27.761000+00:00 https://download.data.public.lu/resources/elections-legislatives-1999-resultats-officiels-legislative-elections-1999-official-results/20230517-091550/pv-recensement-general-sud-1999.pdf
+   R pdf 650813 2023-05-17T09:15:42.185000+00:00 https://download.data.public.lu/resources/elections-legislatives-1999-resultats-officiels-legislative-elections-1999-official-results/20230517-091502/pv-recensement-general-nord-1999.pdf
+   R pdf 442275 2023-05-17T09:14:54.327000+00:00 https://download.data.public.lu/resources/elections-legislatives-1999-resultats-officiels-legislative-elections-1999-official-results/20230517-091418/pv-recensement-general-est-1999.pdf
+   R pdf 721927 2023-05-17T09:14:04.960000+00:00 https://download.data.public.lu/resources/elections-legislatives-1999-resultats-officiels-legislative-elections-1999-official-results/20230517-091326/pv-recensement-general-centre-1999.pdf
+DS synthese-de-letude-polindex-2023 | Synthèse de l'étude Polindex 2023 | 2026-05-05T06:22:03.509000+00:00
+   R pdf 77264132 2023-07-25T14:27:35.247000+00:00 https://download.data.public.lu/resources/synthese-de-letude-polindex-2023/20230725-142700/polindex-2023-premiere-etude-medias-juillet-2023.pdf
+DS detail-des-questions-et-reponses-parlementaires-incluant-le-texte-complet | Détail des questions et réponses parlementaires incluant le texte complet | 2026-05-05T06:22:44.900000+00:00
+   R xlsx 16077394 2025-05-05T14:07:20.586000+00:00 https://download.data.public.lu/resources/ensemble-des-questions-et-reponses-parlementaires-incluant-le-texte-complet/20250428-165934/opendata-qp-ecrite-2018-2023.xlsx
+   R xlsx 3248256 2025-04-28T16:59:33+00:00 https://download.data.public.lu/resources/ensemble-des-questions-et-reponses-parlementaires-incluant-le-texte-complet/20250428-165933/opendata-qp-ecrite-2023-2028.xlsx
+   R txt 1524352 2025-04-28T16:59:31+00:00 https://download.data.public.lu/resources/ensemble-des-questions-et-reponses-parlementaires-incluant-le-texte-complet/20250428-165930/opendata-qp-ecrite-2023-2028.txt
+   R xlsx 7829144 2025-04-28T16:59:29+00:00 https://download.data.public.lu/resources/ensemble-des-questions-et-reponses-parlementaires-incluant-le-texte-complet/20250428-165929/opendata-qp-ecrite-2013-2018.xlsx
+   R txt 7003429 2025-04-28T16:59:29+00:00 https://download.data.public.lu/resources/ensemble-des-questions-et-reponses-parlementaires-incluant-le-texte-complet/20250428-165928/opendata-qp-ecrite-2018-2023.txt
+   R txt 3405762 2025-04-28T16:59:25+00:00 https://download.data.public.lu/resources/ensemble-des-questions-et-reponses-parlementaires-incluant-le-texte-complet/20250428-165925/opendata-qp-ecrite-2013-2018.txt
+DS releve-general-des-activites-parlementaires-depuis-1945 | Relevé général des activités Parlementaires depuis 1945 | 2026-05-05T06:23:12.910000+00:00
+   R xlsx 18140 2024-06-05T09:51:25.729000+00:00 https://download.data.public.lu/resources/releve-general-des-activites-parlementaires-depuis-1945/20240605-095117/releve-general-depuis-1945.xlsx
+DS releve-general-des-activites-parlementaires-de-la-legislature-en-cours | Relevé général des activités Parlementaires de la législature en cours  | 2026-09-15T08:33:04.541000+00:00
+   R xlsx 22187 2026-09-15T08:33:04.530000+00:00 https://download.data.public.lu/resources/releve-general-des-activites-parlementaires-de-la-legislature-en-cours/20260915-083258/15092026-releve-travaux-evolutif-vopendata.xlsx
+DS etat-des-travaux | Etat des travaux | 2026-05-05T06:20:06.533000+00:00
+   R xlsx 914034 2025-04-10T09:41:52.258000+00:00 https://download.data.public.lu/resources/etat-des-travaux-de-la-chambre-des-deputes-du-luxembourg-121/20250410-094141/121-etat-travaux.xlsx
+DS chamberblietchen-globalise-par-session-legislative | Chamberblietchen globalisé par session législative | 2026-05-05T06:23:49.188000+00:00
+   R pdf 42836371 2025-06-17T08:49:08.382000+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250617-084851/2023-2028.pdf
+   R pdf 98891973 2025-05-21T11:17:04+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111658/2021-2022.pdf
+   R pdf 21275300 2025-05-21T11:17:04.625000+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111652/2023-2028.pdf
+   R pdf 61047536 2025-05-21T11:16:44+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111641/2022-2023.pdf
+   R pdf 65777610 2025-05-21T11:16:22+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111618/2020-2021.pdf
+   R pdf 79751041 2025-05-21T11:16:06+00:00 https://download.data.public.lu/resources/chamberblietchen-globalise-par-session-legislative/20250521-111601/2017-2018.pdf
+SAMPLE liste-des-presences-en-seances-publiques csv 400000
+SAMPLE liste-des-presences-en-seances-publiques xlsx 400000
+SAMPLE liste-des-interventions-en-seances-plenieres xlsx 400000
+SAMPLE liste-des-interventions-en-seances-plenieres csv 400000
+SAMPLE liste-des-votes-en-seances-plenieres xlsx 400000
+SAMPLE liste-des-votes-en-seances-plenieres csv 400000
+ERR https://www.chd.lu/fr/comptes-rendus HTTP Error 404: Not Found
+ERR https://www.chd.lu/de/comptes-rendus HTTP Error 404: Not Found
+ERR https://www.chd.lu/fr/seances-publiques HTTP Error 404: Not Found
+PAGE https://www.chd.lu/robots.txt 1550
+PAGE https://www.chd.lu/sitemap.xml 1030
