@@ -1,0 +1,51 @@
+name: gemeinden-probe
+on:
+  push:
+    branches: [claude/project-thread-9g7goi]
+    paths: [.github/workflows/gemeinden-probe.yml]
+concurrency: gemeinden-probe
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gemeindeblätter holen
+        continue-on-error: true
+        run: |
+          sudo apt-get -qq update >/dev/null; sudo apt-get -qq install -y poppler-utils >/dev/null || true
+          mkdir -p probe/txt && cd probe
+          while read n u; do
+            [ -z "$n" ] && continue
+            curl -sSL -m 90 -A "parteicheck.lu-import/1.0 (+https://parteicheck.lu)" -o "$n.bin" "$u" || { echo "FEHLER $n" >> log.txt; continue; }
+            if head -c4 "$n.bin" | grep -q '%PDF'; then pdftotext -layout "$n.bin" "txt/$n.txt"; pdfinfo "$n.bin" | grep Pages | sed "s/^/$n /" >> log.txt
+            else echo "kein PDF $n: $(grep -o 'https://www.kayl.lu/wp-content/uploads/[^"]*\.pdf' $n.bin | head -1)" >> log.txt; fi
+            rm -f "$n.bin"; sleep 2
+          done <<'L'
+          kayl_2604 https://www.kayl.lu/kayl-bulletin-communal-04-2026/
+          kayl_2603 https://www.kayl.lu/kayl-bulletin-communal-03-26-2/
+          kayl_2602 https://www.kayl.lu/kayl-bulletin-communal-02-26/
+          kayl_2601 https://www.kayl.lu/bulletin-communal-01-26/
+          kayl_2504 https://www.kayl.lu/bulletin-communal-0425/
+          kayl_2503 https://www.kayl.lu/bulletin-0325-2250729_01/
+          kayl_2502 https://www.kayl.lu/bulletin-communal-seances-du-conseil-communal-02-2025-03-2025/
+          kayl_2501 https://www.kayl.lu/2250124_01-bulletin-0125_v2/
+          kayl_2403 https://www.kayl.lu/klt__bulletin__2241105_01_ih-2/
+          kayl_2402 https://www.kayl.lu/klt__bulletin__2240718_02/
+          kayl_2401 https://www.kayl.lu/klt_bulletin_2240422-01_ih/
+          kayl_2302 https://www.kayl.lu/klt__bulletin__2240117_01_ih/
+          kayl_2301 https://www.kayl.lu/klt__bulletin__2230821_01/
+          remich_2606 https://bierger.remich.lu/wp-content/uploads/sites/3/2026/11/De-Buet_Nov_Dec_26_BAT_web_SP.pdf
+          remich_2604 https://bierger.remich.lu/wp-content/uploads/sites/3/2026/06/De-Buet_Juillet_Aout_26_BAT_webSP.pdf
+          remich_2601 https://bierger.remich.lu/wp-content/uploads/sites/3/2025/12/De-Buet_Jan_Fev_2026_BAT_webSP.pdf
+          remich_2503 https://bierger.remich.lu/wp-content/uploads/sites/3/2025/04/De-Buet_Mai_Juin_BAT_webSP.pdf
+          remich_2402 https://bierger.remich.lu/wp-content/uploads/sites/3/2024/02/De-Buet_March-April_BATweb-1.pdf
+          remich_2305 https://bierger.remich.lu/wp-content/uploads/sites/3/2023/08/202305_DeBuet_Sept-Oct_WEB.pdf
+          L
+          cat log.txt
+      - name: Ergebnis committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add probe && git commit -qm "Probe: Gemeindeblätter" && git push origin HEAD:claude/project-thread-9g7goi || echo "::warning::nichts zu committen"
