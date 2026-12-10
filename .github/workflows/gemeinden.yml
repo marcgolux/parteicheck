@@ -1,5 +1,5 @@
 name: Gemeinden (wöchentlich)
-# Lädt die Gemeinderatsbeschlüsse (petange.lu) neu und committet sie auf den Quell-Branch.
+# Lädt die Gemeinderatsbeschlüsse (petange.lu, suessem.lu) neu und committet sie auf den Quell-Branch.
 # Die Wahlergebnisse 2023 ändern sich nicht und werden nur bei manuellem Start mit "wahlen" neu geladen.
 # Der tägliche Build (daily.yml) veröffentlicht die Daten danach auf main.
 on:
@@ -23,6 +23,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: src
+      - name: pdftotext installieren
+        # Sanem veröffentlicht die Abstimmungsprotokolle als PDF
+        run: sudo apt-get -qq update && sudo apt-get -qq install -y poppler-utils || echo "::warning::poppler-utils nicht installiert"
       - name: Import
         # Fehler einer Quellseite brechen den Lauf nicht ab; die alten Daten bleiben dann stehen.
         run: python3 pipeline/gemeinden_import.py ${{ inputs.wahlen && '--wahlen' || '' }} || echo "::warning::Gemeinden-Import teilweise fehlgeschlagen"
