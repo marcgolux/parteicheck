@@ -1,0 +1,21 @@
+name: Gemeinden-Probe (nur Entwicklungszweig)
+on:
+  push:
+    branches: [claude/project-thread-9g7goi]
+    paths: [pipeline/gemeinden_import.py, .github/workflows/gemeinden-probe.yml]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import
+        run: python3 pipeline/gemeinden_import.py
+      - name: Commit
+        run: |
+          git config user.name "parteicheck-bot"; git config user.email "actions@users.noreply.github.com"
+          git add src/site/data/gemeinden
+          if git diff --cached --quiet; then echo "keine Änderung"; exit 0; fi
+          git commit -m "Gemeinden-Daten (Probe) $(date -u +%F)"
+          git push
