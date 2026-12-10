@@ -1,3 +1,3 @@
 # parteicheck.lu
 
-Statischer Build von https://parteicheck.lu. Jeder Push auf `main` wird von Plesk automatisch nach `/httpdocs` deployt.
+Gebaute Seite. Quellen auf Branch `src`. Jeder Push auf `main` wird von Plesk nach /httpdocs deployt. Täglicher Lauf: `.github/workflows/daily.yml`.

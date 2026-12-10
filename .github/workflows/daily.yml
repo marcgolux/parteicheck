@@ -1,0 +1,28 @@
+name: daily
+on:
+  schedule:
+    - cron: '47 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: daily
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: site }
+      - uses: actions/checkout@v4
+        with: { ref: src, path: srcrepo }
+      - name: Chamber-Daten importieren
+        run: python3 srcrepo/pipeline/import_chd.py site/data/chd
+      - name: Seite bauen
+        run: python3 srcrepo/src/build.py site
+      - name: Veröffentlichen
+        working-directory: site
+        run: |
+          git config user.name "parteicheck-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "keine Änderung"; exit 0; fi
+          git commit -m "Tägliche Aktualisierung $(date -u +%F)"
+          git push
