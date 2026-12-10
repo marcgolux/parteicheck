@@ -59,6 +59,8 @@ table{border-collapse:collapse;width:100%}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .detail{margin-top:16px;background:var(--card);border:1px solid var(--line);padding:16px 18px}
 .q{border-left:4px solid var(--c,var(--ink));padding:8px 12px;margin:0 0 12px;background:var(--card);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+details.pirbox>summary{background:var(--pir)}
+#reden details{margin:0 0 10px}#reden summary{cursor:pointer;padding:6px 4px}
 .q.pir{background:var(--pir);border-left-width:8px}
 .q blockquote{margin:0 0 4px}
 .meta{font-size:13px;color:var(--mute)}
@@ -148,7 +150,7 @@ footer{border-top:1px solid var(--line)}
 <h2>Impressum und Regeln</h2>
 <p><b>Herausgeber:</b> Sensibilité Politique Piraten, Chambre des Députés<br><span id="adresse">1a, rue de Luxembourg, L-8184 Kopstal · ahoi@piraten.lu · +352 20 33 37</span><br><b>Entwicklung:</b> Marc Goergen</p>
 <p class="note"><b>Regeln.</b> Alle Parteien werden nach denselben Regeln erfasst und mit Quelle belegt. Als Herausgeber stehen die Piraten in Listen an erster Stelle und sind farblich hervorgehoben; an der Auswahl und Bewertung der Inhalte ändert das nichts. „Wortlaut geprüft“: direkt von der Quellseite übernommen. „Maschinell extrahiert“: automatisch aus einem PDF gelesen, noch von Hand zu prüfen. „Noch nicht ausgewertet“: Das Programm dieser Partei wurde zu diesem Thema noch nicht durchsucht. Automatisch gefundene Bezüge zu Gesetzen und Abstimmungen sind Hinweise, keine Bewertung.</p>
-<p class="note"><b>Quellen.</b> Wahlprogramme der Parteien (verlinkt), Chambre des Députés Open Data über data.public.lu (CC0), Wahlergebnisse. Inhalte von chd.lu werden nicht-kommerziell und mit Quellenangabe genutzt.</p>
+<p class="note"><b>Quellen.</b> Wahlprogramme der Parteien (verlinkt), Chambre des Députés Open Data über data.public.lu (CC0): Abstimmungen, Motionen, Gesetze und das Chamberblietchen (Sitzungsprotokolle, Redeauszüge), Wahlergebnisse. Inhalte von chd.lu werden nicht-kommerziell und mit Quellenangabe genutzt.</p>
 </div></footer>
 
 <script>
@@ -219,10 +221,32 @@ const renderTopic = id => {
   const tv = topicVotes(t), tm = topicMotions(t);
   h += `<h3>Abstimmungen zum Thema</h3>${tv.length ? `<div class="scroll">${voteRows(tv)}</div><p class="note">${tv.length} Abstimmungen mit passenden Stichworten im Titel, neueste zuerst.</p>` : '<p class="note">' + (CHD.votes.length ? 'Keine passenden Abstimmungen gefunden.' : 'Chamber-Daten werden geladen …') + '</p>'}`;
   if (tm.length) h += `<h3>Motionen zum Thema</h3><details><summary>${tm.length} Motionen (Stand Datensatz ${esc(CHD.meta?.motions?.stand?.slice(0, 10) || '')})</summary>${motionList(tm.slice(0, 60))}</details>`;
+  h += `<h3>Was sagen die Parteien in der Chamber?</h3><div id="reden"><p class="note">Redeauszüge werden geladen …</p></div>`;
   topicEl.innerHTML = h;
+  loadReden(t);
   const det = document.getElementById('detail');
   topicEl.querySelector('.mx')?.addEventListener('click', e => { const b = e.target.closest('.dot'); if (!b) return; topicEl.querySelectorAll('.dot.on').forEach(d => d.classList.remove('on')); b.classList.add('on'); const i = t.instrumente.find(i => i.id === b.dataset.i); det.innerHTML = `<h3 style="margin-top:0">${esc(i.name)}</h3>` + cell(i.id, b.dataset.p).map(quoteHTML).join(''); });
 };
+const roleAtDate = (pid, d) => { const y = +d.slice(0, 4), l = leg.find(l => (l.von < y || (l.von === y && d.slice(5) >= '11')) && (y < l.bis || (y === l.bis && d.slice(5) < '11'))) || legAt(y); return l ? (l.regierung.includes(pid) ? 'Regierung' : 'Opposition') : '?'; };
+const REDEN = {};
+const loadReden = t => {
+  const el = document.getElementById('reden'); if (!el) return;
+  const show = rs => {
+    if (document.getElementById('reden') !== el) return;
+    if (!rs || !rs.length) { el.innerHTML = '<p class="note">Noch keine Redeauszüge zu diesem Thema.</p>'; return; }
+    el.innerHTML = `<p class="note">Auszüge aus dem Chamberblietchen (amtliches Sitzungsprotokoll), automatisch nach Stichworten dem Thema zugeordnet, pro Partei und Jahr höchstens sechs. Der Hinweis Regierung/Opposition bezieht sich auf die Partei am Tag der Rede.</p>` +
+      parties.map(p => { const mine = rs.filter(r => r.partei === p.id); if (!mine.length) return '';
+        return `<details ${p.id === HER ? 'open' : ''} class="${p.id === HER ? 'pirbox' : ''}"><summary><span style="color:${esc(p.farbe)}">●</span> <b>${esc(p.name)}</b>${p.id === HER ? ' <span class="badge her">Herausgeber</span>' : ''} <span class="note">${mine.length} Auszüge, ${esc(mine[mine.length - 1].datum.slice(0, 4))}–${esc(mine[0].datum.slice(0, 4))}</span></summary>${mine.slice(0, 40).map(r => redeHTML(r, p)).join('')}${mine.length > 40 ? `<p class="note">… und ${mine.length - 40} ältere.</p>` : ''}</details>`; }).join('');
+  };
+  if (REDEN[t.id]) return show(REDEN[t.id]);
+  fetch(`data/reden/${encodeURIComponent(t.id)}.json`).then(r => r.ok ? r.json() : []).then(rs => { REDEN[t.id] = rs; show(rs); }).catch(() => show([]));
+};
+const redeHTML = (r, p) => { const role = roleAtDate(p.id, r.datum);
+  return `<div class="q ${p.id === HER ? 'pir' : ''}" style="--c:${esc(p.farbe)}"><blockquote>„${esc(r.auszug)}“</blockquote>
+<div class="meta"><b>${esc(r.name)}</b> (${esc(p.name)})${r.rolle ? ', ' + esc(r.rolle) : ''} · ${esc(r.datum.split('-').reverse().join('.'))}
+<span class="badge ${role === 'Opposition' ? 'opp' : ''}">gesagt in der ${esc(role)}</span>
+· <a href="${esc(r.pdf)}" target="_blank" rel="noopener">Protokoll S. ${esc(r.seite)}</a>
+· <a href="https://www.chd.lu/de/agenda?startDate=${esc(r.datum)}&endDate=${esc(r.datum)}" target="_blank" rel="noopener">Sitzung und Video auf chd.lu</a></div></div>`; };
 const motionList = ms => `<ul>${ms.slice().sort((a, b) => (a.partei === HER ? -1 : 0) - (b.partei === HER ? -1 : 0) || b.depot.localeCompare(a.depot)).map(m => `<li ${m.partei === HER ? 'style="background:var(--pir)"' : ''}><span class="note">${esc(m.depot)}</span> ${m.partei && P[m.partei] ? `<span class="pc" style="--c:${esc(P[m.partei].farbe)}">${esc(P[m.partei].name)}</span>` : ''} ${esc(m.titel)} <span class="note">(${esc(m.status)})</span></li>`).join('')}</ul>`;
 const route = () => { const h = location.hash; if (h.startsWith('#thema-')) { renderTopic(h.slice(7)); document.getElementById('themen').scrollIntoView(); } else if (!document.getElementById('topic').innerHTML || h === '#themen') renderTopic(''); };
 window.addEventListener('hashchange', route);
