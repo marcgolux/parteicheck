@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="lb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemengen – Parteicheck</title>
+<meta name="description" content="Gemengeréit mat Piraten: Walresultater 2023, Ofstëmmungen am Gemengerot a Verglach mam Ofstëmmungsverhale vun deene selwechte Parteien an der Chamber.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4effb,#15101d);--card:light-dark(#fdfbff,#211a2c);--ink:light-dark(#1d1330,#efe9f7);--mute:light-dark(#5b5070,#b3a8c6);--line:light-dark(#ddd2ef,#3a2e4d);--acc:light-dark(#482a7a,#c4a8f0);--pir:light-dark(#efe6fb,#2f2342);--hd:#482a7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif}
+header{background:var(--hd);color:#fff;padding:18px 20px}
+header .in{max-width:1180px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header img{height:44px;width:auto;background:#fff;border-radius:6px;padding:3px}
+header a{color:#fff}
+header nav.main{margin-left:auto;display:flex;gap:14px;font-weight:600;flex-wrap:wrap}
+main{max-width:1180px;margin:0 auto;padding:20px}
+h1{font-weight:800;font-size:clamp(1.6rem,3.5vw,2.4rem);line-height:1.15;margin:.2em 0 .3em}
+h2{font-weight:800;font-size:1.3rem;margin:1.6em 0 .5em;border-bottom:2px solid var(--acc);padding-bottom:4px}
+h3{font-size:1.05rem;margin:1.2em 0 .4em}
+.lead{max-width:780px;color:var(--mute);margin:0 0 14px}
+.warn{border-left:4px solid var(--acc);background:var(--card);padding:10px 14px;max-width:880px;margin:12px 0 18px;font-size:.92rem}
+.warn ul{margin:.3em 0 0 1.1em;padding:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card h3{margin:0 0 2px}
+.card .sub{color:var(--mute);font-size:.85rem}
+.card.sel{outline:3px solid var(--acc)}
+.bar{display:flex;height:14px;border-radius:4px;overflow:hidden;margin:8px 0 6px}
+.bar span{display:block;height:100%}
+.lst{font-size:.85rem;margin:0;padding:0;list-style:none}
+.lst li{display:flex;justify-content:space-between;gap:8px;padding:1px 4px;border-radius:4px}
+.lst li.pir{background:var(--pir);font-weight:700}
+.chip{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.src{font-size:.78rem;color:var(--mute)}
+.src a{color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:5px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:.82rem}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.pir td{background:var(--pir)}
+tr.pir td:first-child{font-weight:800}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.filter button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 11px;cursor:pointer}
+.filter button[aria-pressed=true]{background:var(--acc);color:light-dark(#fff,#15101d);border-color:var(--acc)}
+.st{display:inline-block;font-size:.75rem;padding:1px 6px;border-radius:4px;margin:1px 3px 1px 0;border:1px solid var(--line);white-space:nowrap}
+.st.nein{background:light-dark(#fde2e2,#4a1d24)}
+.st.enthaltung{background:light-dark(#fff1c9,#47391a)}
+.st.ja{background:light-dark(#e3f4e1,#1d3a22)}
+.st.pir{font-weight:800;border-color:var(--acc)}
+.vote .t{font-size:.92rem}
+.vote .lk a{font-size:.8rem;margin-right:8px}
+.role{font-size:.78rem;color:var(--mute)}
+.meter{display:inline-block;width:70px;height:8px;background:var(--line);border-radius:4px;vertical-align:middle;margin-right:5px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--acc)}
+footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
+</style>
+<link rel="alternate" hreflang="lb" href="https://parteicheck.lu/lb/gemeinden.html"><link rel="alternate" hreflang="de" href="https://parteicheck.lu/de/gemeinden.html"><link rel="alternate" hreflang="fr" href="https://parteicheck.lu/fr/gemeinden.html">
+</head>
+<body>
+<header><div class="in">
+<a href="index.html"><img src="../logo.png" alt="Sensibilité Politique Piraten"></a>
+<div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem">Gemengen</div></div>
+<nav class="main"><a href="index.html">Start</a><a href="gemeinden.html" aria-current="page">Gemengen</a></nav>
+<nav class="langsw" aria-label="Sprooch / Sprache / Langue" style="display:flex;gap:6px;margin-top:10px"><a href="../lb/gemeinden.html" hreflang="lb" lang="lb" title="Lëtzebuergesch" aria-current="true" onclick="try{localStorage.setItem('pc_lang','lb')}catch(e){};this.href=this.href.split('#')[0]+location.hash">LB</a><a href="../de/gemeinden.html" hreflang="de" lang="de" title="Deutsch" onclick="try{localStorage.setItem('pc_lang','de')}catch(e){};this.href=this.href.split('#')[0]+location.hash">DE</a><a href="../fr/gemeinden.html" hreflang="fr" lang="fr" title="Français" onclick="try{localStorage.setItem('pc_lang','fr')}catch(e){};this.href=this.href.split('#')[0]+location.hash">FR</a></nav><style>.langsw a{font:600 13px/1 system-ui,sans-serif;padding:5px 8px;border:1px solid currentColor;border-radius:4px;color:inherit;text-decoration:none;opacity:.75}.langsw a[aria-current]{opacity:1;background:#fff;color:#482a7a}</style>
+</div></header>
+<main>
+<h1>Kommunal an national: Stëmmen d&#x27;Parteien d&#x27;selwecht of?</h1>
+<p class="lead">Gemengen, an deenen d&#x27;Piraten zënter de Walen 2023 am Gemengerot sëtzen. Fir all Gemeng mat publizéierte Sëtzungsberichter ginn d&#x27;Beschlëss ausgewäert a pro Thema nieft d&#x27;Ofstëmmungsverhale vun deene selwechte Parteien an der Chamber gestallt.</p>
+<div class="warn" id="annahmen"></div>
+
+<h2>Gemenge mat Piraten am Gemengerot (Walen 2023)</h2>
+<p class="lead" id="wahlinfo"></p>
+<div class="grid" id="gemeinden">Gëtt gelueden …</div>
+
+<section id="detail"></section>
+</main>
+<footer id="fuss"></footer>
+<script>
+const T = {"meta_desc": "Wat verspriechen d'Parteien zu Lëtzebuerg, wéi stëmme se an der Chamber of, wat hu se an der Regierung ëmgesat? Mat Quellen.", "h1": "Wat verspriechen d'Parteien, a wéi stëmme se of?", "lead": "Walprogrammer, Ofstëmmungen an der Chamber a Regierungsrollen zënter 2004, all Aussot mat Quell.", "stand_prog": "Stand Programmer", "stand_chd": "Chamber-Donnéeën", "loading_short": "gi gelueden", "nav_themen": "Themen", "nav_chamber": "Chamber", "nav_votes": "Ofstëmmungen", "nav_aktiv": "Froen & Presenz", "nav_motion": "Motiouns-Check", "nav_stat": "Statistik", "nav_impressum": "Impressum", "themen_lead": "Reiefolleg no de gréisste Suergen am RTL/Wort-Politmonitor (Dezember 2026). Thema eraussichen:", "chamber_h": "D'Chamber, 60 Sëtz", "leg_choose": "Legislatur eraussichen", "seat_dist": "Sëtzverdeelung", "gov_h": "Regierung oder Oppositioun, 2004 bis 2028", "lastvotes_h": "Lescht Ofstëmmungen", "lastvotes_note": "Majoritéit vun de Stëmme pro Partei. Quell: Chambre des Députés, Open Data (CC0).", "loading": "Gëtt gelueden …", "aktiv_h": "Parlamentaresch Froen a Presenz", "aktiv_lead": "Gezielt gëtt, wat d'Chamber selwer publizéiert: parlamentaresch Froen (QP) zënter 2004, Presenz an den ëffentleche Sëtzungen an Participatioun un den Ofstëmmungen. Vill Froe soen näischt iwwer hir Qualitéit aus; Regierungsparteie stellen traditionell manner Froen, well si d'Ministere stellen.", "motion_lead": "Den Text vun enger Motioun oder engem Gesetzesprojet hei aginn. D'Säit weist, wat d'Parteien dozou an hirem Programm hunn, wéi se bis elo ofgestëmmt hunn, an ob eng Partei, déi dat haut fuerdert, et a senger eegener Regierungszäit ugaang ass.", "text": "Text", "submitted_by": "Agereecht vun", "unknown": "onbekannt", "check": "Préiwen", "clear": "Eidel maachen", "motion_note": "Zouuerdnung iwwer Stéchwierder. Automatesch fonnte Bezéiunge sinn Hiweiser, keng Bewäertung.", "imp_h": "Impressum a Reegelen", "publisher": "Erausgeber", "dev": "Entwécklung", "rules_h": "Reegelen", "rules": "All Parteie ginn no deene selwechte Reegelen erfaasst a mat Quell beluecht. Als Erausgeber stinn d'Piraten a Lëschten un éischter Plaz a si faarweg ervirgehuewen; un der Auswiel an der Bewäertung vum Inhalt ännert dat näischt. „Wuertlaut gepréift“: direkt vun der Quellsäit iwwerholl. „Maschinell extrahéiert“: automatesch aus engem PDF gelies, nach vun Hand ze préiwen. „Nach net ausgewäert“: D'Programm vun dëser Partei gouf zu dësem Thema nach net duerchsicht. Automatesch fonnte Bezéiungen zu Gesetzer an Ofstëmmunge sinn Hiweiser, keng Bewäertung.", "sources_h": "Quellen", "sources": "Walprogrammer vun de Parteien (verlinkt), Chambre des Députés Open Data iwwer data.public.lu (CC0): Ofstëmmungen, Motiounen, Gesetzer an de Chamberblietchen (Sëtzungsprotokoller, Rieden), Walresultater. Inhalter vu chd.lu gi net-kommerziell a mat Quellenugab benotzt.", "gov": "Regierung", "opp": "Oppositioun", "ums": "Ëmsetzung", "ums_after": "{p} duerno an der Regierung, {l}", "not_rated": "nach net bewäert", "page_abbr": "S.", "written_opp": "an der Oppositioun geschriwwen", "written_gov": "an der Regierung geschriwwen", "verbatim_ok": "Wuertlaut gepréift", "machine": "maschinell extrahéiert", "no_gov_bill": "Keen passende Regierungsprojet automatesch fonnt.", "cands": "{n} méiglech Bezéiungen (automatesch, net gepréift)", "vote": "Ofstëmmung", "result": "Resultat", "v_ja": "jo", "v_nein": "nee", "v_enthaltung": "Abstentioun", "v_abwesend": "net do", "v_gemischt": "gedeelt", "r_angenommen": "ugeholl", "r_abgelehnt": "ofgeleent", "overview": "Iwwersiicht", "n_quotes": "{n} Zitater", "card_quotes": "{n} Programmzitater, {k} vu 7 Parteien ausgewäert", "card_none": "Programmer kommen, Ofstëmmunge verfügbar", "stat_link": "Offiziell Zuelen zum Thema mat Regierungsperioden (STATEC)", "who_h": "Wien proposéiert wat?", "who_note": "Op e Punkt klicke fir d'Zitater. Ënnert dem Numm: Roll, wéi d'Programm 2023 geschriwwe gouf.", "instrument": "Instrument", "no_statement": "keng Aussot fonnt", "open": "oppen", "choose_dot": "Sich e Punkt eraus. „oppen“ heescht: Programm nach net ausgewäert.", "all_quotes": "All Zitater", "quotes_pending": "Programmzitater zu dësem Thema gi grad erfaasst.", "topic_votes_h": "Ofstëmmungen zum Thema", "topic_votes_note": "{n} Ofstëmmunge mat passende Stéchwierder am Titel, déi neiste fir d'éischt.", "no_votes": "Keng passend Ofstëmmunge fonnt.", "chd_loading": "Chamber-Donnéeë gi gelueden …", "topic_motions_h": "Motiounen zum Thema", "n_motions": "{n} Motiounen (Stand Datesaz {d})", "topic_qp_h": "Parlamentaresch Froen zum Thema", "speeches_h": "Wat soen d'Parteien an der Chamber?", "no_speeches": "Nach keng Riedauszich zu dësem Thema.", "speeches_note": "Auszich aus dem Chamberblietchen (offiziellt Sëtzungsprotokoll), am Original, automatesch iwwer Stéchwierder dem Thema zougeuerdnet, pro Partei a Joer héchstens sechs. Den Hiweis Regierung/Oppositioun bezitt sech op d'Partei um Dag vun der Ried.", "n_excerpts": "{n} Auszich, {a}–{b}", "n_older": "… an {n} méi al.", "said_opp": "an der Oppositioun gesot", "said_gov": "an der Regierung gesot", "protocol_p": "Protokoll S. {n}", "session_video": "Sëtzung a Video op chd.lu", "chlead": "Legislatur {l}, Premier {p}. Gefëllte Sëtz: Regierung, Réng: Oppositioun. Sëtz no Walresultat.", "gov_seats": "Regierung: {n} vu 60 Sëtz", "no_text": "Nach keen Text aginn.", "no_topic": "Keen passend Thema erkannt.", "no_stmt_short": "keng Aussot", "quotes": "Zitater", "prev_votes": "Bisheresch Ofstëmmungen dozou", "selfcheck": "Selwer-Check {p}:", "self_now": "D'Partei ass de Moment an der Regierung ({l}).", "self_never": "D'Partei war zënter 2004 ni an der Regierung.", "self_gov": "An der Regierung {l}. An där Zäit huet d'Regierung {n} Gesetzesprojete mat passende Stéchwierder deposéiert.", "show_auto": "Weisen (automatesch, net gepréift)", "no_qp": "Keng passend Froe fonnt.", "qp_kw": "Froe mat passende Stéchwierder am Titel", "since23": "zënter 2023 (lafend Legislatur)", "since04": "zënter 2004 insgesamt", "qp_newest": "Déi {n} neiste vun {m} Froen", "load_err": "D'Donnéeë konnten net geluede ginn.", "qt_schriftlich": "schrëftlech", "qt_mündlich": "mëndlech", "qt_dringend": "dréngend", "qt_mit Debatte": "mat Debatt", "to": "un", "answered": "beäntwert {d}", "no_answer": "nach keng Äntwert", "party": "Partei", "seats23": "Sëtz 2023", "qp_since23": "QP zënter 2023", "qp_per_seat": "QP pro Sëtz", "presence": "Presenz Sëtzungen", "participation": "Participatioun Ofstëmmungen", "since_n_votes": "zënter 11/2023, {n} Ofst.", "qp_year_h": "Parlamentaresch Froe pro Joer", "qp_year_note": "Kursiv: Joren an der Regierung. Eng Fro vu méi Deputéierte vun der selwechter Partei zielt eemol. {n} méi al Froe konnte keng Partei zougeuerdnet ginn.", "deputies": "Deputéiert", "deputies_note": "All Persoune mat Donnéeën zënter 2018. QP no Legislatur, Presenz an ëffentleche Sëtzungen (entschëllegt an Auslandsmissioun zielen als net present, gi mee getrennt gewisen).", "n_persons": "{n} Persounen", "name": "Numm", "present": "Sëtzungen present", "excused": "entschëllegt", "mission": "Auslandsmissioun", "aktiv_src": "Quellen: Chambre des Députés Open Data (CC0): Liste des questions parlementaires (Stand {a}), Liste des présences en séances publiques (Stand {b}, deckt {z} of), Liste des votes (Stand {c}). Partei vun de Frosteller iwwer Ofstëmmungslëschten, QP-Volltexter a Sëtzungsprotokoller zougeuerdnet.", "chdstand": "Ofstëmmungen {a}, Gesetzer/Motiounen {b}", "unavailable": "net verfügbar", "nav_gemeinden": "Gemengen", "gm_title": "Gemengen", "gm_nav": "Gemengen", "gm_nav_start": "Start", "gm_meta": "Gemengeréit mat Piraten: Walresultater 2023, Ofstëmmungen am Gemengerot a Verglach mam Ofstëmmungsverhale vun deene selwechte Parteien an der Chamber.", "gm_h1": "Kommunal an national: Stëmmen d'Parteien d'selwecht of?", "gm_lead": "Gemengen, an deenen d'Piraten zënter de Walen 2023 am Gemengerot sëtzen. Fir all Gemeng mat publizéierte Sëtzungsberichter ginn d'Beschlëss ausgewäert a pro Thema nieft d'Ofstëmmungsverhale vun deene selwechte Parteien an der Chamber gestallt.", "gm_rules_h": "Esou ass ausgewäert", "gm_rule_src": "Quellen: offiziell Walresultater (elections.public.lu) an d'Sëtzungsberichter vun der Gemeng op hirer eegener Säit; all Beschloss ass mat Bericht, Audio an, wann et dat gëtt, Video verlinkt.", "gm_rule_infer": "D'Berichter nennen meeschtens nëmmen, wien dergéint gestëmmt oder sech enthalen huet. Déi aner present Parteie ginn als Jo gezielt a mat * markéiert (ofgeleet). Geheim Ofstëmmungen iwwer Persoune zielen net.", "gm_rule_theme": "D'Zouuerdnung zu den Themen geschitt automatesch iwwer Stéchwierder am Titel, wéi bei de Chamber-Ofstëmmungen, ergänzt ëm kommunal Begrëffer (z. B. Lotissement, PAP, Taux multiplicateur).", "gm_rule_cmp": "Kommunal an national ginn ënnerschiddlech Projeten ofgestëmmt. De Verglach weist just, wéi dacks eng Partei am selwechten Theemefeld net zoustëmmt; e seet näischt iwwer d'Grënn an ass keng Bewäertung.", "gm_wahl_h": "Gemenge mat Piraten am Gemengerot (Walen 2023)", "gm_wahl_lead": "An {n} Gemengen huet d'Piratelëscht bei de Gemengewalen vum 11. Juni 2023 op d'mannst ee Sëtz kritt. Opgelëscht sinn och Gemengen, wou si ugetruede sinn, awer keen Sëtz kruten. Spéider Wiessel (Nofolger, Parteiwiessel) sinn an dëse Kaarten net dran.", "gm_seats": "{n} Sëtz", "gm_pir_seats": "Piraten: {n} Sëtz, {p} %", "gm_elected": "Gewielt (Piraten)", "gm_src_result": "Resultat", "gm_council_ok": "Gemengerot ausgewäert ↓", "gm_council_soon": "Auswäertung Gemengerot kënnt", "gm_council_h": "Gemengerot {g}", "gm_council_lead": "{n} Sëtzungen vum {a} bis {b}, {p} Punkten op der Dagesuerdnung, dovun {s} net eestëmmeg ugeholl.", "gm_comp_h": "Zesummesetzung haut a Roll national", "gm_role_com": "an der Gemeng", "gm_role_nat": "an der Chamber (zënter 2023)", "gm_members": "Memberen no der leschter Sëtzung", "gm_exec": "Schäfferot", "gm_oppo": "Oppositioun", "gm_mayor": "Buergermeeschter", "gm_alderman": "Schäffen", "gm_not_in_chd": "net vertrueden", "gm_comp_note": "Presenzlëscht vun der Sëtzung vum {d}; wien net do war, feelt.", "gm_report": "Bericht", "gm_stat_h": "Wéi dacks stëmmen d'Parteien zou?", "gm_n_votes": "Beschlëss", "gm_share_not_yes": "Nee oder Enthalung", "gm_stat_note": "All Beschlëss mat Stëmmverhältnis, och eestëmmeg ({e}). Inklusiv ofgeleete Jo-Stëmmen (kuck uewen).", "gm_cmp_h": "Kommunal an national am Verglach", "gm_cmp_lead": "Undeel vun den Ofstëmmungen, wou eng Partei net zougestëmmt huet (Nee oder Enthalung): lénks am Gemengerot, riets an der Chamber zënter de Walen 2023, jeeweils am selwechten Theemefeld.", "gm_topic": "Thema", "gm_com_nat": "Gemeng / Chamber", "gm_cmp_counts": "{k} Beschlëss Gemeng, {n} Ofstëmmungen Chamber", "gm_diff_t": "Ënnerscheed vun op d'mannst 30 Prozentpunkten", "gm_cmp_note": "Chamber: Majoritéit vun de Stëmme pro Partei bei Gesetzesprojeten (ouni Motiounen) ab dem 8.11.2023 mat passende Stéchwierder am Titel (Chambre des Députés, Open Data, CC0). Am Gemengerot sinn et bal ëmmer Virlage vum Schäfferot, an der Chamber Virlage vun der Regierung. ◆ = Ënnerscheed vun op d'mannst 30 Prozentpunkten. Wéineg Fäll soen net vill aus.", "gm_votes_h": "Net eestëmmeg Beschlëss", "gm_all_topics": "All Themen", "gm_all_parties": "All Parteien", "gm_party_no": "{p} géint d'Majoritéit", "gm_date": "Datum", "gm_item": "Punkt op der Dagesuerdnung (Originaltitel)", "gm_positions": "Haltung", "gm_audio": "Audio", "gm_video": "Video", "gm_named": "am Bericht genannt", "gm_inferred": "ofgeleet", "gm_votes_note": "* ofgeleet: am Bericht net genannt, als Zoustëmmung gezielt. Titel a Beschlosstext am Original (Franséisch).", "gm_none": "Keng Beschlëss fir dës Auswiel."};
+const f = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtD = d => d.split('-').reverse().join('.');
+let S, W, G, C;
+const P = {}; // Parteien
+const ORDER = ['piraten','csv','lsap','dp','greng','adr','lenk','kpl','fokus','konservativ'];
+const pname = id => P[id]?.name || ({kpl:'KPL',fokus:'FOKUS',konservativ:'Déi Konservativ'}[id]) || id;
+const pcol = id => P[id]?.farbe || '#999';
+const sortP = arr => arr.slice().sort((a,b) => (ORDER.indexOf(a)+99*(ORDER.indexOf(a)<0)) - (ORDER.indexOf(b)+99*(ORDER.indexOf(b)<0)));
+
+const LANG = document.documentElement.lang;
+S = {"parteien": [{"id": "piraten", "name": "Piraten", "farbe": "#6b3fa0"}, {"id": "csv", "name": "CSV", "farbe": "#e5780b"}, {"id": "dp", "name": "DP", "farbe": "#1d5fb4"}, {"id": "lsap", "name": "LSAP", "farbe": "#d40f2a"}, {"id": "adr", "name": "ADR", "farbe": "#5a6b80"}, {"id": "greng", "name": "déi gréng", "farbe": "#4f9a1f"}, {"id": "lenk", "name": "déi Lénk", "farbe": "#8f1d3b"}], "themen": [{"id": "wohnen", "name": "Wohnungsbau", "instrumente": [{"id": "oeffentlich", "name": "Öffentlicher Wohnungsbau ausbauen", "stichworte": ["öffentlich", "ëffentlech", "public", "staat", "fonds du logement", "snhbm", "bauträger", "wunnengsbau", "logements abordables", "erschwinglich", "logements publics", "logement abordable"], "name_lb": "Ëffentleche Wunnengsbau ausbauen", "name_fr": "Développer le logement public"}, {"id": "mietkauf", "name": "Mietkauf (rent-to-buy)", "stichworte": ["mietkauf", "location-vente", "location-accession", "rent-to-buy"], "name_lb": "Lounkaf (rent-to-buy)", "name_fr": "Location-vente (rent-to-buy)"}, {"id": "steuern", "name": "Steuern und Abgaben beim Kauf", "stichworte": ["tva", "mehrwertsteuer", "bëllegen akt", "droits d'enregistrement", "steuerkredit", "freibetrag", "exonér", "crédit d'impôt", "taux super-réduit"], "name_lb": "Steieren an Taxe beim Kaf", "name_fr": "Impôts et taxes à l’achat"}, {"id": "mieten", "name": "Mieten begrenzen, Mieter schützen", "stichworte": ["loyer", "miete", "loyers", "mieter", "locataire", "expulsion", "räumung", "commission des loyers", "bail"], "name_lb": "Loyere begrenzen, Locatairë schützen", "name_fr": "Limiter les loyers, protéger les locataires"}, {"id": "verfahren", "name": "Genehmigungen beschleunigen", "stichworte": ["genehmigung", "prozedur", "procédure", "accord tacite", "autorisation", "geneemegung", "60 deeg", "autorisation de bâtir", "simplification administrative", "omnibus"], "name_lb": "Autorisatiounen beschleunegen", "name_fr": "Accélérer les autorisations"}, {"id": "quote", "name": "Pflichtquote bezahlbarer Wohnungen", "stichworte": ["quote", "quota", "prozent", "%", "anteil", "mindestzuel", "pourcentage de logements"], "name_lb": "Flichtquote u bezuelbare Wunnengen", "name_fr": "Quota obligatoire de logements abordables"}, {"id": "finanzierung", "name": "Neue Finanzierungsfonds", "stichworte": ["fonds", "fong", "biergerfong", "pensiounsfong", "épargne", "spar", "fonds spécial", "fonds souverain"], "name_lb": "Nei Finanzéierungsfongen", "name_fr": "Nouveaux fonds de financement"}, {"id": "spekulation", "name": "Spekulation und Bauland besteuern", "stichworte": ["spekulation", "spéculation", "grundsteuer", "impôt foncier", "taxe", "bauland", "terrain", "taxe de mobilisation", "inoccupation", "logements vacants"], "name_lb": "Spekulatioun a Bauland besteieren", "name_fr": "Taxer la spéculation et les terrains"}], "stichworte_fr": ["logement", "loyer", "bail à usage", "habitation", "foncier", "terrain", "aides au logement", "fonds du logement", "snhbm", "pacte logement", "immobili", "construction de logements", "urbanisme", "aménagement communal", "sans-abri"], "kurz": "Bezahlbarer Wohnraum, Mieten, Bauland", "ausgewertet": ["piraten", "csv", "dp", "lsap", "adr", "greng", "lenk"], "stichworte_rede": ["wunneng", "logement", "loyer", "loyeren", "bauland", "bauterrain", "baulück", "mietpräis", "mieter", "locataire", "fonds du logement", "snhbm", "pacte logement", "immobilie", "immobilier", "wunnraum", "sozialwunneng", "logements abordables", "bezuelbar wunn"], "name_lb": "Wunnengsbau", "kurz_lb": "Bezuelbare Wunnraum, Loyeren, Bauland", "name_fr": "Logement", "kurz_fr": "Logement abordable, loyers, terrains"}, {"id": "zuwanderung", "name": "Zuwanderung und Integration", "kurz": "Asyl, Integration, Sprache, Teilhabe", "stichworte_fr": ["immigration", "asile", "protection internationale", "étranger", "nationalité", "intégration", "réfugié", "demandeurs de protection", "vivre-ensemble", "office national de l'accueil", "séjour", "migrant", "migration", "apatride", "regroupement familial"], "ausgewertet": ["piraten", "csv", "adr", "greng"], "instrumente": [{"id": "asylverfahren", "name": "Asylverfahren beschleunigen", "stichworte": ["asylverfahren", "prozedur", "procédure", "délai", "protection internationale", "demande"], "name_lb": "Asylprozedur beschleunegen", "name_fr": "Accélérer la procédure d’asile"}, {"id": "arbeit", "name": "Arbeitserlaubnis für Asylsuchende", "stichworte": ["aarbecht", "arbeiten", "travail", "marché du travail", "emploi des demandeurs"], "name_lb": "Aarbechtserlaabnes fir Asylsichend", "name_fr": "Permis de travail pour demandeurs d’asile"}, {"id": "rueckfuehrung", "name": "Rückführung und Ausweisung", "stichworte": ["rückführ", "retour", "éloignement", "ausweis", "expulsion", "verloossen"], "name_lb": "Retour an Ausweisung", "name_fr": "Retour et expulsion"}, {"id": "unterbringung", "name": "Unterbringung und Verteilung", "stichworte": ["foyer", "verteilung", "quote", "hébergement", "structures d'accueil", "unterbringung"], "name_lb": "Ënnerbréngung a Verdeelung", "name_fr": "Hébergement et répartition"}, {"id": "steuerung", "name": "Zuwanderung steuern und auswählen", "stichworte": ["selektiv", "punktesystem", "sélective", "quota d'immigration"], "name_lb": "Immigratioun stéieren an auswielen", "name_fr": "Piloter et sélectionner l’immigration"}, {"id": "sprache", "name": "Integration über die Sprache", "stichworte": ["sprooch", "sprache", "langue luxembourgeoise", "lëtzebuergesch"], "name_lb": "Integratioun iwwer d’Sprooch", "name_fr": "Intégration par la langue"}, {"id": "teilhabe", "name": "Politische Teilhabe von Nicht-Luxemburgern", "stichworte": ["wahlregister", "wahlrecht", "droit de vote", "listes électorales", "staatsbürgerschaft"], "name_lb": "Politesch Bedeelegung vun Net-Lëtzebuerger", "name_fr": "Participation politique des non-Luxembourgeois"}, {"id": "organisation", "name": "Zuständigkeit und Organisation", "stichworte": ["ministère", "ministerium", "ministère unique"], "name_lb": "Zoustännegkeet an Organisatioun", "name_fr": "Compétences et organisation"}, {"id": "familie", "name": "Familiennachzug", "stichworte": ["familienzesumme", "regroupement familial", "familiennachzug"], "name_lb": "Familljenzesummeféierung", "name_fr": "Regroupement familial"}], "stichworte_rede": ["asyl", "asile", "réfugié", "flüchtl", "protection internationale", "migratioun", "migration", "immigratioun", "immigration", "integratioun", "intégration", "nationalitéit", "nationalité", "auslänner", "étranger", "demandeur de protection", "ona", "accueil des", "foyer fir"], "name_lb": "Immigratioun an Integratioun", "kurz_lb": "Asyl, Integratioun, Sprooch, Participatioun", "name_fr": "Immigration et intégration", "kurz_fr": "Asile, intégration, langue, participation"}, {"id": "klima", "name": "Klima und Energie", "kurz": "Klimaschutz, Energiepreise, Umwelt", "stichworte_fr": ["climat", "énergie", "émissions", "renouvelable", "photovoltaïque", "environnement", "biodiversité", "nature", "électricité", "chauffage", "pompe à chaleur"], "ausgewertet": [], "instrumente": [], "stichworte_rede": ["klima", "climat", "klimawandel", "energie", "énergie", "emissioun", "émission", "co2", "erneierbar", "renouvelable", "photovoltai", "wandmillen", "éolien", "biodiversit", "naturschutz", "pompe à chaleur", "wärmepump"], "name_lb": "Klima an Energie", "kurz_lb": "Klimaschutz, Energiepräisser, Ëmwelt", "name_fr": "Climat et énergie", "kurz_fr": "Protection du climat, prix de l’énergie, environnement"}, {"id": "aussen", "name": "Außenpolitik und Verteidigung", "kurz": "Weltlage, Armee, Europa", "stichworte_fr": ["défense", "armée", "otan", "militaire", "coopération au développement", "affaires étrangères", "sanctions", "ukraine", "union européenne"], "ausgewertet": [], "instrumente": [], "stichworte_rede": ["ukrain", "russland", "russie", "nato", "otan", "arméi", "armée", "verdeedegung", "défense", "gaza", "israel", "palestin", "entwécklungshëllef", "coopération au développement", "sanktioun", "sanction", "aussepolitik", "politique étrangère"], "name_lb": "Aussepolitik a Verteidegung", "kurz_lb": "Weltlag, Arméi, Europa", "name_fr": "Politique étrangère et défense", "kurz_fr": "Situation internationale, armée, Europe"}, {"id": "demokratie", "name": "Demokratie und Extremismus", "kurz": "Rechtsstaat, Beteiligung, Extremismus", "stichworte_fr": ["constitution", "démocratie", "extrémisme", "racisme", "élections", "référendum", "discrimination", "participation citoyenne", "liberté de la presse"], "ausgewertet": [], "instrumente": [], "stichworte_rede": ["demokratie", "démocratie", "extremis", "extrémis", "rassis", "racis", "constitutioun", "constitution", "verfassung", "referendum", "référendum", "walrecht", "wahlrecht", "droit de vote", "diskrimin", "discrimin", "pressefräiheet", "liberté de la presse"], "name_lb": "Demokratie an Extremismus", "kurz_lb": "Rechtsstaat, Bedeelegung, Extremismus", "name_fr": "Démocratie et extrémisme", "kurz_fr": "État de droit, participation, extrémisme"}, {"id": "digital", "name": "KI und Digitales", "kurz": "Künstliche Intelligenz, Daten, Verwaltung", "stichworte_fr": ["intelligence artificielle", "numérique", "données", "cybersécurité", "digital", "télécommunications", "protection des données"], "ausgewertet": [], "instrumente": [], "stichworte_rede": ["kënschtlech intelligenz", "intelligence artificielle", "digitalis", "numérique", "cyber", "donnéeën", "données personnelles", "datenschutz", "protection des données", "algorithm", "plattform", "5g", "glasfaser"], "name_lb": "KI an Digitales", "kurz_lb": "Kënschtlech Intelligenz, Donnéeën, Verwaltung", "name_fr": "IA et numérique", "kurz_fr": "Intelligence artificielle, données, administration"}, {"id": "steuern", "name": "Steuern", "kurz": "Steuerreform, individuelle Besteuerung", "stichworte_fr": ["impôt", "fiscal", "imposition individuelle", "tva", "accises", "crédit d'impôt", "barème"], "ausgewertet": [], "instrumente": [], "stichworte_rede": ["steier", "impôt", "fiscal", "fiskal", "tva", "besteierung", "imposition", "steierreform", "réforme fiscale", "steierklass", "classe d’impôt", "classe d'impôt", "barème"], "name_lb": "Steieren", "kurz_lb": "Steierreform, individuell Besteierung", "name_fr": "Impôts", "kurz_fr": "Réforme fiscale, imposition individuelle"}, {"id": "renten", "name": "Renten", "kurz": "Rentenreform, Pensionskasse", "stichworte_fr": [" pension", "retraite", "assurance pension", "fonds de compensation"], "ausgewertet": [], "instrumente": [], "stichworte_rede": ["pensioun", "pension", "retraite", "rentereform", "pensiounsreform", "fonds de compensation", "pensiounsalter", "âge de la retraite", "pensiounssystem"], "name_lb": "Pensiounen", "kurz_lb": "Pensiounsreform, Pensiounskeess", "name_fr": "Pensions", "kurz_fr": "Réforme des pensions, caisse de pension"}, {"id": "kaufkraft", "name": "Kaufkraft und Index", "kurz": "Index, Tripartite, Mindestlohn, Preise", "stichworte_fr": ["indexation", "salaire social minimum", "tripartite", "pouvoir d'achat", "allocation de vie chère", "carburant"], "ausgewertet": [], "instrumente": [], "stichworte_rede": ["index", "indexatioun", "indexation", "kafkraaft", "kaafkraaft", "pouvoir d’achat", "pouvoir d'achat", "mindestloun", "salaire social minimum", "tripartite", "inflatioun", "inflation", "deierecht", "allocation de vie chère", "teuerung"], "name_lb": "Kafkraaft an Index", "kurz_lb": "Index, Tripartite, Mindestloun, Präisser", "name_fr": "Pouvoir d’achat et index", "kurz_fr": "Index, tripartite, salaire minimum, prix"}, {"id": "gesundheit", "name": "Gesundheit", "kurz": "Krankenkasse, Spitäler, Pflege", "stichworte_fr": ["santé", "hôpita", "cns", "assurance maladie", "médecin", "soins", "pharmac", "dépendance"], "ausgewertet": [], "instrumente": [], "stichworte_rede": ["gesondheet", "santé", "spidol", "hôpital", "cns", "dokter", "médecin", "pfleeg", "soins", "medikament", "médicament", "krankekeess", "assurance maladie", "urgence"], "name_lb": "Gesondheet", "kurz_lb": "Krankekeess, Spideeler, Fleeg", "name_fr": "Santé", "kurz_fr": "Assurance maladie, hôpitaux, soins"}, {"id": "mobilitaet", "name": "Mobilität", "kurz": "Öffentlicher Transport, Straßen, Tram", "stichworte_fr": ["transport", "mobilité", "tram", "route", "chemins de fer", "cfl", "autobus", "vélo", "circulation", "stationnement"], "ausgewertet": [], "instrumente": [], "stichworte_rede": ["mobilitéit", "mobilité", "tram", "cfl", "zuch", "zich", "vëlo", "autobunn", "autoroute", "stau", "transport public", "gratis transport", "transports en commun", "bus", "parking"], "name_lb": "Mobilitéit", "kurz_lb": "Ëffentlechen Transport, Stroossen, Tram", "name_fr": "Mobilité", "kurz_fr": "Transports publics, routes, tram"}, {"id": "bildung", "name": "Bildung und Sprachen", "kurz": "Schule, Alphabetisierung, Sprachen", "stichworte_fr": ["enseignement", "école", "éducation", "lycée", "université", "formation professionnelle", "alphabétisation", "élèves"], "ausgewertet": [], "instrumente": [], "stichworte_rede": ["schoul", "école", "enseignement", "léierpersonal", "enseignant", "bildung", "éducation", "lycée", "universitéit", "université", "alphabetis", "sproochen", "schüler", "élève", "formation professionnelle"], "name_lb": "Bildung a Sproochen", "kurz_lb": "Schoul, Alphabetiséierung, Sproochen", "name_fr": "Éducation et langues", "kurz_fr": "École, alphabétisation, langues"}], "legislaturen": [{"id": "2004-2009", "von": 2004, "bis": 2009, "regierung": ["csv", "lsap"], "premier": "Jean-Claude Juncker", "sitze": {"csv": 24, "lsap": 14, "dp": 10, "greng": 7, "adr": 5, "lenk": 0, "piraten": 0}}, {"id": "2009-2013", "von": 2009, "bis": 2013, "regierung": ["csv", "lsap"], "premier": "Jean-Claude Juncker", "sitze": {"csv": 26, "lsap": 13, "dp": 9, "greng": 7, "adr": 4, "lenk": 1, "piraten": 0}}, {"id": "2013-2018", "von": 2013, "bis": 2018, "regierung": ["dp", "lsap", "greng"], "premier": "Xavier Bettel", "sitze": {"csv": 23, "lsap": 13, "dp": 13, "greng": 6, "adr": 3, "lenk": 2, "piraten": 0}}, {"id": "2018-2023", "von": 2018, "bis": 2023, "regierung": ["dp", "lsap", "greng"], "premier": "Xavier Bettel", "sitze": {"csv": 21, "dp": 12, "lsap": 10, "greng": 9, "adr": 4, "piraten": 2, "lenk": 2}}, {"id": "2023-2028", "von": 2023, "bis": 2028, "regierung": ["csv", "dp"], "premier": "Luc Frieden", "sitze": {"csv": 21, "dp": 14, "lsap": 11, "adr": 5, "greng": 4, "piraten": 3, "lenk": 2}}]};
+Promise.all([
+  fetch('../data/gemeinden/wahlen2023.json').then(r => r.json()),
+  fetch('../data/gemeinden/petange.json').then(r => r.json()),
+]).then(([w, g]) => {
+  W = w; G = {petange: g};
+  S.parteien.forEach(p => P[p.id] = p);
+  start();
+  fetch('../data/chd/abstimmungen.json').then(r => r.json()).then(c => { C = c; detail('petange'); }).catch(() => {});
+}).catch(() => { document.getElementById('gemeinden').textContent = T.load_err; });
+
+function start() {
+  document.getElementById('annahmen').innerHTML = '<b>' + T.gm_rules_h + '</b><ul>' +
+    [T.gm_rule_src, T.gm_rule_infer, T.gm_rule_theme, T.gm_rule_cmp].map(x => '<li>' + x + '</li>').join('') + '</ul>';
+  document.getElementById('wahlinfo').innerHTML = f(T.gm_wahl_lead, {n: W.gemeinden.filter(g => sitzePir(g) > 0).length}) +
+    ' <span class="src"><a href="' + esc(W.quelle) + '">elections.public.lu</a></span>';
+  const gs = W.gemeinden.slice().sort((a, b) => sitzePir(b) - sitzePir(a) || (a['name_' + LANG] || a.name).localeCompare(b['name_' + LANG] || b.name));
+  document.getElementById('gemeinden').innerHTML = gs.map(karte).join('');
+  detail('petange');
+}
+const sitzePir = g => (g.listen.find(l => l.partei === 'piraten') || {}).sitze || 0;
+
+function karte(g) {
+  const ls = g.listen.slice().sort((a, b) => (b.partei === 'piraten') - (a.partei === 'piraten') || b.sitze - a.sitze || b.prozent - a.prozent);
+  const bar = ls.filter(l => l.sitze).map(l => `<span title="${esc(l.liste)}: ${l.sitze}" style="width:${100 * l.sitze / g.sitze}%;background:${pcol(l.partei)}"></span>`).join('');
+  const pir = g.listen.find(l => l.partei === 'piraten');
+  const hat = G[g.slug];
+  return `<div class="card${hat ? ' sel' : ''}"><h3>${esc(g['name_' + LANG] || g.name)}</h3>
+  <div class="sub">${f(T.gm_seats, {n: g.sitze})} · ${pir ? f(T.gm_pir_seats, {n: pir.sitze, p: pir.prozent?.toLocaleString(LANG === 'fr' ? 'fr-FR' : 'de-DE')}) : ''}</div>
+  <div class="bar">${bar}</div>
+  <ul class="lst">${ls.map(l => `<li class="${l.partei === 'piraten' ? 'pir' : ''}"><span><i class="chip" style="background:${pcol(l.partei)}"></i>${esc(l.liste)}</span><span>${l.sitze} · ${l.prozent?.toLocaleString(LANG === 'fr' ? 'fr-FR' : 'de-DE')} %</span></li>`).join('')}</ul>
+  ${pir && pir.gewaehlt.length ? `<div class="sub" style="margin-top:6px">${T.gm_elected}: ${pir.gewaehlt.map(esc).join(', ')}</div>` : ''}
+  <div class="src" style="margin-top:6px"><a href="${esc(g.url)}">${T.gm_src_result}</a> · ${hat ? `<a href="#detail">${T.gm_council_ok}</a>` : T.gm_council_soon}</div></div>`;
+}
+
+// --- Gemeinderat ---------------------------------------------------------
+let filt = {thema: null, partei: null, nur_strittig: true};
+function stance(v) { // nationale Haltung einer Partei: Mehrheit ihrer Stimmen
+  const o = {ja: v.ja || 0, nein: v.nein || 0, enthaltung: v.enthaltung || 0};
+  const m = Math.max(o.ja, o.nein, o.enthaltung); if (!m) return null;
+  return Object.keys(o).find(k => o[k] === m);
+}
+function themenWorte(th) { return (th.stichworte_fr || []).map(w => w.toLowerCase()); }
+
+function detail(slug) {
+  const g = G[slug]; if (!g) return;
+  const sitz = g.sitzungen, last = sitz.filter(s => s.anwesend.length).at(-1);
+  const exec = g.schoeffenrat_parteien;
+  const rat = {}; last.anwesend.forEach(a => (rat[a.partei] ||= []).push(a));
+  const parteien = sortP(Object.keys(rat));
+  const punkte = sitz.flatMap(s => s.punkte.map(p => ({...p, s})));
+  // einstimmige Beschlüsse: alle anwesenden Parteien = ja
+  punkte.forEach(p => { if (!p.parteien && p.einstimmig && p.ergebnis === 'angenommen') { p.parteien = {}; p.parteien_genannt = []; p.s.anwesend.forEach(a => p.parteien[a.partei] = 'ja'); } });
+  const mitHaltung = punkte.filter(p => p.parteien && Object.keys(p.parteien).length);
+  const strittig = mitHaltung.filter(p => !p.einstimmig);
+  const von = sitz[0].datum, bis = sitz.at(-1).datum;
+  const leg = S.legislaturen.at(-1);
+
+  // Statistik je Partei
+  const stat = {}; parteien.forEach(id => stat[id] = {n: 0, ja: 0, nein: 0, enthaltung: 0});
+  mitHaltung.forEach(p => Object.entries(p.parteien).forEach(([id, h]) => { if (stat[id]) { stat[id].n++; stat[id][h]++; } }));
+
+  // Themenvergleich kommunal / national
+  const ab = C ? C.filter(v => v.datum >= '2023-11-08' && v.art === 'Gesetz') : null;
+  const themen = S.themen.filter(th => mitHaltung.some(p => p.themen.includes(th.id)));
+  const cmpRows = themen.map(th => {
+    const kom = mitHaltung.filter(p => p.themen.includes(th.id));
+    const worte = themenWorte(th);
+    const nat = ab ? ab.filter(v => worte.some(w => (v.titel || '').toLowerCase().includes(w))) : [];
+    const cells = parteien.map(id => {
+      const k = kom.filter(p => p.parteien[id]); const kn = k.filter(p => p.parteien[id] !== 'ja').length;
+      const n = nat.filter(v => v.parteien[id] && stance(v.parteien[id])); const nn = n.filter(v => stance(v.parteien[id]) !== 'ja').length;
+      return {id, k: k.length, kn, n: n.length, nn};
+    });
+    return {th, kom: kom.length, nat: nat.length, cells};
+  });
+  const pct = (a, b) => b ? Math.round(100 * a / b) : null;
+  const meter = (a, b) => b ? `<span class="meter"><i style="width:${pct(a, b)}%"></i></span>${pct(a, b)} %` : '–';
+
+  const rolle = id => exec.includes(id) ? T.gm_exec : T.gm_oppo;
+  const natRolle = id => leg.regierung.includes(id) ? T.gov : (leg.sitze[id] ? T.opp : T.gm_not_in_chd);
+
+  let h = `<h2>${f(T.gm_council_h, {g: esc(g.gemeinde)})}</h2>
+  <p class="lead">${f(T.gm_council_lead, {n: sitz.length, a: fmtD(von), b: fmtD(bis), p: punkte.length, s: strittig.length})}
+   <span class="src"><a href="${esc(g.quelle)}">petange.lu</a></span></p>
+  <h3>${T.gm_comp_h}</h3>
+  <div class="wrap"><table><thead><tr><th>${T.party}</th><th>${T.gm_role_com}</th><th>${T.gm_role_nat}</th><th>${T.gm_members}</th></tr></thead><tbody>
+  ${parteien.map(id => `<tr class="${id === 'piraten' ? 'pir' : ''}"><td><i class="chip" style="background:${pcol(id)}"></i>${esc(pname(id))}</td><td>${rolle(id)}</td><td>${natRolle(id)}</td>
+   <td>${rat[id].map(a => esc(a.name) + (a.rolle !== 'Gemeinderat' ? ` <span class="role">(${a.rolle === 'Bürgermeister' ? T.gm_mayor : T.gm_alderman})</span>` : '')).join(', ')}</td></tr>`).join('')}
+  </tbody></table></div>
+  <p class="src">${f(T.gm_comp_note, {d: fmtD(last.datum)})} <a href="${esc(last.url)}">${T.gm_report}</a></p>
+
+  <h3>${T.gm_stat_h}</h3>
+  <div class="wrap"><table><thead><tr><th>${T.party}</th><th class="n">${T.gm_n_votes}</th><th class="n">${T.v_ja}</th><th class="n">${T.v_nein}</th><th class="n">${T.v_enthaltung}</th><th>${T.gm_share_not_yes}</th></tr></thead><tbody>
+  ${parteien.map(id => { const x = stat[id]; return `<tr class="${id === 'piraten' ? 'pir' : ''}"><td><i class="chip" style="background:${pcol(id)}"></i>${esc(pname(id))} <span class="role">${rolle(id)}</span></td><td class="n">${x.n}</td><td class="n">${x.ja}</td><td class="n">${x.nein}</td><td class="n">${x.enthaltung}</td><td>${meter(x.nein + x.enthaltung, x.n)}</td></tr>`; }).join('')}
+  </tbody></table></div>
+  <p class="src">${f(T.gm_stat_note, {e: mitHaltung.length - strittig.length})}</p>
+
+  <h3>${T.gm_cmp_h}</h3>
+  <p class="lead">${T.gm_cmp_lead}</p>
+  ${C ? `<div class="wrap"><table><thead><tr><th>${T.gm_topic}</th>${parteien.map(id => `<th>${esc(pname(id))}<br><span class="role">${T.gm_com_nat}</span></th>`).join('')}</tr></thead><tbody>
+  ${cmpRows.map(r => `<tr><td><a href="index.html#thema-${r.th.id}">${esc(r.th['name_' + LANG] || r.th.name)}</a><div class="role">${f(T.gm_cmp_counts, {k: r.kom, n: r.nat})}</div></td>
+   ${r.cells.map(c => `<td class="${c.id === 'piraten' ? 'pir' : ''}" style="${c.id === 'piraten' ? 'background:var(--pir)' : ''}">${c.k ? pct(c.kn, c.k) + ' %' : '–'} / ${c.n ? pct(c.nn, c.n) + ' %' : '–'}${c.k && c.n && Math.abs(pct(c.kn, c.k) - pct(c.nn, c.n)) >= 30 ? ' <b title="' + T.gm_diff_t + '">◆</b>' : ''}</td>`).join('')}</tr>`).join('')}
+  </tbody></table></div><p class="src">${T.gm_cmp_note}</p>` : `<p>${T.chd_loading}</p>`}
+
+  <h3>${T.gm_votes_h}</h3>
+  <div class="filter" id="fth"></div><div class="filter" id="fpa"></div>
+  <div class="wrap"><table><thead><tr><th>${T.gm_date}</th><th>${T.gm_item}</th><th>${T.gm_positions}</th></tr></thead><tbody id="votes"></tbody></table></div>
+  <p class="src">${T.gm_votes_note}</p>`;
+  document.getElementById('detail').innerHTML = h;
+
+  const fth = document.getElementById('fth');
+  fth.innerHTML = `<button data-t="" aria-pressed="${!filt.thema}">${T.gm_all_topics}</button>` + themen.map(th => `<button data-t="${th.id}" aria-pressed="${filt.thema === th.id}">${esc(th['name_' + LANG] || th.name)}</button>`).join('');
+  fth.onclick = e => { const b = e.target.closest('button'); if (!b) return; filt.thema = b.dataset.t || null; detail(slug); };
+  const fpa = document.getElementById('fpa');
+  fpa.innerHTML = `<button data-p="" aria-pressed="${!filt.partei}">${T.gm_all_parties}</button>` + parteien.map(id => `<button data-p="${id}" aria-pressed="${filt.partei === id}" style="${id === 'piraten' ? 'font-weight:800' : ''}">${esc(f(T.gm_party_no, {p: pname(id)}))}</button>`).join('');
+  fpa.onclick = e => { const b = e.target.closest('button'); if (!b) return; filt.partei = b.dataset.p || null; detail(slug); };
+
+  const abw = (p, id) => p.parteien[id] && (p.ergebnis === 'abgelehnt' ? p.parteien[id] !== 'nein' : p.parteien[id] !== 'ja');
+  const rows = strittig.filter(p => (!filt.thema || p.themen.includes(filt.thema)) && (!filt.partei || abw(p, filt.partei)))
+    .sort((a, b) => b.s.datum.localeCompare(a.s.datum));
+  document.getElementById('votes').innerHTML = rows.map(p => `<tr class="vote"><td class="n">${fmtD(p.s.datum)}</td>
+   <td><div class="t">${esc(p.titel)}</div><div class="role">${esc(p.entscheidung)}</div>
+   <div class="lk"><a href="${esc(p.s.url)}">${T.gm_report}</a>${p.audio ? `<a href="${esc(p.audio)}">${T.gm_audio}</a>` : ''}${p.s.video ? `<a href="${esc(p.s.video)}">${T.gm_video}</a>` : ''}</div></td>
+   <td>${sortP(Object.keys(p.parteien)).map(id => `<span class="st ${p.parteien[id]}${id === 'piraten' ? ' pir' : ''}" title="${p.parteien_genannt.includes(id) ? T.gm_named : T.gm_inferred}">${esc(pname(id))}: ${T['v_' + p.parteien[id]]}${p.parteien_genannt.includes(id) ? '' : '*'}</span>`).join('')}</td></tr>`).join('')
+    || `<tr><td colspan="3">${T.gm_none}</td></tr>`;
+}
+</script>
+</body>
+</html>
