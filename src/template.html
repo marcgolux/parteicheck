@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parteicheck</title>
+<meta name="claude:search" content="Parteicheck vergleicht die Positionen der luxemburgischen Parteien nach Themen: Wahlprogramm-Zitate, Abstimmungen der Chamber, Regierung und Opposition seit 2004 und ein Motions-Check. Herausgegeben von der Sensibilité Politique Piraten, lila Zeitungsgrafik-Stil.">
+<meta name="description" content="Was versprechen die Parteien in Luxemburg, wie stimmen sie in der Chamber ab, was haben sie in der Regierung umgesetzt? Mit Quellen.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a politics desk comparing parties, every claim sourced
+   IDEA the comparison grid and vote tally a newspaper prints before an election
+   PICTURE per topic: instrument x party matrix; overview: topic cards and the hemicycle
+   COLOUR lilac ground, logo purple #482a7a header and UI, party colours only on marks
+   TYPE Libre Franklin 800 + Libre Franklin
+   LAYOUT header band, topic chips, topic view (matrix, quotes, votes, delivery), chamber, motion check, imprint */
+:root{color-scheme:light dark;--bg:light-dark(#f4effb,#15101d);--card:light-dark(#fdfbff,#211a2c);--ink:light-dark(#1d1330,#efe9f7);--mute:light-dark(#5b5070,#b3a8c6);--line:light-dark(#ddd2ef,#3a2e4d);--teal:light-dark(#482a7a,#c4a8f0);--claret:light-dark(#a3123f,#f08aa8);--hd:#482a7a;--pir:light-dark(#ece2fb,#2c2140)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(22px,3vw,30px);line-height:1.1;margin:0 0 8px;color:var(--teal);text-wrap:balance}
+h3{font-size:18px;margin:18px 0 8px}
+p{margin:0 0 10px;max-width:72ch}
+.note{font-size:13px;color:var(--mute)}
+a{color:var(--teal)}
+.hd{background:var(--hd);color:#fff}
+.hd .note{color:#ddd0f3}.hd a{color:#fff}
+.brand{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.logo{width:clamp(72px,10vw,112px);height:auto;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #fff}
+.site{font-weight:800;font-size:20px;margin:0 0 2px}
+.pub{font-weight:600;font-size:14px;color:#ddd0f3;margin:0 0 6px}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.tchip{font:600 14px "Libre Franklin",sans-serif;min-height:40px;padding:0 14px;border:1px solid var(--teal);background:var(--card);color:var(--teal);border-radius:20px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.tchip[aria-current=true]{background:var(--hd);border-color:var(--hd);color:#fff}
+.tchip small{font-weight:400;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;text-decoration:none;color:var(--ink);display:block}
+.card b{display:block;font-size:17px;color:var(--teal)}
+.card span{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+.mx th,.mx td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:center}
+.mx th:first-child,.mx td:first-child{text-align:left;width:30%}
+.mx thead th{font-size:14px;vertical-align:bottom}
+.mx thead small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.mx tbody th{font-weight:600;font-size:15px}
+.mx .pir{background:var(--pir)}
+.dot{width:26px;height:26px;border-radius:50%;border:0;cursor:pointer;display:inline-grid;place-items:center;color:#fff;font:700 12px "Libre Franklin",sans-serif}
+.dot.on{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.none{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line)}
+.na{font-size:11px;color:var(--mute)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.detail{margin-top:16px;background:var(--card);border:1px solid var(--line);padding:16px 18px}
+.q{border-left:4px solid var(--c,var(--ink));padding:8px 12px;margin:0 0 12px;background:var(--card);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.q.pir{background:var(--pir);border-left-width:8px}
+.q blockquote{margin:0 0 4px}
+.meta{font-size:13px;color:var(--mute)}
+.badge{display:inline-block;font-size:12px;padding:1px 7px;border-radius:10px;border:1px solid var(--line);margin-left:6px;white-space:nowrap}
+.badge.m{color:var(--claret);border-color:var(--claret)}.badge.ok{color:var(--teal);border-color:var(--teal)}
+.badge.opp{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.badge.her{background:var(--hd);color:#fff;border-color:var(--hd)}
+.ums{margin-top:6px;font-size:14px;border-top:1px dashed var(--line);padding-top:6px}
+.vt{width:100%;font-size:14px}
+.vt th,.vt td{border-bottom:1px solid var(--line);padding:7px 5px;text-align:center;white-space:nowrap}
+.vt th:first-child,.vt td:first-child{text-align:left;white-space:normal;min-width:220px}
+.vt .pir{background:var(--pir)}
+.v{display:inline-block;min-width:44px;padding:1px 6px;border-radius:3px;font-size:12px;font-weight:600}
+.v.ja{background:#2f8f4e;color:#fff}.v.nein{background:#b3263b;color:#fff}.v.enthaltung{background:#c9a227;color:#1d1330}.v.abwesend{background:var(--line);color:var(--mute)}.v.gemischt{background:repeating-linear-gradient(45deg,#2f8f4e 0 6px,#b3263b 6px 12px);color:#fff}
+.gov{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 12px;align-items:center;margin-top:14px}
+.gov .lab{font-weight:600;font-size:14px}
+.track{position:relative;height:26px}
+.seg{position:absolute;top:3px;height:20px;border:2px solid var(--c);border-radius:3px}.seg.g{background:var(--c)}
+.axis{position:relative;height:20px;font-size:12px;color:var(--mute)}.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.legs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.legs button{font:600 14px "Libre Franklin",sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--teal);background:transparent;color:var(--teal);border-radius:22px;cursor:pointer}
+.legs button[aria-pressed=true]{background:var(--hd);border-color:var(--hd);color:#fff}
+.fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.sr{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sr i{width:14px;height:14px;border-radius:50%;background:var(--c)}.sr i.o{background:transparent;border:3px solid var(--c)}
+textarea{width:100%;min-height:160px;font:16px/1.5 "Libre Franklin",sans-serif;padding:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:4px}
+button.b{font:600 15px "Libre Franklin",sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:4px;background:var(--hd);color:#fff;cursor:pointer;margin:10px 10px 0 0}
+button.ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)}
+.hit{background:var(--card);border:1px solid var(--line);padding:12px 14px;margin-bottom:12px}
+.pc{font-size:13px;padding:2px 9px;border-radius:12px;color:#fff;background:var(--c);display:inline-block;margin:2px}
+.pc.x{background:transparent;color:var(--mute);border:1px dashed var(--line)}
+details summary{cursor:pointer}
+footer{border-top:1px solid var(--line)}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}.gov{grid-template-columns:76px minmax(0,1fr)}.mx thead small{display:none}.mx th,.mx td{padding:7px 3px}.dot{width:22px;height:22px}}
+</style>
+</head>
+<body>
+<header class="band hd"><div class="wrap brand">
+<img class="logo" src="logo.png" alt="Logo Sensibilité Politique Piraten, Chambre des Députés" width="112" height="112">
+<div>
+<p class="site">parteicheck.lu</p>
+<p class="pub">Sensibilité Politique Piraten · Chambre des Députés</p>
+<h1>Was versprechen die Parteien, und wie stimmen sie ab?</h1>
+<p class="note">Wahlprogramme, Abstimmungen der Chamber und Regierungsrollen seit 2004, jede Aussage mit Quelle. Stand Programme <span id="stand"></span>, Chamber-Daten <span id="chdstand">werden geladen</span>.</p>
+<nav class="nav"><a href="#themen">Themen</a><a href="#chamber">Chamber</a><a href="#abstimmungen">Abstimmungen</a><a href="#motion">Motions-Check</a><a href="#impressum">Impressum</a></nav>
+</div></div></header>
+
+<section class="band" id="themen"><div class="wrap">
+<h2>Themen</h2>
+<p class="note">Reihenfolge nach den größten Sorgen im RTL/Wort-Politmonitor (Dezember 2026). Thema wählen:</p>
+<div class="chips" id="tchips"></div>
+<div id="topic" style="margin-top:22px"></div>
+</div></section>
+
+<section class="band" id="chamber" style="padding-top:0"><div class="wrap">
+<h2>Die Chamber, 60 Sitze</h2>
+<p id="chlead"></p>
+<div class="legs" id="legs" role="group" aria-label="Legislatur wählen"></div>
+<div class="cols"><div class="fig"><svg id="hs" role="img" aria-label="Sitzverteilung"></svg></div><div id="chleg"></div></div>
+<h3>Regierung oder Opposition, 2004 bis 2028</h3>
+<div id="gov"></div>
+<p class="note" id="govnote"></p>
+</div></section>
+
+<section class="band" id="abstimmungen" style="padding-top:0"><div class="wrap">
+<h2>Letzte Abstimmungen</h2>
+<p class="note">Mehrheit der Stimmen je Partei. Quelle: Chambre des Députés, Open Data (CC0).</p>
+<div class="scroll" id="lastvotes"><p class="note">Wird geladen …</p></div>
+</div></section>
+
+<section class="band" id="motion" style="padding-top:0"><div class="wrap">
+<h2>Motions-Check</h2>
+<p>Text einer Motion oder eines Gesetzentwurfs einfügen. Die Seite zeigt, was die Parteien dazu im Programm haben, wie sie bisher abgestimmt haben, und ob eine Partei, die das heute fordert, es in ihrer eigenen Regierungszeit angegangen ist.</p>
+<div class="cols">
+<div><label for="mtext" class="note">Text</label>
+<textarea id="mtext">La Chambre des Députés invite le Gouvernement à introduire un dispositif de location-vente pour les logements publics abordables et à accélérer les procédures d'autorisation de bâtir.</textarea>
+<label for="mpart" class="note">Eingereicht von</label><br>
+<select id="mpart" style="font:16px 'Libre Franklin',sans-serif;min-height:44px;padding:0 10px;margin-top:4px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px"><option value="">unbekannt</option></select><br>
+<button class="b" id="mgo" type="button">Prüfen</button><button class="b ghost" id="mclr" type="button">Leeren</button>
+<p class="note">Zuordnung per Stichworten. Automatisch gefundene Bezüge sind Hinweise, keine Bewertung.</p></div>
+<div id="mres" aria-live="polite"></div>
+</div>
+</div></section>
+
+<footer class="band" id="impressum"><div class="wrap">
+<h2>Impressum und Regeln</h2>
+<p><b>Herausgeber:</b> Sensibilité Politique Piraten, Chambre des Députés<br><span id="adresse">Piratepartei Lëtzebuerg ASBL, 1a, rue de Luxembourg, L-8184 Kopstal · ahoi@piraten.lu · +352 20 33 37</span><br><b>Entwicklung:</b> Marc Goergen</p>
+<p class="note"><b>Regeln.</b> Alle Parteien werden nach denselben Regeln erfasst und mit Quelle belegt. Als Herausgeber stehen die Piraten in Listen an erster Stelle und sind farblich hervorgehoben; an der Auswahl und Bewertung der Inhalte ändert das nichts. „Wortlaut geprüft“: direkt von der Quellseite übernommen. „Maschinell extrahiert“: automatisch aus einem PDF gelesen, noch von Hand zu prüfen. „Noch nicht ausgewertet“: Das Programm dieser Partei wurde zu diesem Thema noch nicht durchsucht. Automatisch gefundene Bezüge zu Gesetzen und Abstimmungen sind Hinweise, keine Bewertung.</p>
+<p class="note"><b>Quellen.</b> Wahlprogramme der Parteien (verlinkt), Chambre des Députés Open Data über data.public.lu (CC0), Wahlergebnisse. Inhalte von chd.lu werden nicht-kommerziell und mit Quellenangabe genutzt.</p>
+</div></footer>
+
+<script>
+{
+const D = /*DATA*/null;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const parties = D.parteien, P = Object.fromEntries(parties.map(p => [p.id, p])), HER = D.herausgeber;
+const Q = Object.fromEntries(D.quellen.map(q => [q.id, q]));
+const leg = D.legislaturen;
+const legAt = y => leg.find(l => l.von < y && y <= l.bis) || leg.find(l => l.von === y);
+const roleAt = (pid, y) => { const l = legAt(y); return l ? (l.regierung.includes(pid) ? 'Regierung' : 'Opposition') : '?'; };
+const nowLeg = leg[leg.length - 1];
+const pos = D.positionen.map(x => ({...x, q: Q[x.quelle], p: P[Q[x.quelle].partei]}));
+const byParty = (a, b) => parties.indexOf(a.p) - parties.indexOf(b.p);
+const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const hasAny = (t, words) => words.some(w => t.includes(norm(w)));
+document.getElementById('stand').textContent = D.stand;
+let CHD = {votes: [], lois: [], motions: [], meta: null};
+
+const quoteHTML = x => {
+  const later = leg.filter(l => l.von === x.q.jahr && l.regierung.includes(x.p.id));
+  let ums = '';
+  if (later.length && x.q.typ.startsWith('Wahlprogramm')) {
+    const u = x.umsetzung;
+    ums = `<div class="ums"><b>Umsetzung</b> (${esc(x.p.name)} danach in der Regierung, ${esc(later.map(l => l.id).join(', '))}): ${u ? esc(u.status) + (u.notiz ? ' – ' + esc(u.notiz) : '') + (u.belege || []).map(b => ` <a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.titel)}</a>`).join('') : '<span class="badge m">noch nicht bewertet</span>'}${u ? '' : candHTML(x, later)}</div>`;
+  }
+  return `<div class="q ${x.p.id === HER ? 'pir' : ''}" style="--c:${esc(x.p.farbe)}"><blockquote>„${esc(x.zitat)}“</blockquote><div>${esc(x.kurz)}</div>
+<div class="meta"><b>${esc(x.p.name)}</b>${x.p.id === HER ? '<span class="badge her">Herausgeber</span>' : ''} · <a href="${esc(x.q.url)}" target="_blank" rel="noopener">${esc(x.q.typ)} ${esc(x.q.jahr)}</a>${x.seite ? ' · S. ' + esc(x.seite) : ''}
+<span class="badge ${roleAt(x.p.id, x.q.jahr) === 'Opposition' ? 'opp' : ''}">geschrieben in der ${esc(roleAt(x.p.id, x.q.jahr))}</span>
+<span class="badge ${x.wortlaut === 'geprueft' ? 'ok' : 'm'}">${x.wortlaut === 'geprueft' ? 'Wortlaut geprüft' : 'maschinell extrahiert'}</span></div>${ums}</div>`;
+};
+const instWords = x => { const t = D.themen.find(t => t.id === x.thema); return (t?.instrumente || []).filter(i => x.instrumente.includes(i.id)).flatMap(i => i.stichworte).filter(w => w.length > 4); };
+const candHTML = (x, later) => {
+  if (!CHD.lois.length && !CHD.votes.length) return '';
+  const words = instWords(x); if (!words.length) return '';
+  const th = D.themen.find(t => t.id === x.thema), strong = words.filter(w => w.includes(' ') || w.length >= 10), ok = s => hasAny(s, strong) || (hasAny(s, th.stichworte_fr) && hasAny(s, words));
+  const from = later[0].von + '-', hits = [];
+  CHD.lois.forEach(l => { if (l.depot >= from && l.typ === 'ProjetDeLoi' && ok(norm(l.titel))) hits.push({t: `PL ${l.nr}: ${l.titel}`, d: l.depot}); });
+  CHD.votes.forEach(v => { if (v.datum >= from && v.art === 'Gesetz' && ok(norm(v.code + ' ' + v.titel)) && !hits.some(h => h.t.startsWith('PL ' + v.dossier + ':'))) hits.push({t: `PL ${v.dossier}: ${v.titel || v.code}`, d: v.datum}); });
+  if (!hits.length) return ' <span class="note">Kein passender Regierungsentwurf automatisch gefunden.</span>';
+  return `<details><summary class="note">${hits.length} mögliche Bezüge (automatisch, ungeprüft)</summary><ul class="note">${hits.slice(0, 6).map(h => `<li>${esc(h.d)} · ${esc(h.t.slice(0, 220))}</li>`).join('')}</ul></details>`;
+};
+
+/* Votes */
+const verdict = c => { if (!c) return 'abwesend'; const k = ['ja', 'nein', 'enthaltung'].sort((a, b) => (c[b] || 0) - (c[a] || 0)); const top = k[0]; if (!c[top]) return 'abwesend'; const second = c[k[1]] || 0; return second && second * 3 >= c[top] ? 'gemischt' : top; };
+const voteRows = vs => `<table class="vt"><thead><tr><th>Abstimmung</th>${parties.map(p => `<th class="${p.id === HER ? 'pir' : ''}"><span style="color:${esc(p.farbe)}">●</span> ${esc(p.name)}</th>`).join('')}<th>Ergebnis</th></tr></thead><tbody>${vs.map(v => `<tr><td><span class="note">${esc(v.datum)}</span><br>${esc(v.code)}${v.titel ? `<br><span class="note">${esc(v.titel.slice(0, 160))}</span>` : ''}</td>${parties.map(p => { const r = verdict(v.parteien[p.id]); const c = v.parteien[p.id] || {}; return `<td class="${p.id === HER ? 'pir' : ''}"><span class="v ${r}" title="${esc(Object.entries(c).map(([k, n]) => k + ': ' + n).join(', '))}">${r === 'gemischt' ? 'geteilt' : r}</span></td>`; }).join('')}<td>${esc(v.ergebnis)}</td></tr>`).join('')}</tbody></table>`;
+const topicVotes = t => CHD.votes.filter(v => hasAny(norm(v.code + ' ' + v.titel), t.stichworte_fr)).slice(-40).reverse();
+const topicMotions = t => CHD.motions.filter(m => m.typ === 'Motion' && hasAny(norm(m.titel), t.stichworte_fr));
+
+/* Topics */
+const tchips = document.getElementById('tchips'), topicEl = document.getElementById('topic');
+const count = t => pos.filter(x => x.thema === t.id).length;
+tchips.innerHTML = '<a class="tchip" href="#themen" data-t="">Übersicht</a>' + D.themen.map((t, i) => `<a class="tchip" href="#thema-${esc(t.id)}" data-t="${esc(t.id)}">${i + 1}. ${esc(t.name)} <small>${count(t) ? count(t) + ' Zitate' : 'Abstimmungen'}</small></a>`).join('');
+const overview = () => `<div class="grid">${D.themen.map((t, i) => `<a class="card" href="#thema-${esc(t.id)}"><b>${i + 1}. ${esc(t.name)}</b><span>${esc(t.kurz)}</span><br><span>${count(t) ? count(t) + ' Programmzitate, ' + t.ausgewertet.length + ' von 7 Parteien ausgewertet' : 'Programme folgen, Abstimmungen verfügbar'}</span></a>`).join('')}</div>`;
+const renderTopic = id => {
+  tchips.querySelectorAll('.tchip').forEach(a => a.setAttribute('aria-current', a.dataset.t === (id || '')));
+  const t = D.themen.find(t => t.id === id);
+  if (!t) { topicEl.innerHTML = overview(); return; }
+  const tp = pos.filter(x => x.thema === t.id);
+  const cell = (iid, pid) => tp.filter(x => x.p.id === pid && x.instrumente.includes(iid));
+  let h = `<h2>${esc(t.name)}</h2><p class="note">${esc(t.kurz)}</p>`;
+  if (t.instrumente.length) {
+    const ins = t.instrumente.filter(i => tp.some(x => x.instrumente.includes(i.id)));
+    h += `<h3>Wer schlägt was vor?</h3><p class="note">Punkt anklicken für Zitate. Unter dem Namen: Rolle beim Schreiben des Programms 2023.</p><div class="scroll"><table class="mx"><thead><tr><th>Instrument</th>${parties.map(p => `<th class="${p.id === HER ? 'pir' : ''}"><span style="color:${esc(p.farbe)}">●</span> ${esc(p.name)}<small>${esc(roleAt(p.id, 2023))}</small></th>`).join('')}</tr></thead><tbody>${ins.map(i => `<tr><th scope="row">${esc(i.name)}</th>${parties.map(p => { const n = cell(i.id, p.id).length; return `<td class="${p.id === HER ? 'pir' : ''}">${n ? `<button class="dot" type="button" style="background:${esc(p.farbe)}" data-i="${esc(i.id)}" data-p="${esc(p.id)}" aria-label="${esc(p.name)}: ${esc(i.name)}">${n}</button>` : t.ausgewertet.includes(p.id) ? '<span class="none" title="keine Aussage gefunden"></span>' : '<span class="na">offen</span>'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div><div class="detail" id="detail"><p class="note">Wähle einen Punkt. „offen“ heißt: Programm noch nicht ausgewertet.</p></div>`;
+    h += `<h3>Alle Zitate</h3>${tp.slice().sort((a, b) => byParty(a, b) || b.q.jahr - a.q.jahr).map(quoteHTML).join('')}`;
+  } else h += '<p>Programmzitate zu diesem Thema werden gerade erfasst.</p>';
+  const tv = topicVotes(t), tm = topicMotions(t);
+  h += `<h3>Abstimmungen zum Thema</h3>${tv.length ? `<div class="scroll">${voteRows(tv)}</div><p class="note">${tv.length} Abstimmungen mit passenden Stichworten im Titel, neueste zuerst.</p>` : '<p class="note">' + (CHD.votes.length ? 'Keine passenden Abstimmungen gefunden.' : 'Chamber-Daten werden geladen …') + '</p>'}`;
+  if (tm.length) h += `<h3>Motionen zum Thema</h3><details><summary>${tm.length} Motionen (Stand Datensatz ${esc(CHD.meta?.motions?.stand?.slice(0, 10) || '')})</summary>${motionList(tm.slice(0, 60))}</details>`;
+  topicEl.innerHTML = h;
+  const det = document.getElementById('detail');
+  topicEl.querySelector('.mx')?.addEventListener('click', e => { const b = e.target.closest('.dot'); if (!b) return; topicEl.querySelectorAll('.dot.on').forEach(d => d.classList.remove('on')); b.classList.add('on'); const i = t.instrumente.find(i => i.id === b.dataset.i); det.innerHTML = `<h3 style="margin-top:0">${esc(i.name)}</h3>` + cell(i.id, b.dataset.p).map(quoteHTML).join(''); });
+};
+const motionList = ms => `<ul>${ms.slice().sort((a, b) => (a.partei === HER ? -1 : 0) - (b.partei === HER ? -1 : 0) || b.depot.localeCompare(a.depot)).map(m => `<li ${m.partei === HER ? 'style="background:var(--pir)"' : ''}><span class="note">${esc(m.depot)}</span> ${m.partei && P[m.partei] ? `<span class="pc" style="--c:${esc(P[m.partei].farbe)}">${esc(P[m.partei].name)}</span>` : ''} ${esc(m.titel)} <span class="note">(${esc(m.status)})</span></li>`).join('')}</ul>`;
+const route = () => { const h = location.hash; if (h.startsWith('#thema-')) { renderTopic(h.slice(7)); document.getElementById('themen').scrollIntoView(); } else if (!document.getElementById('topic').innerHTML || h === '#themen') renderTopic(''); };
+window.addEventListener('hashchange', route);
+route();
+
+/* Chamber */
+const hs = document.getElementById('hs'), legs = document.getElementById('legs');
+let cur = nowLeg;
+const seats = (() => { const R = 5, out = []; const rad = [...Array(R)].map((_, r) => 0.42 + r * 0.145); const tot = rad.reduce((a, b) => a + b, 0); let left = 60; rad.forEach((r, i) => { const n = i === R - 1 ? left : Math.round(60 * r / tot); left -= n; for (let k = 0; k < n; k++) out.push({r, a: Math.PI * (1 - (k + 0.5) / n)}); }); return out.sort((x, y) => y.a - x.a || x.r - y.r); })();
+const drawHemi = () => { const W = hs.clientWidth, H = hs.clientHeight; if (!W || !H) return; const Rm = Math.min(W / 2 - 8, H - 12), cx = W / 2, cy = H - 6, dot = Rm * 0.052; const order = D.sitzordnung.flatMap(pid => Array(cur.sitze[pid] || 0).fill(pid));
+  hs.innerHTML = seats.map((s, i) => { const p = P[order[i]], g = cur.regierung.includes(p.id); return `<circle cx="${(cx + Math.cos(s.a) * s.r * Rm).toFixed(1)}" cy="${(cy - Math.sin(s.a) * s.r * Rm).toFixed(1)}" r="${dot.toFixed(1)}" fill="${g ? p.farbe : 'var(--bg)'}" stroke="${p.farbe}" stroke-width="${g ? 0 : Math.max(2, dot * .38).toFixed(1)}"><title>${esc(p.name)}</title></circle>`; }).join('') + `<text x="${cx}" y="${cy - Rm * 0.12}" text-anchor="middle" font-size="${Math.max(14, Rm * .1).toFixed(0)}" font-weight="800" fill="var(--ink)">${esc(cur.id)}</text>`; };
+const hro = new ResizeObserver(drawHemi); hro.observe(hs);
+const showLeg = () => { legs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === cur.id)); const gs = cur.regierung.reduce((a, p) => a + (cur.sitze[p] || 0), 0);
+  document.getElementById('chlead').textContent = `Legislatur ${cur.id}, Premier ${cur.premier}. Gefüllte Sitze: Regierung, Ringe: Opposition. Sitze nach Wahlergebnis.`;
+  document.getElementById('chleg').innerHTML = parties.filter(p => cur.sitze[p.id]).map(p => { const g = cur.regierung.includes(p.id); return `<div class="sr" style="--c:${esc(p.farbe)};${p.id === HER ? 'background:var(--pir)' : ''}"><i class="${g ? '' : 'o'}"></i><span>${esc(p.name)} <span class="note">${g ? 'Regierung' : 'Opposition'}</span></span><b>${cur.sitze[p.id]}</b></div>`; }).join('') + `<p style="font-weight:600;margin-top:10px">Regierung: ${gs} von 60 Sitzen</p>`; drawHemi(); };
+legs.innerHTML = leg.map(l => `<button type="button" data-l="${esc(l.id)}">${esc(l.id)}</button>`).join('');
+legs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cur = leg.find(l => l.id === b.dataset.l); showLeg(); });
+showLeg();
+const y0 = 2004, y1 = 2028, X = y => ((y - y0) / (y1 - y0) * 100).toFixed(2) + '%';
+document.getElementById('gov').innerHTML = '<div class="gov">' + parties.map(p => `<div class="lab" ${p.id === HER ? 'style="background:var(--pir)"' : ''}>${esc(p.name)}</div><div class="track" style="--c:${esc(p.farbe)}">` + leg.map(l => { const g = l.regierung.includes(p.id); return `<div class="seg ${g ? 'g' : ''}" style="left:calc(${X(l.von)} + 1px);width:calc(${X(l.bis - l.von + y0)} - 3px)" title="${esc(l.id)}: ${g ? 'Regierung' : 'Opposition'}"></div>`; }).join('') + '</div>').join('') + '<div></div><div class="axis">' + leg.map(l => `<span style="left:${X(l.von)}">${l.von}</span>`).join('') + `<span style="left:${X(y1)};transform:translateX(-100%)">${y1}</span></div></div>`;
+document.getElementById('govnote').textContent = D.legislaturen_hinweis;
+
+/* Motion check */
+const mres = document.getElementById('mres'), mpart = document.getElementById('mpart');
+mpart.innerHTML += parties.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+const check = () => {
+  const t = norm(document.getElementById('mtext').value), who = mpart.value;
+  if (!t.trim()) { mres.innerHTML = '<p class="note">Noch kein Text eingefügt.</p>'; return; }
+  const topics = D.themen.filter(th => hasAny(t, th.stichworte_fr));
+  if (!topics.length) { mres.innerHTML = '<p>Kein passendes Thema erkannt.</p>'; return; }
+  let h = `<p><b>Themen:</b> ${topics.map(x => `<a href="#thema-${esc(x.id)}">${esc(x.name)}</a>`).join(', ')}</p>`;
+  topics.forEach(th => th.instrumente.filter(i => hasAny(t, i.stichworte)).forEach(i => {
+    const ps = pos.filter(x => x.thema === th.id && x.instrumente.includes(i.id)).sort(byParty);
+    const yes = parties.filter(p => ps.some(x => x.p.id === p.id));
+    h += `<div class="hit"><b>${esc(i.name)}</b><div>${yes.map(p => `<span class="pc" style="--c:${esc(p.farbe)}">${esc(p.name)}</span>`).join('')}${parties.filter(p => !yes.includes(p)).map(p => `<span class="pc x">${esc(p.name)}: ${th.ausgewertet.includes(p.id) ? 'keine Aussage' : 'offen'}</span>`).join('')}</div>${ps.length ? `<details><summary class="note">Zitate</summary>${ps.map(quoteHTML).join('')}</details>` : ''}</div>`;
+  }));
+  const words = [...new Set(topics.flatMap(th => th.stichworte_fr))].filter(w => t.includes(norm(w)));
+  const vs = CHD.votes.filter(v => hasAny(norm(v.code + ' ' + v.titel), words.length ? words : topics.flatMap(th => th.stichworte_fr))).slice(-12).reverse();
+  if (vs.length) h += `<h3>Bisherige Abstimmungen dazu</h3><div class="scroll">${voteRows(vs)}</div>`;
+  if (who) {
+    const p = P[who], govs = leg.filter(l => l.regierung.includes(who));
+    if (nowLeg.regierung.includes(who)) h += `<div class="hit"><b>Selbst-Check ${esc(p.name)}:</b> Die Partei ist derzeit in der Regierung (${esc(nowLeg.id)}).</div>`;
+    else if (!govs.length) h += `<div class="hit"><b>Selbst-Check ${esc(p.name)}:</b> Die Partei war seit 2004 nie in der Regierung.</div>`;
+    else {
+      const ws = words.length ? words : topics.flatMap(th => th.stichworte_fr);
+      const own = CHD.lois.filter(l => l.typ === 'ProjetDeLoi' && govs.some(g => l.depot >= g.von + '-' && l.depot < (g.bis + 1) + '-') && hasAny(norm(l.titel), ws));
+      h += `<div class="hit"><b>Selbst-Check ${esc(p.name)}:</b> In der Regierung ${esc(govs.map(g => g.id).join(', '))}. In dieser Zeit hat die Regierung ${own.length} Gesetzentwürfe mit passenden Stichworten eingebracht.${own.length ? `<details><summary class="note">Anzeigen (automatisch, ungeprüft)</summary><ul class="note">${own.slice(0, 25).map(l => `<li>${esc(l.depot)} · PL ${esc(l.nr)}: ${esc(l.titel.slice(0, 200))} (${esc(l.status)})</li>`).join('')}</ul></details>` : ''}</div>`;
+    }
+  }
+  mres.innerHTML = h;
+};
+document.getElementById('mgo').addEventListener('click', check);
+document.getElementById('mclr').addEventListener('click', () => { document.getElementById('mtext').value = ''; check(); });
+check();
+
+/* Load chamber data */
+const J = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(r.status));
+Promise.all([J('data/chd/abstimmungen.json'), J('data/chd/gesetze.json'), J('data/chd/motionen.json'), J('data/chd/meta.json')]).then(([v, l, m, meta]) => {
+  CHD = {votes: v, lois: l, motions: m, meta};
+  document.getElementById('chdstand').textContent = 'Abstimmungen ' + (meta.votes?.stand || '').slice(0, 10) + ', Gesetze/Motionen ' + (meta.lois?.stand || '').slice(0, 10);
+  document.getElementById('lastvotes').innerHTML = voteRows(v.slice(-15).reverse());
+  route(); if (!location.hash.startsWith('#thema-')) renderTopic(''); check();
+}).catch(e => { document.getElementById('chdstand').textContent = 'nicht verfügbar'; document.getElementById('lastvotes').innerHTML = '<p class="note">Chamber-Daten konnten nicht geladen werden.</p>'; });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,597 @@
+{
+ "stand": "2026-12-10",
+ "parteien": [
+  {
+   "id": "piraten",
+   "name": "Piraten",
+   "farbe": "#6b3fa0"
+  },
+  {
+   "id": "csv",
+   "name": "CSV",
+   "farbe": "#e5780b"
+  },
+  {
+   "id": "dp",
+   "name": "DP",
+   "farbe": "#1d5fb4"
+  },
+  {
+   "id": "lsap",
+   "name": "LSAP",
+   "farbe": "#d40f2a"
+  },
+  {
+   "id": "adr",
+   "name": "ADR",
+   "farbe": "#5a6b80"
+  },
+  {
+   "id": "greng",
+   "name": "déi gréng",
+   "farbe": "#4f9a1f"
+  },
+  {
+   "id": "lenk",
+   "name": "déi Lénk",
+   "farbe": "#8f1d3b"
+  }
+ ],
+ "legislaturen": [
+  {
+   "id": "2004-2009",
+   "von": 2004,
+   "bis": 2009,
+   "regierung": [
+    "csv",
+    "lsap"
+   ],
+   "premier": "Jean-Claude Juncker",
+   "sitze": {
+    "csv": 24,
+    "lsap": 14,
+    "dp": 10,
+    "greng": 7,
+    "adr": 5,
+    "lenk": 0,
+    "piraten": 0
+   }
+  },
+  {
+   "id": "2009-2013",
+   "von": 2009,
+   "bis": 2013,
+   "regierung": [
+    "csv",
+    "lsap"
+   ],
+   "premier": "Jean-Claude Juncker",
+   "sitze": {
+    "csv": 26,
+    "lsap": 13,
+    "dp": 9,
+    "greng": 7,
+    "adr": 4,
+    "lenk": 1,
+    "piraten": 0
+   }
+  },
+  {
+   "id": "2013-2018",
+   "von": 2013,
+   "bis": 2018,
+   "regierung": [
+    "dp",
+    "lsap",
+    "greng"
+   ],
+   "premier": "Xavier Bettel",
+   "sitze": {
+    "csv": 23,
+    "lsap": 13,
+    "dp": 13,
+    "greng": 6,
+    "adr": 3,
+    "lenk": 2,
+    "piraten": 0
+   }
+  },
+  {
+   "id": "2018-2023",
+   "von": 2018,
+   "bis": 2023,
+   "regierung": [
+    "dp",
+    "lsap",
+    "greng"
+   ],
+   "premier": "Xavier Bettel",
+   "sitze": {
+    "csv": 21,
+    "dp": 12,
+    "lsap": 10,
+    "greng": 9,
+    "adr": 4,
+    "piraten": 2,
+    "lenk": 2
+   }
+  },
+  {
+   "id": "2023-2028",
+   "von": 2023,
+   "bis": 2028,
+   "regierung": [
+    "csv",
+    "dp"
+   ],
+   "premier": "Luc Frieden",
+   "sitze": {
+    "csv": 21,
+    "dp": 14,
+    "lsap": 11,
+    "adr": 5,
+    "greng": 4,
+    "piraten": 3,
+    "lenk": 2
+   }
+  }
+ ],
+ "legislaturen_hinweis": "Koalitionen und Sitzzahlen nach Wahlergebnis, aus allgemeinem Wissen; vor Veröffentlichung gegen elections.public.lu prüfen. Fraktionswechsel während der Legislatur sind nicht berücksichtigt.",
+ "themen": [
+  {
+   "id": "wohnen",
+   "name": "Wohnungsbau",
+   "instrumente": [
+    {
+     "id": "oeffentlich",
+     "name": "Öffentlicher Wohnungsbau ausbauen",
+     "stichworte": [
+      "öffentlich",
+      "ëffentlech",
+      "public",
+      "staat",
+      "fonds du logement",
+      "snhbm",
+      "bauträger",
+      "wunnengsbau",
+      "logements abordables",
+      "erschwinglich",
+      "logements publics",
+      "logement abordable"
+     ]
+    },
+    {
+     "id": "mietkauf",
+     "name": "Mietkauf (rent-to-buy)",
+     "stichworte": [
+      "mietkauf",
+      "location-vente",
+      "location-accession",
+      "rent-to-buy"
+     ]
+    },
+    {
+     "id": "steuern",
+     "name": "Steuern und Abgaben beim Kauf",
+     "stichworte": [
+      "tva",
+      "mehrwertsteuer",
+      "bëllegen akt",
+      "droits d'enregistrement",
+      "steuerkredit",
+      "freibetrag",
+      "exonér",
+      "crédit d'impôt",
+      "taux super-réduit"
+     ]
+    },
+    {
+     "id": "mieten",
+     "name": "Mieten begrenzen, Mieter schützen",
+     "stichworte": [
+      "loyer",
+      "miete",
+      "loyers",
+      "mieter",
+      "locataire",
+      "expulsion",
+      "räumung",
+      "commission des loyers",
+      "bail"
+     ]
+    },
+    {
+     "id": "verfahren",
+     "name": "Genehmigungen beschleunigen",
+     "stichworte": [
+      "genehmigung",
+      "prozedur",
+      "procédure",
+      "accord tacite",
+      "autorisation",
+      "geneemegung",
+      "60 deeg",
+      "autorisation de bâtir",
+      "simplification administrative",
+      "omnibus"
+     ]
+    },
+    {
+     "id": "quote",
+     "name": "Pflichtquote bezahlbarer Wohnungen",
+     "stichworte": [
+      "quote",
+      "quota",
+      "prozent",
+      "%",
+      "anteil",
+      "mindestzuel",
+      "pourcentage de logements"
+     ]
+    },
+    {
+     "id": "finanzierung",
+     "name": "Neue Finanzierungsfonds",
+     "stichworte": [
+      "fonds",
+      "fong",
+      "biergerfong",
+      "pensiounsfong",
+      "épargne",
+      "spar",
+      "fonds spécial",
+      "fonds souverain"
+     ]
+    },
+    {
+     "id": "spekulation",
+     "name": "Spekulation und Bauland besteuern",
+     "stichworte": [
+      "spekulation",
+      "spéculation",
+      "grundsteuer",
+      "impôt foncier",
+      "taxe",
+      "bauland",
+      "terrain",
+      "taxe de mobilisation",
+      "inoccupation",
+      "logements vacants"
+     ]
+    }
+   ],
+   "stichworte_fr": [
+    "logement",
+    "loyer",
+    "bail à usage",
+    "habitation",
+    "foncier",
+    "terrain",
+    "aides au logement",
+    "fonds du logement",
+    "snhbm",
+    "pacte logement",
+    "immobili",
+    "construction de logements",
+    "urbanisme",
+    "aménagement communal",
+    "sans-abri"
+   ],
+   "kurz": "Bezahlbarer Wohnraum, Mieten, Bauland",
+   "ausgewertet": [
+    "piraten",
+    "csv",
+    "dp",
+    "lsap",
+    "adr",
+    "greng",
+    "lenk"
+   ]
+  },
+  {
+   "id": "zuwanderung",
+   "name": "Zuwanderung und Integration",
+   "kurz": "Asyl, Integration, Sprache, Teilhabe",
+   "stichworte_fr": [
+    "immigration",
+    "asile",
+    "protection internationale",
+    "étranger",
+    "nationalité",
+    "intégration",
+    "réfugié",
+    "demandeurs de protection",
+    "vivre-ensemble",
+    "office national de l'accueil",
+    "séjour",
+    "migrant",
+    "migration",
+    "apatride",
+    "regroupement familial"
+   ],
+   "ausgewertet": [
+    "piraten",
+    "csv",
+    "adr",
+    "greng"
+   ],
+   "instrumente": [
+    {
+     "id": "asylverfahren",
+     "name": "Asylverfahren beschleunigen",
+     "stichworte": [
+      "asylverfahren",
+      "prozedur",
+      "procédure",
+      "délai",
+      "protection internationale",
+      "demande"
+     ]
+    },
+    {
+     "id": "arbeit",
+     "name": "Arbeitserlaubnis für Asylsuchende",
+     "stichworte": [
+      "aarbecht",
+      "arbeiten",
+      "travail",
+      "marché du travail",
+      "emploi des demandeurs"
+     ]
+    },
+    {
+     "id": "rueckfuehrung",
+     "name": "Rückführung und Ausweisung",
+     "stichworte": [
+      "rückführ",
+      "retour",
+      "éloignement",
+      "ausweis",
+      "expulsion",
+      "verloossen"
+     ]
+    },
+    {
+     "id": "unterbringung",
+     "name": "Unterbringung und Verteilung",
+     "stichworte": [
+      "foyer",
+      "verteilung",
+      "quote",
+      "hébergement",
+      "structures d'accueil",
+      "unterbringung"
+     ]
+    },
+    {
+     "id": "steuerung",
+     "name": "Zuwanderung steuern und auswählen",
+     "stichworte": [
+      "selektiv",
+      "punktesystem",
+      "sélective",
+      "quota d'immigration"
+     ]
+    },
+    {
+     "id": "sprache",
+     "name": "Integration über die Sprache",
+     "stichworte": [
+      "sprooch",
+      "sprache",
+      "langue luxembourgeoise",
+      "lëtzebuergesch"
+     ]
+    },
+    {
+     "id": "teilhabe",
+     "name": "Politische Teilhabe von Nicht-Luxemburgern",
+     "stichworte": [
+      "wahlregister",
+      "wahlrecht",
+      "droit de vote",
+      "listes électorales",
+      "staatsbürgerschaft"
+     ]
+    },
+    {
+     "id": "organisation",
+     "name": "Zuständigkeit und Organisation",
+     "stichworte": [
+      "ministère",
+      "ministerium",
+      "ministère unique"
+     ]
+    },
+    {
+     "id": "familie",
+     "name": "Familiennachzug",
+     "stichworte": [
+      "familienzesumme",
+      "regroupement familial",
+      "familiennachzug"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "klima",
+   "name": "Klima und Energie",
+   "kurz": "Klimaschutz, Energiepreise, Umwelt",
+   "stichworte_fr": [
+    "climat",
+    "énergie",
+    "émissions",
+    "renouvelable",
+    "photovoltaïque",
+    "environnement",
+    "biodiversité",
+    "nature",
+    "électricité",
+    "chauffage",
+    "pompe à chaleur"
+   ],
+   "ausgewertet": [],
+   "instrumente": []
+  },
+  {
+   "id": "aussen",
+   "name": "Außenpolitik und Verteidigung",
+   "kurz": "Weltlage, Armee, Europa",
+   "stichworte_fr": [
+    "défense",
+    "armée",
+    "otan",
+    "militaire",
+    "coopération au développement",
+    "affaires étrangères",
+    "sanctions",
+    "ukraine",
+    "union européenne"
+   ],
+   "ausgewertet": [],
+   "instrumente": []
+  },
+  {
+   "id": "demokratie",
+   "name": "Demokratie und Extremismus",
+   "kurz": "Rechtsstaat, Beteiligung, Extremismus",
+   "stichworte_fr": [
+    "constitution",
+    "démocratie",
+    "extrémisme",
+    "racisme",
+    "élections",
+    "référendum",
+    "discrimination",
+    "participation citoyenne",
+    "liberté de la presse"
+   ],
+   "ausgewertet": [],
+   "instrumente": []
+  },
+  {
+   "id": "digital",
+   "name": "KI und Digitales",
+   "kurz": "Künstliche Intelligenz, Daten, Verwaltung",
+   "stichworte_fr": [
+    "intelligence artificielle",
+    "numérique",
+    "données",
+    "cybersécurité",
+    "digital",
+    "télécommunications",
+    "protection des données"
+   ],
+   "ausgewertet": [],
+   "instrumente": []
+  },
+  {
+   "id": "steuern",
+   "name": "Steuern",
+   "kurz": "Steuerreform, individuelle Besteuerung",
+   "stichworte_fr": [
+    "impôt",
+    "fiscal",
+    "imposition individuelle",
+    "tva",
+    "accises",
+    "crédit d'impôt",
+    "barème"
+   ],
+   "ausgewertet": [],
+   "instrumente": []
+  },
+  {
+   "id": "renten",
+   "name": "Renten",
+   "kurz": "Rentenreform, Pensionskasse",
+   "stichworte_fr": [
+    " pension",
+    "retraite",
+    "assurance pension",
+    "fonds de compensation"
+   ],
+   "ausgewertet": [],
+   "instrumente": []
+  },
+  {
+   "id": "kaufkraft",
+   "name": "Kaufkraft und Index",
+   "kurz": "Index, Tripartite, Mindestlohn, Preise",
+   "stichworte_fr": [
+    "indexation",
+    "salaire social minimum",
+    "tripartite",
+    "pouvoir d'achat",
+    "allocation de vie chère",
+    "carburant"
+   ],
+   "ausgewertet": [],
+   "instrumente": []
+  },
+  {
+   "id": "gesundheit",
+   "name": "Gesundheit",
+   "kurz": "Krankenkasse, Spitäler, Pflege",
+   "stichworte_fr": [
+    "santé",
+    "hôpita",
+    "cns",
+    "assurance maladie",
+    "médecin",
+    "soins",
+    "pharmac",
+    "dépendance"
+   ],
+   "ausgewertet": [],
+   "instrumente": []
+  },
+  {
+   "id": "mobilitaet",
+   "name": "Mobilität",
+   "kurz": "Öffentlicher Transport, Straßen, Tram",
+   "stichworte_fr": [
+    "transport",
+    "mobilité",
+    "tram",
+    "route",
+    "chemins de fer",
+    "cfl",
+    "autobus",
+    "vélo",
+    "circulation",
+    "stationnement"
+   ],
+   "ausgewertet": [],
+   "instrumente": []
+  },
+  {
+   "id": "bildung",
+   "name": "Bildung und Sprachen",
+   "kurz": "Schule, Alphabetisierung, Sprachen",
+   "stichworte_fr": [
+    "enseignement",
+    "école",
+    "éducation",
+    "lycée",
+    "université",
+    "formation professionnelle",
+    "alphabétisation",
+    "élèves"
+   ],
+   "ausgewertet": [],
+   "instrumente": []
+  }
+ ],
+ "sitzordnung": [
+  "lenk",
+  "lsap",
+  "greng",
+  "piraten",
+  "dp",
+  "csv",
+  "adr"
+ ],
+ "herausgeber": "piraten"
+}
