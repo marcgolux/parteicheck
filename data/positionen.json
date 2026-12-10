@@ -661,7 +661,8 @@
   "kurz": "Staatliche Baufirma baut ohne Gewinn auf öffentlichem Land; Miete 10 €/m² ohne Nebenkosten.",
   "wortlaut": "geprueft",
   "kurz_lb": "Staatlech Baufirma baut ouni Gewënn op ëffentlechem Terrain; Loyer 10 €/m² ouni Chargen.",
-  "kurz_fr": "Société publique de construction sans profit sur terrain public ; loyer de 10 €/m² hors charges."
+  "kurz_fr": "Société publique de construction sans profit sur terrain public ; loyer de 10 €/m² hors charges.",
+  "fokus": true
  },
  {
   "id": "pir26-2",
@@ -675,7 +676,8 @@
   "kurz": "Mietkauf als Weg zur eigenen Wohnung.",
   "wortlaut": "geprueft",
   "kurz_lb": "Mietkaf als Wee an déi eege Wunneng.",
-  "kurz_fr": "Location-vente comme voie vers la propriété."
+  "kurz_fr": "Location-vente comme voie vers la propriété.",
+  "fokus": true
  },
  {
   "id": "pir26-3",
@@ -689,7 +691,8 @@
   "kurz": "Wohnungen nicht in Büros, Crèches oder Praxen umwandeln (Motion 4921, abgelehnt).",
   "wortlaut": "geprueft",
   "kurz_lb": "Wunnengen net a Bureauen, Crèchen oder Cabineten ëmwandelen (Motioun 4921, ofgeleent).",
-  "kurz_fr": "Pas de transformation de logements en bureaux, crèches ou cabinets (motion 4921, rejetée)."
+  "kurz_fr": "Pas de transformation de logements en bureaux, crèches ou cabinets (motion 4921, rejetée).",
+  "fokus": true
  },
  {
   "id": "pir26-4",
@@ -703,7 +706,8 @@
   "kurz": "Einfachere Anmeldung beim Zusammenleben mit Familie (Motion 4922, abgelehnt).",
   "wortlaut": "geprueft",
   "kurz_lb": "Méi einfach Umeldung beim Zesummeliewe mat der Famill (Motioun 4922, ofgeleent).",
-  "kurz_fr": "Inscription simplifiée en cas de cohabitation familiale (motion 4922, rejetée)."
+  "kurz_fr": "Inscription simplifiée en cas de cohabitation familiale (motion 4922, rejetée).",
+  "fokus": true
  },
  {
   "id": "pir26-5",
@@ -718,7 +722,8 @@
   "kurz": "Vermieter nur auf die tatsächlich erhaltene Miete besteuern (Motion 4923, abgelehnt).",
   "wortlaut": "geprueft",
   "kurz_lb": "Proprietären nëmmen op de reelle Loyer besteieren (Motioun 4923, ofgeleent).",
-  "kurz_fr": "Imposer les bailleurs sur le loyer réellement perçu (motion 4923, rejetée)."
+  "kurz_fr": "Imposer les bailleurs sur le loyer réellement perçu (motion 4923, rejetée).",
+  "fokus": true
  },
  {
   "id": "pir26-6",
@@ -733,7 +738,8 @@
   "kurz": "10 % Abgabe auf Immobiliengewinne großer Akteure für staatliche Wohnungen (Motion 4924, abgelehnt).",
   "wortlaut": "geprueft",
   "kurz_lb": "10 % Bäitrag op Immobiliegewënner vu grousse Spiller fir staatlech Wunnengen (Motioun 4924, ofgeleent).",
-  "kurz_fr": "Contribution de 10 % sur les profits immobiliers des grands acteurs pour du logement public (motion 4924, rejetée)."
+  "kurz_fr": "Contribution de 10 % sur les profits immobiliers des grands acteurs pour du logement public (motion 4924, rejetée).",
+  "fokus": true
  },
  {
   "id": "pir26-7",
@@ -748,7 +754,8 @@
   "kurz": "Mieter können einen Teil der Miete steuerlich absetzen (Motion 4925, abgelehnt).",
   "wortlaut": "geprueft",
   "kurz_lb": "Locatairen kënnen en Deel vum Loyer vun der Steier ofsetzen (Motioun 4925, ofgeleent).",
-  "kurz_fr": "Déduction fiscale d’une partie du loyer (motion 4925, rejetée)."
+  "kurz_fr": "Déduction fiscale d’une partie du loyer (motion 4925, rejetée).",
+  "fokus": true
  },
  {
   "id": "pir26-8",
@@ -762,7 +769,8 @@
   "kurz": "Familienzeit-Bonus: Chèque-service accueil auch für Stunden, in denen Eltern ihr Kind selbst betreuen (Motion 4949, abgelehnt).",
   "wortlaut": "geprueft",
   "kurz_lb": "Familljenzäit-Boni: Chèque-service accueil och fir d’Stonnen, wou d’Elteren hiert Kand selwer betreien (Motioun 4949, ofgeleent).",
-  "kurz_fr": "Bonus temps familial : chèque-service accueil aussi pour les heures où les parents gardent eux-mêmes leur enfant (motion 4949, rejetée)."
+  "kurz_fr": "Bonus temps familial : chèque-service accueil aussi pour les heures où les parents gardent eux-mêmes leur enfant (motion 4949, rejetée).",
+  "fokus": true
  },
  {
   "id": "pir26-9",
@@ -776,6 +784,23 @@
   "kurz": "Freistellung durch den Arbeitgeber, Staat gleicht Lohnverlust aus, Rentenrechte bleiben.",
   "wortlaut": "geprueft",
   "kurz_lb": "Fräistellung vum Patron, de Staat fänkt de Lounverloscht op, Pensiounsrechter bleiwen.",
-  "kurz_fr": "Libération par l’employeur, l’État compense la perte de salaire, droits à pension maintenus."
+  "kurz_fr": "Libération par l’employeur, l’État compense la perte de salaire, droits à pension maintenus.",
+  "fokus": true
+ },
+ {
+  "id": "pir26-10",
+  "quelle": "piraten-rede-2026-10-14",
+  "thema": "wohnen",
+  "instrumente": [
+   "verfahren",
+   "oeffentlich"
+  ],
+  "seite": "29",
+  "zitat": "Wann Terrainen nei verdeelt ginn, soll de Gemengerot virun der definitiver Entscheedung säin Avis ofginn.",
+  "kurz": "Bei Neuordnung von Bauland: Gemeinderat gibt vorher Gutachten ab; „bezahlbar“ heißt 10 €/m².",
+  "wortlaut": "geprueft",
+  "kurz_lb": "Bei der Neiuerdnung vu Bauterrainen gëtt de Gemengerot virdrun säin Avis of; „bezuelbar“ heescht 10 €/m².",
+  "kurz_fr": "Remembrement de terrains : avis préalable du conseil communal ; « abordable » signifie 10 €/m².",
+  "fokus": true
  }
 ]
