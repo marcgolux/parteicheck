@@ -59,6 +59,9 @@ th{font-weight:600;color:var(--mute);font-size:.8rem}
 .st.pir{font-weight:800;border-color:var(--acc)}
 .st.diff{outline:2px dashed var(--acc)}
 .role{font-size:.72rem;color:var(--mute)}
+details p{margin:.5em 0}
+.krit{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.9rem}
+.krit ul{margin:.3em 0 0 1.1em;padding:0}.krit li{margin:3px 0}.krit li.pir{background:var(--pir);border-radius:4px;padding:2px 6px;list-style-position:inside;margin-left:-1.1em}
 footer{max-width:860px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
 </style>
 </head>
@@ -118,7 +121,7 @@ function voteLink(v) {
   return esc(v.dossier ? `https://www.chd.lu/fr/dossier/${e(v.dossier)}` : `https://www.chd.lu/de/agenda?startDate=${e(v.datum)}&endDate=${e(v.datum)}`);
 }
 
-let A, POS, Q, THESEN = [], antw = {}, gew = {}, idx = 0, view = 'start';
+let A, POS, Q, NEU = [], THESEN = [], antw = {}, gew = {}, idx = 0, view = 'start';
 
 Promise.all(['../data/kompass/thesen.json', '../data/chd/abstimmungen.json', '../data/positionen.json', '../data/quellen.json']
   .map(u => fetch(u).then(r => r.json()))).then(([th, ab, pos, qu]) => {
@@ -154,24 +157,16 @@ function aufbauen(kuratiert) {
     votes.forEach(v => benutzt.add(v.a));
     THESEN.push(Object.assign({}, t, {votes, pos: positionen(votes), datum: votes.map(v => v.a.datum).sort().at(-1)}));
   }
-  // Automatisch: neueste strittige Schlussabstimmungen über Gesetze, die noch keine These haben
+  // Neue strittige Schlussabstimmungen über Gesetze ohne ausgewertete These: nur als Liste, nicht im Quiz
   const last = A.map(a => a.datum).sort().at(-1);
   const grenze = new Date(Date.parse(last) - AUTO_TAGE * 864e5).toISOString().slice(0, 10);
-  const zahl = {}; A.forEach(a => { const k = a.datum + '|' + a.code; zahl[k] = (zahl[k] || 0) + 1; });
   const dossierKuratiert = new Set([...benutzt].map(a => a.dossier).filter(Boolean));
-  const auto = A.filter(a => a.datum >= grenze && /^(PL|PPL|PPC|PRL)\s*\d{4}/.test(a.code) && !/amendement|vote s[ée]par|art(icle)?\s*\d/i.test(a.code)
-      && zahl[a.datum + '|' + a.code] === 1 && !benutzt.has(a) && !dossierKuratiert.has(a.dossier))
-    .filter(a => { const h = ORDER.map(id => haltung(a.parteien[id])); return h.includes(1) && h.includes(-1); })   // echt umstritten: mindestens eine Partei Ja und eine Nein
-    .sort((x, y) => y.datum.localeCompare(x.datum));
   const seen = new Set();
-  for (const a of auto) {
-    if (seen.has(a.dossier) || seen.size >= AUTO_MAX) continue; seen.add(a.dossier);
-    const label = a.code.replace(/^(PL|PPL|PPC|PRL)\s*\d+\s*-?\s*/, '').trim() || a.titel;
-    const votes = [{a, richtung: 1}];
-    THESEN.push({id: 'auto-' + a.dossier, auto: true, thema: themaVon(label + ' ' + (a.titel || '')), votes, pos: positionen(votes), datum: a.datum,
-      text: f(T.sc_auto_text, {nr: a.dossier, label}), programm: [],
-      info: f(T.sc_auto_info, {d: fmtD(a.datum), r: T['r_' + a.ergebnis] || a.ergebnis}) + (a.titel ? ' ' + a.titel : '')});
-  }
+  NEU = A.filter(a => a.datum >= grenze && /^(PL|PPL|PPC|PRL)\s*\d{4}/.test(a.code) && !/amendement|vote s[ée]par|art(icle)?\s*\d/i.test(a.code)
+      && !dossierKuratiert.has(a.dossier))
+    .filter(a => { const h = ORDER.map(id => haltung(a.parteien[id])); return h.includes(1) && h.includes(-1); })
+    .sort((x, y) => y.datum.localeCompare(x.datum))
+    .filter(a => !seen.has(a.dossier) && seen.add(a.dossier)).slice(0, AUTO_MAX);
   // Reihenfolge: Themen nach Politmonitor, innerhalb eines Themas die neueste Abstimmung zuerst
   const rang = t => t.thema && THEMA[t.thema] ? THEMA[t.thema].rang : 99;
   THESEN.sort((x, y) => rang(x) - rang(y) || y.datum.localeCompare(x.datum));
@@ -182,6 +177,18 @@ function aufbauen(kuratiert) {
 // Thesen, die übersprungen wurden oder zu denen eine Partei keine Stimme abgegeben hat, zählen für diese Partei nicht.
 function zaehl(t, id) {   // tatsächliche Stimmen der Fraktion, z. B. „Jo 18, Nee 1“
   return t.votes.map(({a}) => { const c = a.parteien[id] || {}; return ['ja', 'nein', 'enthaltung', 'abwesend'].filter(k => c[k]).map(k => T['v_' + k] + ' ' + c[k]).join(', '); }).join(' | ');
+}
+function stimmen(t) {   // „Dafür: …; Dagegen: …; Enthalten: …“ aus der (letzten) verknüpften Abstimmung
+  const a = t.votes.at(-1).a, r = t.votes.at(-1).richtung, g = {1: [], '-1': [], 0: []};
+  ORDER.forEach(id => { const h = haltung(a.parteien[id]); if (h !== null) g[h * r].push(P[id].name); });
+  return [[1, T.sc_for], [-1, T.sc_against], [0, T.sc_abst]].filter(([k]) => g[k].length).map(([k, l]) => `<b>${l}:</b> ${g[k].map(esc).join(', ')}`).join(' · ');
+}
+function kritikName(k) { return P[k] ? P[k].name : (T['sc_org_' + k] || k); }
+function kontext(t) {
+  const kr = (t.kritik || []).slice().sort((a, b) => (b.partei === S.herausgeber) - (a.partei === S.herausgeber));
+  return `<p>${esc(tx(t, 'info'))}</p><p class="src">${stimmen(t)}</p>
+  ${kr.length ? `<div class="krit"><b>${T.sc_kritik}</b><ul>${kr.map(k => `<li class="${k.partei === S.herausgeber ? 'pir' : ''}"><b>${esc(kritikName(k.partei))}:</b> ${esc(tx(k, 'text'))} <a class="src" href="${url(k.url)}" rel="noopener">${esc(k.quelle)}</a></li>`).join('')}</ul></div>` : ''}
+  <p class="src">${T.sc_sources}: ${t.votes.map(v => `<a href="${voteLink(v.a)}" rel="noopener">${esc(v.a.code)}, ${esc(fmtD(v.a.datum))}</a>`).concat((t.quellen || []).map(q => `<a href="${url(q.url)}" rel="noopener">${esc(q.titel)}</a>`)).join(' · ')}</p>`;
 }
 function wertung() {
   return ORDER.map(id => {
@@ -199,9 +206,8 @@ function wertung() {
 function zeigen() {
   const el = document.getElementById('app');
   if (view === 'start') {
-    const nAuto = THESEN.filter(t => t.auto).length;
     el.innerHTML = `<h1>${T.sc_h1}</h1><p class="lead">${T.sc_lead}</p>
-    <div class="card"><p style="margin-top:0">${fh(T.sc_intro, {n: THESEN.length, a: nAuto, d: fmtD(A.map(a => a.datum).sort().at(-1))})}</p>
+    <div class="card"><p style="margin-top:0">${fh(T.sc_intro, {n: THESEN.length, d: fmtD(A.map(a => a.datum).sort().at(-1))})}</p>
     <p class="src">${T.sc_privacy}</p>
     <div class="row"><button class="btn pri" id="go">${T.sc_start}</button></div></div>`;
     document.getElementById('go').onclick = () => { view = 'frage'; idx = 0; zeigen(); };
@@ -213,11 +219,10 @@ function zeigen() {
     const beantwortet = Object.values(antw).filter(x => x !== 'skip').length;
     el.innerHTML = `<div class="card">
     <div class="meta"><span>${fh(T.sc_counter, {i: idx + 1, n: THESEN.length})}</span>
-      <span>${th ? `<span class="tag">${esc(tx(th, 'name'))}</span>` : `<span class="tag">${T.sc_other_topic}</span>`}${t.auto ? `<span class="tag auto" title="${esc(T.sc_auto_t)}">${T.sc_auto_tag}</span>` : ''}</span></div>
+      <span>${th ? `<span class="tag">${esc(tx(th, 'name'))}</span>` : `<span class="tag">${T.sc_other_topic}</span>`}</span></div>
     <div class="prog"><i style="width:${100 * idx / THESEN.length}%"></i></div>
     <div class="these">${esc(tx(t, 'text'))}</div>
-    <details><summary>${T.sc_context}</summary><p>${esc(tx(t, 'info'))}</p>
-      <p class="src">${t.votes.map(v => `<a href="${voteLink(v.a)}" rel="noopener">${esc(v.a.code)}, ${esc(fmtD(v.a.datum))}</a>`).join(' · ')}</p></details>
+    <details><summary>${T.sc_context}</summary>${kontext(t)}</details>
     <div class="ans">
       <button class="btn ja${u === 1 ? ' sel' : ''}" data-v="1">${T.sc_yes}</button>
       <button class="btn neu${u === 0 ? ' sel' : ''}" data-v="0">${T.sc_neutral}</button>
@@ -259,8 +264,8 @@ function zeigen() {
     const reg = regierung(t.datum);
     const prog = {};
     (t.programm || []).forEach(x => { const p = POS[x.pos]; if (!p) return; const q = Q[p.quelle]; if (!q) return; (prog[q.partei] = prog[q.partei] || []).push({p, q, r: x.richtung}); });
-    return `<tr><td>${esc(tx(t, 'text'))}${t.auto ? ` <span class="tag auto">${T.sc_auto_tag}</span>` : ''}${t.pruefen ? ` <span class="tag" title="${esc(T.sc_check_t)}">${T.sc_check}</span>` : ''}
-      <div class="src">${t.votes.map(v => `<a href="${voteLink(v.a)}" rel="noopener">${esc(v.a.code)}</a> (${esc(fmtD(v.a.datum))}, ${esc(T['r_' + v.a.ergebnis] || v.a.ergebnis)})`).join(' · ')}</div>
+    return `<tr><td>${esc(tx(t, 'text'))}
+      <details><summary>${T.sc_context}</summary>${kontext(t)}</details>
       ${Object.keys(prog).length ? `<details><summary>${T.sc_said}</summary>${ORDER.filter(id => prog[id]).map(id => prog[id].map(({p, q}) =>
         `<div class="src"><b>${esc(P[id].name)}</b>, ${esc(tx(q, 'titel'))}${p.seite ? ' ' + T.page_abbr + ' ' + esc(p.seite) : ''}: <a href="${url(q.url)}" rel="noopener">${esc(tx(p, 'kurz'))}</a></div>`).join('')).join('')}</details>` : ''}</td>
      <td>${antw[t.id] === undefined || antw[t.id] === 'skip' ? '–' : lbl(antw[t.id])}${gew[t.id] ? ' ★' : ''}</td>
@@ -270,7 +275,8 @@ function zeigen() {
         return `<span class="st v${v}${id === S.herausgeber ? ' pir' : ''}${diff ? ' diff' : ''}" title="${esc(zaehl(t, id))}${diff ? ' – ' + esc(f(T.sc_diff_t, {s: lbl(gesagt), v: lbl(v)})) : ''}">${esc(P[id].name)}: ${lbl(v)}${diff ? ' ◆' : ''}<span class="role"> ${reg.includes(id) ? T.sc_gov_abbr : T.sc_opp_abbr}</span></span>`;
       }).join('')}</td></tr>`;
   }).join('')}</tbody></table></div>
-  <p class="src">${T.sc_legend}</p>`;
+  <p class="src">${T.sc_legend}</p>
+  ${NEU.length ? `<h2>${T.sc_neu_h}</h2><p class="src">${T.sc_neu_lead}</p><ul class="src">${NEU.map(a => `<li>${esc(fmtD(a.datum))}: <a href="${voteLink(a)}" rel="noopener">${esc(a.code)}</a> (${esc(T['r_' + a.ergebnis] || a.ergebnis)})</li>`).join('')}</ul>` : ''}`;
   document.getElementById('edit').onclick = () => { view = 'frage'; idx = 0; zeigen(); };
   document.getElementById('reset').onclick = () => { antw = {}; gew = {}; view = 'start'; zeigen(); };
   window.scrollTo(0, 0);
