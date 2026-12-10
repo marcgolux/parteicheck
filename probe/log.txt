@@ -1,0 +1,3 @@
+Sanem: Ratsmitglieder 19
+Wahlergebnisse 2023 unverändert
+Sanem: 45 Sitzungen, 100 Punkte, 11 mit Namensliste, 2 zu prüfen; Schöffenrat: ['csv', 'lsap']
