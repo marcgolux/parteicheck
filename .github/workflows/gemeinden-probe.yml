@@ -16,7 +16,7 @@ jobs:
         run: |
           sudo apt-get -qq install -y poppler-utils >/dev/null || true
           mkdir -p probe
-          python3 pipeline/gemeinden_import.py --nur=sanem 2>&1 | tee probe/log.txt || true
+          SANEM_TXT=probe/txt python3 pipeline/gemeinden_import.py --nur=sanem 2>&1 | tee probe/log.txt || true
       - name: Ergebnis committen
         run: |
           git config user.name "github-actions[bot]"

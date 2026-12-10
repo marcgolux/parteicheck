@@ -6,7 +6,7 @@ und aus den Wahlergebnissen 2023 (ausgeschiedene Mitglieder).
 
 Braucht pdftotext (poppler-utils). robots.txt von suessem.lu: nicht vorhanden (404), also keine Sperre.
 """
-import re, subprocess, sys, tempfile, time, urllib.request, unicodedata
+import os, re, subprocess, sys, tempfile, time, urllib.request, unicodedata
 
 BASIS = 'https://www.suessem.lu'
 RAT = BASIS + '/fr/la-commune/la-vie-politique/le-conseil-communal/'
@@ -209,6 +209,9 @@ def sanem(get, txt, partei_id, wahl, themen_fuer, ohne_privatnamen, PERSONAL, th
         except Exception as e:  # noqa: BLE001
             print('Sanem: PV nicht lesbar', s['url'], e, file=sys.stderr)
             continue
+        if os.environ.get('SANEM_TXT'):  # nur zur Fehlersuche
+            os.makedirs(os.environ['SANEM_TXT'], exist_ok=True)
+            open(os.path.join(os.environ['SANEM_TXT'], s['datum'] + '.txt'), 'w').write(t)
         anw, punkte = parse_pv(t, mg)
         for p in punkte:
             p['titel'] = ohne_privatnamen(p['titel'])
