@@ -1,0 +1,23 @@
+# Sicherheits-Header für parteicheck.lu (Apache/Plesk). Wird von src/build.py mit ausgeliefert.
+# Content-Security-Policy: dieselbe Richtlinie wie im <meta>-Tag der Seiten (src/build.py, CSP), hier zusätzlich frame-ancestors.
+# /intern/ setzt seine eigene Richtlinie in index.php und ist hier ausgenommen.
+# HSTS: zunächst 1 Tag; nach erfolgreichem Test auf max-age=31536000 erhöhen (Subdomains erst nach Prüfung).
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=86400"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  <If "%{REQUEST_URI} !~ m#^/intern/#">
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+  </If>
+</IfModule>
+
+# Repo-Interna nicht ausliefern
+RedirectMatch 404 "^/\.(git|github)(/|$)"
+
+AddDefaultCharset utf-8
+AddType text/javascript .js
+AddType application/json .json
+AddType text/css .css
+AddType font/woff2 .woff2
