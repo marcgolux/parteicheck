@@ -60,7 +60,7 @@ table{border-collapse:collapse;width:100%}
 .detail{margin-top:16px;background:var(--card);border:1px solid var(--line);padding:16px 18px}
 .q{border-left:4px solid var(--c,var(--ink));padding:8px 12px;margin:0 0 12px;background:var(--card);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 details.pirbox>summary{background:var(--pir)}
-#reden details{margin:0 0 10px}#reden summary{cursor:pointer;padding:6px 4px}
+#reden details{margin:0 0 10px}.legblock{border:1px solid var(--line);border-radius:6px;padding:6px 10px;margin:0 0 12px;background:var(--card)}.legblock>summary{cursor:pointer;padding:6px 0;font-size:1.05rem}.legh{margin:14px 0 6px;font-size:.95rem;border-bottom:1px solid var(--line)}#reden summary{cursor:pointer;padding:6px 4px}
 .q.pir{background:var(--pir);border-left-width:8px}
 .q blockquote{margin:0 0 4px}
 .meta{font-size:13px;color:var(--mute)}
@@ -239,7 +239,9 @@ const renderTopic = id => {
   const det = document.getElementById('detail');
   topicEl.querySelector('.mx')?.addEventListener('click', e => { const b = e.target.closest('.dot'); if (!b) return; topicEl.querySelectorAll('.dot.on').forEach(d => d.classList.remove('on')); b.classList.add('on'); const i = th.instrumente.find(i => i.id === b.dataset.i); det.innerHTML = `<h3 style="margin-top:0">${esc(L(i, 'name'))}</h3>` + cell(i.id, b.dataset.p).map(quoteHTML).join(''); });
 };
-const roleAtDate = (pid, d) => { const y = +d.slice(0, 4), l = leg.find(l => (l.von < y || (l.von === y && d.slice(5) >= '11')) && (y < l.bis || (y === l.bis && d.slice(5) < '11'))) || legAt(y); return l ? (l.regierung.includes(pid) ? 'Regierung' : 'Opposition') : '?'; };
+const WAHL = [['2004-2009', '2004-06-13'], ['2009-2013', '2009-06-07'], ['2013-2018', '2013-10-20'], ['2018-2023', '2018-10-14'], ['2023-2028', '2023-10-08']];
+const legIdAt = d => WAHL.filter(w => d >= w[1]).pop()?.[0];
+const roleAtDate = (pid, d) => { const l = leg.find(l => l.id === legIdAt(d)); return l ? (l.regierung.includes(pid) ? 'Regierung' : 'Opposition') : '?'; };
 const REDEN = {};
 const loadReden = t => {
   const el = document.getElementById('reden'); if (!el) return;
@@ -248,7 +250,7 @@ const loadReden = t => {
     if (!rs || !rs.length) { el.innerHTML = `<p class="note">${tx('no_speeches')}</p>`; return; }
     el.innerHTML = `<p class="note">${tx('speeches_note')}</p>` +
       parties.map(p => { const mine = rs.filter(r => r.partei === p.id); if (!mine.length) return '';
-        return `<details ${p.id === HER ? 'open' : ''} class="${p.id === HER ? 'pirbox' : ''}"><summary><span style="color:${esc(p.farbe)}">●</span> <b>${esc(p.name)}</b>${p.id === HER ? ` <span class="badge her">${tx('publisher')}</span>` : ''} <span class="note">${tx('n_excerpts', {n: mine.length, a: esc(mine[mine.length - 1].datum.slice(0, 4)), b: esc(mine[0].datum.slice(0, 4))})}</span></summary>${mine.slice(0, 40).map(r => redeHTML(r, p)).join('')}${mine.length > 40 ? `<p class="note">${tx('n_older', {n: mine.length - 40})}</p>` : ''}</details>`; }).join('');
+        return `<details ${p.id === HER ? 'open' : ''} class="${p.id === HER ? 'pirbox' : ''}"><summary><span style="color:${esc(p.farbe)}">●</span> <b>${esc(p.name)}</b>${p.id === HER ? ` <span class="badge her">${tx('publisher')}</span>` : ''} <span class="note">${tx('n_excerpts', {n: mine.length, a: esc(mine[mine.length - 1].datum.slice(0, 4)), b: esc(mine[0].datum.slice(0, 4))})}</span></summary>${leg.slice().reverse().map(l => { const rs2 = mine.filter(r => legIdAt(r.datum) === l.id); return rs2.length ? `<h4 class="legh">${tx('leg_label', {l: LEGNAME(l.id)})} · ${tx(l.regierung.includes(p.id) ? 'gov' : 'opp')} · ${tx('n_excerpts_short', {n: rs2.length})}</h4>` + rs2.map(r => redeHTML(r, p)).join('') : ''; }).join('')}</details>`; }).join('');
   };
   if (REDEN[t.id]) return show(REDEN[t.id]);
   fetch(`../data/reden/${encodeURIComponent(t.id)}.json`).then(r => r.ok ? r.json() : []).then(rs => { REDEN[t.id] = rs; show(rs); }).catch(() => show([]));
@@ -326,7 +328,7 @@ const loadQP = t => {
     const fs = FRAGEN.filter(q => hasAny(norm(q.titel), t.stichworte_fr));
     if (!fs.length) { el.innerHTML = `<p class="note">${tx('no_qp')}</p>`; return; }
     const cnt = (p, f) => fs.filter(q => q.parteien.includes(p) && f(q)).length;
-    const cur = q => q.leg === '18', prev = q => q.leg === '17';
+    const cur = q => q.legislatur === nowLeg.id, prev = q => q.legislatur === leg[leg.length - 2].id;
     el.innerHTML = `<div class="scroll"><table class="vt"><thead><tr><th>${tx('qp_kw')}</th>${parties.map(p => `<th class="${p.id === HER ? 'pir' : ''}"><span style="color:${esc(p.farbe)}">●</span> ${esc(p.name)}</th>`).join('')}</tr></thead><tbody>
 <tr><td>${tx('since23')}</td>${parties.map(p => `<td class="${p.id === HER ? 'pir' : ''}">${cnt(p.id, cur)}</td>`).join('')}</tr>
 <tr><td>2018–2023</td>${parties.map(p => `<td class="${p.id === HER ? 'pir' : ''}">${cnt(p.id, prev)}</td>`).join('')}</tr>
@@ -337,23 +339,30 @@ const loadQP = t => {
   J('../data/chd/fragen.json').then(f => { FRAGEN = f; show(); }).catch(() => { el.innerHTML = `<p class="note">${tx('load_err')}</p>`; });
 };
 const qpList = fs => `<ul class="note">${fs.map(q => { const pir = q.parteien.includes(HER); return `<li ${pir ? 'style="background:var(--pir)"' : ''}>${esc(dt(q.datum))} · QP ${esc(q.nr)} (${esc(tx('qt_' + q.typ))}) · ${q.autoren.map((a, i) => esc(a) + (q.parteien[i] && P[q.parteien[i]] ? ` <span class="pc" style="--c:${esc(P[q.parteien[i]].farbe)}">${esc(P[q.parteien[i]].name)}</span>` : '')).join(', ')}<br><b>${esc(q.titel)}</b>${q.an.length ? ' · ' + tx('to') + ' ' + esc(q.an.join(', ')) : ''} · ${q.antwort ? tx('answered', {d: esc(dt(q.antwort))}) : tx('no_answer')}</li>`; }).join('')}</ul>`;
+const LEGNAME = id => id.replace('-', '–');
+const govOf = id => { const l = leg.find(l => l.id === id); return l ? l.regierung.map(x => P[x]?.name || x).join(', ') : ''; };
 const renderAktiv = a => {
   const el = document.getElementById('aktivbox');
+  const LG = a.legislaturen || {};
+  const curId = nowLeg.id, prevId = leg[leg.length - 2]?.id;
   const sz = nowLeg.sitze || {};
-  const pers = Object.entries(a.personen).map(([n, x]) => ({n, ...x}));
-  const byP = id => pers.filter(x => x.partei === id);
-  const sumS = (xs, k) => xs.reduce((s, x) => s + (x.sitzungen?.[k] || 0), 0);
-  const sitzQuote = xs => { const tot = xs.reduce((s, x) => s + Object.values(x.sitzungen || {}).reduce((u, v) => u + v, 0), 0); return pct(sumS(xs, 'PRESENT'), tot); };
+  const persOf = id => Object.entries(LG[id]?.personen || {}).map(([n, x]) => ({n, ...x}));
+  const presTot = x => Object.values(x.sitzungen || {}).reduce((u, v) => u + v, 0);
+  const sitzQuote = xs => pct(xs.reduce((s, x) => s + (x.sitzungen?.PRESENT || 0), 0), xs.reduce((s, x) => s + presTot(x), 0));
   const abQuote = xs => { const v = xs.filter(x => x.abstimmungen); return pct(v.reduce((s, x) => s + x.abstimmungen.abgestimmt, 0), v.reduce((s, x) => s + x.abstimmungen.moeglich, 0)); };
-  const QL = a.qp_leg || {}, leg18 = p => (QL[p] || {})['18'] || 0, leg17 = p => (QL[p] || {})['17'] || 0;
-  const pz = a.praesenz_zeitraum ? a.praesenz_zeitraum.map(d => d.split('-').reverse().join('.')).join('–') : '';
-  let h = `<div class="scroll"><table class="vt"><thead><tr><th>${tx('party')}</th><th>${tx('seats23')}</th><th>${tx('qp_since23')}</th><th>${tx('qp_per_seat')}</th><th>QP 2018–2023</th><th>${tx('presence')}<br><small>${esc(pz)}</small></th><th>${tx('participation')}<br><small>${tx('since_n_votes', {n: esc(a.abstimmungen_anzahl)})}</small></th></tr></thead><tbody>` +
-    parties.map(p => `<tr class="${p.id === HER ? 'pir' : ''}"><td><span style="color:${esc(p.farbe)}">●</span> <b>${esc(p.name)}</b>${p.id === HER ? ` <span class="badge her">${tx('publisher')}</span>` : ''} <span class="note">${esc(RL(roleAt(p.id, 2024)))}</span></td><td>${sz[p.id] || 0}</td><td>${leg18(p.id)}</td><td>${sz[p.id] ? Math.round(leg18(p.id) / sz[p.id]) : '–'}</td><td>${leg17(p.id)}</td><td>${sitzQuote(byP(p.id))}</td><td>${abQuote(byP(p.id))}</td></tr>`).join('') + '</tbody></table></div>';
+  const QL = a.qp_leg || {}, qpl = (p, id) => (QL[p] || {})[id] || 0;
+  const span = z => z ? z.map(dt).join('–') : '–';
+  const cur = persOf(curId), C = LG[curId] || {};
+  let h = `<h3>${tx('leg_label', {l: LEGNAME(curId)})}</h3><div class="scroll"><table class="vt"><thead><tr><th>${tx('party')}</th><th>${tx('seats23')}</th><th>${tx('qp_leg_col', {l: LEGNAME(curId)})}</th><th>${tx('qp_per_seat')}</th><th>${tx('qp_leg_col', {l: LEGNAME(prevId)})}</th><th>${tx('presence')}<br><small>${esc(span(C.praesenz_zeitraum))}</small></th><th>${tx('participation')}<br><small>${esc(span(C.abstimmungen_zeitraum))}, ${tx('n_votes', {n: esc(C.abstimmungen_anzahl || 0)})}</small></th></tr></thead><tbody>` +
+    parties.map(p => { const xs = cur.filter(x => x.partei === p.id); return `<tr class="${p.id === HER ? 'pir' : ''}"><td><span style="color:${esc(p.farbe)}">●</span> <b>${esc(p.name)}</b>${p.id === HER ? ` <span class="badge her">${tx('publisher')}</span>` : ''} <span class="note">${esc(RL(roleAt(p.id, 2024)))}</span></td><td>${sz[p.id] || 0}</td><td>${qpl(p.id, curId)}</td><td>${sz[p.id] ? Math.round(qpl(p.id, curId) / sz[p.id]) : '–'}</td><td>${qpl(p.id, prevId)}</td><td>${sitzQuote(xs)}</td><td>${abQuote(xs)}</td></tr>`; }).join('') + '</tbody></table></div>';
   const years = [...new Set(Object.values(a.qp_jahr).flatMap(o => Object.keys(o)))].filter(y => y >= '2004').sort();
   h += `<h3>${tx('qp_year_h')}</h3><div class="scroll"><table class="vt"><thead><tr><th>${tx('party')}</th>${years.map(y => `<th>${esc(y)}</th>`).join('')}</tr></thead><tbody>${parties.map(p => `<tr class="${p.id === HER ? 'pir' : ''}"><td><span style="color:${esc(p.farbe)}">●</span> ${esc(p.name)}</td>${years.map(y => { const l = leg.find(l => l.von < +y && +y <= l.bis); return `<td title="${tx(l && l.regierung.includes(p.id) ? 'gov' : 'opp')}" style="${l && l.regierung.includes(p.id) ? 'font-style:italic;opacity:.7' : ''}">${(a.qp_jahr[p.id] || {})[y] || 0}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div><p class="note">${tx('qp_year_note', {n: esc(a.qp_ohne_partei)})}</p>`;
-  h += `<h3>${tx('deputies')}</h3><p class="note">${tx('deputies_note')}</p>` + parties.map(p => { const xs = byP(p.id).sort((x, y) => (y.qp['18'] || 0) - (x.qp['18'] || 0) || (y.qp['17'] || 0) - (x.qp['17'] || 0)).filter(x => x.qp['18'] || x.qp['17'] || x.abstimmungen || Object.keys(x.sitzungen || {}).length); if (!xs.length) return '';
-    return `<details ${p.id === HER ? 'open' : ''} class="${p.id === HER ? 'pirbox' : ''}"><summary><span style="color:${esc(p.farbe)}">●</span> <b>${esc(p.name)}</b> <span class="note">${tx('n_persons', {n: xs.length})}</span></summary><div class="scroll"><table class="vt"><thead><tr><th>${tx('name')}</th><th>${tx('qp_since23')}</th><th>QP 2018–2023</th><th>${tx('present')}</th><th>${tx('excused')}</th><th>${tx('mission')}</th><th>${tx('nav_votes')}</th></tr></thead><tbody>${xs.map(x => `<tr><td>${esc(x.n)}</td><td>${x.qp['18'] || 0}</td><td>${x.qp['17'] || 0}</td><td>${x.sitzungen?.PRESENT || 0} (${sitzQuote([x])})</td><td>${x.sitzungen?.EXCUSED || 0}</td><td>${x.sitzungen?.FOREIGN_MISSION || 0}</td><td>${x.abstimmungen ? `${x.abstimmungen.abgestimmt}/${x.abstimmungen.moeglich} (${pct(x.abstimmungen.abgestimmt, x.abstimmungen.moeglich)})` : '–'}</td></tr>`).join('')}</tbody></table></div></details>`; }).join('');
-  h += `<p class="note">${tx('aktiv_src', {a: esc((a.quellen.fragen?.stand || '').slice(0, 10)), b: esc((a.quellen.praesenz?.stand || '').slice(0, 10)), z: esc(pz), c: esc((a.quellen.votes?.stand || '').slice(0, 10))})}</p>`;
+  h += `<h3>${tx('deputies')}</h3><p class="note">${tx('deputies_note')}</p>`;
+  h += Object.keys(LG).sort().reverse().map((id, k) => { const L0 = LG[id], ps = persOf(id);
+    const body = parties.map(p => { const xs = ps.filter(x => x.partei === p.id).sort((x, y) => y.qp - x.qp); if (!xs.length) return '';
+      return `<details ${p.id === HER ? 'open' : ''} class="${p.id === HER ? 'pirbox' : ''}"><summary><span style="color:${esc(p.farbe)}">●</span> <b>${esc(p.name)}</b> <span class="note">${tx(leg.find(l => l.id === id)?.regierung.includes(p.id) ? 'gov' : 'opp')} · ${tx('n_persons', {n: xs.length})}</span></summary><div class="scroll"><table class="vt"><thead><tr><th>${tx('name')}</th><th>QP</th><th>${tx('present')}</th><th>${tx('excused')}</th><th>${tx('mission')}</th><th>${tx('nav_votes')}</th></tr></thead><tbody>${xs.map(x => `<tr><td>${esc(x.n)}</td><td>${x.qp}</td><td>${presTot(x) ? `${x.sitzungen.PRESENT || 0} (${sitzQuote([x])})` : '–'}</td><td>${presTot(x) ? x.sitzungen.EXCUSED || 0 : '–'}</td><td>${presTot(x) ? x.sitzungen.FOREIGN_MISSION || 0 : '–'}</td><td>${x.abstimmungen ? `${x.abstimmungen.abgestimmt}/${x.abstimmungen.moeglich} (${pct(x.abstimmungen.abgestimmt, x.abstimmungen.moeglich)})` : '–'}</td></tr>`).join('')}</tbody></table></div></details>`; }).join('');
+    return `<details class="legblock" ${k === 0 ? 'open' : ''}><summary><b>${tx('leg_label', {l: LEGNAME(id)})}</b> <span class="note">${tx('gov')}: ${esc(govOf(id))} · ${tx('cover', {p: esc(span(L0.praesenz_zeitraum)), v: esc(span(L0.abstimmungen_zeitraum))})}</span></summary>${body}</details>`; }).join('');
+  h += `<p class="note">${tx('aktiv_src2', {a: esc((a.quellen.fragen?.stand || '').slice(0, 10)), b: esc((a.quellen.praesenz?.stand || '').slice(0, 10)), c: esc((a.quellen.votes?.stand || '').slice(0, 10))})}</p>`;
   el.innerHTML = h;
 };
 J('../data/chd/aktivitaet.json').then(a => { AKT = a; renderAktiv(a); }).catch(() => { document.getElementById('aktivbox').innerHTML = `<p class="note">${tx('load_err')}</p>`; });
