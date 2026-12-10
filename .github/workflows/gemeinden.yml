@@ -1,0 +1,36 @@
+name: Gemeinden (wöchentlich)
+# Lädt die Gemeinderatsbeschlüsse (petange.lu) neu und committet sie auf den Quell-Branch.
+# Die Wahlergebnisse 2023 ändern sich nicht und werden nur bei manuellem Start mit "wahlen" neu geladen.
+# Der tägliche Build (daily.yml) veröffentlicht die Daten danach auf main.
+on:
+  schedule:
+    - cron: "23 5 * * 2"   # dienstags 05:23 UTC (Sitzungen meist montags)
+  workflow_dispatch:
+    inputs:
+      wahlen:
+        description: "Wahlergebnisse 2023 neu laden"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+concurrency: gemeinden
+
+jobs:
+  gemeinden:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: src
+      - name: Import
+        # Fehler einer Quellseite brechen den Lauf nicht ab; die alten Daten bleiben dann stehen.
+        run: python3 pipeline/gemeinden_import.py ${{ inputs.wahlen && '--wahlen' || '' }} || echo "::warning::Gemeinden-Import teilweise fehlgeschlagen"
+      - name: Commit
+        run: |
+          git config user.name "parteicheck-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add src/site/data/gemeinden
+          if git diff --cached --quiet; then echo "Keine Änderungen"; exit 0; fi
+          git commit -m "Gemeinden-Daten aktualisiert ($(date -u +%F))"
+          git push origin HEAD:src
