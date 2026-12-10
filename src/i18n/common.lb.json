@@ -136,5 +136,13 @@
  "n_votes": "{n} Ofst.",
  "cover": "Presenzdonnéeën {p}, Ofstëmmungsdonnéeën {v}",
  "n_excerpts_short": "{n} Auszich",
- "aktiv_src2": "Quellen: Chambre des Députés Open Data (CC0): Liste des questions parlementaires (Stand {a}), Liste des présences en séances publiques (Stand {b}), Liste des votes (Stand {c}). Zouuerdnung zur Legislatur nom Waldag. Partei vun de Frosteller iwwer Ofstëmmungslëschten, QP-Volltexter a Sëtzungsprotokoller zougeuerdnet."
+ "aktiv_src2": "Quellen: Chambre des Députés Open Data (CC0): Liste des questions parlementaires (Stand {a}), Liste des présences en séances publiques (Stand {b}), Liste des votes (Stand {c}). Zouuerdnung zur Legislatur nom Waldag. Partei vun de Frosteller iwwer Ofstëmmungslëschten, QP-Volltexter a Sëtzungsprotokoller zougeuerdnet.",
+ "ka_agr": "Koalitiounsaccord",
+ "ka_decl": "Regierungserklärung",
+ "ka_h": "Am Koalitiounsaccord:",
+ "ka_hint": "{p} war duerno mat an der Regierung. Dozou steet am Regierungsprogramm:",
+ "ka_sec_h": "Wat d’Regierunge versprach hunn",
+ "ka_sec_note": "Zousoen aus de Koalitiounsaccorden (2004 an 2009: Regierungserklärung vum Premierminister) am franséischen Original, no Legislaturperiod. Maschinell aus dem PDF iwwerholl.",
+ "n_promises": "Zousoen: {n}",
+ "ka_in_detail": "{n} Zousoen a Koalitiounsaccorden zu dësem Punkt"
 }

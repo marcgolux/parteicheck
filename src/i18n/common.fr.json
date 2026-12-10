@@ -136,5 +136,13 @@
  "n_votes": "{n} votes",
  "cover": "données de présence {p}, données de vote {v}",
  "n_excerpts_short": "{n} extraits",
- "aktiv_src2": "Sources : Open Data de la Chambre des Députés (CC0) : liste des questions parlementaires (au {a}), liste des présences en séances publiques (au {b}), liste des votes (au {c}). Attribution à la législature selon la date des élections. Parti des auteurs attribué via les listes de vote, les textes intégraux des QP et les comptes rendus."
+ "aktiv_src2": "Sources : Open Data de la Chambre des Députés (CC0) : liste des questions parlementaires (au {a}), liste des présences en séances publiques (au {b}), liste des votes (au {c}). Attribution à la législature selon la date des élections. Parti des auteurs attribué via les listes de vote, les textes intégraux des QP et les comptes rendus.",
+ "ka_agr": "Accord de coalition",
+ "ka_decl": "Déclaration gouvernementale",
+ "ka_h": "Dans l’accord de coalition :",
+ "ka_hint": "{p} a ensuite gouverné. Le programme gouvernemental prévoit :",
+ "ka_sec_h": "Ce que les gouvernements ont promis",
+ "ka_sec_note": "Engagements des accords de coalition (2004 et 2009 : déclaration gouvernementale du Premier ministre), texte original, par législature. Repris automatiquement du PDF.",
+ "n_promises": "engagements : {n}",
+ "ka_in_detail": "{n} engagements d’accords de coalition sur ce point"
 }

@@ -75,6 +75,11 @@ def render(text, page, lang):
 d = json.loads((SRC / 'data/stammdaten.json').read_text(encoding='utf-8'))
 d['quellen'] = json.loads((SRC / 'data/quellen.json').read_text(encoding='utf-8'))
 d['positionen'] = json.loads((SRC / 'data/positionen.json').read_text(encoding='utf-8'))
+d['koalition'] = json.loads((SRC / 'data/koalition.json').read_text(encoding='utf-8'))
+for a in d['koalition']:
+    for i in a['items']:
+        t = next(t for t in d['themen'] if t['id'] == i['thema'])
+        assert set(i['instrumente']) <= {x['id'] for x in t['instrumente']}, (a['id'], i['zitat'][:40])
 qids = {q['id'] for q in d['quellen']}
 for p in d['positionen']:
     t = next(t for t in d['themen'] if t['id'] == p['thema'])

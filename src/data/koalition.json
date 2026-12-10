@@ -1,0 +1,593 @@
+[
+ {
+  "id": "ka-2023",
+  "legislatur": "2023-2028",
+  "parteien": [
+   "csv",
+   "dp"
+  ],
+  "typ": "koalition",
+  "url": "https://gouvernement.lu/dam-assets/documents/dossier/formation-gouvernement-2023/accord-coalition.pdf",
+  "items": [
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "oeffentlich"
+    ],
+    "seite": "39",
+    "zitat": "Une offensive de construction de logements abordables, concertée avec les acteurs du secteur, sera lancée afin d’assurer à davantage de personnes l’accès à ce type de logements.",
+    "kurz": "Bauoffensive für bezahlbare Wohnungen mit dem Sektor.",
+    "kurz_lb": "Bauoffensiv fir bezuelbar Wunnengen mam Secteur.",
+    "kurz_fr": "Offensive de construction de logements abordables avec le secteur."
+   },
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "oeffentlich",
+     "spekulation"
+    ],
+    "seite": "40",
+    "zitat": "Les réserves foncières aux mains de l'État et des communes devront être mobilisées et bâties prioritairement afin d'y réaliser des logements abordables, plus particulièrement destinés à la location abordable.",
+    "kurz": "Bauland von Staat und Gemeinden vorrangig für bezahlbare Mietwohnungen bebauen.",
+    "kurz_lb": "Bauland vu Staat a Gemengen prioritär fir bezuelbar Mietwunnenge bebauen.",
+    "kurz_fr": "Bâtir en priorité les réserves foncières publiques pour la location abordable."
+   },
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "quote"
+    ],
+    "seite": "40",
+    "zitat": "En application du Pacte logement 2.0, le Gouvernement continuera à encourager la création systématique de logements abordables.",
+    "kurz": "Pacte logement 2.0 und Quote bezahlbarer Wohnungen in neuen Vierteln (Art. 29bis) beibehalten.",
+    "kurz_lb": "Pacte logement 2.0 a Quot vu bezuelbare Wunnengen an neie Quartieren (Art. 29bis) bäibehalen.",
+    "kurz_fr": "Maintenir le Pacte logement 2.0 et le quota de logements abordables (art. 29bis)."
+   },
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "steuern"
+    ],
+    "seite": "43",
+    "zitat": "le crédit d’impôt « Bëllegen Akt » pour l’acquisition d’une résidence principale sera augmenté.",
+    "kurz": "Steuerkredit Bëllegen Akt für den Erstkauf erhöhen.",
+    "kurz_lb": "Steierkredit Bëllegen Akt fir den éischte Kaf erhéijen.",
+    "kurz_fr": "Augmenter le crédit d’impôt Bëllegen Akt."
+   },
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "steuern"
+    ],
+    "seite": "43",
+    "zitat": "le Gouvernement consultera la Commission européenne afin de s’accorder sur les possibilités d’aboutir à une augmentation du montant de la faveur fiscale en matière de la TVA logement 3%",
+    "kurz": "Mit der EU-Kommission über einen höheren TVA-Logement-Vorteil (3 %) verhandeln.",
+    "kurz_lb": "Mat der EU-Kommissioun iwwer e méi héije TVA-Logement-Virdeel (3 %) verhandelen.",
+    "kurz_fr": "Négocier avec la Commission une hausse de l’avantage TVA logement 3 %."
+   },
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "mieten",
+     "spekulation"
+    ],
+    "seite": "43",
+    "zitat": "l’exemption des revenus nets réalisés grâce à la location d’un logement à travers un organisme œuvrant dans la gestion locative sociale sera augmentée à 90%.",
+    "kurz": "Steuerbefreiung bei Vermietung über soziale Mietverwaltung auf 90 % erhöhen.",
+    "kurz_lb": "Steierbefreiung beim Verlounen iwwer d’sozial Gestioun locative op 90 % erhéijen.",
+    "kurz_fr": "Exemption à 90 % pour la gestion locative sociale."
+   },
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "spekulation"
+    ],
+    "seite": "44",
+    "zitat": "Les travaux en vue de la réforme de l’impôt foncier, de l’introduction d’un impôt national sur les logements non-occupés et de la mobilisation des terrains seront poursuivis",
+    "kurz": "Grundsteuerreform, nationale Leerstandssteuer und Baulandmobilisierung fertigstellen.",
+    "kurz_lb": "Grondsteierreform, national Eidelstandssteier a Mobiliséierung vu Bauland ofschléissen.",
+    "kurz_fr": "Finaliser réforme de l’impôt foncier, taxe sur logements vides et mobilisation des terrains."
+   },
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "verfahren"
+    ],
+    "seite": "44",
+    "zitat": "Le Gouvernement examinera rigoureusement toutes les procédures d’autorisation, afin de les simplifier et de les accélérer.",
+    "kurz": "Alle Genehmigungsverfahren prüfen, vereinfachen und beschleunigen.",
+    "kurz_lb": "All Autorisatiounsprozeduren iwwerpréiwen, vereinfachen a beschleunegen.",
+    "kurz_fr": "Simplifier et accélérer toutes les procédures d’autorisation."
+   },
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "mietkauf"
+    ],
+    "seite": "47",
+    "zitat": "Le Gouvernement créera un cadre légal pour la location-vente des logements locatifs construits par les communes ou les promoteurs publics.",
+    "kurz": "Gesetzlicher Rahmen für Mietkauf bei öffentlichen Mietwohnungen.",
+    "kurz_lb": "Gesetzleche Kader fir Locatioun-Verkaf bei ëffentleche Mietwunnengen.",
+    "kurz_fr": "Cadre légal pour la location-vente de logements publics."
+   },
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "finanzierung"
+    ],
+    "seite": "48",
+    "zitat": "Le Gouvernement prendra l’initiative de lancer un fonds public à travers lequel les particuliers pourront investir dans des projets immobiliers.",
+    "kurz": "Öffentlicher Fonds, über den Private in Wohnprojekte investieren.",
+    "kurz_lb": "Ëffentleche Fong, iwwer deen Privatleit a Wunnprojeten investéieren.",
+    "kurz_fr": "Fonds public ouvert aux particuliers pour investir dans l’immobilier."
+   },
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "mieten"
+    ],
+    "seite": "49",
+    "zitat": "Le Gouvernement entend revoir le projet de loi relatif au bail à loyer.",
+    "kurz": "Mietgesetz-Entwurf überarbeiten, ausgewogen zwischen Mietern und Vermietern.",
+    "kurz_lb": "Mietgesetz-Projet iwwerschaffen, equilibréiert tëscht Locataire a Proprietaire.",
+    "kurz_fr": "Revoir le projet de loi sur le bail à loyer, équilibre locataires/bailleurs."
+   },
+   {
+    "thema": "zuwanderung",
+    "instrumente": [
+     "steuerung",
+     "arbeit"
+    ],
+    "seite": "176",
+    "zitat": "Les lois régissant l’immigration seront adaptées, notamment afin de faciliter et d’accélérer les procédures d’obtention de visa pour travailleurs provenant de pays tiers.",
+    "kurz": "Visa für Arbeitskräfte aus Drittstaaten schneller; Work-and-Travel-Visum prüfen.",
+    "kurz_lb": "Visa fir Aarbechtskräften aus Drëttstaate méi séier; Work-and-Travel-Visa iwwerpréiwen.",
+    "kurz_fr": "Visas plus rapides pour travailleurs de pays tiers ; étudier un visa work and travel."
+   },
+   {
+    "thema": "zuwanderung",
+    "instrumente": [
+     "asylverfahren"
+    ],
+    "seite": "186",
+    "zitat": "La procédure de demande de protection internationale doit être aussi courte que possible.",
+    "kurz": "Asylverfahren so kurz wie möglich; DNA-Tests und Altersbestimmung erlaubt.",
+    "kurz_lb": "Asylprozedur sou kuerz wéi méiglech; DNA-Tester an Altersbestëmmung erlaabt.",
+    "kurz_fr": "Procédure d’asile la plus courte possible ; tests ADN et détermination de l’âge."
+   },
+   {
+    "thema": "zuwanderung",
+    "instrumente": [
+     "arbeit"
+    ],
+    "seite": "187",
+    "zitat": "Quatre mois après l’introduction de leur demande de protection internationale, les DPI pourront conclure un contrat de travail dans les domaines à forte pénurie de main d’œuvre.",
+    "kurz": "Asylsuchende dürfen nach 4 Monaten in Mangelberufen arbeiten.",
+    "kurz_lb": "Asylsichend dierfen no 4 Méint a Mangelberuffer schaffen.",
+    "kurz_fr": "Travail permis aux DPI après 4 mois dans les métiers en pénurie."
+   },
+   {
+    "thema": "zuwanderung",
+    "instrumente": [
+     "unterbringung"
+    ],
+    "seite": "187",
+    "zitat": "Les BPI ayant un contrat de travail et vivant dans une structure de l’ONA devront payer un loyer.",
+    "kurz": "Anerkannte Flüchtlinge mit Arbeit zahlen Miete in ONA-Heimen.",
+    "kurz_lb": "Unerkannte Flüchtlinge mat Aarbecht bezuelen Loyer an ONA-Strukturen.",
+    "kurz_fr": "Les BPI qui travaillent paient un loyer en structure ONA."
+   },
+   {
+    "thema": "zuwanderung",
+    "instrumente": [
+     "rueckfuehrung"
+    ],
+    "seite": "188",
+    "zitat": "Le Gouvernement ne prévoit pas de régularisation générale de réfugiés déboutés, mais pourra décider au cas par cas",
+    "kurz": "Keine allgemeine Regularisierung; abgelehnte Asylsuchende werden zurückgeführt.",
+    "kurz_lb": "Keng allgemeng Regulariséierung; ofgewisen Asylsichend ginn zeréckgeschéckt.",
+    "kurz_fr": "Pas de régularisation générale ; les déboutés seront renvoyés."
+   },
+   {
+    "thema": "zuwanderung",
+    "instrumente": [
+     "asylverfahren",
+     "unterbringung"
+    ],
+    "seite": "188",
+    "zitat": "Le Gouvernement soutient le Pacte européen sur l’immigration et l’asile et s’alignera à la pratique des autres États membres",
+    "kurz": "EU-Migrationspakt unterstützen, faire Verteilung der Asylsuchenden.",
+    "kurz_lb": "EU-Migratiounspakt ënnerstëtzen, fair Verdeelung vun den Asylsichenden.",
+    "kurz_fr": "Soutien au Pacte européen, répartition équitable des DPI."
+   }
+  ]
+ },
+ {
+  "id": "ka-2018",
+  "legislatur": "2018-2023",
+  "parteien": [
+   "dp",
+   "lsap",
+   "greng"
+  ],
+  "typ": "koalition",
+  "url": "https://gouvernement.lu/dam-assets/documents/actualites/2018/12-decembre/Accord-de-coalition-2018-2023.pdf",
+  "items": [
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "oeffentlich"
+    ],
+    "seite": "31",
+    "zitat": "La création de logements publics sociaux et à coût modéré sera dynamisée en développant le parc public de logements locatifs.",
+    "kurz": "Öffentlichen Mietwohnungsbestand ausbauen, Verkauf von Sozialwohnungen nur ausnahmsweise.",
+    "kurz_lb": "Ëffentleche Mietwunnengsbestand ausbauen, Verkaf vu Sozialwunnengen nëmmen ausnamsweis.",
+    "kurz_fr": "Développer le parc locatif public, vente de logements sociaux limitée."
+   },
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "oeffentlich",
+     "quote"
+    ],
+    "seite": "32",
+    "zitat": "Un nouveau pacte logement 2.0 sera mis en place entre l'Etat et les communes qui mettra l’accent sur la création de logements locatifs en régie propre",
+    "kurz": "Pacte logement 2.0 mit den Gemeinden, Fokus auf eigene Mietwohnungen.",
+    "kurz_lb": "Pacte logement 2.0 mat de Gemengen, Fokus op eege Mietwunnengen.",
+    "kurz_fr": "Pacte logement 2.0 avec les communes, accent sur le locatif public."
+   },
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "spekulation"
+    ],
+    "seite": "32",
+    "zitat": "Les instruments nécessaires seront mis en place pour éviter que le secteur public (Etat, communes) contribue à la hausse des prix sur le marché immobilier en vendant des terrains à bâtir au plus offrant.",
+    "kurz": "Staat und Gemeinden sollen Bauland nicht an Meistbietende verkaufen.",
+    "kurz_lb": "Staat a Gemenge sollen Bauland net un de Meeschtbitter verkafen.",
+    "kurz_fr": "Le public ne vend plus de terrains au plus offrant."
+   },
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "spekulation",
+     "steuern"
+    ],
+    "seite": "33",
+    "zitat": "La réforme de l’impôt foncier, qui devra contrecarrer la spéculation foncière, sera reliée à la refonte des plans d’aménagement généraux (PAG) « nouvelle génération ».",
+    "kurz": "Grundsteuerreform gegen Bodenspekulation.",
+    "kurz_lb": "Grondsteierreform géint Buedemspekulatioun.",
+    "kurz_fr": "Réforme de l’impôt foncier contre la spéculation."
+   },
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "steuern"
+    ],
+    "seite": "34",
+    "zitat": "L’opportunité d’un rehaussement du montant maximum pour lequel le taux de taxe sur la valeur ajoutée (TVA) super réduit de 3% est applicable en matière de logement sera étudiée.",
+    "kurz": "Höheren Höchstbetrag für TVA 3 % prüfen; Bëllegen Akt nach Kinderzahl prüfen.",
+    "kurz_lb": "Méi héijen Héichstbetrag fir TVA 3 % iwwerpréiwen; Bëllegen Akt no Zuel vu Kanner.",
+    "kurz_fr": "Étudier un plafond TVA 3 % plus élevé et un Bëllegen Akt selon les enfants."
+   },
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "mietkauf"
+    ],
+    "seite": "34",
+    "zitat": "des projets innovants, tel que l’habitat intergénérationnel et la « location-vente » permettant aux personnes à faible revenu d'économiser sur le loyer payé afin de pouvoir acheter la propriété à une date ultérieure, seront lancés.",
+    "kurz": "Mietkauf-Projekte für Geringverdiener starten.",
+    "kurz_lb": "Locatioun-Verkaf-Projete fir kleng Akommes starten.",
+    "kurz_fr": "Lancer des projets de location-vente pour faibles revenus."
+   },
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "mieten"
+    ],
+    "seite": "35",
+    "zitat": "Pour améliorer la situation des locataires, un système sera mis en place qui garantira que les frais d'agence encourus lors de la signature d'un contrat de location ne soient pas imputés unilatéralement aux locataires.",
+    "kurz": "Maklergebühren nicht allein Mietern aufbürden; Mietentwicklung besser kontrollieren.",
+    "kurz_lb": "Agencekäschten net eleng de Locatairen opbierden; Loyeren besser kontrolléieren.",
+    "kurz_fr": "Frais d’agence pas aux seuls locataires ; mieux contrôler les loyers."
+   },
+   {
+    "thema": "zuwanderung",
+    "instrumente": [
+     "steuerung"
+    ],
+    "seite": "230",
+    "zitat": "les efforts pour réduire le délai de traitement des demandes en matière d’immigration seront poursuivis, à travers des mesures de simplification administrative et de digitalisation des procédures.",
+    "kurz": "Bearbeitungszeit für Einwanderungsanträge durch Digitalisierung verkürzen.",
+    "kurz_lb": "Bearbechtungszäit fir Immigratiounsufroen duerch Digitaliséierung verkierzen.",
+    "kurz_fr": "Réduire les délais en matière d’immigration par la digitalisation."
+   },
+   {
+    "thema": "zuwanderung",
+    "instrumente": [
+     "familie"
+    ],
+    "seite": "230",
+    "zitat": "Le regroupement familial restera également un vecteur important de l’immigration.",
+    "kurz": "Familiennachzug bleibt wichtig; Frist für Schutzberechtigte auf 6 Monate.",
+    "kurz_lb": "Familljenzouzuch bleift wichteg; Frist fir Schutzberechtegter op 6 Méint.",
+    "kurz_fr": "Regroupement familial maintenu ; délai porté à six mois pour les BPI."
+   },
+   {
+    "thema": "zuwanderung",
+    "instrumente": [
+     "rueckfuehrung"
+    ],
+    "seite": "232",
+    "zitat": "les efforts seront poursuivis pour promouvoir le retour volontaire, qui reste la solution à privilégier par rapport au retour forcé.",
+    "kurz": "Freiwillige Rückkehr vor Zwangsrückführung.",
+    "kurz_lb": "Fräiwëlleg Retour virun Zwangsretour.",
+    "kurz_fr": "Retour volontaire privilégié au retour forcé."
+   },
+   {
+    "thema": "zuwanderung",
+    "instrumente": [
+     "unterbringung"
+    ],
+    "seite": "233",
+    "zitat": "une augmentation tant des capacités que de la qualité du réseau d’hébergement est nécessaire.",
+    "kurz": "Mehr und bessere Unterkünfte; Notfallplan für Massenzustrom.",
+    "kurz_lb": "Méi a besser Ënnerkënften; Noutplang fir massiven Zoustroum.",
+    "kurz_fr": "Plus de capacités d’hébergement ; plan d’urgence."
+   },
+   {
+    "thema": "zuwanderung",
+    "instrumente": [
+     "arbeit"
+    ],
+    "seite": "234",
+    "zitat": "La procédure en obtention d’une autorisation d’occupation temporaire (AOT) sera simplifiée",
+    "kurz": "Arbeitserlaubnis (AOT) für Asylsuchende vereinfachen.",
+    "kurz_lb": "Aarbechtserlaabnis (AOT) fir Asylsichend vereinfachen.",
+    "kurz_fr": "Simplifier l’AOT pour les demandeurs de protection."
+   },
+   {
+    "thema": "zuwanderung",
+    "instrumente": [
+     "sprache",
+     "organisation"
+    ],
+    "seite": "53",
+    "zitat": "Il s’agit de continuer à développer les trois phases du parcours d’intégration accompagné (PIA) au profit des réfugiés, d’adapter le Contrat d’accueil et d’intégration (CAI) aux besoins des utilisateurs et de veiller à offrir des cours de langues en nombre suffisant.",
+    "kurz": "Integrationsparcours, Aufnahmevertrag und genug Sprachkurse.",
+    "kurz_lb": "Integratiounsparcours, Openthaltskontrakt a genuch Sproochecoursen.",
+    "kurz_fr": "Parcours d’intégration, CAI et cours de langues suffisants."
+   }
+  ]
+ },
+ {
+  "id": "ka-2013",
+  "legislatur": "2013-2018",
+  "parteien": [
+   "dp",
+   "lsap",
+   "greng"
+  ],
+  "typ": "koalition",
+  "url": "https://gouvernement.lu/dam-assets/fr/dossiers/gouv-2013/assermentation/programme-gouvernemental.pdf",
+  "items": [
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "oeffentlich",
+     "spekulation"
+    ],
+    "seite": "149",
+    "zitat": "Les réserves publiques de terrains à bâtir de l’Etat et des communes seront viabilisées et bâties aussi rapidement que possible.",
+    "kurz": "Öffentliches Bauland schnell erschließen und bebauen.",
+    "kurz_lb": "Ëffentlecht Bauland séier erschléissen a bebauen.",
+    "kurz_fr": "Viabiliser et bâtir rapidement les réserves publiques."
+   },
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "verfahren"
+    ],
+    "seite": "149",
+    "zitat": "le Gouvernement procédera parallèlement à une révision des procédures administratives concernant la construction et l’habitat avec l’objectif de les simplifier et de les raccourcir.",
+    "kurz": "Bau- und Wohnverfahren vereinfachen und verkürzen.",
+    "kurz_lb": "Bau- a Wunnprozeduren vereinfachen a verkierzen.",
+    "kurz_fr": "Simplifier et raccourcir les procédures."
+   },
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "spekulation"
+    ],
+    "seite": "150",
+    "zitat": "Il établira en outre un programme de mobilisation de terrains constructibles non utilisés (Baulücken) au niveau national.",
+    "kurz": "Nationales Programm zur Mobilisierung von Baulücken.",
+    "kurz_lb": "National Programm fir Bauläche ze mobiliséieren.",
+    "kurz_fr": "Programme national de mobilisation des Baulücken."
+   },
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "mieten"
+    ],
+    "seite": "152",
+    "zitat": "des statistiques fiables sur les loyers (Mietspiegel) réellement payés seront établies.",
+    "kurz": "Mietspiegel einführen; Mietkommissionen reformieren.",
+    "kurz_lb": "Mietspigel aféieren; Loyerskommissiounen reforméieren.",
+    "kurz_fr": "Créer un Mietspiegel ; réformer les commissions des loyers."
+   },
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "spekulation",
+     "steuern"
+    ],
+    "seite": "152",
+    "zitat": "Le Gouvernement procédera à une réforme de l’impôt foncier qui devra assurer aux collectivités locales un revenu stable",
+    "kurz": "Grundsteuer reformieren.",
+    "kurz_lb": "Grondsteier reforméieren.",
+    "kurz_fr": "Réformer l’impôt foncier."
+   },
+   {
+    "thema": "zuwanderung",
+    "instrumente": [
+     "teilhabe",
+     "sprache"
+    ],
+    "seite": "6",
+    "zitat": "les conditions et procédures prévues pour accéder à la nationalité luxembourgeoise seront allégées.",
+    "kurz": "Einbürgerung erleichtern, geringere Sprachanforderungen.",
+    "kurz_lb": "Naturalisatioun erliichteren, manner Sproochufuerderungen.",
+    "kurz_fr": "Alléger l’accès à la nationalité, niveau linguistique abaissé."
+   },
+   {
+    "thema": "zuwanderung",
+    "instrumente": [
+     "sprache"
+    ],
+    "seite": "130",
+    "zitat": "le Gouvernement renforcera les possibilités d’apprendre la langue luxembourgeoise.",
+    "kurz": "Mehr Möglichkeiten, Luxemburgisch zu lernen.",
+    "kurz_lb": "Méi Méiglechkeeten, Lëtzebuergesch ze léieren.",
+    "kurz_fr": "Renforcer l’apprentissage du luxembourgeois."
+   },
+   {
+    "thema": "zuwanderung",
+    "instrumente": [
+     "unterbringung"
+    ],
+    "seite": "202",
+    "zitat": "il étudiera la possibilité d’instaurer un système de quotas obligeant les communes à participer de manière équitable à l’accueil des demandeurs de protection internationale",
+    "kurz": "Quoten für Gemeinden bei der Aufnahme von Asylsuchenden prüfen.",
+    "kurz_lb": "Quote fir Gemengen beim Ophuele vun Asylsichende préiwen.",
+    "kurz_fr": "Étudier des quotas communaux d’accueil des DPI."
+   },
+   {
+    "thema": "zuwanderung",
+    "instrumente": [
+     "steuerung"
+    ],
+    "seite": "203",
+    "zitat": "mettre en place une procédure « fast track » pour certaines catégories de travailleurs salariés",
+    "kurz": "Fast-Track für Hochqualifizierte; neue nationale Aufenthaltstitel.",
+    "kurz_lb": "Fast-Track fir Héichqualifizéierter; nei national Openthaltstitelen.",
+    "kurz_fr": "Fast track pour travailleurs qualifiés ; nouveaux titres de séjour."
+   }
+  ]
+ },
+ {
+  "id": "rd-2009",
+  "legislatur": "2009-2013",
+  "parteien": [
+   "csv",
+   "lsap"
+  ],
+  "typ": "erklaerung",
+  "url": "https://gouvernement.lu/fr/actualites/toutes_actualites/discours/2009/07-juillet/29-declaration-fr.html",
+  "items": [
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "verfahren",
+     "spekulation"
+    ],
+    "seite": "",
+    "zitat": "le plan sectoriel logement sera finalisé et concrètement mis en œuvre dans les meilleurs délais.",
+    "kurz": "Sektorplan Wohnen fertigstellen und umsetzen.",
+    "kurz_lb": "Secteurplang Wunnen ofschléissen an ëmsetzen.",
+    "kurz_fr": "Finaliser et appliquer le plan sectoriel logement."
+   },
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "mieten"
+    ],
+    "seite": "",
+    "zitat": "Nous voulons introduire une allocation de logement destinée aux locataires et aux propriétaires",
+    "kurz": "Wohngeld für Mieter und Eigentümer einführen.",
+    "kurz_lb": "Wunnengsbäihëllef fir Locatairen a Proprietairen aféieren.",
+    "kurz_fr": "Introduire une allocation de logement."
+   },
+   {
+    "thema": "zuwanderung",
+    "instrumente": [
+     "teilhabe"
+    ],
+    "seite": "",
+    "zitat": "C’est pourquoi nous voulons ouvrir le droit de vote passif à tous les non-Luxembourgeois.",
+    "kurz": "Passives Kommunalwahlrecht für alle Nicht-Luxemburger.",
+    "kurz_lb": "Passiv Gemengewalrecht fir all Net-Lëtzebuerger.",
+    "kurz_fr": "Droit de vote passif communal pour tous les non-Luxembourgeois."
+   }
+  ]
+ },
+ {
+  "id": "rd-2004",
+  "legislatur": "2004-2009",
+  "parteien": [
+   "csv",
+   "lsap"
+  ],
+  "typ": "erklaerung",
+  "url": "https://santesecu.public.lu/dam-assets/fr/publications/d/declaration-gouvernementale-2004-fr-lb/declaration-gouvernementale-2004-fr.pdf",
+  "items": [
+   {
+    "thema": "wohnen",
+    "instrumente": [
+     "spekulation",
+     "oeffentlich"
+    ],
+    "seite": "11",
+    "zitat": "L’instauration d’un impôt sur la spéculation est loin d’être un tabou. L’État et les communes doivent créer de véritables alliances pour qu’il y ait davantage de terrains à bâtir.",
+    "kurz": "Spekulationssteuer kein Tabu; Staat und Gemeinden sollen mehr Bauland schaffen.",
+    "kurz_lb": "Spekulatiounssteier keen Tabu; Staat a Gemenge sollen méi Bauland schafen.",
+    "kurz_fr": "Impôt sur la spéculation pas tabou ; plus de terrains à bâtir."
+   },
+   {
+    "thema": "zuwanderung",
+    "instrumente": [
+     "teilhabe"
+    ],
+    "seite": "9",
+    "zitat": "Ainsi, nous voulons instaurer la double nationalité.",
+    "kurz": "Doppelte Staatsbürgerschaft einführen.",
+    "kurz_lb": "Duebel Nationalitéit aféieren.",
+    "kurz_fr": "Instaurer la double nationalité."
+   },
+   {
+    "thema": "zuwanderung",
+    "instrumente": [
+     "sprache"
+    ],
+    "seite": "9",
+    "zitat": "Ainsi, nous allons proposer plus de cours de luxembourgeois.",
+    "kurz": "Mehr Luxemburgischkurse anbieten.",
+    "kurz_lb": "Méi Lëtzebuergeschcoursen ubidden.",
+    "kurz_fr": "Plus de cours de luxembourgeois."
+   },
+   {
+    "thema": "zuwanderung",
+    "instrumente": [
+     "asylverfahren"
+    ],
+    "seite": "10",
+    "zitat": "Ainsi, les procédures de reconnaissance pour les demandeurs d’asile politique sont réduites.",
+    "kurz": "Asylverfahren verkürzen.",
+    "kurz_lb": "Asylprozeduren verkierzen.",
+    "kurz_fr": "Raccourcir les procédures d’asile."
+   },
+   {
+    "thema": "zuwanderung",
+    "instrumente": [
+     "rueckfuehrung"
+    ],
+    "seite": "10",
+    "zitat": "Ceux qui demandent l’asile et ne l’obtiennent pas, nous les aiderons à recommencer une nouvelle vie chez eux.",
+    "kurz": "Abgelehnten Asylsuchenden beim Neuanfang im Herkunftsland helfen.",
+    "kurz_lb": "Ofgewisenen Asylsichenden hëllefen, doheem nei unzefänken.",
+    "kurz_fr": "Aider les déboutés à recommencer chez eux."
+   }
+  ]
+ }
+]

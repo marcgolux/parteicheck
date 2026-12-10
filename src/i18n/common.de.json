@@ -136,5 +136,13 @@
  "n_votes": "{n} Abst.",
  "cover": "Präsenzdaten {p}, Abstimmungsdaten {v}",
  "n_excerpts_short": "{n} Auszüge",
- "aktiv_src2": "Quellen: Chambre des Députés Open Data (CC0): Liste des questions parlementaires (Stand {a}), Liste des présences en séances publiques (Stand {b}), Liste des votes (Stand {c}). Zuordnung zur Legislatur nach Wahltag. Partei der Fragesteller über Abstimmungslisten, QP-Volltexte und Sitzungsprotokolle zugeordnet."
+ "aktiv_src2": "Quellen: Chambre des Députés Open Data (CC0): Liste des questions parlementaires (Stand {a}), Liste des présences en séances publiques (Stand {b}), Liste des votes (Stand {c}). Zuordnung zur Legislatur nach Wahltag. Partei der Fragesteller über Abstimmungslisten, QP-Volltexte und Sitzungsprotokolle zugeordnet.",
+ "ka_agr": "Koalitionsabkommen",
+ "ka_decl": "Regierungserklärung",
+ "ka_h": "Im Koalitionsabkommen:",
+ "ka_hint": "{p} hat danach mitregiert. Dazu steht im Regierungsprogramm:",
+ "ka_sec_h": "Was die Regierungen versprochen haben",
+ "ka_sec_note": "Zusagen aus den Koalitionsabkommen (2004 und 2009: Regierungserklärung des Premierministers) im französischen Wortlaut, nach Legislaturperiode. Maschinell aus dem PDF übernommen.",
+ "n_promises": "Zusagen: {n}",
+ "ka_in_detail": "{n} Zusagen in Koalitionsabkommen zu diesem Punkt"
 }
