@@ -184,7 +184,7 @@ def stimmen(e, anw):
         r.update(ergebnis='angenommen', einstimmig=True)
     elif re.search(r'rejet|refus', el):
         r['ergebnis'] = 'abgelehnt'
-    elif re.search(r'accord|approuv', el):
+    elif re.search(r'^\s*(décision\s*:?\s*)?(accord|approuv)|\bvoix\b|\bvois\b', el):
         r['ergebnis'] = 'angenommen'
     if re.search(r'vote secret|bulletin|\(élue?\)|– élue?', el):
         r['geheim'] = True
@@ -215,14 +215,22 @@ THEMEN_EXTRA = {  # kommunale Begriffe zusätzlich zu stichworte_fr (eigene Anna
     'gesundheit': ['hôpital', 'santé', 'médecin', 'soins'],
     'digital': ['informatique', 'numérique', 'digital'],
 }
+WORT_AUS = {'route'}  # kommunal meist Adressangabe ("route de Longwy"), nicht Verkehrspolitik
+
+
 def themen_fuer(titel, themen):
     t = ' ' + titel.lower() + ' '
     out = []
     for th in themen:
-        worte = [w.lower() for w in th.get('stichworte_fr', [])] + [w.lower() for w in THEMEN_EXTRA.get(th['id'], [])]
-        if any(w in t for w in worte):
+        worte = [w.lower().strip() for w in th.get('stichworte_fr', []) if w.lower().strip() not in WORT_AUS]
+        worte += [w.lower().strip() for w in THEMEN_EXTRA.get(th['id'], [])]
+        # Wortanfang muss passen ("soins" nicht in "besoins")
+        if any(re.search(r'(?<![a-zà-ÿ])' + re.escape(w), t) for w in worte):
             out.append(th['id'])
     return out
+
+
+PERSONAL = re.compile(r'nomination|démission|classement|avancement|promotion|réduction de la durée|service provisoire|réaffectation|dérogation au règlement d.occupation|engagement|mise à la retraite|personnel enseignant|liste d.ancienneté', re.I)
 
 
 def petange(themen, jahre):
@@ -300,23 +308,39 @@ def petange(themen, jahre):
                 continue
             it['titel'] = re.sub(r'\s*[–-]\s*(décisions?|information|avis)\.?\s*$', '', it['titel'])
             e = it['entscheidung']
+            personal = it.get('rubrik') and re.search(r'personnel', it['rubrik'], re.I) or PERSONAL.search(it['titel'])
+            if personal:
+                # Personalien: keine Namen von Gemeindebediensteten übernehmen, nicht in Parteiauswertung
+                it['personal'] = True
+                it['entscheidung'] = ''
+                it['themen'] = []
+                punkte.append(it)
+                continue
             if e:
                 st = stimmen(e, anw)
                 if st['ergebnis'] and not st.get('geheim'):
                     pos = {}
                     for pid in present:
                         pos[pid] = st['parteien'].get(pid, 'ja' if st['ergebnis'] == 'angenommen' else 'nein')
-                    # bei abgelehnten Anträgen: genannte Parteien = 'ja'
-                    it['parteien'] = pos
-                    it['parteien_genannt'] = sorted(st['parteien'])
+                    if any(v != 'ja' for v in pos.values()) or st['ergebnis'] == 'abgelehnt':
+                        it['parteien'] = pos
+                        it['parteien_genannt'] = sorted(st['parteien'])
+                    else:
+                        st['einstimmig'] = True  # alle Abstimmenden dafür (Abwesende/Befangene zählen nicht)
                 it['ergebnis'] = st['ergebnis'] or ('Kenntnisnahme' if re.search(r'pris acte|titre d.information', e) else None)
                 it['einstimmig'] = st['einstimmig']
                 if st['ja'] is not None or st['nein'] or st['enthaltung']:
                     it['stimmen'] = {'ja': st['ja'], 'nein': st['nein'], 'enthaltung': st['enthaltung']}
                 if st.get('geheim'):
                     it['geheim'] = True
+                    it['entscheidung'] = ''
                 if re.search(r'ne pas rendre publi', e):
                     it['nicht_oeffentlich'] = True
+                    it['entscheidung'] = ''
+                if st['einstimmig'] and not it.get('parteien'):
+                    it['entscheidung'] = ''  # Standardtext, spart Platz
+                if it['ergebnis'] is None:
+                    it['entscheidung'] = ''
             it['themen'] = themen_fuer(it['titel'], themen)
             punkte.append(it)
         s['punkte'] = punkte
@@ -344,6 +368,8 @@ def main():
         'quelle': 'https://petange.lu/administration/seances-du-conseil-communal/',
         'schoeffenrat_parteien': mehrheit,
         'annahmen': [
+            'Einstimmige Beschlüsse tragen keine Parteiliste: alle in der Sitzung anwesenden Parteien gelten als Ja (Feld anwesend).',
+            'Personalentscheidungen werden ohne Namen übernommen und nicht ausgewertet.',
             'Haltung je Partei: Wenn der Bericht eine Partei bei Nein oder Enthaltung nennt, gilt das für sie; alle übrigen anwesenden Parteien werden als Ja gezählt (bei abgelehnten Anträgen umgekehrt).',
             'Schöffenrat und Gemeinderat werden aus der Anwesenheitsliste der jüngsten Sitzung abgeleitet.',
             'Themenzuordnung nach Stichworten im Titel des Tagesordnungspunkts (wie bei den Chamber-Abstimmungen, ergänzt um kommunale Begriffe).',

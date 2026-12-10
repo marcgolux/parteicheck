@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{t:gm_title}} – Parteicheck</title>
+<meta name="description" content="{{t:gm_meta}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4effb,#15101d);--card:light-dark(#fdfbff,#211a2c);--ink:light-dark(#1d1330,#efe9f7);--mute:light-dark(#5b5070,#b3a8c6);--line:light-dark(#ddd2ef,#3a2e4d);--acc:light-dark(#482a7a,#c4a8f0);--pir:light-dark(#efe6fb,#2f2342);--hd:#482a7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif}
+header{background:var(--hd);color:#fff;padding:18px 20px}
+header .in{max-width:1180px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header img{height:44px;width:auto;background:#fff;border-radius:6px;padding:3px}
+header a{color:#fff}
+header nav.main{margin-left:auto;display:flex;gap:14px;font-weight:600;flex-wrap:wrap}
+main{max-width:1180px;margin:0 auto;padding:20px}
+h1{font-weight:800;font-size:clamp(1.6rem,3.5vw,2.4rem);line-height:1.15;margin:.2em 0 .3em}
+h2{font-weight:800;font-size:1.3rem;margin:1.6em 0 .5em;border-bottom:2px solid var(--acc);padding-bottom:4px}
+h3{font-size:1.05rem;margin:1.2em 0 .4em}
+.lead{max-width:780px;color:var(--mute);margin:0 0 14px}
+.warn{border-left:4px solid var(--acc);background:var(--card);padding:10px 14px;max-width:880px;margin:12px 0 18px;font-size:.92rem}
+.warn ul{margin:.3em 0 0 1.1em;padding:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card h3{margin:0 0 2px}
+.card .sub{color:var(--mute);font-size:.85rem}
+.card.sel{outline:3px solid var(--acc)}
+.bar{display:flex;height:14px;border-radius:4px;overflow:hidden;margin:8px 0 6px}
+.bar span{display:block;height:100%}
+.lst{font-size:.85rem;margin:0;padding:0;list-style:none}
+.lst li{display:flex;justify-content:space-between;gap:8px;padding:1px 4px;border-radius:4px}
+.lst li.pir{background:var(--pir);font-weight:700}
+.chip{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.src{font-size:.78rem;color:var(--mute)}
+.src a{color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:5px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:.82rem}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.pir td{background:var(--pir)}
+tr.pir td:first-child{font-weight:800}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.filter button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 11px;cursor:pointer}
+.filter button[aria-pressed=true]{background:var(--acc);color:light-dark(#fff,#15101d);border-color:var(--acc)}
+.st{display:inline-block;font-size:.75rem;padding:1px 6px;border-radius:4px;margin:1px 3px 1px 0;border:1px solid var(--line);white-space:nowrap}
+.st.nein{background:light-dark(#fde2e2,#4a1d24)}
+.st.enthaltung{background:light-dark(#fff1c9,#47391a)}
+.st.ja{background:light-dark(#e3f4e1,#1d3a22)}
+.st.pir{font-weight:800;border-color:var(--acc)}
+.vote .t{font-size:.92rem}
+.vote .lk a{font-size:.8rem;margin-right:8px}
+.role{font-size:.78rem;color:var(--mute)}
+.meter{display:inline-block;width:70px;height:8px;background:var(--line);border-radius:4px;vertical-align:middle;margin-right:5px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--acc)}
+footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a href="{{link:index.html}}"><img src="../logo.png" alt="Sensibilité Politique Piraten"></a>
+<div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem">{{t:gm_title}}</div></div>
+<nav class="main"><a href="{{link:index.html}}">{{t:gm_nav_start}}</a><a href="{{link:gemeinden.html}}" aria-current="page">{{t:gm_nav}}</a></nav>
+{{langswitch}}
+</div></header>
+<main>
+<h1>{{t:gm_h1}}</h1>
+<p class="lead">{{t:gm_lead}}</p>
+<div class="warn" id="annahmen"></div>
+
+<h2>{{t:gm_wahl_h}}</h2>
+<p class="lead" id="wahlinfo"></p>
+<div class="grid" id="gemeinden">{{t:loading}}</div>
+
+<section id="detail"></section>
+</main>
+<footer id="fuss"></footer>
+<script>
+const T = /*I18N*/null;
+const f = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtD = d => d.split('-').reverse().join('.');
+let S, W, G, C;
+const P = {}; // Parteien
+const ORDER = ['piraten','csv','lsap','dp','greng','adr','lenk','kpl','fokus','konservativ'];
+const pname = id => P[id]?.name || ({kpl:'KPL',fokus:'FOKUS',konservativ:'Déi Konservativ'}[id]) || id;
+const pcol = id => P[id]?.farbe || '#999';
+const sortP = arr => arr.slice().sort((a,b) => (ORDER.indexOf(a)+99*(ORDER.indexOf(a)<0)) - (ORDER.indexOf(b)+99*(ORDER.indexOf(b)<0)));
+
+Promise.all([
+  fetch('../data/stammdaten.json').then(r => r.json()),
+  fetch('../data/gemeinden/wahlen2023.json').then(r => r.json()),
+  fetch('../data/gemeinden/petange.json').then(r => r.json()),
+]).then(([s, w, g]) => {
+  S = s; W = w; G = {petange: g};
+  S.parteien.forEach(p => P[p.id] = p);
+  start();
+  fetch('../data/chd/abstimmungen.json').then(r => r.json()).then(c => { C = c; detail('petange'); }).catch(() => {});
+}).catch(() => { document.getElementById('gemeinden').textContent = T.load_err; });
+
+function start() {
+  document.getElementById('annahmen').innerHTML = '<b>' + T.gm_rules_h + '</b><ul>' +
+    [T.gm_rule_src, T.gm_rule_infer, T.gm_rule_theme, T.gm_rule_cmp].map(x => '<li>' + x + '</li>').join('') + '</ul>';
+  document.getElementById('wahlinfo').innerHTML = f(T.gm_wahl_lead, {n: W.gemeinden.filter(g => sitzePir(g) > 0).length}) +
+    ' <span class="src"><a href="' + esc(W.quelle) + '">elections.public.lu</a></span>';
+  const gs = W.gemeinden.slice().sort((a, b) => sitzePir(b) - sitzePir(a) || a.name.localeCompare(b.name));
+  document.getElementById('gemeinden').innerHTML = gs.map(karte).join('');
+  detail('petange');
+}
+const sitzePir = g => (g.listen.find(l => l.partei === 'piraten') || {}).sitze || 0;
+
+function karte(g) {
+  const ls = g.listen.slice().sort((a, b) => (b.partei === 'piraten') - (a.partei === 'piraten') || b.sitze - a.sitze || b.prozent - a.prozent);
+  const bar = ls.filter(l => l.sitze).map(l => `<span title="${esc(l.liste)}: ${l.sitze}" style="width:${100 * l.sitze / g.sitze}%;background:${pcol(l.partei)}"></span>`).join('');
+  const pir = g.listen.find(l => l.partei === 'piraten');
+  const hat = G[g.slug];
+  return `<div class="card${hat ? ' sel' : ''}"><h3>${esc(g.name)}</h3>
+  <div class="sub">${f(T.gm_seats, {n: g.sitze})} · ${pir ? f(T.gm_pir_seats, {n: pir.sitze, p: pir.prozent?.toLocaleString('de-DE')}) : ''}</div>
+  <div class="bar">${bar}</div>
+  <ul class="lst">${ls.map(l => `<li class="${l.partei === 'piraten' ? 'pir' : ''}"><span><i class="chip" style="background:${pcol(l.partei)}"></i>${esc(l.liste)}</span><span>${l.sitze} · ${l.prozent?.toLocaleString('de-DE')} %</span></li>`).join('')}</ul>
+  ${pir && pir.gewaehlt.length ? `<div class="sub" style="margin-top:6px">${T.gm_elected}: ${pir.gewaehlt.map(esc).join(', ')}</div>` : ''}
+  <div class="src" style="margin-top:6px"><a href="${esc(g.url)}">${T.gm_src_result}</a> · ${hat ? `<a href="#detail">${T.gm_council_ok}</a>` : T.gm_council_soon}</div></div>`;
+}
+
+// --- Gemeinderat ---------------------------------------------------------
+let filt = {thema: null, partei: null, nur_strittig: true};
+function stance(v) { // nationale Haltung einer Partei: Mehrheit ihrer Stimmen
+  const o = {ja: v.ja || 0, nein: v.nein || 0, enthaltung: v.enthaltung || 0};
+  const m = Math.max(o.ja, o.nein, o.enthaltung); if (!m) return null;
+  return Object.keys(o).find(k => o[k] === m);
+}
+function themenWorte(th) { return (th.stichworte_fr || []).map(w => w.toLowerCase()); }
+
+function detail(slug) {
+  const g = G[slug]; if (!g) return;
+  const sitz = g.sitzungen, last = sitz.filter(s => s.anwesend.length).at(-1);
+  const exec = g.schoeffenrat_parteien;
+  const rat = {}; last.anwesend.forEach(a => (rat[a.partei] ||= []).push(a));
+  const parteien = sortP(Object.keys(rat));
+  const punkte = sitz.flatMap(s => s.punkte.map(p => ({...p, s})));
+  // einstimmige Beschlüsse: alle anwesenden Parteien = ja
+  punkte.forEach(p => { if (!p.parteien && p.einstimmig && p.ergebnis === 'angenommen') { p.parteien = {}; p.parteien_genannt = []; p.s.anwesend.forEach(a => p.parteien[a.partei] = 'ja'); } });
+  const mitHaltung = punkte.filter(p => p.parteien && Object.keys(p.parteien).length);
+  const strittig = mitHaltung.filter(p => !p.einstimmig);
+  const von = sitz[0].datum, bis = sitz.at(-1).datum;
+  const leg = S.legislaturen.at(-1);
+
+  // Statistik je Partei
+  const stat = {}; parteien.forEach(id => stat[id] = {n: 0, ja: 0, nein: 0, enthaltung: 0});
+  mitHaltung.forEach(p => Object.entries(p.parteien).forEach(([id, h]) => { if (stat[id]) { stat[id].n++; stat[id][h]++; } }));
+
+  // Themenvergleich kommunal / national
+  const ab = C ? C.filter(v => v.datum >= '2023-11-08') : null;
+  const themen = S.themen.filter(th => mitHaltung.some(p => p.themen.includes(th.id)));
+  const cmpRows = themen.map(th => {
+    const kom = mitHaltung.filter(p => p.themen.includes(th.id));
+    const worte = themenWorte(th);
+    const nat = ab ? ab.filter(v => worte.some(w => (v.titel || '').toLowerCase().includes(w))) : [];
+    const cells = parteien.map(id => {
+      const k = kom.filter(p => p.parteien[id]); const kn = k.filter(p => p.parteien[id] !== 'ja').length;
+      const n = nat.filter(v => v.parteien[id] && stance(v.parteien[id])); const nn = n.filter(v => stance(v.parteien[id]) !== 'ja').length;
+      return {id, k: k.length, kn, n: n.length, nn};
+    });
+    return {th, kom: kom.length, nat: nat.length, cells};
+  });
+  const pct = (a, b) => b ? Math.round(100 * a / b) : null;
+  const meter = (a, b) => b ? `<span class="meter"><i style="width:${pct(a, b)}%"></i></span>${pct(a, b)} %` : '–';
+
+  const rolle = id => exec.includes(id) ? T.gm_exec : T.gm_oppo;
+  const natRolle = id => leg.regierung.includes(id) ? T.gov : (leg.sitze[id] ? T.opp : T.gm_not_in_chd);
+
+  let h = `<h2>${f(T.gm_council_h, {g: esc(g.gemeinde)})}</h2>
+  <p class="lead">${f(T.gm_council_lead, {n: sitz.length, a: fmtD(von), b: fmtD(bis), p: punkte.length, s: strittig.length})}
+   <span class="src"><a href="${esc(g.quelle)}">petange.lu</a></span></p>
+  <h3>${T.gm_comp_h}</h3>
+  <div class="wrap"><table><thead><tr><th>${T.party}</th><th>${T.gm_role_com}</th><th>${T.gm_role_nat}</th><th>${T.gm_members}</th></tr></thead><tbody>
+  ${parteien.map(id => `<tr class="${id === 'piraten' ? 'pir' : ''}"><td><i class="chip" style="background:${pcol(id)}"></i>${esc(pname(id))}</td><td>${rolle(id)}</td><td>${natRolle(id)}</td>
+   <td>${rat[id].map(a => esc(a.name) + (a.rolle !== 'Gemeinderat' ? ` <span class="role">(${a.rolle === 'Bürgermeister' ? T.gm_mayor : T.gm_alderman})</span>` : '')).join(', ')}</td></tr>`).join('')}
+  </tbody></table></div>
+  <p class="src">${f(T.gm_comp_note, {d: fmtD(last.datum)})} <a href="${esc(last.url)}">${T.gm_report}</a></p>
+
+  <h3>${T.gm_stat_h}</h3>
+  <div class="wrap"><table><thead><tr><th>${T.party}</th><th class="n">${T.gm_n_votes}</th><th class="n">${T.v_ja}</th><th class="n">${T.v_nein}</th><th class="n">${T.v_enthaltung}</th><th>${T.gm_share_not_yes}</th></tr></thead><tbody>
+  ${parteien.map(id => { const x = stat[id]; return `<tr class="${id === 'piraten' ? 'pir' : ''}"><td><i class="chip" style="background:${pcol(id)}"></i>${esc(pname(id))} <span class="role">${rolle(id)}</span></td><td class="n">${x.n}</td><td class="n">${x.ja}</td><td class="n">${x.nein}</td><td class="n">${x.enthaltung}</td><td>${meter(x.nein + x.enthaltung, x.n)}</td></tr>`; }).join('')}
+  </tbody></table></div>
+  <p class="src">${f(T.gm_stat_note, {e: mitHaltung.length - strittig.length})}</p>
+
+  <h3>${T.gm_cmp_h}</h3>
+  <p class="lead">${T.gm_cmp_lead}</p>
+  ${C ? `<div class="wrap"><table><thead><tr><th>${T.gm_topic}</th>${parteien.map(id => `<th>${esc(pname(id))}<br><span class="role">${T.gm_com_nat}</span></th>`).join('')}</tr></thead><tbody>
+  ${cmpRows.map(r => `<tr><td><a href="{{link:index.html}}#thema-${r.th.id}">${esc(r.th.name)}</a><div class="role">${f(T.gm_cmp_counts, {k: r.kom, n: r.nat})}</div></td>
+   ${r.cells.map(c => `<td class="${c.id === 'piraten' ? 'pir' : ''}" style="${c.id === 'piraten' ? 'background:var(--pir)' : ''}">${c.k ? pct(c.kn, c.k) + ' %' : '–'} / ${c.n ? pct(c.nn, c.n) + ' %' : '–'}${c.k && c.n && Math.abs(pct(c.kn, c.k) - pct(c.nn, c.n)) >= 30 ? ' <b title="' + T.gm_diff_t + '">◆</b>' : ''}</td>`).join('')}</tr>`).join('')}
+  </tbody></table></div><p class="src">${T.gm_cmp_note}</p>` : `<p>${T.chd_loading}</p>`}
+
+  <h3>${T.gm_votes_h}</h3>
+  <div class="filter" id="fth"></div><div class="filter" id="fpa"></div>
+  <div class="wrap"><table><thead><tr><th>${T.gm_date}</th><th>${T.gm_item}</th><th>${T.gm_positions}</th></tr></thead><tbody id="votes"></tbody></table></div>
+  <p class="src">${T.gm_votes_note}</p>`;
+  document.getElementById('detail').innerHTML = h;
+
+  const fth = document.getElementById('fth');
+  fth.innerHTML = `<button data-t="" aria-pressed="${!filt.thema}">${T.gm_all_topics}</button>` + themen.map(th => `<button data-t="${th.id}" aria-pressed="${filt.thema === th.id}">${esc(th.name)}</button>`).join('');
+  fth.onclick = e => { const b = e.target.closest('button'); if (!b) return; filt.thema = b.dataset.t || null; detail(slug); };
+  const fpa = document.getElementById('fpa');
+  fpa.innerHTML = `<button data-p="" aria-pressed="${!filt.partei}">${T.gm_all_parties}</button>` + parteien.map(id => `<button data-p="${id}" aria-pressed="${filt.partei === id}" style="${id === 'piraten' ? 'font-weight:800' : ''}">${esc(f(T.gm_party_no, {p: pname(id)}))}</button>`).join('');
+  fpa.onclick = e => { const b = e.target.closest('button'); if (!b) return; filt.partei = b.dataset.p || null; detail(slug); };
+
+  const abw = (p, id) => p.parteien[id] && (p.ergebnis === 'abgelehnt' ? p.parteien[id] !== 'nein' : p.parteien[id] !== 'ja');
+  const rows = strittig.filter(p => (!filt.thema || p.themen.includes(filt.thema)) && (!filt.partei || abw(p, filt.partei)))
+    .sort((a, b) => b.s.datum.localeCompare(a.s.datum));
+  document.getElementById('votes').innerHTML = rows.map(p => `<tr class="vote"><td class="n">${fmtD(p.s.datum)}</td>
+   <td><div class="t">${esc(p.titel)}</div><div class="role">${esc(p.entscheidung)}</div>
+   <div class="lk"><a href="${esc(p.s.url)}">${T.gm_report}</a>${p.audio ? `<a href="${esc(p.audio)}">${T.gm_audio}</a>` : ''}${p.s.video ? `<a href="${esc(p.s.video)}">${T.gm_video}</a>` : ''}</div></td>
+   <td>${sortP(Object.keys(p.parteien)).map(id => `<span class="st ${p.parteien[id]}${id === 'piraten' ? ' pir' : ''}" title="${p.parteien_genannt.includes(id) ? T.gm_named : T.gm_inferred}">${esc(pname(id))}: ${T['v_' + p.parteien[id]]}${p.parteien_genannt.includes(id) ? '' : '*'}</span>`).join('')}</td></tr>`).join('')
+    || `<tr><td colspan="3">${T.gm_none}</td></tr>`;
+}
+</script>
+</body>
+</html>
