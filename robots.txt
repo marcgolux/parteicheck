@@ -2,4 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /intern/
 Disallow: /z.php
+Disallow: /checki.php
+Disallow: /data/checki/
 Sitemap: https://parteicheck.lu/sitemap.xml

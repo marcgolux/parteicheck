@@ -80,12 +80,52 @@ $table = function ($k, $title, $col) use ($sum, $e, $NAMES) {
         $rows .= '<tr><td>' . $e($NAMES[$k][$n] ?? $n) . '</td><td class="n">' . $c . '</td><td class="pc"><span style="width:' . round(100 * $c / $tot) . '%"></span></td></tr>';
     return '<section><h2>' . $e($title) . '</h2>' . ($rows ? '<table><tr><th></th><th class="n">' . $e($col) . '</th><th></th></tr>' . $rows . '</table>' : '<p class="muted">Noch keine Daten.</p>') . '</section>';
 };
+// ---------- checki (KI-Chat): Statistik ohne Wortlaut aus ../private/pc-checki/s-YYYY-MM.json
+$CK = dirname(__DIR__, 2) . '/private/pc-checki';
+$ck = ['n' => 0, 'c' => 0, 'e' => 0, 's' => [], 'l' => [], 't' => [], 'p' => [], 'x' => [], 'm' => []]; $ckc = [];
+for ($i = $tage - 1; $i >= 0; $i--) {
+    $day = gmdate('Y-m-d', time() - 86400 * $i); $mon = substr($day, 0, 7);
+    if (!isset($ckc[$mon])) { $f = "$CK/s-$mon.json"; $ckc[$mon] = is_file($f) ? (json_decode(file_get_contents($f), true) ?: []) : []; }
+    $d = $ckc[$mon][$day] ?? null; if (!$d) continue;
+    foreach (['n', 'c', 'e'] as $k) $ck[$k] += $d[$k] ?? 0;
+    foreach (['s', 'l', 't', 'p', 'x'] as $k) foreach ($d[$k] ?? [] as $n => $c) $ck[$k][$n] = ($ck[$k][$n] ?? 0) + $c;
+    foreach ($d['m'] ?? [] as $m => $o) { $ck['m'][$m]['n'] = ($ck['m'][$m]['n'] ?? 0) + $o['n']; $ck['m'][$m]['usd'] = ($ck['m'][$m]['usd'] ?? 0) + $o['usd']; }
+}
+$ckUsd = array_sum(array_column($ck['m'], 'usd'));
+$ckCfg = @include dirname(__DIR__, 2) . '/private/checki-config.php';
+$ckBudget = (float)((is_array($ckCfg) ? $ckCfg : [])['budget_monat_usd'] ?? 30);
+$ckMon = 0.0;
+foreach ((json_decode((string)@file_get_contents("$CK/s-" . gmdate('Y-m') . '.json'), true) ?: []) as $d) foreach ($d['m'] ?? [] as $o) $ckMon += $o['usd'];
+$ckPct = $ckBudget > 0 ? min(100, round(100 * $ckMon / $ckBudget)) : 0;
+$THEMEN = [];
+foreach ((json_decode((string)@file_get_contents(dirname(__DIR__) . '/data/stammdaten.json'), true) ?: [])['themen'] ?? [] as $t) $THEMEN[$t['id']] = $t['name'];
+$PN = ['piraten' => 'Piraten', 'csv' => 'CSV', 'dp' => 'DP', 'lsap' => 'LSAP', 'adr' => 'ADR', 'greng' => 'Déi Gréng', 'lenk' => 'Déi Lénk'];
+$ckTab = function ($a, $title, $col, $names = []) use ($e) {
+    arsort($a); $tot = max(1, array_sum($a)); $rows = '';
+    foreach (array_slice($a, 0, 25, true) as $n => $c) $rows .= '<tr><td>' . $e($names[$n] ?? $n) . '</td><td class="n">' . $e($c) . '</td><td class="pc"><span style="width:' . round(100 * $c / $tot) . '%"></span></td></tr>';
+    return '<section><h2>' . $e($title) . '</h2>' . ($rows ? '<table><tr><th></th><th class="n">' . $e($col) . '</th><th></th></tr>' . $rows . '</table>' : '<p class="muted">Noch keine Daten.</p>') . '</section>';
+};
+$ckModelle = [];
+foreach ($ck['m'] as $m => $o) $ckModelle[$m . ' · ' . number_format($o['usd'], 2, ',', '.') . ' $'] = $o['n'];
+$checki = '<h2 style="margin-top:28px;font-size:18px">checki (KI-Chat)</h2>'
+    . '<div class="kpi"><div><b>' . $ck['n'] . '</b>Fragen</div><div><b>' . $ck['c'] . '</b>aus Zwischenspeicher (kostenlos)</div><div><b>' . number_format($ckUsd, 2, ',', '.') . ' $</b>API-Kosten (geschätzt)</div><div><b>'
+    . number_format($ck['n'] - $ck['c'] > 0 ? 100 * $ckUsd / ($ck['n'] - $ck['c']) : 0, 1, ',', '.') . ' ¢</b>je neue Frage</div></div>'
+    . '<section><h2>Monatsbudget ' . gmdate('m/Y') . '</h2><p><b>' . number_format($ckMon, 2, ',', '.') . ' $</b> von ' . number_format($ckBudget, 2, ',', '.') . ' $ (' . $ckPct . ' %)'
+    . ($ckPct >= 100 ? ' · <b class="err">checki pausiert bis Monatsende</b>' : ($ckPct >= 80 ? ' · <b class="err">über 80 %</b>' : '')) . '</p>'
+    . '<div class="pc" style="width:100%"><span style="width:' . $ckPct . '%;height:14px;' . ($ckPct >= 80 ? 'background:#b00020' : 'background:var(--l)') . '"></span></div>'
+    . '<p class="muted">Budget und Warn-Mail in private/checki-config.php (budget_monat_usd, warn_mail). Geschätzt aus Token-Zahlen; zusätzlich ein hartes Limit in der Anthropic-Konsole setzen.</p></section>'
+    . '<div class="grid">' . $ckTab($ck['t'], 'Themen der Fragen', 'Fragen', $THEMEN + ['(ohne)' => 'ohne festes Thema']) . $ckTab($ck['p'], 'Genannte Parteien', 'Fragen', $PN)
+    . $ckTab($ck['s'], 'Schwierigkeit (Modellwahl)', 'Fragen', ['einfach' => 'einfach (Haiku)', 'mittel' => 'mittel (Sonnet)', 'komplex' => 'komplex (Opus)', 'abseits' => 'ohne Politikbezug'])
+    . $ckTab($ck['l'], 'Sprache der Seite', 'Fragen', $NAMES['l']) . $ckTab($ckModelle, 'Modellaufrufe und Kosten', 'Aufrufe')
+    . $ckTab($ck['x'], 'Abgelehnt', 'Anfragen', ['besucherlimit' => 'Tageslimit je Besucher', 'tageslimit' => 'Tageslimit gesamt', 'budget' => 'Monatsbudget erreicht']) . '</div>'
+    . '<p class="muted">Gespeichert werden nur Zählungen (Thema, Partei, Schwierigkeit, Sprache, Token), nie der Wortlaut der Fragen. Kosten sind aus den Token-Zahlen geschätzt; maßgeblich ist die Abrechnung in der Anthropic-Konsole.' . ($ck['e'] ? ' Fehlgeschlagene Antworten: ' . $ck['e'] . '.' : '') . '</p>';
 $sel = implode(' ', array_map(fn($t) => $t === $tage ? "<b>$t Tage</b>" : "<a href=\"?d=$t\">$t Tage</a>", [7, 30, 90, 365]));
 $today = $days[gmdate('Y-m-d')] ?? [0, 0];
 page('Besucherstatistik', '<p class="sel">' . $sel . '</p>'
     . '<div class="kpi"><div><b>' . $sum['u'] . '</b>Besucher</div><div><b>' . $sum['v'] . '</b>Aufrufe</div><div><b>' . round($sum['u'] / $tage, 1) . '</b>Besucher pro Tag</div><div><b>' . $today[0] . '</b>Besucher heute</div></div>'
     . '<section><h2>Verlauf</h2><div class="bars">' . $bars . '</div><p class="muted"><span class="lg v"></span> Aufrufe <span class="lg u"></span> Besucher · ' . $e(date('d.m.', strtotime(array_key_first($days)))) . ' bis heute (UTC)</p></section>'
     . '<div class="grid">' . $table('p', 'Seiten', 'Aufrufe') . $table('t', 'Themen', 'Aufrufe') . $table('l', 'Sprache', 'Besucher') . $table('r', 'Herkunft (verlinkende Seiten)', 'Besucher') . $table('d', 'Gerät', 'Besucher') . '</div>'
+    . $checki
     . '<p class="muted">Besucher = verschiedene Besucher pro Tag, über mehrere Tage aufsummiert (wer an 3 Tagen kommt, zählt 3-mal). Ohne Cookies, ohne gespeicherte IP-Adressen. Besucher mit „Do Not Track“/GPC und manchen Werbeblockern werden nicht gezählt. Deine eigenen Besuche von diesem Browser aus werden ab jetzt nicht mitgezählt.</p>'
     . '<form method="post"><input type="hidden" name="a" value="logout"><input type="hidden" name="csrf" value="' . $_SESSION['csrf'] . '"><button class="lo">Abmelden</button></form>'
     . "<script>try{localStorage.setItem('pc_nostat','1')}catch(e){}</script>");
