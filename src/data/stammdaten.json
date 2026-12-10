@@ -286,6 +286,27 @@
     "adr",
     "greng",
     "lenk"
+   ],
+   "stichworte_rede": [
+    "wunneng",
+    "logement",
+    "loyer",
+    "loyeren",
+    "bauland",
+    "bauterrain",
+    "baulück",
+    "mietpräis",
+    "mieter",
+    "locataire",
+    "fonds du logement",
+    "snhbm",
+    "pacte logement",
+    "immobilie",
+    "immobilier",
+    "wunnraum",
+    "sozialwunneng",
+    "logements abordables",
+    "bezuelbar wunn"
    ]
   },
   {
@@ -412,6 +433,27 @@
       "familiennachzug"
      ]
     }
+   ],
+   "stichworte_rede": [
+    "asyl",
+    "asile",
+    "réfugié",
+    "flüchtl",
+    "protection internationale",
+    "migratioun",
+    "migration",
+    "immigratioun",
+    "immigration",
+    "integratioun",
+    "intégration",
+    "nationalitéit",
+    "nationalité",
+    "auslänner",
+    "étranger",
+    "demandeur de protection",
+    "ona",
+    "accueil des",
+    "foyer fir"
    ]
   },
   {
@@ -432,7 +474,26 @@
     "pompe à chaleur"
    ],
    "ausgewertet": [],
-   "instrumente": []
+   "instrumente": [],
+   "stichworte_rede": [
+    "klima",
+    "climat",
+    "klimawandel",
+    "energie",
+    "énergie",
+    "emissioun",
+    "émission",
+    "co2",
+    "erneierbar",
+    "renouvelable",
+    "photovoltai",
+    "wandmillen",
+    "éolien",
+    "biodiversit",
+    "naturschutz",
+    "pompe à chaleur",
+    "wärmepump"
+   ]
   },
   {
    "id": "aussen",
@@ -450,7 +511,27 @@
     "union européenne"
    ],
    "ausgewertet": [],
-   "instrumente": []
+   "instrumente": [],
+   "stichworte_rede": [
+    "ukrain",
+    "russland",
+    "russie",
+    "nato",
+    "otan",
+    "arméi",
+    "armée",
+    "verdeedegung",
+    "défense",
+    "gaza",
+    "israel",
+    "palestin",
+    "entwécklungshëllef",
+    "coopération au développement",
+    "sanktioun",
+    "sanction",
+    "aussepolitik",
+    "politique étrangère"
+   ]
   },
   {
    "id": "demokratie",
@@ -468,7 +549,27 @@
     "liberté de la presse"
    ],
    "ausgewertet": [],
-   "instrumente": []
+   "instrumente": [],
+   "stichworte_rede": [
+    "demokratie",
+    "démocratie",
+    "extremis",
+    "extrémis",
+    "rassis",
+    "racis",
+    "constitutioun",
+    "constitution",
+    "verfassung",
+    "referendum",
+    "référendum",
+    "walrecht",
+    "wahlrecht",
+    "droit de vote",
+    "diskrimin",
+    "discrimin",
+    "pressefräiheet",
+    "liberté de la presse"
+   ]
   },
   {
    "id": "digital",
@@ -484,7 +585,22 @@
     "protection des données"
    ],
    "ausgewertet": [],
-   "instrumente": []
+   "instrumente": [],
+   "stichworte_rede": [
+    "kënschtlech intelligenz",
+    "intelligence artificielle",
+    "digitalis",
+    "numérique",
+    "cyber",
+    "donnéeën",
+    "données personnelles",
+    "datenschutz",
+    "protection des données",
+    "algorithm",
+    "plattform",
+    "5g",
+    "glasfaser"
+   ]
   },
   {
    "id": "steuern",
@@ -500,7 +616,22 @@
     "barème"
    ],
    "ausgewertet": [],
-   "instrumente": []
+   "instrumente": [],
+   "stichworte_rede": [
+    "steier",
+    "impôt",
+    "fiscal",
+    "fiskal",
+    "tva",
+    "besteierung",
+    "imposition",
+    "steierreform",
+    "réforme fiscale",
+    "steierklass",
+    "classe d’impôt",
+    "classe d'impôt",
+    "barème"
+   ]
   },
   {
    "id": "renten",
@@ -513,7 +644,18 @@
     "fonds de compensation"
    ],
    "ausgewertet": [],
-   "instrumente": []
+   "instrumente": [],
+   "stichworte_rede": [
+    "pensioun",
+    "pension",
+    "retraite",
+    "rentereform",
+    "pensiounsreform",
+    "fonds de compensation",
+    "pensiounsalter",
+    "âge de la retraite",
+    "pensiounssystem"
+   ]
   },
   {
    "id": "kaufkraft",
@@ -528,7 +670,24 @@
     "carburant"
    ],
    "ausgewertet": [],
-   "instrumente": []
+   "instrumente": [],
+   "stichworte_rede": [
+    "index",
+    "indexatioun",
+    "indexation",
+    "kafkraaft",
+    "kaafkraaft",
+    "pouvoir d’achat",
+    "pouvoir d'achat",
+    "mindestloun",
+    "salaire social minimum",
+    "tripartite",
+    "inflatioun",
+    "inflation",
+    "deierecht",
+    "allocation de vie chère",
+    "teuerung"
+   ]
   },
   {
    "id": "gesundheit",
@@ -545,7 +704,23 @@
     "dépendance"
    ],
    "ausgewertet": [],
-   "instrumente": []
+   "instrumente": [],
+   "stichworte_rede": [
+    "gesondheet",
+    "santé",
+    "spidol",
+    "hôpital",
+    "cns",
+    "dokter",
+    "médecin",
+    "pfleeg",
+    "soins",
+    "medikament",
+    "médicament",
+    "krankekeess",
+    "assurance maladie",
+    "urgence"
+   ]
   },
   {
    "id": "mobilitaet",
@@ -564,7 +739,24 @@
     "stationnement"
    ],
    "ausgewertet": [],
-   "instrumente": []
+   "instrumente": [],
+   "stichworte_rede": [
+    "mobilitéit",
+    "mobilité",
+    "tram",
+    "cfl",
+    "zuch",
+    "zich",
+    "vëlo",
+    "autobunn",
+    "autoroute",
+    "stau",
+    "transport public",
+    "gratis transport",
+    "transports en commun",
+    "bus",
+    "parking"
+   ]
   },
   {
    "id": "bildung",
@@ -581,7 +773,24 @@
     "élèves"
    ],
    "ausgewertet": [],
-   "instrumente": []
+   "instrumente": [],
+   "stichworte_rede": [
+    "schoul",
+    "école",
+    "enseignement",
+    "léierpersonal",
+    "enseignant",
+    "bildung",
+    "éducation",
+    "lycée",
+    "universitéit",
+    "université",
+    "alphabetis",
+    "sproochen",
+    "schüler",
+    "élève",
+    "formation professionnelle"
+   ]
   }
  ],
  "sitzordnung": [
