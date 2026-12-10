@@ -10,8 +10,8 @@
  "gm_rule_infer": "Die Berichte nennen meist nur, wer dagegen gestimmt oder sich enthalten hat. Die übrigen anwesenden Parteien werden als Ja gezählt und mit * markiert (abgeleitet). Geheime Abstimmungen über Personen zählen nicht.",
  "gm_rule_theme": "Die Zuordnung zu Themen erfolgt automatisch über Stichworte im Titel, wie bei den Chamber-Abstimmungen, ergänzt um kommunale Begriffe (z. B. Lotissement, PAP, Taux multiplicateur).",
  "gm_rule_cmp": "Kommunal und national werden verschiedene Vorlagen abgestimmt. Der Vergleich zeigt nur, wie oft eine Partei im selben Themenfeld nicht zustimmt; er sagt nichts über Gründe und ist keine Bewertung.",
- "gm_wahl_h": "Gemeinden mit Piraten im Gemeinderat (Wahl 2023)",
- "gm_wahl_lead": "In {n} Gemeinden hat die Piraten-Liste bei der Gemeindewahl vom 11. Juni 2023 mindestens einen Sitz geholt. Aufgeführt sind auch Gemeinden, in denen sie antrat, aber keinen Sitz bekam. Spätere Wechsel (Nachrücker, Parteiwechsel) sind in diesen Karten nicht enthalten.",
+ "gm_wahl_h": "Gemeinden mit Piraten im Gemeinderat",
+ "gm_wahl_lead": "In {n} Gemeinden sitzen Piraten heute im Gemeinderat. Sitze und Prozente in den Karten: Gemeindewahl vom 11. Juni 2023.",
  "gm_seats": "{n} Sitze",
  "gm_pir_seats": "Piraten: {n} Sitze, {p} %",
  "gm_elected": "Gewählt (Piraten)",
@@ -54,5 +54,11 @@
  "gm_named": "im Bericht genannt",
  "gm_inferred": "abgeleitet",
  "gm_votes_note": "* abgeleitet: im Bericht nicht genannt, als Zustimmung gezählt. Titel und Beschlusstext im Original (Französisch).",
- "gm_none": "Keine Beschlüsse für diese Auswahl."
+ "gm_none": "Keine Beschlüsse für diese Auswahl.",
+ "gm_other_h": "Weitere Gemeinden mit Piraten-Liste 2023",
+ "gm_commune": "Gemeinde",
+ "gm_pir_2023": "Piraten 2023 (Sitze · %)",
+ "gm_status": "Stand heute",
+ "gm_st_left": "keine Piraten mehr im Gemeinderat",
+ "gm_st_noseat": "2023 angetreten, kein Sitz"
 }

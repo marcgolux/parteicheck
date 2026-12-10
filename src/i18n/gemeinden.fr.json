@@ -10,8 +10,8 @@
  "gm_rule_infer": "Les comptes rendus ne citent en général que les votes contre et les abstentions. Les autres partis présents sont comptés « oui » et marqués * (déduit). Les votes secrets sur des personnes ne sont pas comptés.",
  "gm_rule_theme": "L'attribution aux thèmes se fait automatiquement par mots-clés dans le titre, comme pour les votes de la Chambre, complétés de termes communaux (lotissement, PAP, taux multiplicateur…).",
  "gm_rule_cmp": "Les textes votés au niveau communal et national sont différents. La comparaison montre seulement à quelle fréquence un parti ne vote pas pour dans un même domaine ; elle ne dit rien des motifs et n'est pas une appréciation.",
- "gm_wahl_h": "Communes avec des Pirates au conseil communal (élections 2023)",
- "gm_wahl_lead": "Dans {n} communes, la liste des Pirates a obtenu au moins un siège aux élections communales du 11 juin 2023. Les communes où elle s'est présentée sans obtenir de siège figurent aussi. Les changements ultérieurs (suppléants, changements de parti) ne sont pas repris dans ces fiches.",
+ "gm_wahl_h": "Communes avec des Pirates au conseil communal",
+ "gm_wahl_lead": "Des Pirates siègent aujourd'hui au conseil communal dans {n} communes. Sièges et pourcentages des fiches : élections communales du 11 juin 2023.",
  "gm_seats": "{n} sièges",
  "gm_pir_seats": "Pirates : {n} sièges, {p} %",
  "gm_elected": "Élus (Pirates)",
@@ -54,5 +54,11 @@
  "gm_named": "cité dans le compte rendu",
  "gm_inferred": "déduit",
  "gm_votes_note": "* déduit : non cité dans le compte rendu, compté comme vote pour.",
- "gm_none": "Aucune décision pour cette sélection."
+ "gm_none": "Aucune décision pour cette sélection.",
+ "gm_other_h": "Autres communes avec une liste Pirates en 2023",
+ "gm_commune": "Commune",
+ "gm_pir_2023": "Pirates 2023 (sièges · %)",
+ "gm_status": "Situation actuelle",
+ "gm_st_left": "plus de Pirates au conseil communal",
+ "gm_st_noseat": "liste en 2023, sans siège"
 }

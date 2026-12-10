@@ -74,6 +74,8 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 <h2>{{t:gm_wahl_h}}</h2>
 <p class="lead" id="wahlinfo"></p>
 <div class="grid" id="gemeinden">{{t:loading}}</div>
+<h3 id="weitere_h" hidden>{{t:gm_other_h}}</h3>
+<div class="wrap" id="weitere" hidden></div>
 
 <section id="detail"></section>
 </main>
@@ -83,7 +85,7 @@ const T = /*I18N*/null;
 const f = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmtD = d => d.split('-').reverse().join('.');
-let S, W, G, C;
+let S, W, G, C, ST;
 const P = {}; // Parteien
 const ORDER = ['piraten','csv','lsap','dp','greng','adr','lenk','kpl','fokus','konservativ'];
 const pname = id => P[id]?.name || ({kpl:'KPL',fokus:'FOKUS',konservativ:'Déi Konservativ'}[id]) || id;
@@ -95,8 +97,9 @@ S = /*STAMM*/null;
 Promise.all([
   fetch('../data/gemeinden/wahlen2023.json').then(r => r.json()),
   fetch('../data/gemeinden/petange.json').then(r => r.json()),
-]).then(([w, g]) => {
-  W = w; G = {petange: g};
+  fetch('../data/gemeinden/status.json').then(r => r.json()).catch(() => null),
+]).then(([w, g, st]) => {
+  W = w; G = {petange: g}; ST = st;
   S.parteien.forEach(p => P[p.id] = p);
   start();
   fetch('../data/chd/abstimmungen.json').then(r => r.json()).then(c => { C = c; detail('petange'); }).catch(() => {});
@@ -105,10 +108,19 @@ Promise.all([
 function start() {
   document.getElementById('annahmen').innerHTML = '<b>' + T.gm_rules_h + '</b><ul>' +
     [T.gm_rule_src, T.gm_rule_infer, T.gm_rule_theme, T.gm_rule_cmp].map(x => '<li>' + x + '</li>').join('') + '</ul>';
-  document.getElementById('wahlinfo').innerHTML = f(T.gm_wahl_lead, {n: W.gemeinden.filter(g => sitzePir(g) > 0).length}) +
+  document.getElementById('wahlinfo').innerHTML = f(T.gm_wahl_lead, {n: (ST && ST.aktiv ? ST.aktiv.length : W.gemeinden.filter(g => sitzePir(g) > 0).length)}) +
     ' <span class="src"><a href="' + esc(W.quelle) + '">elections.public.lu</a></span>';
   const gs = W.gemeinden.slice().sort((a, b) => sitzePir(b) - sitzePir(a) || (a['name_' + LANG] || a.name).localeCompare(b['name_' + LANG] || b.name));
-  document.getElementById('gemeinden').innerHTML = gs.map(karte).join('');
+  const aktiv = new Set(ST && ST.aktiv ? ST.aktiv : gs.filter(g => sitzePir(g) > 0).map(g => g.slug));
+  document.getElementById('gemeinden').innerHTML = gs.filter(g => aktiv.has(g.slug)).map(karte).join('');
+  const rest = gs.filter(g => !aktiv.has(g.slug));
+  if (rest.length) {
+    document.getElementById('weitere_h').hidden = false;
+    const w = document.getElementById('weitere'); w.hidden = false;
+    w.innerHTML = `<table><thead><tr><th>${T.gm_commune}</th><th class="n">${T.gm_pir_2023}</th><th>${T.gm_status}</th><th></th></tr></thead><tbody>` +
+      rest.map(g => { const p = g.listen.find(l => l.partei === 'piraten') || {}; const bem = ST?.bemerkung?.[g.slug];
+        return `<tr><td>${esc(g['name_' + LANG] || g.name)}</td><td class="n">${p.sitze || 0} · ${p.prozent?.toLocaleString(LANG === 'fr' ? 'fr-FR' : 'de-DE') ?? '–'} %</td><td>${esc(bem || (p.sitze ? T.gm_st_left : T.gm_st_noseat))}</td><td class="src"><a href="${esc(g.url)}">${T.gm_src_result}</a></td></tr>`; }).join('') + '</tbody></table>';
+  }
   detail('petange');
 }
 const sitzePir = g => (g.listen.find(l => l.partei === 'piraten') || {}).sitze || 0;
