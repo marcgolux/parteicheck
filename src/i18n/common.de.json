@@ -144,5 +144,7 @@
  "ka_sec_h": "Was die Regierungen versprochen haben",
  "ka_sec_note": "Zusagen aus den Koalitionsabkommen (2004 und 2009: Regierungserklärung des Premierministers) im französischen Wortlaut, nach Legislaturperiode. Maschinell aus dem PDF übernommen.",
  "n_promises": "Zusagen: {n}",
- "ka_in_detail": "{n} Zusagen in Koalitionsabkommen zu diesem Punkt"
+ "ka_in_detail": "{n} Zusagen in Koalitionsabkommen zu diesem Punkt",
+ "privacy_h": "Datenschutz",
+ "privacy": "Diese Seite setzt keine Cookies und bindet keine Dienste zur Reichweitenmessung Dritter ein. Für eine einfache Besucherstatistik zählt unser eigener Server Seitenaufrufe, aufgerufene Themen, Sprache, Geräteart (aus der Fensterbreite) und die verlinkende Website. IP-Adressen werden nicht gespeichert; zur Zählung verschiedener Besucher wird nur für den laufenden Tag ein nicht umkehrbarer Hashwert gebildet und danach gelöscht. Bei aktivem „Do Not Track“ oder „Global Privacy Control“ wird nicht gezählt. Rechtsgrundlage: berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO)."
 }
