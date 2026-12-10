@@ -23,16 +23,16 @@
  "sc_weight": "doppelt gewichten",
  "sc_show_now": "Ergebnis jetzt anzeigen",
  "sc_res_h": "Ihr Ergebnis",
- "sc_res_lead": "Übereinstimmung mit dem Abstimmungsverhalten der Parteien, auf Basis von {n} beantworteten Thesen.",
+ "sc_res_lead": "Verglichen wird mit dem, was die Parteien in der Chamber tatsächlich abgestimmt haben, nicht mit Versprechen. Grundlage: {n} beantwortete Thesen.",
  "sc_rank": "Platz {r} von {n}",
  "sc_res_note": "Die Rangfolge ergibt sich allein aus der Übereinstimmung; die Rechnung ist für alle Parteien gleich. Die Piraten sind als Herausgeber oben zusätzlich hervorgehoben, ihr Platz in der Liste ändert sich dadurch nicht.",
  "sc_edit": "Antworten ändern",
  "sc_reset": "Neu anfangen",
  "sc_detail_h": "These für These",
- "sc_detail_lead": "So hat jede Partei bei den verlinkten Abstimmungen gestimmt (Mehrheit ihrer Abgeordneten). R = damals in der Regierung, O = Opposition.",
+ "sc_detail_lead": "So hat jede Partei bei den verlinkten Abstimmungen tatsächlich gestimmt (Mehrheit ihrer Abgeordneten; genaue Stimmen beim Darüberfahren). R = damals in der Regierung, O = Opposition. Wahlprogramm-Aussagen stehen darunter zum Vergleich.",
  "sc_these": "These",
  "sc_you": "Sie",
- "sc_parties": "Parteien (Abstimmung)",
+ "sc_parties": "Real abgestimmt in der Chamber",
  "sc_check": "Formulierung in Prüfung",
  "sc_check_t": "Die These fasst den Inhalt der Abstimmung redaktionell zusammen; die Formulierung wird noch gegen den Originaltext geprüft.",
  "sc_said": "Gesagt: Wahlprogramm 2023",
@@ -47,5 +47,7 @@
  "sc_how_4": "Die Thesen werden laufend aktualisiert: Neue umstrittene Gesetzesabstimmungen der letzten 12 Monate kommen beim täglichen Datenimport automatisch dazu, sortiert nach den Themen des RTL/Wort-Politmonitors.",
  "sc_how_5": "Abgelehnte Motionen werden oft aus formalen Gründen abgelehnt (z. B. weil die Regierung das Anliegen bereits umsetzt). Eine Nein-Stimme heißt nicht immer Ablehnung des Inhalts.",
  "sc_how_6": "Wahlprogramm-Aussagen (gesagt) sind bisher nur für den Wohnungsbau erfasst und werden ausgebaut.",
- "sc_footer": "Stëmmcheck ist ein Angebot der Sensibilité Politique Piraten. Alle Parteien werden nach denselben Regeln ausgewertet."
+ "sc_footer": "Stëmmcheck ist ein Angebot der Sensibilité Politique Piraten. Alle Parteien werden nach denselben Regeln ausgewertet.",
+ "sc_basis": "Grundlage: echtes Abstimmungsverhalten bei {n} Thesen",
+ "sc_ndiff": "{n}× anders abgestimmt als im Wahlprogramm angekündigt"
 }

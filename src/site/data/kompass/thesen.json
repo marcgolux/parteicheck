@@ -116,25 +116,6 @@
    "pruefen": false
   },
   {
-   "id": "nuklear",
-   "thema": "klima",
-   "text": "Luxemburg soll seine Klage dagegen zurückziehen, dass die EU Atomkraft und Gas als nachhaltig einstuft.",
-   "text_lb": "Lëtzebuerg soll seng Plainte dogéint zréckzéien, datt d'EU Atomkraaft a Gas als nohalteg aklasséiert.",
-   "text_fr": "Le Luxembourg doit retirer son recours contre la classification par l'UE du nucléaire et du gaz comme durables.",
-   "info": "Motion der ADR (Mai 2024), abgelehnt.",
-   "info_lb": "Motioun vun der ADR (Mee 2024), ofgeleent.",
-   "info_fr": "Motion de l'ADR (mai 2024), rejetée.",
-   "abstimmungen": [
-    {
-     "datum": "2024-05-07",
-     "code": "MO 5 - HA Énergie nucléaire",
-     "richtung": 1
-    }
-   ],
-   "programm": [],
-   "pruefen": false
-  },
-  {
    "id": "verbrenner",
    "thema": "klima",
    "text": "Luxemburg soll sich in der EU gegen das Aus für neue Verbrennerautos ab 2035 einsetzen.",
@@ -152,25 +133,6 @@
    ],
    "programm": [],
    "pruefen": true
-  },
-  {
-   "id": "chatkontrolle",
-   "thema": "digital",
-   "text": "Luxemburg soll die EU-Chatkontrolle ablehnen, also das automatische Durchsuchen privater Nachrichten.",
-   "text_lb": "Lëtzebuerg soll d'EU-Chatkontroll refuséieren, also dat automatescht Duerchsiche vu private Messagen.",
-   "text_fr": "Le Luxembourg doit refuser le « Chat Control » européen, c'est-à-dire l'analyse automatique des messages privés.",
-   "info": "Motion der Piraten „Briefgeheimnis und keine Pflicht zur Chatkontrolle“ (März 2024), abgelehnt.",
-   "info_lb": "Motioun vun de Piraten „Bréifgeheimnis a keng Flicht zur Chatkontroll“ (Mäerz 2024), ofgeleent.",
-   "info_fr": "Motion des Piraten « secret de la correspondance et pas d'obligation de Chat Control » (mars 2024), rejetée.",
-   "abstimmungen": [
-    {
-     "datum": "2024-03-14",
-     "code": "MO 1 - HA Chat control",
-     "richtung": 1
-    }
-   ],
-   "programm": [],
-   "pruefen": false
   },
   {
    "id": "social-media-alter",
@@ -374,23 +336,80 @@
    "pruefen": true
   },
   {
-   "id": "lb-eu-sprache",
-   "thema": "bildung",
-   "text": "Luxemburgisch soll eine offizielle Sprache der EU werden.",
-   "text_lb": "Lëtzebuergesch soll eng offiziell Sprooch vun der EU ginn.",
-   "text_fr": "Le luxembourgeois doit devenir une langue officielle de l'UE.",
-   "info": "Motion der ADR (Januar 2024), abgelehnt.",
-   "info_lb": "Motioun vun der ADR (Januar 2024), ofgeleent.",
-   "info_fr": "Motion de l'ADR (janvier 2024), rejetée.",
+   "id": "arcelor-tripartite",
+   "thema": "kaufkraft",
+   "text": "Wegen der Stellenpläne bei ArcelorMittal soll eine Tripartite (Regierung, Gewerkschaften, Patronat) einberufen werden.",
+   "text_lb": "Wéinst de Plange vun ArcelorMittal soll eng Tripartite (Regierung, Gewerkschaften, Patronat) aberuff ginn.",
+   "text_fr": "Au vu des projets d'ArcelorMittal, une tripartite (gouvernement, syndicats, patronat) doit être convoquée.",
+   "info": "Motion zu einer Tripartite ArcelorMittal (März 2026), abgelehnt.",
+   "info_lb": "Motioun fir eng Tripartite ArcelorMittal (Mäerz 2026), ofgeleent.",
+   "info_fr": "Motion pour une tripartite ArcelorMittal (mars 2026), rejetée.",
    "abstimmungen": [
     {
-     "datum": "2024-01-30",
-     "code": "MO 1 - Langue officielle de l'UE",
+     "datum": "2026-03-05",
+     "code": "MO - Tripartite ArcelorMittal",
      "richtung": 1
     }
    ],
    "programm": [],
-   "pruefen": false
+   "pruefen": true
+  },
+  {
+   "id": "energiepreise",
+   "thema": "kaufkraft",
+   "text": "Der Staat soll mit zusätzlichen Maßnahmen gegen die steigenden Energiepreise eingreifen.",
+   "text_lb": "De Staat soll mat zousätzleche Mesuren géint déi klammend Energiepräisser agräifen.",
+   "text_fr": "L'État doit intervenir avec des mesures supplémentaires contre la hausse des prix de l'énergie.",
+   "info": "Motion zu steigenden Energiepreisen (März 2026), abgelehnt.",
+   "info_lb": "Motioun iwwer klammend Energiepräisser (Mäerz 2026), ofgeleent.",
+   "info_fr": "Motion sur la hausse des prix de l'énergie (mars 2026), rejetée.",
+   "abstimmungen": [
+    {
+     "datum": "2026-03-17",
+     "code": "MO 1 - Hausse prix énergie",
+     "richtung": 1
+    }
+   ],
+   "programm": [],
+   "pruefen": true
+  },
+  {
+   "id": "e-voting",
+   "thema": "demokratie",
+   "text": "Luxemburg soll elektronisches Wählen über eine Testplattform erproben.",
+   "text_lb": "Lëtzebuerg soll elektronescht Wielen iwwer eng Testplattform ausprobéieren.",
+   "text_fr": "Le Luxembourg doit tester le vote électronique au moyen d'une plateforme pilote.",
+   "info": "Motion zu elektronischem Wählen und einer Testplattform (April 2026), angenommen.",
+   "info_lb": "Motioun iwwer elektronescht Wielen an eng Testplattform (Abrëll 2026), ugeholl.",
+   "info_fr": "Motion sur le vote électronique et une plateforme de test (avril 2026), adoptée.",
+   "abstimmungen": [
+    {
+     "datum": "2026-04-28",
+     "code": "MO - Vote électronique et plateforme test",
+     "richtung": 1
+    }
+   ],
+   "programm": [],
+   "pruefen": true
+  },
+  {
+   "id": "lgbtiq",
+   "thema": "demokratie",
+   "text": "Luxemburg soll einen nationalen Aktionsplan für LGBTIQ+-Personen weiterführen.",
+   "text_lb": "Lëtzebuerg soll en nationalen Aktiounsplang fir LGBTIQ+-Persoune weiderféieren.",
+   "text_fr": "Le Luxembourg doit poursuivre un plan d'action national pour les personnes LGBTIQ+.",
+   "info": "Motion zum nationalen LGBTIQ+-Aktionsplan (Februar 2026), angenommen.",
+   "info_lb": "Motioun iwwer den nationalen LGBTIQ+-Aktiounsplang (Februar 2026), ugeholl.",
+   "info_fr": "Motion sur le plan d'action national LGBTIQ+ (février 2026), adoptée.",
+   "abstimmungen": [
+    {
+     "datum": "2026-02-12",
+     "code": "MO - Plan d'action national LGBTIQ+",
+     "richtung": 1
+    }
+   ],
+   "programm": [],
+   "pruefen": true
   }
  ]
 }

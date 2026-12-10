@@ -23,16 +23,16 @@
  "sc_weight": "duebel weien",
  "sc_show_now": "Resultat elo weisen",
  "sc_res_h": "Äert Resultat",
- "sc_res_lead": "Iwwereneestëmmung mam Stëmmverhale vun de Parteien, op Basis vu {n} beäntwerte Thesen.",
+ "sc_res_lead": "Verglach gëtt mat deem, wat d’Parteien an der Chamber wierklech gestëmmt hunn, net mat Verspriechen. Grondlag: {n} beäntwert Thesen.",
  "sc_rank": "Plaz {r} vu {n}",
  "sc_res_note": "D’Reiefolleg ergëtt sech eleng aus der Iwwereneestëmmung; d’Rechnung ass fir all Parteie gläich. D’Piraten si als Erausgeber uewen zousätzlech ervirgehuewen, hir Plaz an der Lëscht ännert sech domat net.",
  "sc_edit": "Äntwerten änneren",
  "sc_reset": "Nei ufänken",
  "sc_detail_h": "These fir These",
- "sc_detail_lead": "Esou huet all Partei bei de verlinkten Ofstëmmunge gestëmmt (Majoritéit vun hiren Deputéierten). R = deemools an der Regierung, O = Oppositioun.",
+ "sc_detail_lead": "Esou huet all Partei bei de verlinkten Ofstëmmunge wierklech gestëmmt (Majoritéit vun hiren Deputéierten; genee Stëmme beim Driwwerfueren). R = deemools an der Regierung, O = Oppositioun. Aussoen aus dem Walprogramm stinn drënner zum Vergläich.",
  "sc_these": "These",
  "sc_you": "Dir",
- "sc_parties": "Parteien (Ofstëmmung)",
+ "sc_parties": "Wierklech gestëmmt an der Chamber",
  "sc_check": "Formuléierung gëtt gepréift",
  "sc_check_t": "D’These faasst den Inhalt vun der Ofstëmmung redaktionell zesummen; d’Formuléierung gëtt nach mam Originaltext verglach.",
  "sc_said": "Gesot: Walprogramm 2023",
@@ -47,5 +47,7 @@
  "sc_how_4": "D’Thesen ginn dauernd aktualiséiert: Nei ëmstridde Gesetzesofstëmmunge vun de leschten 12 Méint kommen beim deegleche Datenimport automatesch derbäi, sortéiert no den Themen aus dem RTL/Wort-Politmonitor.",
  "sc_how_5": "Motioune ginn dacks aus formale Grënn ofgeleent (z. B. well d’Regierung d’Uleies schonn ëmsetzt). En Nee heescht net ëmmer, datt een den Inhalt refuséiert.",
  "sc_how_6": "Aussoen aus de Walprogrammer (gesot) sinn bis elo just fir de Wunnengsbau erfaasst a ginn ausgebaut.",
- "sc_footer": "De Stëmmcheck ass en Ugebot vun der Sensibilité Politique Piraten. All Parteie ginn no deene selwechte Reegelen ausgewäert."
+ "sc_footer": "De Stëmmcheck ass en Ugebot vun der Sensibilité Politique Piraten. All Parteie ginn no deene selwechte Reegelen ausgewäert.",
+ "sc_basis": "Grondlag: richtegt Stëmmverhalen bei {n} Thesen",
+ "sc_ndiff": "{n}× anescht gestëmmt wéi am Walprogramm ugekënnegt"
 }

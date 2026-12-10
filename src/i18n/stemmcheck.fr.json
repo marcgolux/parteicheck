@@ -23,16 +23,16 @@
  "sc_weight": "compter double",
  "sc_show_now": "Voir le résultat maintenant",
  "sc_res_h": "Votre résultat",
- "sc_res_lead": "Concordance avec les votes des partis, sur la base de {n} thèses répondues.",
+ "sc_res_lead": "La comparaison porte sur ce que les partis ont réellement voté à la Chambre, pas sur leurs promesses. Base : {n} thèses répondues.",
  "sc_rank": "{r}e place sur {n}",
  "sc_res_note": "Le classement découle uniquement de la concordance ; le calcul est identique pour tous les partis. Les Piraten, éditeurs du site, sont en plus mis en évidence en haut ; leur place dans la liste n’en change pas.",
  "sc_edit": "Modifier les réponses",
  "sc_reset": "Recommencer",
  "sc_detail_h": "Thèse par thèse",
- "sc_detail_lead": "Vote de chaque parti lors des scrutins liés (majorité de ses députés). G = au gouvernement à ce moment, O = opposition.",
+ "sc_detail_lead": "Vote réel de chaque parti lors des scrutins liés (majorité de ses députés ; détail des voix au survol). G = au gouvernement à ce moment, O = opposition. Les déclarations des programmes figurent dessous pour comparaison.",
  "sc_these": "Thèse",
  "sc_you": "Vous",
- "sc_parties": "Partis (vote)",
+ "sc_parties": "Vote réel à la Chambre",
  "sc_check": "formulation en vérification",
  "sc_check_t": "La thèse résume le contenu du vote de manière rédactionnelle ; la formulation sera encore vérifiée par rapport au texte original.",
  "sc_said": "Dit : programme électoral 2023",
@@ -47,5 +47,7 @@
  "sc_how_4": "Les thèses sont mises à jour en continu : les nouveaux votes contestés des 12 derniers mois s’ajoutent automatiquement lors de l’import quotidien, classés selon les sujets du Politmonitor RTL/Wort.",
  "sc_how_5": "Les motions sont souvent rejetées pour des raisons formelles (p. ex. parce que le gouvernement met déjà la demande en œuvre). Un non ne signifie pas toujours un rejet du fond.",
  "sc_how_6": "Les déclarations des programmes (dit) ne sont pour l’instant saisies que pour le logement ; elles seront étendues.",
- "sc_footer": "Le Stëmmcheck est une offre de la Sensibilité Politique Piraten. Tous les partis sont évalués selon les mêmes règles."
+ "sc_footer": "Le Stëmmcheck est une offre de la Sensibilité Politique Piraten. Tous les partis sont évalués selon les mêmes règles.",
+ "sc_basis": "Base : votes réels sur {n} thèses",
+ "sc_ndiff": "{n}× vote différent de l’annonce du programme électoral"
 }

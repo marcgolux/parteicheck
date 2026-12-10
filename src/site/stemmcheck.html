@@ -176,6 +176,9 @@ function aufbauen(kuratiert) {
 // ---- Wertung: gleiche Regel für alle Parteien
 // Pro These: 2 Punkte bei gleicher Antwort, 1 Punkt wenn eine Seite neutral ist, 0 bei Gegensatz; doppelt gewichtete Thesen zählen zweifach.
 // Thesen, die übersprungen wurden oder zu denen eine Partei keine Stimme abgegeben hat, zählen für diese Partei nicht.
+function zaehl(t, id) {   // tatsächliche Stimmen der Fraktion, z. B. „Jo 18, Nee 1“
+  return t.votes.map(({a}) => { const c = a.parteien[id] || {}; return ['ja', 'nein', 'enthaltung', 'abwesend'].filter(k => c[k]).map(k => T['v_' + k] + ' ' + c[k]).join(', '); }).join(' | ');
+}
 function wertung() {
   return ORDER.map(id => {
     let pkt = 0, max = 0, n = 0;
@@ -234,11 +237,16 @@ function zeigen() {
   const platz = x => 1 + rangliste.filter(y => y.pct > x.pct).length;   // Gleichstand = gleicher Platz
   const pir = rangliste.find(x => x.id === S.herausgeber);
   const n = Object.values(antw).filter(x => x !== 'skip').length;
+  const nMax = Math.max(...rangliste.map(x => x.n));
+  const diffs = {}, seenD = new Set();   // gesagt (Programm) ≠ abgestimmt: Anzahl Thesen je Partei
+  THESEN.forEach(t => (t.programm || []).forEach(x => { const p = POS[x.pos], q = p && Q[p.quelle]; if (!q) return;
+    const v = t.pos[q.partei], k = t.id + '|' + q.partei;
+    if (v !== null && v !== undefined && v !== x.richtung && !seenD.has(k)) { seenD.add(k); diffs[q.partei] = (diffs[q.partei] || 0) + 1; } }));
   const lbl = v => v === 1 ? T.sc_yes : v === -1 ? T.sc_no : v === 0 ? T.sc_neutral : '–';
   el.innerHTML = `<h1>${T.sc_res_h}</h1><p class="lead">${f(T.sc_res_lead, {n})}</p>
   ${pir ? `<div class="pirbox"><span class="chip" style="background:${P[pir.id].farbe}"></span>${esc(P[pir.id].name)}: <b>${pir.pct} %</b> · ${f(T.sc_rank, {r: platz(pir), n: rangliste.length})}</div>` : ''}
   <ul class="res">${rangliste.map(x => `<li class="${x.id === S.herausgeber ? 'pir' : ''}"><span>${platz(x)}.</span><span><span class="chip" style="background:${P[x.id].farbe}"></span>${esc(P[x.id].name)}</span>
-    <span class="bar"><i style="width:${x.pct}%;background:${P[x.id].farbe}"></i></span><span class="n">${x.pct} %</span></li>`).join('')}</ul>
+    <span class="bar"><i style="width:${x.pct}%;background:${P[x.id].farbe}"></i></span><span class="n">${x.pct} %</span>${x.n < nMax || diffs[x.id] ? `<span class="role" style="grid-column:2/5;margin-top:-4px">${[x.n < nMax ? f(T.sc_basis, {n: x.n}) : '', diffs[x.id] ? f(T.sc_ndiff, {n: diffs[x.id]}) : ''].filter(Boolean).join(' · ')}</span>` : ''}</li>`).join('')}</ul>
   <p class="src">${T.sc_res_note}</p>
   <div class="row"><button class="btn small" id="edit">${T.sc_edit}</button><button class="btn small" id="reset">${T.sc_reset}</button></div>
   <h2>${T.sc_detail_h}</h2><p class="src">${T.sc_detail_lead}</p>
@@ -255,7 +263,7 @@ function zeigen() {
      <td>${ORDER.map(id => {
         const v = t.pos[id]; if (v === null) return '';
         const gesagt = prog[id] ? prog[id][0].r : null, diff = gesagt !== null && gesagt !== v;
-        return `<span class="st v${v}${id === S.herausgeber ? ' pir' : ''}${diff ? ' diff' : ''}" title="${diff ? esc(f(T.sc_diff_t, {s: lbl(gesagt), v: lbl(v)})) : ''}">${esc(P[id].name)}: ${lbl(v)}${diff ? ' ◆' : ''}<span class="role"> ${reg.includes(id) ? T.sc_gov_abbr : T.sc_opp_abbr}</span></span>`;
+        return `<span class="st v${v}${id === S.herausgeber ? ' pir' : ''}${diff ? ' diff' : ''}" title="${esc(zaehl(t, id))}${diff ? ' – ' + esc(f(T.sc_diff_t, {s: lbl(gesagt), v: lbl(v)})) : ''}">${esc(P[id].name)}: ${lbl(v)}${diff ? ' ◆' : ''}<span class="role"> ${reg.includes(id) ? T.sc_gov_abbr : T.sc_opp_abbr}</span></span>`;
       }).join('')}</td></tr>`;
   }).join('')}</tbody></table></div>
   <p class="src">${T.sc_legend}</p>`;
