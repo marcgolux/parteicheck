@@ -1,0 +1,26 @@
+{
+ "stand": "2026-12-10",
+ "hinweis": "Von Hand gepflegt: Gemeinden, in denen heute Piraten im Gemeinderat sitzen. Änderungen nach der Wahl 2023 (Austritt, Wechsel, Nachrücker) hier eintragen.",
+ "aktiv": [
+  "petange",
+  "sanem",
+  "kayl",
+  "remich",
+  "useldange"
+ ],
+ "bemerkung": {},
+ "quelle_aktiv": "Angabe Piratepartei (Marc Goergen), 10.12.2026",
+ "mehrheitswahl": [
+  {
+   "slug": "useldange",
+   "name": "Useldingen",
+   "name_fr": "Useldange",
+   "name_lb": "Useldeng",
+   "sitze": 9,
+   "url": "https://elections.public.lu/de/elections-communales/2023/resultats/communes/useldange.html",
+   "piraten": [
+    "FLOR Starsky Selestino"
+   ]
+  }
+ ]
+}
