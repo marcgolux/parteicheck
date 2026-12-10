@@ -37,8 +37,8 @@ h2{font-weight:800;font-size:1.3rem;margin:1.6em 0 .5em;border-bottom:2px solid 
 .card .src a{color:var(--mute)}
 .card details{font-size:.82rem;margin-top:4px}
 .card table{border-collapse:collapse;width:100%;margin-top:4px}
-.card td,.card th{padding:2px 6px;border-bottom:1px solid var(--line);text-align:right}
-.card td:first-child,.card th:first-child{text-align:left}
+.card td,.card th{white-space:nowrap;padding:2px 6px;border-bottom:1px solid var(--line);text-align:right}
+.card td:first-child,.card th:first-child{text-align:left;white-space:normal}
 .ax{font-size:11px;fill:var(--mute)}
 .gl{stroke:var(--line);stroke-width:1}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.8rem;padding:6px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-110%);display:none;z-index:2}
@@ -197,7 +197,10 @@ function karte(r){
 }
 function ministerTabelle(){
   const d=document.createElement("div");d.className="card";d.style.marginTop="16px";
-  const jahre=Object.keys(B.min.ist).sort(),j=jahre.at(-1),liste=B.min.ist[j].ministerien.slice().sort((a,b)=>b.eur-a.eur);
+  const jahre=Object.keys(B.min.ist).sort(),j=jahre.at(-1),grp={};
+  // laufende und Kapitalausgaben desselben Ministeriums zusammenfassen; Durchlaufposten weglassen
+  B.min.ist[j].ministerien.forEach(m=>{if(/^(Compte de tiers|Op[ée]rations financi[èe]res)/i.test(m.name))return;const g0=grp[m.name]??={name:m.name,ressort:m.ressort,eur:0};g0.eur+=m.eur});
+  const liste=Object.values(grp).sort((a,b)=>b.eur-a.eur);
   const g=regAt(+j+.5),rg=(B.rs&&g&&B.rs.regierungen[g.id])||{};
   const tot=liste.reduce((a,m)=>a+m.eur,0);
   d.innerHTML=`<h3>${tt("min_h","Ist-Ausgaben {j} je Ministerium (Zentralstaat)").replace("{j}",j)}</h3><div class="unit">${tt("sum","Summe")} ${fmt(tot/1e6,0)} Mio. €. ${tt("gov","Regierung")} ${g?g.name:""}. ${tt("min_resp","Zuständige Minister nach Ressort-Zuordnung.")}</div>
