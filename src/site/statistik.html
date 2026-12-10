@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistik und Regierungen – Parteicheck</title>
+<meta name="description" content="Amtliche Zeitreihen von STATEC und Observatoire de l'Habitat seit 2004 (Wohnpreise, Inflation, Arbeit, Bevölkerung, Verkehr, Klima), mit den jeweils regierenden Koalitionen hinterlegt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4effb,#15101d);--card:light-dark(#fdfbff,#211a2c);--ink:light-dark(#1d1330,#efe9f7);--mute:light-dark(#5b5070,#b3a8c6);--line:light-dark(#ddd2ef,#3a2e4d);--acc:light-dark(#482a7a,#c4a8f0);--band:light-dark(#ece4f7,#2a2138);--hd:#482a7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif}
+header{background:var(--hd);color:#fff;padding:18px 20px}
+header .in{max-width:1180px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header img{height:44px;width:auto;background:#fff;border-radius:6px;padding:3px}
+header a{color:#fff}
+header nav{margin-left:auto;display:flex;gap:14px;font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:20px}
+h1{font-weight:800;font-size:clamp(1.6rem,3.5vw,2.4rem);line-height:1.15;margin:.2em 0 .3em}
+h2{font-weight:800;font-size:1.3rem;margin:1.6em 0 .5em;border-bottom:2px solid var(--acc);padding-bottom:4px}
+.lead{max-width:760px;color:var(--mute);margin:0 0 14px}
+.warn{border-left:4px solid var(--acc);background:var(--card);padding:10px 14px;max-width:860px;margin:12px 0 18px;font-size:.95rem}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.filter button{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.filter button[aria-pressed=true]{background:var(--acc);color:light-dark(#fff,#15101d);border-color:var(--acc)}
+.leiste{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
+.leiste{overflow-x:auto}.leiste svg{display:block;width:100%;min-width:760px;height:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 14px 10px;position:relative}
+.card h3{margin:0;font-size:1.02rem;font-weight:800;line-height:1.25}
+.card .unit{color:var(--mute);font-size:.85rem;margin:2px 0 6px}
+.card .kpi{font-size:.9rem;margin:0 0 4px}
+.card .kpi b{font-weight:800}
+.card svg{display:block;width:100%;height:auto;overflow:visible}
+.card .src{font-size:.78rem;color:var(--mute);margin-top:6px}
+.card .src a{color:var(--mute)}
+.card details{font-size:.82rem;margin-top:4px}
+.card table{border-collapse:collapse;width:100%;margin-top:4px}
+.card td,.card th{padding:2px 6px;border-bottom:1px solid var(--line);text-align:right}
+.card td:first-child,.card th:first-child{text-align:left}
+.ax{font-size:11px;fill:var(--mute)}
+.gl{stroke:var(--line);stroke-width:1}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.8rem;padding:6px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-110%);display:none;z-index:2}
+.chip{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:3px;vertical-align:-1px}
+footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a href="index.html"><img src="logo.png" alt="Sensibilité Politique Piraten"></a>
+<div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem">Statistik und Regierungen</div></div>
+<nav><a href="index.html">Start</a><a href="statistik.html" aria-current="page">Statistik</a></nav>
+</div></header>
+<main>
+<h1>Was ist unter welcher Regierung passiert?</h1>
+<p class="lead">Amtliche Zeitreihen seit 2004 von STATEC und Observatoire de l'Habitat. Im Hintergrund jedes Diagramms liegen die Regierungsperioden, oben im Band die Farben der Koalitionsparteien.</p>
+<div class="warn" id="hinweis"></div>
+<div class="leiste" id="leiste" aria-label="Regierungen seit 2004"></div>
+<div class="filter" id="filter" role="group" aria-label="Thema wählen"></div>
+<div id="inhalt"></div>
+</main>
+<footer id="fuss"></footer>
+<script>
+const THEMEN={wohnen:"Wohnen",kaufkraft:"Kaufkraft und Index",arbeit:"Arbeit",zuwanderung:"Bevölkerung und Zuwanderung",mobilitaet:"Mobilität",klima:"Klima und Energie",soziales:"Soziales",steuern:"Staatsfinanzen und Wirtschaft"};
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const fmt=(v,d)=>v.toLocaleString("de-LU",{maximumFractionDigits:d,minimumFractionDigits:0});
+const dz=s=>{const d=new Date(s+"T00:00:00Z");return d.getUTCFullYear()+(d-Date.UTC(d.getUTCFullYear(),0,1))/31557600000};
+let D,P={},X0=2004,X1;
+
+fetch("data/statec/reihen.json").then(r=>r.json()).then(d=>{D=d;init()}).catch(()=>{document.getElementById("inhalt").textContent="Daten konnten nicht geladen werden."});
+
+function regAt(x){return D.regierungen.find(g=>dz(g.von)<=x&&(!g.bis||x<dz(g.bis)))}
+function parteiChips(ids){return ids.map(i=>`<span class="chip" style="background:${P[i].farbe}"></span>${P[i].name}`).join(" ")}
+
+function init(){
+  D.parteien.forEach(p=>P[p.id]=p);
+  X1=new Date().getFullYear()+1;
+  document.getElementById("hinweis").innerHTML="<b>Zuordnung, keine Ursache:</b> "+D.hinweis;
+  leiste();
+  const f=document.getElementById("filter");
+  const themen=[...new Set(D.reihen.map(r=>r.thema))];
+  ["alle",...themen].forEach((t,i)=>{const b=document.createElement("button");b.textContent=t==="alle"?"Alle Themen":THEMEN[t]||t;b.setAttribute("aria-pressed",i===0);b.onclick=()=>{f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));zeigen(t)};f.appendChild(b)});
+  const q=location.hash.slice(1);
+  zeigen(themen.includes(q)?q:"alle");
+  if(themen.includes(q))f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.textContent===THEMEN[q]));
+  document.getElementById("fuss").innerHTML=`Stand der Daten: ${D.stand}. Quellen: STATEC (lustat.statec.lu), Observatoire de l'Habitat (data.public.lu). Regierungsdaten: Vereidigungsdaten der Regierungen. Herausgeber: Sensibilité Politique Piraten. Alle Parteien nach denselben Regeln.`;
+}
+
+function bands(svg,x,top,h,stripe){
+  D.regierungen.forEach((g,i)=>{
+    const a=Math.max(dz(g.von),X0),b=Math.min(g.bis?dz(g.bis):X1,X1);if(b<=a)return;
+    if(i%2===0)el("rect",{x:x(a),y:top,width:x(b)-x(a),height:h,fill:"var(--band)"},svg);
+    const hh=stripe/g.parteien.length;
+    g.parteien.forEach((pid,k)=>el("rect",{x:x(a)+.5,y:top-stripe+k*hh,width:Math.max(x(b)-x(a)-1,1),height:hh,fill:P[pid].farbe},svg));
+  });
+}
+
+function leiste(){
+  const W=1100,H=92,L=16,R=16,x=v=>L+(v-X0)/(X1-X0)*(W-L-R);
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Zeitleiste der Regierungen seit 2004"});
+  bands(svg,x,18,46,12);
+  D.regierungen.forEach(g=>{const a=Math.max(dz(g.von),X0),b=Math.min(g.bis?dz(g.bis):X1,X1);if(b<=a)return;
+    if(b-a>1.5){const t=el("text",{x:(x(a)+x(b))/2,y:40,"text-anchor":"middle","font-size":13,"font-weight":700,fill:"var(--ink)"},svg);t.textContent=g.name;
+    const u=el("text",{x:(x(a)+x(b))/2,y:56,"text-anchor":"middle",class:"ax"},svg);u.textContent=g.parteien.map(p=>P[p].name).join(" · ")}});
+  for(let y=X0;y<=X1;y+=2){el("line",{x1:x(y),x2:x(y),y1:64,y2:70,class:"gl"},svg);const t=el("text",{x:x(y),y:84,"text-anchor":"middle",class:"ax"},svg);t.textContent=y}
+  document.getElementById("leiste").appendChild(svg);
+}
+
+function zeigen(thema){
+  const box=document.getElementById("inhalt");box.innerHTML="";
+  const themen=thema==="alle"?[...new Set(D.reihen.map(r=>r.thema))]:[thema];
+  themen.forEach(t=>{
+    const h=document.createElement("h2");h.textContent=THEMEN[t]||t;h.id="t-"+t;box.appendChild(h);
+    const g=document.createElement("div");g.className="grid";box.appendChild(g);
+    D.reihen.filter(r=>r.thema===t).forEach(r=>g.appendChild(karte(r)));
+  });
+}
+
+function karte(r){
+  const c=document.createElement("article");c.className="card";
+  const v=r.werte,dec=Math.max(...v.map(w=>(String(w[1]).split(".")[1]||"").length));
+  const first=v[0],last=v[v.length-1];
+  c.innerHTML=`<h3>${r.titel}</h3><div class="unit">${r.einheit}</div><p class="kpi">${first[0]}: <b>${fmt(first[1],dec)}</b> → ${last[0]}: <b>${fmt(last[1],dec)}</b></p>`;
+  const W=360,H=190,L=44,R=8,T=16,B=22;
+  const x=y=>L+(y+.5-X0)/(X1-X0)*(W-L-R);
+  let lo=Math.min(...v.map(w=>w[1])),hi=Math.max(...v.map(w=>w[1]));
+  if(lo>0&&lo/hi<.5)lo=0; if(hi<0)hi=0;
+  const pad=(hi-lo)*.08||1;lo=lo===0?0:lo-pad;hi+=pad;
+  const y=val=>T+(1-(val-lo)/(hi-lo))*(H-T-B);
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":`${r.titel}, ${first[0]} bis ${last[0]}`});
+  const xb=v2=>L+(v2-X0)/(X1-X0)*(W-L-R);
+  bands(svg,xb,T,H-T-B,6);
+  const ticks=nice(lo,hi,4);
+  ticks.forEach(tv=>{el("line",{x1:L,x2:W-R,y1:y(tv),y2:y(tv),class:"gl"},svg);const t=el("text",{x:L-5,y:y(tv)+4,"text-anchor":"end",class:"ax"},svg);t.textContent=kurz(tv)});
+  if(lo<0&&hi>0)el("line",{x1:L,x2:W-R,y1:y(0),y2:y(0),stroke:"var(--mute)","stroke-width":1},svg);
+  [2004,2009,2014,2019,2024].forEach(yr=>{if(yr<X1){const t=el("text",{x:xb(yr),y:H-6,"text-anchor":"start",class:"ax"},svg);t.textContent=yr}});
+  // Linie, bei Lücken unterbrochen
+  let d="";v.forEach((w,i)=>{d+=(i&&w[0]-v[i-1][0]===1?"L":"M")+x(w[0]).toFixed(1)+","+y(w[1]).toFixed(1)});
+  el("path",{d,fill:"none",stroke:"var(--acc)","stroke-width":2,"stroke-linejoin":"round"},svg);
+  el("circle",{cx:x(last[0]),cy:y(last[1]),r:4,fill:"var(--acc)",stroke:"var(--card)","stroke-width":2},svg);
+  const cross=el("line",{y1:T,y2:H-B,stroke:"var(--mute)","stroke-width":1,"stroke-dasharray":"3 3",visibility:"hidden"},svg);
+  const dot=el("circle",{r:5,fill:"var(--acc)",stroke:"var(--card)","stroke-width":2,visibility:"hidden"},svg);
+  const hit=el("rect",{x:L,y:0,width:W-L-R,height:H,fill:"transparent"},svg);
+  c.appendChild(svg);
+  const tip=document.createElement("div");tip.className="tip";c.appendChild(tip);
+  const move=ev=>{
+    const pt=svg.getBoundingClientRect(),sx=(ev.clientX-pt.left)*W/pt.width;
+    let best=v[0];v.forEach(w=>{if(Math.abs(x(w[0])-sx)<Math.abs(x(best[0])-sx))best=w});
+    const g=regAt(best[0]+.5);
+    cross.setAttribute("x1",x(best[0]));cross.setAttribute("x2",x(best[0]));cross.setAttribute("visibility","visible");
+    dot.setAttribute("cx",x(best[0]));dot.setAttribute("cy",y(best[1]));dot.setAttribute("visibility","visible");
+    tip.innerHTML=`<b>${best[0]}: ${fmt(best[1],dec)}</b><br>${g?("Regierung "+g.name+": "+g.parteien.map(p=>P[p].name).join(", ")):""}`;
+    const cr=c.getBoundingClientRect();tip.style.left=(x(best[0])*pt.width/W+pt.left-cr.left)+"px";tip.style.top=(y(best[1])*pt.height/H+pt.top-cr.top)+"px";tip.style.display="block";
+  };
+  hit.addEventListener("pointermove",move);hit.addEventListener("pointerdown",move);
+  hit.addEventListener("pointerleave",()=>{tip.style.display="none";cross.setAttribute("visibility","hidden");dot.setAttribute("visibility","hidden")});
+  // Tabellenansicht
+  const rows=v.map(w=>{const g=regAt(w[0]+.5);return `<tr><td>${w[0]}</td><td>${fmt(w[1],dec)}</td><td>${g?g.name:""}</td></tr>`}).join("");
+  const det=document.createElement("details");det.innerHTML=`<summary>Tabelle</summary><table><tr><th>Jahr</th><th>Wert</th><th>Regierung (Jahresmitte)</th></tr>${rows}</table>`;
+  c.appendChild(det);
+  const src=document.createElement("div");src.className="src";
+  src.innerHTML=`${r.hinweis?r.hinweis+"<br>":""}Quelle: <a href="${r.url}" rel="noopener">${r.quelle}</a>. Lizenz: ${r.lizenz}.`;
+  c.appendChild(src);
+  return c;
+}
+function nice(lo,hi,n){const s=Math.pow(10,Math.floor(Math.log10((hi-lo)/n)));const st=[1,2,2.5,5,10].map(m=>m*s).find(m=>(hi-lo)/m<=n)||s*10;const out=[];for(let t=Math.ceil(lo/st)*st;t<=hi+1e-9;t+=st)out.push(+t.toFixed(6));return out}
+function kurz(v){const a=Math.abs(v);if(a>=1e6)return fmt(v/1e6,1)+" Mio";if(a>=1e4)return fmt(v/1e3,0)+"k";return fmt(v,2)}
+</script>
+</body>
+</html>
