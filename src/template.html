@@ -72,7 +72,7 @@ details.pirbox>summary{background:var(--pir)}
 .vt{width:100%;font-size:14px}
 .vt th,.vt td{border-bottom:1px solid var(--line);padding:7px 5px;text-align:center;white-space:nowrap}
 .vt th:first-child,.vt td:first-child{text-align:left;white-space:normal;min-width:220px}
-.vt .pir{background:var(--pir)}
+.vt .pir,.vt tr.pir td{background:var(--pir)}
 .v{display:inline-block;min-width:44px;padding:1px 6px;border-radius:3px;font-size:12px;font-weight:600}
 .v.ja{background:#2f8f4e;color:#fff}.v.nein{background:#b3263b;color:#fff}.v.enthaltung{background:#c9a227;color:#1d1330}.v.abwesend{background:var(--line);color:var(--mute)}.v.gemischt{background:repeating-linear-gradient(45deg,#2f8f4e 0 6px,#b3263b 6px 12px);color:#fff}
 .gov{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 12px;align-items:center;margin-top:14px}
@@ -106,7 +106,7 @@ footer{border-top:1px solid var(--line)}
 <p class="pub">Sensibilité Politique Piraten · Chambre des Députés</p>
 <h1>Was versprechen die Parteien, und wie stimmen sie ab?</h1>
 <p class="note">Wahlprogramme, Abstimmungen der Chamber und Regierungsrollen seit 2004, jede Aussage mit Quelle. Stand Programme <span id="stand"></span>, Chamber-Daten <span id="chdstand">werden geladen</span>.</p>
-<nav class="nav"><a href="#themen">Themen</a><a href="#chamber">Chamber</a><a href="#abstimmungen">Abstimmungen</a><a href="#motion">Motions-Check</a><a href="statistik.html">Statistik</a><a href="#impressum">Impressum</a></nav>
+<nav class="nav"><a href="#themen">Themen</a><a href="#chamber">Chamber</a><a href="#abstimmungen">Abstimmungen</a><a href="#aktiv">Fragen &amp; Präsenz</a><a href="#motion">Motions-Check</a><a href="statistik.html">Statistik</a><a href="#impressum">Impressum</a></nav>
 </div></div></header>
 
 <section class="band" id="themen"><div class="wrap">
@@ -130,6 +130,12 @@ footer{border-top:1px solid var(--line)}
 <h2>Letzte Abstimmungen</h2>
 <p class="note">Mehrheit der Stimmen je Partei. Quelle: Chambre des Députés, Open Data (CC0).</p>
 <div class="scroll" id="lastvotes"><p class="note">Wird geladen …</p></div>
+</div></section>
+
+<section class="band" id="aktiv" style="padding-top:0"><div class="wrap">
+<h2>Parlamentarische Fragen und Präsenz</h2>
+<p class="note">Zählt, was die Chamber selbst veröffentlicht: parlamentarische Fragen (QP) seit 2004, Anwesenheit in öffentlichen Sitzungen und Teilnahme an Abstimmungen. Viele Fragen sagen nichts über ihre Qualität; Regierungsparteien stellen traditionell weniger Fragen, weil sie die Minister stellen.</p>
+<div id="aktivbox"><p class="note">Wird geladen …</p></div>
 </div></section>
 
 <section class="band" id="motion" style="padding-top:0"><div class="wrap">
@@ -221,9 +227,10 @@ const renderTopic = id => {
   const tv = topicVotes(t), tm = topicMotions(t);
   h += `<h3>Abstimmungen zum Thema</h3>${tv.length ? `<div class="scroll">${voteRows(tv)}</div><p class="note">${tv.length} Abstimmungen mit passenden Stichworten im Titel, neueste zuerst.</p>` : '<p class="note">' + (CHD.votes.length ? 'Keine passenden Abstimmungen gefunden.' : 'Chamber-Daten werden geladen …') + '</p>'}`;
   if (tm.length) h += `<h3>Motionen zum Thema</h3><details><summary>${tm.length} Motionen (Stand Datensatz ${esc(CHD.meta?.motions?.stand?.slice(0, 10) || '')})</summary>${motionList(tm.slice(0, 60))}</details>`;
+  h += `<h3>Parlamentarische Fragen zum Thema</h3><div id="tqp"><p class="note">Wird geladen …</p></div>`;
   h += `<h3>Was sagen die Parteien in der Chamber?</h3><div id="reden"><p class="note">Redeauszüge werden geladen …</p></div>`;
   topicEl.innerHTML = h;
-  loadReden(t);
+  loadReden(t); loadQP(t);
   const det = document.getElementById('detail');
   topicEl.querySelector('.mx')?.addEventListener('click', e => { const b = e.target.closest('.dot'); if (!b) return; topicEl.querySelectorAll('.dot.on').forEach(d => d.classList.remove('on')); b.classList.add('on'); const i = t.instrumente.find(i => i.id === b.dataset.i); det.innerHTML = `<h3 style="margin-top:0">${esc(i.name)}</h3>` + cell(i.id, b.dataset.p).map(quoteHTML).join(''); });
 };
@@ -302,8 +309,50 @@ document.getElementById('mgo').addEventListener('click', check);
 document.getElementById('mclr').addEventListener('click', () => { document.getElementById('mtext').value = ''; check(); });
 check();
 
-/* Load chamber data */
 const J = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(r.status));
+
+/* Parlamentarische Fragen und Präsenz */
+let FRAGEN = null, AKT = null;
+const pct = (a, b) => b ? Math.round(a * 1000 / b) / 10 + ' %' : '–';
+const loadQP = t => {
+  const el = document.getElementById('tqp'); if (!el) return;
+  const show = () => {
+    if (document.getElementById('tqp') !== el) return;
+    const fs = FRAGEN.filter(q => hasAny(norm(q.titel), t.stichworte_fr));
+    if (!fs.length) { el.innerHTML = '<p class="note">Keine passenden Fragen gefunden.</p>'; return; }
+    const cnt = (p, f) => fs.filter(q => q.parteien.includes(p) && f(q)).length;
+    const cur = q => q.leg === '18', prev = q => q.leg === '17';
+    el.innerHTML = `<div class="scroll"><table class="vt"><thead><tr><th>Fragen mit passenden Stichworten im Titel</th>${parties.map(p => `<th class="${p.id === HER ? 'pir' : ''}"><span style="color:${esc(p.farbe)}">●</span> ${esc(p.name)}</th>`).join('')}</tr></thead><tbody>
+<tr><td>seit 2023 (laufende Legislatur)</td>${parties.map(p => `<td class="${p.id === HER ? 'pir' : ''}">${cnt(p.id, cur)}</td>`).join('')}</tr>
+<tr><td>2018–2023</td>${parties.map(p => `<td class="${p.id === HER ? 'pir' : ''}">${cnt(p.id, prev)}</td>`).join('')}</tr>
+<tr><td>seit 2004 gesamt</td>${parties.map(p => `<td class="${p.id === HER ? 'pir' : ''}">${cnt(p.id, () => true)}</td>`).join('')}</tr></tbody></table></div>
+<details><summary class="note">Die ${Math.min(40, fs.length)} neuesten von ${fs.length} Fragen</summary>${qpList(fs.slice(0, 40))}</details>`;
+  };
+  if (FRAGEN) return show();
+  J('data/chd/fragen.json').then(f => { FRAGEN = f; show(); }).catch(() => { el.innerHTML = '<p class="note">Fragen konnten nicht geladen werden.</p>'; });
+};
+const qpList = fs => `<ul class="note">${fs.map(q => { const pir = q.parteien.includes(HER); return `<li ${pir ? 'style="background:var(--pir)"' : ''}>${esc(q.datum.split('-').reverse().join('.'))} · QP ${esc(q.nr)} (${esc(q.typ)}) · ${q.autoren.map((a, i) => esc(a) + (q.parteien[i] && P[q.parteien[i]] ? ` <span class="pc" style="--c:${esc(P[q.parteien[i]].farbe)}">${esc(P[q.parteien[i]].name)}</span>` : '')).join(', ')}<br><b>${esc(q.titel)}</b>${q.an.length ? ' · an ' + esc(q.an.join(', ')) : ''} · ${q.antwort ? 'beantwortet ' + esc(q.antwort.split('-').reverse().join('.')) : 'noch keine Antwort'}</li>`; }).join('')}</ul>`;
+const renderAktiv = a => {
+  const el = document.getElementById('aktivbox');
+  const sz = nowLeg.sitze || {};
+  const pers = Object.entries(a.personen).map(([n, x]) => ({n, ...x}));
+  const byP = id => pers.filter(x => x.partei === id);
+  const sumS = (xs, k) => xs.reduce((s, x) => s + (x.sitzungen?.[k] || 0), 0);
+  const sitzQuote = xs => { const tot = xs.reduce((s, x) => s + Object.values(x.sitzungen || {}).reduce((u, v) => u + v, 0), 0); return pct(sumS(xs, 'PRESENT'), tot); };
+  const abQuote = xs => { const v = xs.filter(x => x.abstimmungen); return pct(v.reduce((s, x) => s + x.abstimmungen.abgestimmt, 0), v.reduce((s, x) => s + x.abstimmungen.moeglich, 0)); };
+  const QL = a.qp_leg || {}, leg18 = p => (QL[p] || {})['18'] || 0, leg17 = p => (QL[p] || {})['17'] || 0;
+  const pz = a.praesenz_zeitraum ? a.praesenz_zeitraum.map(d => d.split('-').reverse().join('.')).join('–') : '';
+  let h = `<div class="scroll"><table class="vt"><thead><tr><th>Partei</th><th>Sitze 2023</th><th>QP seit 2023</th><th>QP je Sitz</th><th>QP 2018–2023</th><th>Anwesenheit Sitzungen<br><small>${esc(pz)}</small></th><th>Teilnahme Abstimmungen<br><small>seit 11/2023, ${esc(a.abstimmungen_anzahl)} Abst.</small></th></tr></thead><tbody>` +
+    parties.map(p => `<tr class="${p.id === HER ? 'pir' : ''}"><td><span style="color:${esc(p.farbe)}">●</span> <b>${esc(p.name)}</b>${p.id === HER ? ' <span class="badge her">Herausgeber</span>' : ''} <span class="note">${esc(roleAt(p.id, 2024))}</span></td><td>${sz[p.id] || 0}</td><td>${leg18(p.id)}</td><td>${sz[p.id] ? Math.round(leg18(p.id) / sz[p.id]) : '–'}</td><td>${leg17(p.id)}</td><td>${sitzQuote(byP(p.id))}</td><td>${abQuote(byP(p.id))}</td></tr>`).join('') + '</tbody></table></div>';
+  const years = [...new Set(Object.values(a.qp_jahr).flatMap(o => Object.keys(o)))].filter(y => y >= '2004').sort();
+  h += `<h3>Parlamentarische Fragen pro Jahr</h3><div class="scroll"><table class="vt"><thead><tr><th>Partei</th>${years.map(y => `<th>${esc(y)}</th>`).join('')}</tr></thead><tbody>${parties.map(p => `<tr class="${p.id === HER ? 'pir' : ''}"><td><span style="color:${esc(p.farbe)}">●</span> ${esc(p.name)}</td>${years.map(y => { const l = leg.find(l => l.von < +y && +y <= l.bis); return `<td title="${l && l.regierung.includes(p.id) ? 'Regierung' : 'Opposition'}" style="${l && l.regierung.includes(p.id) ? 'font-style:italic;opacity:.7' : ''}">${(a.qp_jahr[p.id] || {})[y] || 0}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div><p class="note">Kursiv: Jahre in der Regierung. Eine Frage mehrerer Abgeordneter derselben Partei zählt einmal. ${esc(a.qp_ohne_partei)} ältere Fragen konnten keiner Partei zugeordnet werden.</p>`;
+  h += `<h3>Abgeordnete</h3><p class="note">Alle Personen mit Daten seit 2018. QP nach Legislatur, Anwesenheit in öffentlichen Sitzungen (entschuldigt und Auslandsmission zählen als nicht anwesend, werden aber getrennt gezeigt).</p>` + parties.map(p => { const xs = byP(p.id).sort((x, y) => (y.qp['18'] || 0) - (x.qp['18'] || 0) || (y.qp['17'] || 0) - (x.qp['17'] || 0)).filter(x => x.qp['18'] || x.qp['17'] || x.abstimmungen || Object.keys(x.sitzungen || {}).length); if (!xs.length) return '';
+    return `<details ${p.id === HER ? 'open' : ''} class="${p.id === HER ? 'pirbox' : ''}"><summary><span style="color:${esc(p.farbe)}">●</span> <b>${esc(p.name)}</b> <span class="note">${xs.length} Personen</span></summary><div class="scroll"><table class="vt"><thead><tr><th>Name</th><th>QP seit 2023</th><th>QP 2018–2023</th><th>Sitzungen anwesend</th><th>entschuldigt</th><th>Auslandsmission</th><th>Abstimmungen</th></tr></thead><tbody>${xs.map(x => `<tr><td>${esc(x.n)}</td><td>${x.qp['18'] || 0}</td><td>${x.qp['17'] || 0}</td><td>${x.sitzungen?.PRESENT || 0} (${sitzQuote([x])})</td><td>${x.sitzungen?.EXCUSED || 0}</td><td>${x.sitzungen?.FOREIGN_MISSION || 0}</td><td>${x.abstimmungen ? `${x.abstimmungen.abgestimmt}/${x.abstimmungen.moeglich} (${pct(x.abstimmungen.abgestimmt, x.abstimmungen.moeglich)})` : '–'}</td></tr>`).join('')}</tbody></table></div></details>`; }).join('');
+  h += `<p class="note">Quellen: Chambre des Députés Open Data (CC0): Liste des questions parlementaires (Stand ${esc((a.quellen.fragen?.stand || '').slice(0, 10))}), Liste des présences en séances publiques (Stand ${esc((a.quellen.praesenz?.stand || '').slice(0, 10))}, deckt ${esc(pz)} ab), Liste des votes (Stand ${esc((a.quellen.votes?.stand || '').slice(0, 10))}). Partei der Fragesteller über Abstimmungslisten, QP-Volltexte und Sitzungsprotokolle zugeordnet.</p>`;
+  el.innerHTML = h;
+};
+J('data/chd/aktivitaet.json').then(a => { AKT = a; renderAktiv(a); }).catch(() => { document.getElementById('aktivbox').innerHTML = '<p class="note">Daten konnten nicht geladen werden.</p>'; });
+/* Load chamber data */
 Promise.all([J('data/chd/abstimmungen.json'), J('data/chd/gesetze.json'), J('data/chd/motionen.json'), J('data/chd/meta.json')]).then(([v, l, m, meta]) => {
   CHD = {votes: v, lois: l, motions: m, meta};
   document.getElementById('chdstand').textContent = 'Abstimmungen ' + (meta.votes?.stand || '').slice(0, 10) + ', Gesetze/Motionen ' + (meta.lois?.stand || '').slice(0, 10);

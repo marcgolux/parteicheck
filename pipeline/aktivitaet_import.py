@@ -117,10 +117,12 @@ def run(out):
     # ---------- Kennzahlen
     qp_jahr = collections.defaultdict(collections.Counter)     # partei -> jahr -> anzahl (jede Frage einmal je Partei)
     qp_person = collections.defaultdict(collections.Counter)   # person -> leg -> anzahl
+    qp_leg = collections.defaultdict(collections.Counter)      # partei -> leg -> anzahl
     person_partei = {}
     for q in fragen:
         for p in set(x for x in q['parteien'] if x):
             qp_jahr[p][q['datum'][:4]] += 1
+            qp_leg[p][q['leg']] += 1
         for a, p in zip(q['autoren'], q['parteien']):
             qp_person[a][q['leg']] += 1
             if p:
@@ -157,6 +159,7 @@ def run(out):
            'praesenz_zeitraum': [pr_dates[0], pr_dates[-1]] if pr_dates else None,
            'abstimmungen_ab': start, 'abstimmungen_anzahl': len(alle),
            'qp_jahr': {p: dict(sorted(c.items())) for p, c in qp_jahr.items()}, 'qp_ohne_partei': unbekannt,
+           'qp_leg': {p: dict(c) for p, c in qp_leg.items()},
            'personen': dict(sorted(personen.items()))}
     json.dump(akt, open(out / 'aktivitaet.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(len(fragen), 'Fragen,', unbekannt, 'ohne Partei,', len(personen), 'Personen')
