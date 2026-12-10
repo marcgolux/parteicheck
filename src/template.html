@@ -104,7 +104,7 @@ footer{border-top:1px solid var(--line)}
 <p class="pub">Sensibilité Politique Piraten · Chambre des Députés</p>
 <h1>Was versprechen die Parteien, und wie stimmen sie ab?</h1>
 <p class="note">Wahlprogramme, Abstimmungen der Chamber und Regierungsrollen seit 2004, jede Aussage mit Quelle. Stand Programme <span id="stand"></span>, Chamber-Daten <span id="chdstand">werden geladen</span>.</p>
-<nav class="nav"><a href="#themen">Themen</a><a href="#chamber">Chamber</a><a href="#abstimmungen">Abstimmungen</a><a href="#motion">Motions-Check</a><a href="#impressum">Impressum</a></nav>
+<nav class="nav"><a href="#themen">Themen</a><a href="#chamber">Chamber</a><a href="#abstimmungen">Abstimmungen</a><a href="#motion">Motions-Check</a><a href="statistik.html">Statistik</a><a href="#impressum">Impressum</a></nav>
 </div></div></header>
 
 <section class="band" id="themen"><div class="wrap">
@@ -209,7 +209,8 @@ const renderTopic = id => {
   if (!t) { topicEl.innerHTML = overview(); return; }
   const tp = pos.filter(x => x.thema === t.id);
   const cell = (iid, pid) => tp.filter(x => x.p.id === pid && x.instrumente.includes(iid));
-  let h = `<h2>${esc(t.name)}</h2><p class="note">${esc(t.kurz)}</p>`;
+  const STAT = {wohnen:'wohnen',kaufkraft:'kaufkraft',zuwanderung:'zuwanderung',mobilitaet:'mobilitaet',klima:'klima',steuern:'steuern',renten:'soziales'};
+  let h = `<h2>${esc(t.name)}</h2><p class="note">${esc(t.kurz)}</p>` + (STAT[t.id] ? `<p class="note"><a href="statistik.html#${STAT[t.id]}">Amtliche Zahlen zum Thema mit Regierungsperioden (STATEC)</a></p>` : '');
   if (t.instrumente.length) {
     const ins = t.instrumente.filter(i => tp.some(x => x.instrumente.includes(i.id)));
     h += `<h3>Wer schlägt was vor?</h3><p class="note">Punkt anklicken für Zitate. Unter dem Namen: Rolle beim Schreiben des Programms 2023.</p><div class="scroll"><table class="mx"><thead><tr><th>Instrument</th>${parties.map(p => `<th class="${p.id === HER ? 'pir' : ''}"><span style="color:${esc(p.farbe)}">●</span> ${esc(p.name)}<small>${esc(roleAt(p.id, 2023))}</small></th>`).join('')}</tr></thead><tbody>${ins.map(i => `<tr><th scope="row">${esc(i.name)}</th>${parties.map(p => { const n = cell(i.id, p.id).length; return `<td class="${p.id === HER ? 'pir' : ''}">${n ? `<button class="dot" type="button" style="background:${esc(p.farbe)}" data-i="${esc(i.id)}" data-p="${esc(p.id)}" aria-label="${esc(p.name)}: ${esc(i.name)}">${n}</button>` : t.ausgewertet.includes(p.id) ? '<span class="none" title="keine Aussage gefunden"></span>' : '<span class="na">offen</span>'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div><div class="detail" id="detail"><p class="note">Wähle einen Punkt. „offen“ heißt: Programm noch nicht ausgewertet.</p></div>`;
