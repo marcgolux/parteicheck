@@ -69,6 +69,7 @@ details.pirbox>summary{background:var(--pir)}
 .badge.opp{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .badge.her{background:var(--hd);color:#fff;border-color:var(--hd)}
 .q.ka{--c:#8a8a8a}
+.fokus{border:2px solid var(--hd);border-radius:8px;padding:12px 16px;margin:12px 0 18px;background:var(--card)}.fokus h3{margin:0 0 8px;color:var(--hd)}.fokus ul{margin:0;padding-left:18px}.fokus li{margin:0 0 8px}
 .ums{margin-top:6px;font-size:14px;border-top:1px dashed var(--line);padding-top:6px}
 .vt{width:100%;font-size:14px}
 .vt th,.vt td{border-bottom:1px solid var(--line);padding:7px 5px;text-align:center;white-space:nowrap}
@@ -280,6 +281,8 @@ const renderTopic = id => {
   const cell = (iid, pid) => tp.filter(x => x.p.id === pid && x.instrumente.includes(iid));
   const STAT = {wohnen:'wohnen',kaufkraft:'kaufkraft',zuwanderung:'zuwanderung',mobilitaet:'mobilitaet',klima:'klima',steuern:'steuern',renten:'soziales'};
   let h = `<h2>${esc(L(th, 'name'))}</h2><p class="note">${esc(L(th, 'kurz'))}</p>` + (STAT[th.id] ? `<p class="note"><a href="{{link:statistik.html}}#${STAT[th.id]}">${tx('stat_link')}</a></p>` : '');
+  const fok = tp.filter(x => x.fokus && x.p.id === HER).sort((a, b) => (b.q.datum || '').localeCompare(a.q.datum || ''));
+  if (fok.length) h += `<div class="fokus"><h3>${tx('fokus_h', {p: esc(P[HER].name)})}</h3><ul>${fok.map(x => `<li><b>${esc(L(x, 'kurz'))}</b><br><span class="note">„${esc(x.zitat)}“ · <a href="${esc(x.q.url)}" target="_blank" rel="noopener">${esc(L(x.q, 'typ'))} ${esc(dt(x.q.datum))}</a>${x.q.typ === 'Motion' ? ' · ' + esc(x.q.titel.split(': ').slice(1).join(': ')) : ''}</span></li>`).join('')}</ul></div>`;
   if (th.instrumente.length) {
     const ins = th.instrumente.filter(i => tp.some(x => x.instrumente.includes(i.id)));
     h += `<h3>${tx('who_h')}</h3><p class="note">${tx('who_note')}</p><div class="scroll"><table class="mx"><thead><tr><th>${tx('instrument')}</th>${parties.map(p => `<th class="${p.id === HER ? 'pir' : ''}"><span style="color:${col(p.farbe)}">●</span> ${esc(p.name)}<small>${esc(RL(roleAt(p.id, 2023)))}</small></th>`).join('')}</tr></thead><tbody>${ins.map(i => `<tr><th scope="row">${esc(L(i, 'name'))}</th>${parties.map(p => { const n = cell(i.id, p.id).length; return `<td class="${p.id === HER ? 'pir' : ''}">${n ? `<button class="dot" type="button" style="background:${col(p.farbe)}" data-i="${esc(i.id)}" data-p="${esc(p.id)}" aria-label="${esc(p.name)}: ${esc(L(i, 'name'))}">${n}</button>` : th.ausgewertet.includes(p.id) ? `<span class="none" title="${tx('no_statement')}"></span>` : `<span class="na">${tx('open')}</span>`}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div><div class="detail" id="detail"><p class="note">${tx('choose_dot')}</p></div>`;

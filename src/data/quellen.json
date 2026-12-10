@@ -232,5 +232,18 @@
   "abgerufen": "2026-12-10",
   "typ_lb": "Motioun",
   "typ_fr": "Motion"
+ },
+ {
+  "id": "piraten-rede-2026-10-14",
+  "partei": "piraten",
+  "typ": "Rede",
+  "titel": "Marc Goergen an der Chamber, 14.10.2026 (Chamberblietchen 68, S. 29)",
+  "jahr": 2026,
+  "datum": "2026-10-14",
+  "sprache": "lb",
+  "url": "https://www.piraten.lu/dokumenter/chamber-68.pdf#page=29",
+  "abgerufen": "2026-12-10",
+  "typ_lb": "Ried",
+  "typ_fr": "Discours"
  }
 ]
