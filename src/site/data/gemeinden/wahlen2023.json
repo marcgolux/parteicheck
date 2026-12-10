@@ -1,0 +1,1084 @@
+{
+"stand": "2026-12-10",
+"quelle": "https://elections.public.lu/de/elections-communales/2023/resultats.html",
+"hinweis": "Vorläufige amtliche Ergebnisse vom 11. Juni 2023. Nur Gemeinden mit Verhältniswahl, in denen eine Piraten-Liste antrat. Spätere Wechsel im Gemeinderat (Nachrücker, Parteiwechsel) sind hier nicht enthalten.",
+"gemeinden": [
+{
+"slug": "betzdorf",
+"name": "Betzdorf",
+"wahlsystem": "Verhältniswahl",
+"url": "https://elections.public.lu/de/elections-communales/2023/resultats/communes/betzdorf.html",
+"sitze": 11,
+"waehler": 2398,
+"listen": [
+{
+"liste": "LSAP",
+"partei": "lsap",
+"stimmen": 4041,
+"prozent": 19.9,
+"sitze": 2,
+"gewaehlt": [
+"RUPPERT Marie-Claire",
+"DAHLEM Reinhold (dit Holdy)"
+]
+},
+{
+"liste": "DP",
+"partei": "dp",
+"stimmen": 4021,
+"prozent": 19.8,
+"sitze": 2,
+"gewaehlt": [
+"LAMHENE Patrick",
+"DA COSTA Hugo"
+]
+},
+{
+"liste": "déi gréng",
+"partei": "greng",
+"stimmen": 4893,
+"prozent": 24.09,
+"sitze": 3,
+"gewaehlt": [
+"KLARES-GOERGEN Fernande",
+"MEISCH Jim",
+"BOSSELER Marc"
+]
+},
+{
+"liste": "CSV",
+"partei": "csv",
+"stimmen": 6114,
+"prozent": 30.1,
+"sitze": 4,
+"gewaehlt": [
+"RIES Marc",
+"SCHMIT WEIGEL Sylvette",
+"SIGURDSSON Olafur",
+"BODEN Claude"
+]
+},
+{
+"liste": "PIRATEN",
+"partei": "piraten",
+"stimmen": 1242,
+"prozent": 6.11,
+"sitze": 0,
+"gewaehlt": []
+}
+]
+},
+{
+"slug": "differdange",
+"name": "Differdingen",
+"wahlsystem": "Verhältniswahl",
+"url": "https://elections.public.lu/de/elections-communales/2023/resultats/communes/differdange.html",
+"sitze": 19,
+"waehler": 13416,
+"listen": [
+{
+"liste": "LSAP",
+"partei": "lsap",
+"stimmen": 43567,
+"prozent": 25.95,
+"sitze": 6,
+"gewaehlt": [
+"ALTMEISCH Guy",
+"WAGNER Thierry",
+"BERTINELLI Fred",
+"CHARLÉ Zenia",
+"MULLER Erny",
+"SCHEUREN Michel"
+]
+},
+{
+"liste": "DP",
+"partei": "dp",
+"stimmen": 24723,
+"prozent": 14.72,
+"sitze": 3,
+"gewaehlt": [
+"MEISCH François, dit Fränz",
+"DA SILVA Elisabeth",
+"MEISCH Michel"
+]
+},
+{
+"liste": "déi gréng",
+"partei": "greng",
+"stimmen": 23980,
+"prozent": 14.28,
+"sitze": 3,
+"gewaehlt": [
+"AGUIAR Paulo",
+"PREGNO Laura",
+"SCHÜTZ Manon"
+]
+},
+{
+"liste": "CSV",
+"partei": "csv",
+"stimmen": 38522,
+"prozent": 22.94,
+"sitze": 5,
+"gewaehlt": [
+"ULVELING Tom",
+"TEMPELS Guy",
+"HARTUNG Jerry",
+"CEMAN Emina",
+"OLTEN Claude"
+]
+},
+{
+"liste": "Déi Konservativ",
+"partei": "konservativ",
+"stimmen": 3283,
+"prozent": 1.96,
+"sitze": 0,
+"gewaehlt": []
+},
+{
+"liste": "KPL",
+"partei": "kpl",
+"stimmen": 6503,
+"prozent": 3.87,
+"sitze": 0,
+"gewaehlt": []
+},
+{
+"liste": "déi Lénk",
+"partei": "lenk",
+"stimmen": 8959,
+"prozent": 5.34,
+"sitze": 1,
+"gewaehlt": [
+"DIDERICH Gary"
+]
+},
+{
+"liste": "FOKUS",
+"partei": "fokus",
+"stimmen": 3863,
+"prozent": 2.3,
+"sitze": 0,
+"gewaehlt": []
+},
+{
+"liste": "PIRATEN",
+"partei": "piraten",
+"stimmen": 14507,
+"prozent": 8.64,
+"sitze": 1,
+"gewaehlt": [
+"ENGEL Morgan"
+]
+}
+]
+},
+{
+"slug": "esch-sur-alzette",
+"name": "Esch an der Alzette",
+"wahlsystem": "Verhältniswahl",
+"url": "https://elections.public.lu/de/elections-communales/2023/resultats/communes/esch-sur-alzette.html",
+"sitze": 19,
+"waehler": 15843,
+"listen": [
+{
+"liste": "LSAP",
+"partei": "lsap",
+"stimmen": 57719,
+"prozent": 29.57,
+"sitze": 6,
+"gewaehlt": [
+"FALTZ Steve",
+"BRAZ Liz",
+"AGOVIC Enesa",
+"PULLI Sacha",
+"FUNCK Ben",
+"TONNAR Jean"
+]
+},
+{
+"liste": "DP",
+"partei": "dp",
+"stimmen": 21177,
+"prozent": 10.85,
+"sitze": 2,
+"gewaehlt": [
+"KNAFF Pim",
+"SCHOLL Daliah"
+]
+},
+{
+"liste": "déi gréng",
+"partei": "greng",
+"stimmen": 17908,
+"prozent": 9.17,
+"sitze": 2,
+"gewaehlt": [
+"SEHOVIC Meris",
+"RAGNI Mandy"
+]
+},
+{
+"liste": "CSV",
+"partei": "csv",
+"stimmen": 57683,
+"prozent": 29.55,
+"sitze": 6,
+"gewaehlt": [
+"MISCHO Georges",
+"WEIS Christian",
+"ZWALLY André",
+"CAVALEIRO Bruno",
+"BERMES Pascal",
+"Dr. WEYRICH Joy"
+]
+},
+{
+"liste": "KPL",
+"partei": "kpl",
+"stimmen": 4056,
+"prozent": 2.08,
+"sitze": 0,
+"gewaehlt": []
+},
+{
+"liste": "PIRATEN",
+"partei": "piraten",
+"stimmen": 10374,
+"prozent": 5.31,
+"sitze": 1,
+"gewaehlt": [
+"BROERS Tammy Anna"
+]
+},
+{
+"liste": "déi Lénk",
+"partei": "lenk",
+"stimmen": 15452,
+"prozent": 7.92,
+"sitze": 1,
+"gewaehlt": [
+"BAUM Marc"
+]
+},
+{
+"liste": "ADR",
+"partei": "adr",
+"stimmen": 10847,
+"prozent": 5.56,
+"sitze": 1,
+"gewaehlt": [
+"SCHMIT Bernard"
+]
+}
+]
+},
+{
+"slug": "grevenmacher",
+"name": "Grevenmacher",
+"wahlsystem": "Verhältniswahl",
+"url": "https://elections.public.lu/de/elections-communales/2023/resultats/communes/grevenmacher.html",
+"sitze": 11,
+"waehler": 2900,
+"listen": [
+{
+"liste": "LSAP",
+"partei": "lsap",
+"stimmen": 4428,
+"prozent": 19.14,
+"sitze": 2,
+"gewaehlt": [
+"BURTON Tess",
+"SCHOLTES Metty"
+]
+},
+{
+"liste": "DP",
+"partei": "dp",
+"stimmen": 5613,
+"prozent": 24.26,
+"sitze": 3,
+"gewaehlt": [
+"WAGNER Claude",
+"FRIEDEN Patrick",
+"SERTZNIG Claire"
+]
+},
+{
+"liste": "déi gréng",
+"partei": "greng",
+"stimmen": 2327,
+"prozent": 10.06,
+"sitze": 1,
+"gewaehlt": [
+"KRIER Marc"
+]
+},
+{
+"liste": "CSV",
+"partei": "csv",
+"stimmen": 9009,
+"prozent": 38.94,
+"sitze": 5,
+"gewaehlt": [
+"GLODEN Léon",
+"HERMES Monique",
+"FELTEN ép. KRAUS Liane",
+"COGNIOUL-LOOS Martine",
+"SAUER Carine"
+]
+},
+{
+"liste": "PIRATEN",
+"partei": "piraten",
+"stimmen": 1758,
+"prozent": 7.6,
+"sitze": 0,
+"gewaehlt": []
+}
+]
+},
+{
+"slug": "hesperange",
+"name": "Hesperingen",
+"wahlsystem": "Verhältniswahl",
+"url": "https://elections.public.lu/de/elections-communales/2023/resultats/communes/hesperange.html",
+"sitze": 17,
+"waehler": 7785,
+"listen": [
+{
+"liste": "LSAP",
+"partei": "lsap",
+"stimmen": 9034,
+"prozent": 9.68,
+"sitze": 1,
+"gewaehlt": [
+"VELAZQUEZ Rita"
+]
+},
+{
+"liste": "DP",
+"partei": "dp",
+"stimmen": 22144,
+"prozent": 23.73,
+"sitze": 4,
+"gewaehlt": [
+"LAMBERTY Claude",
+"FEYDER Myriam",
+"PLEIMLING Henri",
+"TORRES Michel"
+]
+},
+{
+"liste": "déi gréng",
+"partei": "greng",
+"stimmen": 16447,
+"prozent": 17.62,
+"sitze": 3,
+"gewaehlt": [
+"KELLER ép. MENEGUZ Marie-Lyne",
+"DE RON Stephen",
+"GOERENS Carole"
+]
+},
+{
+"liste": "CSV",
+"partei": "csv",
+"stimmen": 39702,
+"prozent": 42.54,
+"sitze": 8,
+"gewaehlt": [
+"LIES Marc",
+"ADEHM Diane",
+"BECK Georges",
+"WESTER Guy",
+"THEIS Jean",
+"HUBERTY Anne",
+"LEVEN Robert",
+"ZAHLEN Pit"
+]
+},
+{
+"liste": "PIRATEN",
+"partei": "piraten",
+"stimmen": 6009,
+"prozent": 6.44,
+"sitze": 1,
+"gewaehlt": [
+"GODEFROID Mathis"
+]
+}
+]
+},
+{
+"slug": "kaerjeng",
+"name": "Käerjeng",
+"wahlsystem": "Verhältniswahl",
+"url": "https://elections.public.lu/de/elections-communales/2023/resultats/communes/kaerjeng.html",
+"sitze": 15,
+"waehler": 6768,
+"listen": [
+{
+"liste": "LSAP",
+"partei": "lsap",
+"stimmen": 20016,
+"prozent": 26.38,
+"sitze": 4,
+"gewaehlt": [
+"CRUCHTEN Yves",
+"RUCKERT Arsène",
+"DUPREL épouse HANSEN Mireille",
+"FEIPEL Jil"
+]
+},
+{
+"liste": "DP",
+"partei": "dp",
+"stimmen": 7721,
+"prozent": 10.18,
+"sitze": 1,
+"gewaehlt": [
+"HAUTUS Jérôme"
+]
+},
+{
+"liste": "déi gréng",
+"partei": "greng",
+"stimmen": 7670,
+"prozent": 10.11,
+"sitze": 1,
+"gewaehlt": [
+"SIEBENALER-THILL Josée-Anne"
+]
+},
+{
+"liste": "CSV",
+"partei": "csv",
+"stimmen": 28089,
+"prozent": 37.02,
+"sitze": 7,
+"gewaehlt": [
+"WOLTER Michel",
+"PIRROTTE Frank",
+"STURM Richard",
+"BRACONNIER Nadine",
+"PHILIPPE Louis",
+"KIRWEL Christian",
+"SCHMIT Danielle"
+]
+},
+{
+"liste": "ADR",
+"partei": "adr",
+"stimmen": 6132,
+"prozent": 8.08,
+"sitze": 1,
+"gewaehlt": [
+"KARTHEISER Fernand"
+]
+},
+{
+"liste": "PIRATEN",
+"partei": "piraten",
+"stimmen": 6250,
+"prozent": 8.24,
+"sitze": 1,
+"gewaehlt": [
+"TURCARELLI Vincenzo"
+]
+}
+]
+},
+{
+"slug": "kayl",
+"name": "Kayl",
+"wahlsystem": "Verhältniswahl",
+"url": "https://elections.public.lu/de/elections-communales/2023/resultats/communes/kayl.html",
+"sitze": 13,
+"waehler": 5541,
+"listen": [
+{
+"liste": "LSAP",
+"partei": "lsap",
+"stimmen": 14422,
+"prozent": 29.09,
+"sitze": 4,
+"gewaehlt": [
+"LUX Marco",
+"MÜLLER-BELLEVILLE Astrid",
+"HALSDORF Brian",
+"DAUBENFELD Romain"
+]
+},
+{
+"liste": "DP",
+"partei": "dp",
+"stimmen": 5404,
+"prozent": 10.9,
+"sitze": 1,
+"gewaehlt": [
+"BECKER Romain"
+]
+},
+{
+"liste": "déi gréng",
+"partei": "greng",
+"stimmen": 5419,
+"prozent": 10.93,
+"sitze": 1,
+"gewaehlt": [
+"PETRY Viviane"
+]
+},
+{
+"liste": "CSV",
+"partei": "csv",
+"stimmen": 16351,
+"prozent": 32.99,
+"sitze": 5,
+"gewaehlt": [
+"WEILER Jean",
+"GONÇALVES José",
+"GRÜN Mélanie",
+"DONVEN Patrick",
+"BUCHETTE Joanne"
+]
+},
+{
+"liste": "PIRATEN",
+"partei": "piraten",
+"stimmen": 3972,
+"prozent": 8.01,
+"sitze": 1,
+"gewaehlt": [
+"LOMEL Ben"
+]
+},
+{
+"liste": "ADR",
+"partei": "adr",
+"stimmen": 4001,
+"prozent": 8.07,
+"sitze": 1,
+"gewaehlt": [
+"CAETANO Amilcar"
+]
+}
+]
+},
+{
+"slug": "kehlen",
+"name": "Kehlen",
+"wahlsystem": "Verhältniswahl",
+"url": "https://elections.public.lu/de/elections-communales/2023/resultats/communes/kehlen.html",
+"sitze": 13,
+"waehler": 3857,
+"listen": [
+{
+"liste": "LSAP",
+"partei": "lsap",
+"stimmen": 10048,
+"prozent": 28.38,
+"sitze": 4,
+"gewaehlt": [
+"BISSEN Marc",
+"MOLITOR Max",
+"NOESEN-HEINTZ Nathalie",
+"MEYER-DEITZ Claudine"
+]
+},
+{
+"liste": "DP",
+"partei": "dp",
+"stimmen": 5364,
+"prozent": 15.15,
+"sitze": 2,
+"gewaehlt": [
+"KRECKÉ Patrick",
+"FRANTZEN Maryse"
+]
+},
+{
+"liste": "déi gréng",
+"partei": "greng",
+"stimmen": 3282,
+"prozent": 9.27,
+"sitze": 1,
+"gewaehlt": [
+"BONIFAS Larry"
+]
+},
+{
+"liste": "CSV",
+"partei": "csv",
+"stimmen": 14886,
+"prozent": 42.04,
+"sitze": 6,
+"gewaehlt": [
+"EISCHEN Felix",
+"KOCKELMANN Romain",
+"KOHNEN Guy",
+"BREDEN Guy",
+"KOCH Natacha",
+"BINCK-GESCHWIND Cheryl"
+]
+},
+{
+"liste": "PIRATEN",
+"partei": "piraten",
+"stimmen": 1827,
+"prozent": 5.16,
+"sitze": 0,
+"gewaehlt": []
+}
+]
+},
+{
+"slug": "luxembourg",
+"name": "Luxemburg",
+"wahlsystem": "Verhältniswahl",
+"url": "https://elections.public.lu/de/elections-communales/2023/resultats/communes/luxembourg.html",
+"sitze": 27,
+"waehler": 44863,
+"listen": [
+{
+"liste": "LSAP",
+"partei": "lsap",
+"stimmen": 84887,
+"prozent": 10.65,
+"sitze": 3,
+"gewaehlt": [
+"BOISANTÉ Gabriel",
+"MILTGEN Maxime",
+"AFONSO BAGINE Antónia"
+]
+},
+{
+"liste": "DP",
+"partei": "dp",
+"stimmen": 250237,
+"prozent": 31.38,
+"sitze": 10,
+"gewaehlt": [
+"POLFER Lydie",
+"GOLDSCHMIDT Patrick",
+"CAHEN Corinne",
+"BEISSEL Simone",
+"KAIFFER Anne",
+"MART Colette",
+"CAMARDA Sylvia",
+"PHILIPPART Robert L.",
+"AREND Pascale ép. KROMBACH",
+"RADOUX Claude"
+]
+},
+{
+"liste": "déi gréng",
+"partei": "greng",
+"stimmen": 147750,
+"prozent": 18.53,
+"sitze": 5,
+"gewaehlt": [
+"BENOY François",
+"REYLAND Claudie",
+"BACK Nicolas",
+"BRÖMMEL Christa",
+"GAASCH Linda"
+]
+},
+{
+"liste": "CSV",
+"partei": "csv",
+"stimmen": 164252,
+"prozent": 20.6,
+"sitze": 6,
+"gewaehlt": [
+"WILMES Serge",
+"BAUER Maurice",
+"GALLES Paul",
+"MARGUE Elisabeth",
+"MOSAR Laurent",
+"COSTANTINI Emilie"
+]
+},
+{
+"liste": "déi Lénk",
+"partei": "lenk",
+"stimmen": 45743,
+"prozent": 5.74,
+"sitze": 1,
+"gewaehlt": [
+"OBERWEIS Nathalie"
+]
+},
+{
+"liste": "ADR",
+"partei": "adr",
+"stimmen": 39458,
+"prozent": 4.95,
+"sitze": 1,
+"gewaehlt": [
+"WEIDIG Tom"
+]
+},
+{
+"liste": "PIRATEN",
+"partei": "piraten",
+"stimmen": 38402,
+"prozent": 4.82,
+"sitze": 1,
+"gewaehlt": [
+"CLEMENT Pascal"
+]
+},
+{
+"liste": "Mir d'Vollek",
+"partei": null,
+"stimmen": 7762,
+"prozent": 0.97,
+"sitze": 0,
+"gewaehlt": []
+},
+{
+"liste": "FOKUS",
+"partei": "fokus",
+"stimmen": 18939,
+"prozent": 2.38,
+"sitze": 0,
+"gewaehlt": []
+}
+]
+},
+{
+"slug": "mondercange",
+"name": "Monnerich",
+"wahlsystem": "Verhältniswahl",
+"url": "https://elections.public.lu/de/elections-communales/2023/resultats/communes/mondercange.html",
+"sitze": 13,
+"waehler": 4530,
+"listen": [
+{
+"liste": "LSAP",
+"partei": "lsap",
+"stimmen": 11933,
+"prozent": 28.06,
+"sitze": 4,
+"gewaehlt": [
+"SCHWEICH Christine ép. DAVID",
+"VAN RIJSWIJCK John",
+"BASTIAN Danielle ép. JUCHEM",
+"BECKER Anne"
+]
+},
+{
+"liste": "DP",
+"partei": "dp",
+"stimmen": 5778,
+"prozent": 13.59,
+"sitze": 2,
+"gewaehlt": [
+"SCHRAMER Marc",
+"GASPAR Serge"
+]
+},
+{
+"liste": "déi gréng",
+"partei": "greng",
+"stimmen": 2878,
+"prozent": 6.77,
+"sitze": 0,
+"gewaehlt": []
+},
+{
+"liste": "CSV",
+"partei": "csv",
+"stimmen": 18440,
+"prozent": 43.36,
+"sitze": 6,
+"gewaehlt": [
+"FÜRPASS Jeannot",
+"BAUSTERT-BERENS Marianne",
+"BOEVER-THILL Anouk",
+"CLEMES Claude",
+"MARTINS DE SOUSA Michel",
+"WEISGERBER Marianne"
+]
+},
+{
+"liste": "PIRATEN",
+"partei": "piraten",
+"stimmen": 3495,
+"prozent": 8.22,
+"sitze": 1,
+"gewaehlt": [
+"CURFS Steven"
+]
+}
+]
+},
+{
+"slug": "petange",
+"name": "Petingen",
+"wahlsystem": "Verhältniswahl",
+"url": "https://elections.public.lu/de/elections-communales/2023/resultats/communes/petange.html",
+"sitze": 19,
+"waehler": 9825,
+"listen": [
+{
+"liste": "LSAP",
+"partei": "lsap",
+"stimmen": 30089,
+"prozent": 23.87,
+"sitze": 5,
+"gewaehlt": [
+"MERTZIG Romain",
+"BRECHT Guy",
+"BIRTZ Gaby",
+"BARNABO Nicolo",
+"WELTER Patrick"
+]
+},
+{
+"liste": "DP",
+"partei": "dp",
+"stimmen": 11458,
+"prozent": 9.09,
+"sitze": 2,
+"gewaehlt": [
+"AGOSTINO Barbara",
+"BERENS veuve BOUCHÉ Marie-Louise"
+]
+},
+{
+"liste": "déi gréng",
+"partei": "greng",
+"stimmen": 11759,
+"prozent": 9.33,
+"sitze": 2,
+"gewaehlt": [
+"BECKER Romain",
+"SCHEUER Romain"
+]
+},
+{
+"liste": "CSV",
+"partei": "csv",
+"stimmen": 36899,
+"prozent": 29.28,
+"sitze": 6,
+"gewaehlt": [
+"HALSDORF Jean-Marie",
+"MARTINS DIAS André",
+"MELLINA Pierre",
+"ARENDT Patrick",
+"AGOSTINO Maria",
+"CONTER-KLEIN Raymonde"
+]
+},
+{
+"liste": "PIRATEN",
+"partei": "piraten",
+"stimmen": 23615,
+"prozent": 18.74,
+"sitze": 4,
+"gewaehlt": [
+"GOERGEN Marc",
+"WELTER Christian",
+"ECKER Jean-Pierre",
+"MONTEIRO Teresa"
+]
+},
+{
+"liste": "déi Lénk",
+"partei": "lenk",
+"stimmen": 4925,
+"prozent": 3.91,
+"sitze": 0,
+"gewaehlt": []
+},
+{
+"liste": "Déi Konservativ",
+"partei": "konservativ",
+"stimmen": 2278,
+"prozent": 1.81,
+"sitze": 0,
+"gewaehlt": []
+},
+{
+"liste": "ADR",
+"partei": "adr",
+"stimmen": 5010,
+"prozent": 3.98,
+"sitze": 0,
+"gewaehlt": []
+}
+]
+},
+{
+"slug": "remich",
+"name": "Remich",
+"wahlsystem": "Verhältniswahl",
+"url": "https://elections.public.lu/de/elections-communales/2023/resultats/communes/remich.html",
+"sitze": 11,
+"waehler": 2046,
+"listen": [
+{
+"liste": "LSAP",
+"partei": "lsap",
+"stimmen": 1699,
+"prozent": 11.32,
+"sitze": 1,
+"gewaehlt": [
+"MATHAY Guy"
+]
+},
+{
+"liste": "DP",
+"partei": "dp",
+"stimmen": 5188,
+"prozent": 34.58,
+"sitze": 4,
+"gewaehlt": [
+"SITZ Jacques",
+"KIEFFER Jean-Paul",
+"HIERZIG-ZEIMET Jean-Marc",
+"BONENBERGER Myriam"
+]
+},
+{
+"liste": "déi gréng",
+"partei": "greng",
+"stimmen": 2563,
+"prozent": 17.08,
+"sitze": 2,
+"gewaehlt": [
+"WILTZ Jean-Paul",
+"HENSGEN-LIBAR Danièle"
+]
+},
+{
+"liste": "CSV",
+"partei": "csv",
+"stimmen": 3355,
+"prozent": 22.36,
+"sitze": 3,
+"gewaehlt": [
+"WALLERICH Rita",
+"PAULY Tom",
+"THIEL Gaston"
+]
+},
+{
+"liste": "PIRATEN",
+"partei": "piraten",
+"stimmen": 2198,
+"prozent": 14.65,
+"sitze": 1,
+"gewaehlt": [
+"FRERES Daniel"
+]
+}
+]
+},
+{
+"slug": "sanem",
+"name": "Sassenheim",
+"wahlsystem": "Verhältniswahl",
+"url": "https://elections.public.lu/de/elections-communales/2023/resultats/communes/sanem.html",
+"sitze": 17,
+"waehler": 10403,
+"listen": [
+{
+"liste": "LSAP",
+"partei": "lsap",
+"stimmen": 40627,
+"prozent": 32.61,
+"sitze": 7,
+"gewaehlt": [
+"ASSELBORN-BINTZ Simone",
+"GIERENZ Steve",
+"GOELHAUSEN Marco",
+"BRONZETTI Denis",
+"HAAS Marc",
+"KRIPPLER Max",
+"DAHM Yves"
+]
+},
+{
+"liste": "DP",
+"partei": "dp",
+"stimmen": 9042,
+"prozent": 7.26,
+"sitze": 1,
+"gewaehlt": [
+"BRAUN Patricia vve. SPECK"
+]
+},
+{
+"liste": "déi gréng",
+"partei": "greng",
+"stimmen": 10819,
+"prozent": 8.68,
+"sitze": 1,
+"gewaehlt": [
+"FABER Serge"
+]
+},
+{
+"liste": "CSV",
+"partei": "csv",
+"stimmen": 30430,
+"prozent": 24.42,
+"sitze": 5,
+"gewaehlt": [
+"MORGENTHALER Nathalie",
+"LORANG Mike",
+"ANEN Gaston",
+"LOGELIN Anne",
+"ROMEO Franca"
+]
+},
+{
+"liste": "PIRATEN",
+"partei": "piraten",
+"stimmen": 10308,
+"prozent": 8.27,
+"sitze": 1,
+"gewaehlt": [
+"DA SILVA OLIVEIRA Bruno"
+]
+},
+{
+"liste": "ADR",
+"partei": "adr",
+"stimmen": 9399,
+"prozent": 7.54,
+"sitze": 1,
+"gewaehlt": [
+"SCHAMMO Mara"
+]
+},
+{
+"liste": "FOKUS",
+"partei": "fokus",
+"stimmen": 3341,
+"prozent": 2.68,
+"sitze": 0,
+"gewaehlt": []
+},
+{
+"liste": "déi Lénk",
+"partei": "lenk",
+"stimmen": 10624,
+"prozent": 8.53,
+"sitze": 1,
+"gewaehlt": [
+"CECCHETTI Myriam"
+]
+}
+]
+}
+]
+}

@@ -1,0 +1,421 @@
+"""Kommunale Ebene: Gemeindewahlen 2023 (elections.public.lu) und Gemeinderatsbeschlüsse.
+
+Aufruf: python3 pipeline/gemeinden_import.py [ausgabeordner] [--wahlen]   (Standard: src/site/data/gemeinden)
+  --wahlen  Wahlergebnisse 2023 neu laden (sonst bleibt wahlen2023.json, die Ergebnisse ändern sich nicht)
+
+Schreibt
+  wahlen2023.json  – alle Gemeinden mit Verhältniswahl, in denen eine Piraten-Liste antrat (Listen, Sitze, Gewählte)
+  petange.json     – Sitzungen des Gemeinderats Pétange seit 2023 mit Beschlüssen, Stimmverhältnis je Partei, Audio, Video
+
+Quellen: elections.public.lu (Ergebnisse, amtlich, vorläufig); petange.lu (Rubrik "Séances du conseil communal").
+robots.txt beider Seiten erlaubt den Abruf. Abruf höflich: eine Anfrage nach der anderen, Pause dazwischen.
+Annahmen sind im JSON markiert (Feld "annahmen").
+"""
+import datetime, html, json, pathlib, re, sys, time, urllib.request
+from html.parser import HTMLParser
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
+OUT = pathlib.Path(ARGS[0]) if ARGS else ROOT / 'src/site/data/gemeinden'
+WAHLEN_NEU = '--wahlen' in sys.argv
+UA = 'parteicheck.lu-import/1.0 (+https://parteicheck.lu)'
+WAHL = 'https://elections.public.lu'
+
+
+def get(url, tries=2):
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'de,fr'})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = r.read().decode('utf-8', 'replace')
+            time.sleep(2)
+            return data
+        except Exception as e:  # noqa: BLE001
+            if i == tries - 1:
+                raise
+            print('Fehler, neuer Versuch:', url, e, file=sys.stderr)
+            time.sleep(10)
+
+
+def txt(s):
+    s = re.sub(r'<[^>]+>', ' ', s)
+    s = html.unescape(s).replace('​', '').replace('\xa0', ' ')
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+# ---------------------------------------------------------------- Parteinamen
+PARTEI_RE = [
+    ('piraten', r'pirat'),
+    ('greng', r'd[ée]i gr[ée]ng|gr[ée]ng'),
+    ('lenk', r'd[ée]i l[ée]nk'),
+    ('lsap', r'lsap|sozialisten'),
+    ('csv', r'\bcsv\b'),
+    ('dp', r'\bdp\b|demokratesch'),
+    ('adr', r'\badr\b'),
+    ('kpl', r'\bkpl\b'),
+    ('fokus', r'fokus'),
+    ('konservativ', r'konservativ'),
+]
+
+
+def partei_id(s):
+    s = s.lower()
+    for pid, rx in PARTEI_RE:
+        if re.search(rx, s):
+            return pid
+    return None
+
+
+# ---------------------------------------------------------------- Wahlen 2023
+def wahl_gemeinde(slug):
+    url = f'{WAHL}/de/elections-communales/2023/resultats/communes/{slug}.html'
+    h = get(url)
+    m = re.search(r'<h1[^>]*>\s*([^<]+?)\s*</h1>\s*<div[^>]*>\s*\((Verhältniswahl|Mehrheitswahl)\)', h)
+    g = {'slug': slug, 'name': html.unescape(m.group(1)) if m else slug, 'wahlsystem': m.group(2) if m else None,
+         'url': url, 'sitze': None, 'waehler': None, 'listen': []}
+    m = re.search(r'Gemeinderäte:\s*(\d+)', h)
+    g['sitze'] = int(m.group(1)) if m else None
+    m = re.search(r'Eingeschriebene Wähler\s*<b>([\d\s ]+)</b>', h)
+    g['waehler'] = int(re.sub(r'\D', '', m.group(1))) if m else None
+    teile = re.split(r'id="suffrages-id-', h)[1:]
+    for t in teile:
+        lid = t.split('"', 1)[0]
+        label = txt(re.search(r'<span[^>]*>(.*?)</span>', t, re.S).group(1))
+        tds = [txt(x) for x in re.findall(r'<td[^>]*>(.*?)</td>', t.split('Kandidaten 2023')[0], re.S)]
+        sitze = re.search(r'<span[^>]*>\s*(\d+)\s*</span>\s*<svg', t)
+        gew = [txt(x) for x in re.findall(r'Gewählt\s*</span>\s*</span>(.*?)</th>', t, re.S)]
+        num = lambda s: int(re.sub(r'\D', '', s)) if re.sub(r'\D', '', s) else None  # noqa: E731
+        g['listen'].append({
+            'liste': label, 'partei': partei_id(label + ' ' + lid), 'stimmen': num(tds[2]) if len(tds) > 2 else None,
+            'prozent': float(tds[3].replace('%', '').replace(',', '.')) if len(tds) > 3 and tds[3] else None,
+            'sitze': int(sitze.group(1)) if sitze else 0, 'gewaehlt': gew})
+    return g
+
+
+def wahlen2023():
+    h = get(f'{WAHL}/de/elections-communales/2023/resultats.html')
+    slugs = sorted(set(re.findall(r'/de/elections-communales/2023/resultats/communes/([a-z0-9-]+)\.html', h)))
+    print(len(slugs), 'Gemeinden auf elections.public.lu')
+    res = []
+    for s in slugs:
+        try:
+            h = get(f'{WAHL}/de/elections-communales/2023/resultats/communes/{s}.html')
+        except Exception as e:  # noqa: BLE001
+            raise RuntimeError(f'elections.public.lu nicht erreichbar ({s}): {e}')
+        if not re.search(r'suffrages-id-[^"]*pirat', h, re.I):
+            continue
+        g = wahl_gemeinde(s)
+        for lang in ('fr', 'lb'):  # Gemeindename in der jeweiligen Sprache
+            try:
+                hl = get(f'{WAHL}/{lang}/elections-communales/2023/resultats/communes/{s}.html')
+                m = re.search(r'<h1[^>]*>\s*([^<]+?)\s*</h1>', hl.split('<main', 1)[-1])
+                if m:
+                    g['name_' + lang] = html.unescape(m.group(1))
+            except Exception as e:  # noqa: BLE001
+                print('Name', lang, s, e, file=sys.stderr)
+        res.append(g)
+        p = next((l for l in g['listen'] if l['partei'] == 'piraten'), None)
+        print(' ', g['name'], 'Piraten:', p and p['sitze'], 'Sitze')
+    return res
+
+
+# ---------------------------------------------------------------- Gemeinderat Pétange
+BLOCK = {'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'li'}
+
+
+class Bloecke(HTMLParser):
+    """Zerlegt die Seite in Textblöcke; merkt sich Sitzungs-Anker (div id=Zahl), Audio- und Videolinks."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.ev, self.buf, self.tiefe, self.anker, self.skip, self.audio = [], [], 0, None, 0, 0
+
+    def flush(self):
+        t = re.sub(r'\s+', ' ', ''.join(self.buf).replace('​', '').replace('\xa0', ' ')).strip()
+        if t:
+            self.ev.append(('text', t, self.anker))
+        self.buf = []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag in ('script', 'style'):
+            self.skip += 1
+        if tag == 'div' and (a.get('id') or '').isdigit():
+            self.anker = int(a['id'])
+        if tag in ('audio', 'source') and a.get('src') and '.mp3' in a['src']:
+            self.ev.append(('audio', a['src'].split('?')[0], self.anker))
+        if tag == 'audio':
+            self.audio += 1
+        if tag == 'a' and re.search(r'youtu', a.get('href') or ''):
+            self.ev.append(('video', a['href'], self.anker))
+        if tag in BLOCK:
+            self.flush()
+        if tag == 'br':
+            self.buf.append(' ')
+
+    def handle_endtag(self, tag):
+        if tag in ('script', 'style'):
+            self.skip -= 1
+        if tag == 'audio':
+            self.audio -= 1
+        if tag in BLOCK:
+            self.flush()
+
+    def handle_data(self, d):
+        if not self.skip and not self.audio:
+            self.buf.append(d)
+
+
+PERS_RE = re.compile(r'([A-ZÀ-Ý][\wÀ-ÿ\'’ .-]+?)\s*\(([^)]+)\)')
+
+
+def anwesende(zeilen):
+    """'Halsdorf Jean-Marie (CSV) – bourgmestre Mertzig Romain (LSAP); … – échevins …' -> Liste."""
+    s = ' '.join(zeilen)
+    out = []
+    # Rollen-Abschnitte: Text vor '– bourgmestre', '– échevins', '– conseillers communaux'
+    pos = 0
+    for m in re.finditer(r'[–-]\s*(bourgmestre|échevins?|conseillers communaux)', s):
+        abschnitt, rolle = s[pos:m.start()], m.group(1)
+        rolle = {'bourgmestre': 'Bürgermeister', 'conseillers communaux': 'Gemeinderat'}.get(rolle, 'Schöffe')
+        for pm in PERS_RE.finditer(abschnitt):
+            name = re.sub(r'^(et|;|,)\s*', '', pm.group(1).strip(' ;,–-')).strip()
+            pid = partei_id(pm.group(2))
+            if pid and name:
+                out.append({'name': name, 'partei': pid, 'rolle': rolle})
+        pos = m.end()
+    return out
+
+
+STIMM_RE = re.compile(r'(\d+)\s*(?:voix|vois)?\s*[«‘\'"“]*\s*(oui|non|abstentions?)\s*[»’\'"”]*\s*(?:\(([^)]*)\))?', re.I)
+
+
+def stimmen(e, anw):
+    """Liest das Stimmverhältnis aus dem Beschlusstext."""
+    el = e.lower()
+    r = {'ergebnis': None, 'einstimmig': False, 'ja': None, 'nein': 0, 'enthaltung': 0, 'parteien': {}}
+    if re.search(r'unanim', el):
+        r.update(ergebnis='angenommen', einstimmig=True)
+    elif re.search(r'rejet|refus', el):
+        r['ergebnis'] = 'abgelehnt'
+    elif re.search(r'^\s*(décision\s*:?\s*)?(accord|approuv)|\bvoix\b|\bvois\b', el):
+        r['ergebnis'] = 'angenommen'
+    if re.search(r'vote secret|bulletin|\(élue?\)|– élue?', el):
+        r['geheim'] = True
+    for m in STIMM_RE.finditer(e):
+        n, art, wer = int(m.group(1)), m.group(2).lower(), m.group(3) or ''
+        art = 'ja' if art == 'oui' else 'nein' if art == 'non' else 'enthaltung'
+        r[art] = (r[art] or 0) + n
+        for teil in re.split(r',|\bet\b|/', wer):
+            pid = partei_id(teil)
+            if not pid:  # Personenname -> Partei aus Anwesenheitsliste
+                nm = re.sub(r'^(M\.|Mme\.?|Monsieur|Madame)\s*', '', teil.strip()).split('–')[0].strip().lower()
+                if nm:
+                    pid = next((a['partei'] for a in anw if nm in a['name'].lower() or a['name'].lower().split()[0] == nm.split()[-1]), None)
+            if pid:
+                r['parteien'][pid] = art
+    return r
+
+
+THEMEN_EXTRA = {  # kommunale Begriffe zusätzlich zu stichworte_fr (eigene Annahme)
+    'wohnen': ['lotissement', 'morcellement', "plan d'aménagement particulier", 'plan d’aménagement particulier', 'pap ', 'préemption', 'zone prioritaire d’habitation', 'logement'],
+    'steuern': ['impôt foncier', 'impôt commercial', 'taux multiplicateur', 'taxe'],
+    'mobilitaet': ['circulation', 'stationnement', 'parking', 'horodateur', 'parcage', 'tram', 'bus', 'mobilité'],
+    'kaufkraft': ['tarifs', 'règlement général des tarifs', 'service eau', 'canalisation'],
+    'klima': ['climat', 'photovolta', 'cogénération', 'énergie', 'chauffage urbain'],
+    'bildung': ['école', 'enseignement', 'scolaire', 'maison relais', 'crèche'],
+    'zuwanderung': ['accueil', 'intégration', 'vivre-ensemble', 'interculturel', 'réfugi', 'onA', "office national de l'accueil", 'office national de l’accueil'],
+    'demokratie': ['congé politique', 'indemnités', 'jetons de présence', 'temps de parole', 'caméras dans la salle des séances'],
+    'gesundheit': ['hôpital', 'santé', 'médecin', 'soins'],
+    'digital': ['informatique', 'numérique', 'digital'],
+}
+WORT_AUS = {'route'}  # kommunal meist Adressangabe ("route de Longwy"), nicht Verkehrspolitik
+
+
+def themen_fuer(titel, themen):
+    t = ' ' + titel.lower() + ' '
+    out = []
+    for th in themen:
+        worte = [w.lower().strip() for w in th.get('stichworte_fr', []) if w.lower().strip() not in WORT_AUS]
+        worte += [w.lower().strip() for w in THEMEN_EXTRA.get(th['id'], [])]
+        # Wortanfang muss passen ("soins" nicht in "besoins")
+        if any(re.search(r'(?<![a-zà-ÿ])' + re.escape(w), t) for w in worte):
+            out.append(th['id'])
+    return out
+
+
+_N = r"[A-ZÀ-Ý][\wÀ-ÿ'’-]*(?:\s+(?:[A-ZÀ-Ý][\wÀ-ÿ'’-]*|d[aeo]s?|De|Da|Do|Van|von))*"
+NAME_RE = re.compile(r"\b(M\.|Mme\.?|MM\.|Mmes|Monsieur|Madame)\s+" + _N + r"(?:\s+et\s+(?!de\b|d’|la\b|le\b)" + _N + r")?")
+
+
+def ohne_privatnamen(titel):
+    """Namen von Privatpersonen (Grundstücksgeschäfte u. ä.) im Titel durch Platzhalter ersetzen.
+    Firmen bleiben; Gemeinderatsmitglieder ("conseiller M. …") bleiben."""
+    def rep(m):
+        if re.search(r'(conseill\w*|échevin\w*|bourgmestre)\s*$', titel[:m.start()], re.I):
+            return m.group(0)
+        return '[Privatperson]'
+    t = NAME_RE.sub(rep, titel)
+    return re.sub(r'\[Privatperson\](?:\s*(?:,|et|et de)\s*\[Privatperson\])+', '[Privatpersonen]', t)
+
+
+PERSONAL = re.compile(r'nomination|démission|classement|avancement|promotion|réduction de la durée|service provisoire|réaffectation|dérogation au règlement d.occupation|engagement|mise à la retraite|personnel enseignant|liste d.ancienneté', re.I)
+
+
+def petange(themen, jahre):
+    sitzungen = []
+    for j in jahre:
+        url = f'https://petange.lu/administration/seances-du-conseil-communal/{j}-2/'
+        try:
+            h = get(url)
+        except Exception as e:  # noqa: BLE001
+            print('übersprungen', url, e, file=sys.stderr)
+            continue
+        p = Bloecke(); p.feed(h); p.flush()
+        s = item = rubrik = None
+        modus = None
+        for typ, t, anker in p.ev:
+            if typ == 'audio':
+                if item is not None and not item.get('audio'):
+                    item['audio'] = t
+                continue
+            if typ == 'video':
+                if s is not None and not s.get('video'):
+                    s['video'] = t
+                continue
+            m = re.match(r'Séance du conseil communal du (\d\d)\.(\d\d)\.(\d{4})', t)
+            if m:
+                s = {'datum': f'{m[3]}-{m[2]}-{m[1]}', 'url': f'{url}#{anker}' if anker else url, '_anw': [], 'punkte': []}
+                sitzungen.append(s); item = None; rubrik = None; modus = None
+                continue
+            if s is None:
+                continue
+            if re.match(r'Présents', t):
+                modus = 'anw'; continue
+            if modus == 'anw':
+                if re.match(r'Absents|Excusés|Ordre du', t) or len(s['_anw']) > 5:
+                    modus = None
+                else:
+                    s['_anw'].append(t)
+                    if 'conseillers communaux' in t:
+                        modus = None
+                    continue
+            if modus == 'mehr' and item is not None:
+                if re.match(r'^\d+(\.\d+)*\.?$', t) or re.match(r'^\d+\)', t):
+                    modus = None
+                else:
+                    item['entscheidung'] = (item['entscheidung'] + ' ' + t).strip(); continue
+            m = re.match(r'^(\d+)\)\s*(.+)$', t)
+            if m and len(t) < 90:
+                rubrik = m[2]; continue
+            m = re.match(r'^(\d+(?:\.\d+)*)\.?$', t)
+            if m:
+                item = {'nr': m[1], 'rubrik': rubrik, 'titel': '', 'entscheidung': ''}; s['punkte'].append(item); continue
+            m = re.match(r'^(\d+(?:\.\d+)+)\.\s*(.+)$', t)
+            if m:
+                item = {'nr': m[1], 'rubrik': rubrik, 'titel': m[2], 'entscheidung': ''}; s['punkte'].append(item); continue
+            if item is not None and not item['titel']:
+                if re.match(r'Lecteur audio', t):
+                    continue
+                item['titel'] = t; continue
+            if item is not None and re.match(r'D[ée]s?cisions?', t):
+                rest = re.sub(r'^D[ée]s?cisions?\s*[:–-]?\s*', '', t)
+                item['entscheidung'] = rest
+                if not rest:
+                    modus = 'mehr'
+                continue
+            if item is not None and not item['entscheidung'] and re.match(r'(Accord|\d+ voix|La résolution|Il (en )?est pris acte|Le conseil communal a décidé)', t):
+                item['entscheidung'] = t
+    # Nachbearbeitung
+    for s in sitzungen:
+        anw = anwesende(s.pop('_anw'))
+        s['anwesend'] = anw
+        present = sorted({a['partei'] for a in anw})
+        punkte = []
+        for it in s['punkte']:
+            if not it['titel'] or re.match(r'Lecteur audio', it['titel']):
+                continue
+            it['titel'] = ohne_privatnamen(re.sub(r'\s*[–-]\s*(décisions?|information|avis)\.?\s*$', '', it['titel']))
+            e = it['entscheidung']
+            personal = it.get('rubrik') and re.search(r'personnel', it['rubrik'], re.I) or PERSONAL.search(it['titel'])
+            if personal:
+                # Personalien: keine Namen von Gemeindebediensteten übernehmen, nicht in Parteiauswertung
+                it['personal'] = True
+                it['entscheidung'] = ''
+                it['themen'] = []
+                punkte.append(it)
+                continue
+            if e:
+                st = stimmen(e, anw)
+                if st['ergebnis'] and not st.get('geheim'):
+                    pos = {}
+                    for pid in present:
+                        pos[pid] = st['parteien'].get(pid, 'ja' if st['ergebnis'] == 'angenommen' else 'nein')
+                    if any(v != 'ja' for v in pos.values()) or st['ergebnis'] == 'abgelehnt':
+                        it['parteien'] = pos
+                        it['parteien_genannt'] = sorted(st['parteien'])
+                    else:
+                        st['einstimmig'] = True  # alle Abstimmenden dafür (Abwesende/Befangene zählen nicht)
+                it['ergebnis'] = st['ergebnis'] or ('Kenntnisnahme' if re.search(r'pris acte|titre d.information', e) else None)
+                it['einstimmig'] = st['einstimmig']
+                if st['ja'] is not None or st['nein'] or st['enthaltung']:
+                    it['stimmen'] = {'ja': st['ja'], 'nein': st['nein'], 'enthaltung': st['enthaltung']}
+                if st.get('geheim'):
+                    it['geheim'] = True
+                    it['entscheidung'] = ''
+                if re.search(r'ne pas rendre publi', e):
+                    it['nicht_oeffentlich'] = True
+                    it['entscheidung'] = ''
+                if st['einstimmig'] and not it.get('parteien'):
+                    it['entscheidung'] = ''  # Standardtext, spart Platz
+                if it['ergebnis'] is None:
+                    it['entscheidung'] = ''
+            it['themen'] = themen_fuer(it['titel'], themen)
+            punkte.append(it)
+        s['punkte'] = punkte
+    sitzungen.sort(key=lambda s: s['datum'])
+    return sitzungen
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    stamm = json.loads((ROOT / 'src/data/stammdaten.json').read_text())
+    heute = datetime.date.today().isoformat()
+
+    wf = OUT / 'wahlen2023.json'
+    w = None
+    if WAHLEN_NEU or not wf.exists():
+        try:
+            w = wahlen2023()
+        except Exception as e:  # noqa: BLE001
+            print('Wahlergebnisse nicht neu geladen, alte Datei bleibt:', e, file=sys.stderr)
+    if w:
+        wf.write_text(json.dumps({
+            'stand': heute, 'quelle': f'{WAHL}/de/elections-communales/2023/resultats.html',
+            'hinweis': 'Vorläufige amtliche Ergebnisse vom 11. Juni 2023. Nur Gemeinden mit Verhältniswahl, in denen eine Piraten-Liste antrat. Spätere Wechsel im Gemeinderat (Nachrücker, Parteiwechsel) sind hier nicht enthalten.',
+            'gemeinden': w}, ensure_ascii=False, indent=0))
+    else:
+        print('Wahlergebnisse 2023 unverändert')
+
+    jahre = list(range(2023, datetime.date.today().year + 1))
+    s = petange(stamm['themen'], jahre)
+    letzte = next((x for x in reversed(s) if x['anwesend']), None)
+    mehrheit = sorted({a['partei'] for a in (letzte or {}).get('anwesend', []) if a['rolle'] in ('Bürgermeister', 'Schöffe')})
+    (OUT / 'petange.json').write_text(json.dumps({
+        'stand': heute, 'gemeinde': 'Pétange', 'slug': 'petange',
+        'quelle': 'https://petange.lu/administration/seances-du-conseil-communal/',
+        'schoeffenrat_parteien': mehrheit,
+        'annahmen': [
+            'Einstimmige Beschlüsse tragen keine Parteiliste: alle in der Sitzung anwesenden Parteien gelten als Ja (Feld anwesend).',
+            'Personalentscheidungen werden ohne Namen übernommen und nicht ausgewertet; Namen von Privatpersonen in Titeln (z. B. Grundstücksgeschäfte) sind durch [Privatperson] ersetzt.',
+            'Haltung je Partei: Wenn der Bericht eine Partei bei Nein oder Enthaltung nennt, gilt das für sie; alle übrigen anwesenden Parteien werden als Ja gezählt (bei abgelehnten Anträgen umgekehrt).',
+            'Schöffenrat und Gemeinderat werden aus der Anwesenheitsliste der jüngsten Sitzung abgeleitet.',
+            'Themenzuordnung nach Stichworten im Titel des Tagesordnungspunkts (wie bei den Chamber-Abstimmungen, ergänzt um kommunale Begriffe).',
+            'Geheime Abstimmungen (Personalien, Nominierungen) gehen nicht in die Parteiauswertung ein.'],
+        'sitzungen': s}, ensure_ascii=False, separators=(',', ':')))
+    n = sum(len(x['punkte']) for x in s)
+    print('Pétange:', len(s), 'Sitzungen,', n, 'Punkte, Schöffenrat:', mehrheit)
+
+
+if __name__ == '__main__':
+    main()
