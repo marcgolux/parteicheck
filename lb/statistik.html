@@ -14,6 +14,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Frankli
 header{background:var(--hd);color:#fff;padding:18px 20px}
 header .in{max-width:1180px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 header img{height:44px;width:auto;background:#fff;border-radius:6px;padding:3px}
+header img.pir{height:20px;padding:1px;border-radius:50%;vertical-align:-5px;margin-right:6px}
+header img.chd{height:52px;background:none;padding:0;border-radius:0}
 header a{color:#fff}
 header nav{margin-left:auto;display:flex;gap:14px;font-weight:600}
 main{max-width:1180px;margin:0 auto;padding:20px}
@@ -52,8 +54,8 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 </head>
 <body>
 <header><div class="in">
-<a href="index.html"><img src="../logo.png" alt="Sensibilité Politique Piraten"></a>
-<div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem">Statistik a Regierungen</div><nav class="langsw" aria-label="Sprooch / Sprache / Langue" style="display:flex;gap:6px;margin-top:10px"><a href="../lb/statistik.html" hreflang="lb" lang="lb" title="Lëtzebuergesch" aria-current="true">LB</a><a href="../de/statistik.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="../fr/statistik.html" hreflang="fr" lang="fr" title="Français">FR</a></nav><style>.langsw a{font:600 13px/1 system-ui,sans-serif;padding:5px 8px;border:1px solid currentColor;border-radius:4px;color:inherit;text-decoration:none;opacity:.75}.langsw a[aria-current]{opacity:1;background:#fff;color:#482a7a}</style></div>
+<a href="index.html"><img class="chd" src="../chamber.svg" alt="parteicheck.lu – Chambre des Députés"></a>
+<div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem"><img class="pir" src="../logo.png" alt="Sensibilité Politique Piraten" title="Sensibilité Politique Piraten">Statistik a Regierungen</div><nav class="langsw" aria-label="Sprooch / Sprache / Langue" style="display:flex;gap:6px;margin-top:10px"><a href="../lb/statistik.html" hreflang="lb" lang="lb" title="Lëtzebuergesch" aria-current="true">LB</a><a href="../de/statistik.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="../fr/statistik.html" hreflang="fr" lang="fr" title="Français">FR</a></nav><style>.langsw a{font:600 13px/1 system-ui,sans-serif;padding:5px 8px;border:1px solid currentColor;border-radius:4px;color:inherit;text-decoration:none;opacity:.75}.langsw a[aria-current]{opacity:1;background:#fff;color:#482a7a}</style></div>
 <nav><a href="index.html">Start</a><a href="stemmcheck.html">Stëmmcheck</a><a href="statistik.html" aria-current="page">Statistik</a></nav>
 </div></header>
 <main>
