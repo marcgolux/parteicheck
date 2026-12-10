@@ -56,6 +56,7 @@ def norm_text(page):
 
 
 ZWISCHEN = re.compile(r'(?:Une voix|Plusieurs voix|Des voix|Quelques voix)\.\s?[-–]\s?[^.!?]{0,80}[.!?]|\b(?:yw|ms|ls)\s*$')
+FRAGEN = re.compile(r'Question\s+(?:n°\s*)?\d{3,5}\b|Réponse\s+(?:commune\s+)?(?:de|du)\s+(?:M\.|Mme|Monsieur|Madame)', re.I)
 KOPF = re.compile(r'\b(?:LUNDI|MARDI|MERCREDI|JEUDI|VENDREDI|SAMEDI),? \d{1,2}(?:ER)? [A-ZÉÛ]+ \d{4}\b')
 
 
@@ -65,6 +66,9 @@ def zerlegen(txt, session):
     out, cur, datum = [], None, None
     for pn, page in enumerate(txt.split('\f'), 1):
         s = norm_text(page)
+        if FRAGEN.search(s):          # schriftliche Fragen/Antworten, keine Reden
+            cur = None
+            continue
         ev = [(m.start(), 'd', m) for m in DATE.finditer(s)] + [(m.start(), 's', m) for m in SPK.finditer(s)]
         pos = 0
         for _, typ, m in sorted(ev, key=lambda e: e[0]):
@@ -76,6 +80,8 @@ def zerlegen(txt, session):
             if m.start() < pos:
                 continue
             if m.group('end').strip() == '.' and not (m.group('p') or m.group('rolle')):
+                continue
+            if re.search(r'\b(?:de|du|par|à|von|vum|vun)\s*$', s[max(0, m.start() - 6):m.start()]):
                 continue
             if cur:
                 cur['text'].append(s[pos:m.start()])
