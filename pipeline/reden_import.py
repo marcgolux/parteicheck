@@ -93,7 +93,7 @@ def zerlegen(txt, session):
         if cur:
             cur['text'].append(s[pos:])
     for r in out:
-        r['text'] = re.sub(r'\s+', ' ', ZWISCHEN.sub(' ', KOPF.sub(' ', ' '.join(r['text'])))).strip()
+        r['text'] = re.sub(r'\s+', ' ', DATE.sub(' ', ZWISCHEN.sub(' ', KOPF.sub(' ', ' '.join(r['text']))))).strip()
     return out
 
 
