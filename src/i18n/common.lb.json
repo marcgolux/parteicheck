@@ -136,5 +136,7 @@
  "n_votes": "{n} Ofst.",
  "cover": "Presenzdonnéeën {p}, Ofstëmmungsdonnéeën {v}",
  "n_excerpts_short": "{n} Auszich",
- "aktiv_src2": "Quellen: Chambre des Députés Open Data (CC0): Liste des questions parlementaires (Stand {a}), Liste des présences en séances publiques (Stand {b}), Liste des votes (Stand {c}). Zouuerdnung zur Legislatur nom Waldag. Partei vun de Frosteller iwwer Ofstëmmungslëschten, QP-Volltexter a Sëtzungsprotokoller zougeuerdnet."
+ "aktiv_src2": "Quellen: Chambre des Députés Open Data (CC0): Liste des questions parlementaires (Stand {a}), Liste des présences en séances publiques (Stand {b}), Liste des votes (Stand {c}). Zouuerdnung zur Legislatur nom Waldag. Partei vun de Frosteller iwwer Ofstëmmungslëschten, QP-Volltexter a Sëtzungsprotokoller zougeuerdnet.",
+ "privacy_h": "Dateschutz",
+ "privacy": "Dës Säit setzt keng Cookien a bannt keng Servicer vun Drëtte fir d'Moosse vun der Reechwäit an. Fir eng einfach Visiteursstatistik zielt eisen eegene Server d'Säitenopruffer, d'Themen, d'Sprooch, d'Aart vum Apparat (no der Fënsterbreet) an d'Websäit, vun där een hei hikomm ass. IP-Adresse ginn net gespäichert; fir verschidde Visiteuren ze zielen, gëtt just fir den aktuellen Dag en net ëmkéierbaren Hashwäert gebilt an duerno geläscht. Mat „Do Not Track“ oder „Global Privacy Control“ gëtt net gezielt. Rechtsgrondlag: berechtegt Interessi (Art. 6 Abs. 1 Bst. f DSGVO)."
 }

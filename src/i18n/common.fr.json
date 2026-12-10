@@ -136,5 +136,7 @@
  "n_votes": "{n} votes",
  "cover": "données de présence {p}, données de vote {v}",
  "n_excerpts_short": "{n} extraits",
- "aktiv_src2": "Sources : Open Data de la Chambre des Députés (CC0) : liste des questions parlementaires (au {a}), liste des présences en séances publiques (au {b}), liste des votes (au {c}). Attribution à la législature selon la date des élections. Parti des auteurs attribué via les listes de vote, les textes intégraux des QP et les comptes rendus."
+ "aktiv_src2": "Sources : Open Data de la Chambre des Députés (CC0) : liste des questions parlementaires (au {a}), liste des présences en séances publiques (au {b}), liste des votes (au {c}). Attribution à la législature selon la date des élections. Parti des auteurs attribué via les listes de vote, les textes intégraux des QP et les comptes rendus.",
+ "privacy_h": "Protection des données",
+ "privacy": "Ce site n'utilise pas de cookies et n'intègre aucun service de mesure d'audience tiers. Pour de simples statistiques, notre propre serveur compte les pages vues, les thèmes consultés, la langue, le type d'appareil (d'après la largeur de la fenêtre) et le site de provenance. Les adresses IP ne sont pas enregistrées ; pour distinguer les visiteurs, une empreinte irréversible est calculée pour la journée en cours puis supprimée. Rien n'est compté si « Do Not Track » ou « Global Privacy Control » est activé. Base légale : intérêt légitime (art. 6, par. 1, point f RGPD)."
 }

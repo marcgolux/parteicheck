@@ -136,5 +136,7 @@
  "n_votes": "{n} Abst.",
  "cover": "Präsenzdaten {p}, Abstimmungsdaten {v}",
  "n_excerpts_short": "{n} Auszüge",
- "aktiv_src2": "Quellen: Chambre des Députés Open Data (CC0): Liste des questions parlementaires (Stand {a}), Liste des présences en séances publiques (Stand {b}), Liste des votes (Stand {c}). Zuordnung zur Legislatur nach Wahltag. Partei der Fragesteller über Abstimmungslisten, QP-Volltexte und Sitzungsprotokolle zugeordnet."
+ "aktiv_src2": "Quellen: Chambre des Députés Open Data (CC0): Liste des questions parlementaires (Stand {a}), Liste des présences en séances publiques (Stand {b}), Liste des votes (Stand {c}). Zuordnung zur Legislatur nach Wahltag. Partei der Fragesteller über Abstimmungslisten, QP-Volltexte und Sitzungsprotokolle zugeordnet.",
+ "privacy_h": "Datenschutz",
+ "privacy": "Diese Seite setzt keine Cookies und bindet keine Dienste zur Reichweitenmessung Dritter ein. Für eine einfache Besucherstatistik zählt unser eigener Server Seitenaufrufe, aufgerufene Themen, Sprache, Geräteart (aus der Fensterbreite) und die verlinkende Website. IP-Adressen werden nicht gespeichert; zur Zählung verschiedener Besucher wird nur für den laufenden Tag ein nicht umkehrbarer Hashwert gebildet und danach gelöscht. Bei aktivem „Do Not Track“ oder „Global Privacy Control“ wird nicht gezählt. Rechtsgrundlage: berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO)."
 }

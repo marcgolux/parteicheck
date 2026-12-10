@@ -50,6 +50,15 @@ def langswitch(page, lang):
             '.langsw a[aria-current]{opacity:1;background:#fff;color:#482a7a}</style>')
 
 
+# Besucherzähler (siehe src/site/z.php): ohne Cookies; zählt nicht bei Do-Not-Track/GPC
+# und nicht in Browsern, in denen die interne Statistik geöffnet wurde (localStorage pc_nostat).
+ZAEHLER = ('<script>(function(){try{if(navigator.globalPrivacyControl||navigator.doNotTrack==="1"||localStorage.getItem("pc_nostat"))return}catch(e){}'
+           'var last="",first=1;function s(){var h=location.hash.slice(1),t=/^thema-[a-z0-9-]+$/.test(h)?h.slice(6):"",k=location.pathname+"|"+t;'
+           'if(k===last)return;last=k;var r="";if(first){first=0;try{var u=new URL(document.referrer);if(u.host!==location.host)r=u.host}catch(e){}}'
+           'var b=JSON.stringify({p:location.pathname,t:t,r:r,w:innerWidth});try{navigator.sendBeacon("/z.php",b)}catch(e){}}'
+           's();addEventListener("hashchange",s)})()</script>')
+
+
 def render(text, page, lang):
     T = strings(page.rsplit('.', 1)[0], lang)
     missing = set()
@@ -66,6 +75,7 @@ def render(text, page, lang):
     text = text.replace('/*I18N*/null', json.dumps(T, ensure_ascii=False).replace('</', '<\\/'))
     alt = ''.join(f'<link rel="alternate" hreflang="{l}" href="https://parteicheck.lu/{l}/{page}">' for l in LANGS)
     text = text.replace('</head>', alt + '\n</head>', 1)
+    text = text.replace('</body>', ZAEHLER + '\n</body>', 1)
     if missing:
         print(f'  {lang}/{page}: {len(missing)} Schlüssel fehlen:', ', '.join(sorted(missing))[:300])
     return text
@@ -95,7 +105,7 @@ for lang in LANGS:
 
 # ---------- Statisches
 shutil.copy(SRC / 'logo.png', OUT / 'logo.png')
-(OUT / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: https://parteicheck.lu/sitemap.xml\n')
+(OUT / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /intern/\nDisallow: /z.php\nSitemap: https://parteicheck.lu/sitemap.xml\n')
 if site.exists():
     for p in site.iterdir():
         if p.is_dir():
