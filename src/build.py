@@ -6,7 +6,7 @@ Sprachen: Lëtzebuergesch (Standard), Deutsch, Französisch. Ausgabe:
   /<seite>.html               sonst unverändert (alte, noch nicht übersetzte Seiten)
   /data/..., /logo.png, /robots.txt, /index.html (Weiterleitung auf die gewählte bzw. Standardsprache)
 
-Platzhalter in Seiten: {{t:schluessel}}, {{lang}}, {{langswitch}}, {{link:seite.html}}; im Script /*I18N*/null.
+Platzhalter in Seiten: {{t:schluessel}}, {{lang}}, {{langswitch}}, {{link:seite.html}}, {{ifpage:seite.html}}…{{/ifpage}} (nur wenn die Seite existiert); im Script /*I18N*/null.
 Übersetzungen: src/i18n/common.<lang>.json und src/i18n/<seite>.<lang>.json (Seitendatei gewinnt), Fallback Deutsch.
 """
 import json, sys, pathlib, shutil, re, html
@@ -61,6 +61,7 @@ def render(text, page, lang):
         return html.escape(T.get(k, k), quote=True)
     text = re.sub(r'\{\{t:([\w.-]+)\}\}', tr, text)
     text = text.replace('{{lang}}', lang).replace('{{langswitch}}', langswitch(page, lang))
+    text = re.sub(r'\{\{ifpage:([\w.-]+)\}\}(.*?)\{\{/ifpage\}\}', lambda m: m.group(2) if m.group(1) in PAGES else '', text, flags=re.S)
     text = re.sub(r'\{\{link:([\w.-]+)\}\}', lambda m: m.group(1) if m.group(1) in PAGES else '../' + m.group(1), text)
     text = text.replace('/*I18N*/null', json.dumps(T, ensure_ascii=False).replace('</', '<\\/'))
     alt = ''.join(f'<link rel="alternate" hreflang="{l}" href="https://parteicheck.lu/{l}/{page}">' for l in LANGS)
