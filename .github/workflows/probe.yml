@@ -2,7 +2,7 @@ name: probe
 on:
   push:
     branches: [probe]
-    paths: ['.github/workflows/probe.yml']
+    paths: ['.github/workflows/probe.yml', 'pipeline/**']
 permissions:
   contents: write
 jobs:
@@ -10,16 +10,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download
+      - name: Import
         run: |
-          mkdir -p probe raw
-          api() { curl -sfL "https://data.public.lu/api/1/datasets/$1/" | python3 -c "import json,sys;d=json.load(sys.stdin);r=sorted([x for x in d['resources'] if x['format']=='csv'],key=lambda x:x['last_modified'])[-1];print(r['url'])"; }
-          for s in la-liste-des-votes liste-des-motions-resolutions-interpellations-et-autres la-liste-des-deputes-actifs-a-la-chambre-des-deputes-du-luxembourg la-liste-des-projets-propositions-de-lois la-liste-des-interventions-en-seances-plenieres; do
-            u=$(api $s); echo "$s $u" >> probe/urls.txt; curl -sfL -o raw/$s.csv "$u"
-          done
-          for f in raw/*.csv; do n=$(basename $f .csv); wc -lc $f >> probe/sizes.txt; head -c 4000 $f > probe/$n.head.txt; tail -c 2000 $f > probe/$n.tail.txt; done
-          file raw/* > probe/files.txt
+          python3 pipeline/import_chd.py probe/chd
+          ls -la probe/chd
+          python3 - <<'PY'
+          import json
+          for f in ['abstimmungen','gesetze','motionen']:
+              d=json.load(open(f'probe/chd/{f}.json')); json.dump(d[:40],open(f'probe/chd/{f}.sample.json','w'),ensure_ascii=False,indent=1)
+          PY
       - name: Commit
         run: |
           git config user.name "parteicheck-bot"; git config user.email "actions@users.noreply.github.com"
-          git add probe; git commit -m "probe samples" && git push
+          git add probe; git commit -m "probe import" && git push

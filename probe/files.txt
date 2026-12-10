@@ -1,5 +1,0 @@
-raw/la-liste-des-deputes-actifs-a-la-chambre-des-deputes-du-luxembourg.csv: CSV ISO-8859 text
-raw/la-liste-des-interventions-en-seances-plenieres.csv:                    CSV Unicode text, UTF-8 (with BOM) text
-raw/la-liste-des-projets-propositions-de-lois.csv:                          CSV Unicode text, UTF-8 (with BOM) text
-raw/la-liste-des-votes.csv:                                                 CSV ISO-8859 text
-raw/liste-des-motions-resolutions-interpellations-et-autres.csv:            CSV Unicode text, UTF-8 (with BOM) text
