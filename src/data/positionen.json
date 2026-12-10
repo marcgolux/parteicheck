@@ -9,7 +9,9 @@
   "seite": "7",
   "zitat": "Wir werden den TVA-Freibetrag beim Kauf eines Eigenheimes („TVA Logement“ 3%) verdoppeln",
   "kurz": "TVA-Freibetrag beim Erstkauf von 50.000 auf 100.000 € verdoppeln.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "TVA-Fräibetrag beim éischte Kaf vu 50.000 op 100.000 € verduebelen.",
+  "kurz_fr": "Doubler l’abattement TVA pour la première acquisition de 50 000 à 100 000 €."
  },
  {
   "id": "csv23-2",
@@ -21,7 +23,9 @@
   "seite": "7",
   "zitat": "Wir werden den Steuerkredit „Bëllegen Akt“ von 30.000 auf 50.000 Euro hochfahren.",
   "kurz": "Steuerkredit Bëllegen Akt auf 50.000 € erhöhen.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Steierkredit Bëllegen Akt op 50.000 € eropsetzen.",
+  "kurz_fr": "Porter le crédit d’impôt « Bëllegen Akt » à 50 000 €."
  },
  {
   "id": "csv23-3",
@@ -33,7 +37,9 @@
   "seite": "7",
   "zitat": "Wir werden den Mietkauf bei erschwinglichen öffentlichen Eigentumswohnungen einführen.",
   "kurz": "Mietkauf bei öffentlichen Wohnungen einführen.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Lounkaf bei ëffentleche Wunnengen aféieren.",
+  "kurz_fr": "Introduire la location-vente pour les logements publics."
  },
  {
   "id": "csv23-4",
@@ -45,7 +51,9 @@
   "seite": "8",
   "zitat": "das Minimum an erschwinglichen öffentlichen Wohneinheiten von 20 auf mindestens 30 Prozent anheben.",
   "kurz": "Quote bezahlbarer Wohnungen in neuen Baugebieten von 20 auf 30 % anheben.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Quot u bezuelbare Wunnengen an neie Bauterrainen vun 20 op 30 % eropsetzen.",
+  "kurz_fr": "Relever la part de logements abordables dans les nouveaux quartiers de 20 à 30 %."
  },
  {
   "id": "csv23-5",
@@ -57,7 +65,9 @@
   "seite": "8",
   "zitat": "Wir werden die Wohnungsbeihilfen neu ausrichten und das Gesetz von 1979 überarbeiten.",
   "kurz": "Wohnungsbeihilfen neu ausrichten, Gesetz von 1979 überarbeiten.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Wunnengshëllefen nei ausriichten, Gesetz vun 1979 iwwerschaffen.",
+  "kurz_fr": "Réorienter les aides au logement, revoir la loi de 1979."
  },
  {
   "id": "csv18-1",
@@ -69,7 +79,9 @@
   "seite": "37",
   "zitat": "Der Staat muss sich hier selbst als Bauträger einbringen, dies vor allem im Bereich der Schaffung von Mietwohnungen.",
   "kurz": "Staat soll selbst als Bauträger Mietwohnungen schaffen.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "De Staat soll selwer als Bauhär Locatiounswunnenge schafen.",
+  "kurz_fr": "L’État doit créer lui-même des logements locatifs en tant que promoteur."
  },
  {
   "id": "csv18-2",
@@ -81,7 +93,9 @@
   "seite": "6",
   "zitat": "Das Angebot an Wohnungen muss erheblich gesteigert werden.",
   "kurz": "Wohnungsangebot erheblich steigern.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Wunnengsoffer däitlech eropsetzen.",
+  "kurz_fr": "Augmenter nettement l’offre de logements."
  },
  {
   "id": "dp23-1",
@@ -93,7 +107,9 @@
   "seite": "",
   "zitat": "D’DP wäert an Zesummenaarbecht mam private Marché eng historesch, staatlech Offensiv am Wunnengsbau lancéieren",
   "kurz": "Staatliche Wohnungsbau-Offensive zusammen mit dem Privatmarkt.",
-  "wortlaut": "geprueft"
+  "wortlaut": "geprueft",
+  "kurz_lb": "Staatlech Wunnengsbau-Offensiv zesumme mam Privatmarché.",
+  "kurz_fr": "Offensive publique de construction de logements avec le marché privé."
  },
  {
   "id": "dp23-2",
@@ -105,7 +121,9 @@
   "seite": "",
   "zitat": "en nationale Biergerfong schafen",
   "kurz": "Nationaler Bürgerfonds, über den Bürger und Betriebe staatliche Wohnprojekte mitfinanzieren.",
-  "wortlaut": "geprueft"
+  "wortlaut": "geprueft",
+  "kurz_lb": "Nationale Biergerfong, iwwer deen Bierger a Betriber staatlech Wunnprojete matfinanzéieren.",
+  "kurz_fr": "Fonds citoyen national par lequel citoyens et entreprises cofinancent des projets publics de logement."
  },
  {
   "id": "dp23-3",
@@ -118,7 +136,9 @@
   "seite": "",
   "zitat": "jonke Mënschen, déi hir éischt Wunneng kafen, eng eemoleg Exonératioun vun den Droits d’enregistement accordéieren an alternativ Finanzéierungsmodeller, wéi de Mietkaf, fërderen",
   "kurz": "Einmalige Befreiung von Registrierungsgebühren beim Erstkauf; Mietkauf fördern.",
-  "wortlaut": "geprueft"
+  "wortlaut": "geprueft",
+  "kurz_lb": "Eemol Befreiung vun den Enregistrementstaxen beim éischte Kaf; Lounkaf förderen.",
+  "kurz_fr": "Exonération unique des droits d’enregistrement pour la première acquisition ; promouvoir la location-vente."
  },
  {
   "id": "dp23-4",
@@ -130,7 +150,9 @@
   "seite": "",
   "zitat": "Geneemegungsprozedure radikal vereinfachen an acceleréieren, andeem mir den Accord tacite vun de Verwaltungen no enger gewëssener Frist aféieren",
   "kurz": "Genehmigungen beschleunigen, stillschweigende Zustimmung nach Frist.",
-  "wortlaut": "geprueft"
+  "wortlaut": "geprueft",
+  "kurz_lb": "Autorisatiounen beschleunegen, stëllschwéigend Zoustëmmung no enger Frist.",
+  "kurz_fr": "Accélérer les autorisations, accord tacite après un délai."
  },
  {
   "id": "lsap23-1",
@@ -143,7 +165,9 @@
   "seite": "27",
   "zitat": "Le LSAP vise un quota d’environ 25% du parc du logement locatif à moyen terme (10-15 ans).",
   "kurz": "Rund 25 % des Mietwohnungsbestands in öffentlicher Hand in 10 bis 15 Jahren.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Ronn 25 % vun de Locatiounswunnengen an 10 bis 15 Joer an ëffentlecher Hand.",
+  "kurz_fr": "Environ 25 % du parc locatif en mains publiques d’ici 10 à 15 ans."
  },
  {
   "id": "lsap23-2",
@@ -155,7 +179,9 @@
   "seite": "27",
   "zitat": "Nous établirons un Fonds d’épargne public pour l’investissement dans le logement locatif abordable",
   "kurz": "Öffentlicher Sparfonds für bezahlbare Mietwohnungen.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Ëffentleche Spuerfong fir bezuelbar Locatiounswunnengen.",
+  "kurz_fr": "Fonds d’épargne public pour des logements locatifs abordables."
  },
  {
   "id": "lsap23-3",
@@ -168,7 +194,9 @@
   "seite": "27",
   "zitat": "exonérer complètement les revenus locatifs provenant de la location sociale.",
   "kurz": "Mieteinnahmen aus sozialer Vermietung voll steuerfrei.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Loyeren aus sozialer Locatioun ganz steierfräi.",
+  "kurz_fr": "Revenus locatifs issus de la gestion locative sociale entièrement exonérés."
  },
  {
   "id": "lsap23-4",
@@ -180,7 +208,9 @@
   "seite": "26",
   "zitat": "Limiter la réaffectation de logements en bureaux et autres structures non-logement.",
   "kurz": "Umwandlung von Wohnungen in Büros begrenzen.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Ëmwandlung vu Wunnengen a Büroe begrenzen.",
+  "kurz_fr": "Limiter la transformation de logements en bureaux."
  },
  {
   "id": "lsap23-5",
@@ -192,7 +222,9 @@
   "seite": "29",
   "zitat": "Une Commission des loyers nationale remplacera les commissions des loyers communales.",
   "kurz": "Nationale Mietkommission statt kommunaler Kommissionen.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "National Loyerskommissioun amplaz vu kommunale Kommissiounen.",
+  "kurz_fr": "Commission nationale des loyers au lieu des commissions communales."
  },
  {
   "id": "adr23-1",
@@ -204,7 +236,9 @@
   "seite": "40",
   "zitat": "Geschitt dat net, ass de Projet autoriséiert/ugeholl.",
   "kurz": "Verwaltung muss in 60 Tagen antworten, sonst gilt das Projekt als genehmigt.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "D’Verwaltung muss bannent 60 Deeg äntweren, soss gëllt de Projet als autoriséiert.",
+  "kurz_fr": "L’administration doit répondre sous 60 jours, sinon le projet est réputé autorisé."
  },
  {
   "id": "adr23-2",
@@ -216,7 +250,9 @@
   "seite": "41",
   "zitat": "Dowéinst wëll d’ADR dës TVA nees op 3% erofsetzen.",
   "kurz": "TVA auf Mietwohnungsbau von 17 auf 3 % senken.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "TVA op de Bau vu Locatiounswunnenge vu 17 op 3 % erofsetzen.",
+  "kurz_fr": "Baisser la TVA sur la construction de logements locatifs de 17 à 3 %."
  },
  {
   "id": "adr23-3",
@@ -228,7 +264,9 @@
   "seite": "41",
   "zitat": "Eng einfach zivilrechtlech Léisung wier, verbindlech Locatiounskontrakter op determinéiert Zäit ze erlaben",
   "kurz": "Befristete Mietverträge erlauben, schnellere Räumung nach Ablauf.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Befrist Bailen erlaben, méi séier Raumung no Oflaf.",
+  "kurz_fr": "Autoriser les baux à durée déterminée, expulsion plus rapide à l’échéance."
  },
  {
   "id": "adr23-4",
@@ -240,7 +278,9 @@
   "seite": "43",
   "zitat": "D’ADR zitt dann de Wee vum zäitlech versaten Terrainskaf (portage foncier) vir.",
   "kurz": "Staatliches Bauland zunächst vermieten, später verkaufen (portage foncier).",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Staatlecht Bauland fir d’éischt verlounen, spéider verkafen (portage foncier).",
+  "kurz_fr": "Louer d’abord les terrains publics, les vendre plus tard (portage foncier)."
  },
  {
   "id": "greng23-1",
@@ -252,7 +292,9 @@
   "seite": "42",
   "zitat": "verstärkt in den erschwinglichen Mietwohnungsbau investieren.",
   "kurz": "Mehr Investitionen in bezahlbare Mietwohnungen.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Méi Investissementer a bezuelbar Locatiounswunnengen.",
+  "kurz_fr": "Plus d’investissements dans des logements locatifs abordables."
  },
  {
   "id": "greng23-2",
@@ -264,7 +306,9 @@
   "seite": "42",
   "zitat": "die Akteure der \"Gestion locative sociale\" finanziell besser unterstützen",
   "kurz": "Soziale Mietverwaltung stärker fördern, damit leere Wohnungen schneller vermietet werden.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Sozial Locatiounsverwaltung méi förderen, fir datt eidel Wunnenge méi séier verlount ginn.",
+  "kurz_fr": "Soutenir davantage la gestion locative sociale pour louer plus vite les logements vides."
  },
  {
   "id": "greng23-3",
@@ -276,7 +320,9 @@
   "seite": "40",
   "zitat": "eine „housing first“-Strategie erstellen, das Angebot stark ausbauen",
   "kurz": "Housing-First-Strategie gegen Obdachlosigkeit.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Housing-First-Strategie géint Obdachlosegkeet.",
+  "kurz_fr": "Stratégie Housing First contre le sans-abrisme."
  },
  {
   "id": "pir23-1",
@@ -289,7 +335,9 @@
   "seite": "",
   "zitat": "Dass de Staat massiv Wunnenge baut an se fir 10€/m2 deene Leit zegutt komme léisst, déi um Privatmarché keng Wunneng fannen",
   "kurz": "Staat baut massiv und vermietet für 10 €/m², mit Mietkauf-Option.",
-  "wortlaut": "geprueft"
+  "wortlaut": "geprueft",
+  "kurz_lb": "De Staat baut massiv a verlount fir 10 €/m², mat Lounkaf-Optioun.",
+  "kurz_fr": "L’État construit massivement et loue à 10 €/m², avec option de location-vente."
  },
  {
   "id": "pir23-2",
@@ -302,7 +350,9 @@
   "seite": "",
   "zitat": "Mir wëllen de Mietkauf och um Privatmarché aféieren an d’Proprietären, déi domadder Locatairen den Zougang zu hirer éischter Wunneng erméiglechen, steierlech entgéint kommen.",
   "kurz": "Mietkauf auch auf dem Privatmarkt, mit Steuervorteilen für Vermieter.",
-  "wortlaut": "geprueft"
+  "wortlaut": "geprueft",
+  "kurz_lb": "Lounkaf och um Privatmarché, mat Steiervirdeeler fir Proprietären.",
+  "kurz_fr": "Location-vente aussi sur le marché privé, avec avantages fiscaux pour les bailleurs."
  },
  {
   "id": "pir23-3",
@@ -314,7 +364,9 @@
   "seite": "",
   "zitat": "Dass bei all gréisserem Bauprojet, eng Mindestzuel u Wunnenge fir sozial Zwecker virgesi gëtt.",
   "kurz": "Mindestanteil Sozialwohnungen bei jedem größeren Bauprojekt.",
-  "wortlaut": "geprueft"
+  "wortlaut": "geprueft",
+  "kurz_lb": "Mindestundeel u Sozialwunnenge bei all méi grousse Bauprojet.",
+  "kurz_fr": "Part minimale de logements sociaux dans chaque projet de construction important."
  },
  {
   "id": "pir23-4",
@@ -326,7 +378,9 @@
   "seite": "",
   "zitat": "Verschidde Fonge beim Staat, wéi de Pensiounsfong, hu riseg Reserven",
   "kurz": "Reserven staatlicher Fonds (z. B. Pensionsfonds) in Wohnungsbau investieren.",
-  "wortlaut": "geprueft"
+  "wortlaut": "geprueft",
+  "kurz_lb": "Reserve vu staatleche Fongen (z. B. Pensiounsfong) an de Wunnengsbau investéieren.",
+  "kurz_fr": "Investir les réserves des fonds publics (p. ex. fonds de pension) dans le logement."
  },
  {
   "id": "lenk23-1",
@@ -338,7 +392,9 @@
   "seite": "9",
   "zitat": "Nous interdirons les expulsions sans relogement.",
   "kurz": "Räumungen ohne Ersatzwohnung verbieten.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Raumungen ouni Ersatzwunneng verbidden.",
+  "kurz_fr": "Interdire les expulsions sans relogement."
  },
  {
   "id": "lenk23-2",
@@ -350,7 +406,9 @@
   "seite": "9",
   "zitat": "obligeant les communes à prévoir au minimum 10% de logements abordables destinés à la location d’ici 2030",
   "kurz": "Gemeinden müssen bis 2030 mindestens 10 % bezahlbare Mietwohnungen haben.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Gemenge mussen bis 2030 mindestens 10 % bezuelbar Locatiounswunnengen hunn.",
+  "kurz_fr": "Les communes doivent compter au moins 10 % de logements locatifs abordables d’ici 2030."
  },
  {
   "id": "lenk23-3",
@@ -362,7 +420,9 @@
   "seite": "10",
   "zitat": "Nous lutterons contre la spéculation immobilière et la concentration de la propriété foncière",
   "kurz": "Spekulation und Bodenkonzentration bekämpfen, progressive Grundsteuer.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Spekulatioun a Buedemkonzentratioun bekämpfen, progressiv Grondsteier.",
+  "kurz_fr": "Combattre la spéculation et la concentration foncière, impôt foncier progressif."
  },
  {
   "id": "lenk23-4",
@@ -374,7 +434,9 @@
   "seite": "11",
   "zitat": "Nous réduirons les loyers sur le marché privé en les alignant sur l’évolution du coût de la vie",
   "kurz": "Mieten an die Lebenshaltungskosten koppeln und senken.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Loyeren un d’Liewenskäschte koppelen an erofsetzen.",
+  "kurz_fr": "Lier les loyers au coût de la vie et les baisser."
  },
  {
   "id": "pirz-1",
@@ -386,7 +448,9 @@
   "seite": "",
   "zitat": "Falls ee Joer nom Areeche vun enger Demande op protection internationalen nach keng Decisioun gefall ass, da soll dës Demande automatesch ugeholl ginn.",
   "kurz": "Ohne Entscheidung nach einem Jahr gilt ein Asylantrag automatisch als angenommen.",
-  "wortlaut": "geprueft"
+  "wortlaut": "geprueft",
+  "kurz_lb": "Ouni Decisioun no engem Joer gëllt en Asylantrag automatesch als ugeholl.",
+  "kurz_fr": "Sans décision après un an, une demande d’asile est automatiquement acceptée."
  },
  {
   "id": "pirz-2",
@@ -398,7 +462,9 @@
   "seite": "",
   "zitat": "Och Asylsichender sollen dierfen enger Aarbecht nogoen",
   "kurz": "Asylsuchende sollen arbeiten dürfen.",
-  "wortlaut": "geprueft"
+  "wortlaut": "geprueft",
+  "kurz_lb": "Asylsichend sollen dierfen schaffen.",
+  "kurz_fr": "Les demandeurs d’asile doivent pouvoir travailler."
  },
  {
   "id": "pirz-3",
@@ -410,7 +476,9 @@
   "seite": "",
   "zitat": "Wann néideg soll d’Ausweisunge schnell a mënschewierdeg duerchgefouert ginn",
   "kurz": "Ausweisungen, wenn nötig, schnell und menschenwürdig.",
-  "wortlaut": "geprueft"
+  "wortlaut": "geprueft",
+  "kurz_lb": "Ausweisungen, wann néideg, séier a mënschewierdeg.",
+  "kurz_fr": "Expulsions, si nécessaire, rapides et dignes."
  },
  {
   "id": "pirz-4",
@@ -422,7 +490,9 @@
   "seite": "",
   "zitat": "Méi kleng Foyere wou sech méi individuell ëm d’Leit ka gekëmmert ginn duerch eng Opstockung vum Personal",
   "kurz": "Kleinere Foyers mit mehr Personal.",
-  "wortlaut": "geprueft"
+  "wortlaut": "geprueft",
+  "kurz_lb": "Méi kleng Foyere mat méi Personal.",
+  "kurz_fr": "Des foyers plus petits avec plus de personnel."
  },
  {
   "id": "pirz-5",
@@ -434,7 +504,9 @@
   "seite": "",
   "zitat": "Fir méi schnell an einfach Entscheedunge soll et nëmmen nach een eenzege Ministère fir den Accueil, Prozedur an d’Integratioun vun neie Residenten zoustänneg sinn.",
   "kurz": "Ein einziges Ministerium für Aufnahme, Verfahren und Integration.",
-  "wortlaut": "geprueft"
+  "wortlaut": "geprueft",
+  "kurz_lb": "Ee Ministère fir Opnam, Prozedur an Integratioun.",
+  "kurz_fr": "Un seul ministère pour l’accueil, la procédure et l’intégration."
  },
  {
   "id": "pirz-6",
@@ -446,7 +518,9 @@
   "seite": "",
   "zitat": "Familienzesummeféierunge vereinfachen",
   "kurz": "Familiennachzug vereinfachen.",
-  "wortlaut": "geprueft"
+  "wortlaut": "geprueft",
+  "kurz_lb": "Familljenzesummeféierung vereinfachen.",
+  "kurz_fr": "Simplifier le regroupement familial."
  },
  {
   "id": "csvz-1",
@@ -458,7 +532,9 @@
   "seite": "28",
   "zitat": "Wir werden kommunale Verteilungsquoten für Flüchtlinge einführen.",
   "kurz": "Flüchtlinge per Quote auf die Gemeinden verteilen.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Flüchtlinge per Quot op d’Gemenge verdeelen.",
+  "kurz_fr": "Répartir les réfugiés entre les communes par quota."
  },
  {
   "id": "csvz-2",
@@ -470,7 +546,9 @@
   "seite": "29",
   "zitat": "Die Prozeduren müssen schneller werden. Wir werden sie auf maximal zwölf Monate begrenzen.",
   "kurz": "Asylverfahren auf höchstens zwölf Monate begrenzen.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Asylprozedur op héchstens zwielef Méint begrenzen.",
+  "kurz_fr": "Limiter la procédure d’asile à douze mois au maximum."
  },
  {
   "id": "csvz-3",
@@ -482,7 +560,9 @@
   "seite": "29",
   "zitat": "Bei abgelehnten Asylanträgen werden die Flüchtlinge schnellstmöglich in ihr Heimatland zurückgeführt.",
   "kurz": "Abgelehnte Asylbewerber schnellstmöglich zurückführen.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Ofgeleent Asylbewerber esou séier wéi méiglech zréckféieren.",
+  "kurz_fr": "Renvoyer au plus vite les demandeurs d’asile déboutés."
  },
  {
   "id": "csvz-4",
@@ -494,7 +574,9 @@
   "seite": "29",
   "zitat": "Asyl-Antragsteller sollen in jenen Branchen arbeiten dürfen, in denen ein Mangel an Arbeitskräften besteht.",
   "kurz": "Asylsuchende dürfen in Mangelberufen arbeiten.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Asylsichend dierfen a Mangelberuffer schaffen.",
+  "kurz_fr": "Les demandeurs d’asile peuvent travailler dans les métiers en pénurie."
  },
  {
   "id": "adrz-1",
@@ -506,7 +588,9 @@
   "seite": "10",
   "zitat": "Mir sinn der fester Iwwerzeegung, datt déi Integratioun nëmme kann iwwer d'Lëtzebuerger Sprooch geschéien.",
   "kurz": "Integration nur über die luxemburgische Sprache.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Integratioun nëmmen iwwer d’Lëtzebuerger Sprooch.",
+  "kurz_fr": "Intégration uniquement par la langue luxembourgeoise."
  },
  {
   "id": "adrz-2",
@@ -518,7 +602,9 @@
   "seite": "12",
   "zitat": "méi selektiver Immigratioun, z.B. op Basis vun engem Punktesystem",
   "kurz": "Selektivere Zuwanderung, z. B. per Punktesystem.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Méi selektiv Immigratioun, z. B. mat engem Punktesystem.",
+  "kurz_fr": "Immigration plus sélective, p. ex. par un système à points."
  },
  {
   "id": "adrz-3",
@@ -530,7 +616,9 @@
   "seite": "17",
   "zitat": "Auslänner, déi hei am Land kriminell ginn, mussen eist Land verloossen.",
   "kurz": "Straffällige Ausländer müssen das Land verlassen.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Strofbar Auslänner mussen d’Land verloossen.",
+  "kurz_fr": "Les étrangers condamnés doivent quitter le pays."
  },
  {
   "id": "grengz-1",
@@ -542,7 +630,9 @@
   "seite": "17",
   "zitat": "Einschreibung von Bürger*innen ohne luxemburgischen Pass in die Wahlregister",
   "kurz": "Mehr Einschreibung von Nicht-Luxemburgern in die Wahllisten.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Méi Net-Lëtzebuerger op d’Wällerlëschten aschreiwen.",
+  "kurz_fr": "Plus d’inscriptions de non-Luxembourgeois sur les listes électorales."
  },
  {
   "id": "grengz-2",
@@ -554,6 +644,8 @@
   "seite": "17",
   "zitat": "mehr als die Hälfte der Kandidat*innen jeder Liste die Luxemburgische Staatsbürgerschaft haben müssen",
   "kurz": "Pflicht abschaffen, dass bei Europawahlen über die Hälfte der Kandidaten Luxemburger sein müssen.",
-  "wortlaut": "maschinell"
+  "wortlaut": "maschinell",
+  "kurz_lb": "Flicht ofschafen, datt bei Europawalen iwwer d’Halschent vun de Kandidaten Lëtzebuerger musse sinn.",
+  "kurz_fr": "Supprimer l’obligation que plus de la moitié des candidats aux européennes soient luxembourgeois."
  }
 ]

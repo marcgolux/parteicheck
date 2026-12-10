@@ -1,20 +1,118 @@
-"""Baut die Seite: python3 src/build.py <ausgabeordner>. Liest src/, schreibt index.html, logo.png, robots.txt, kopiert src/site/*."""
-import json, sys, pathlib, shutil
+"""Baut die Seite: python3 src/build.py <ausgabeordner>.
+
+Sprachen: Lëtzebuergesch (Standard), Deutsch, Französisch. Ausgabe:
+  /<lang>/index.html          aus src/template.html
+  /<lang>/<seite>.html        aus src/site/<seite>.html, wenn die Seite {{t:...}}-Platzhalter enthält
+  /<seite>.html               sonst unverändert (alte, noch nicht übersetzte Seiten)
+  /data/..., /logo.png, /robots.txt, /index.html (Weiterleitung auf die gewählte bzw. Standardsprache)
+
+Platzhalter in Seiten: {{t:schluessel}}, {{lang}}, {{langswitch}}, {{link:seite.html}}; im Script /*I18N*/null.
+Übersetzungen: src/i18n/common.<lang>.json und src/i18n/<seite>.<lang>.json (Seitendatei gewinnt), Fallback Deutsch.
+"""
+import json, sys, pathlib, shutil, re, html
+
 SRC = pathlib.Path(__file__).resolve().parent
 OUT = pathlib.Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
-d = json.loads((SRC / 'data/stammdaten.json').read_text())
-d['quellen'] = json.loads((SRC / 'data/quellen.json').read_text())
-d['positionen'] = json.loads((SRC / 'data/positionen.json').read_text())
+LANGS = ['lb', 'de', 'fr']
+DEFAULT = 'lb'
+LABEL = {'lb': 'LB', 'de': 'DE', 'fr': 'FR'}
+NAME = {'lb': 'Lëtzebuergesch', 'de': 'Deutsch', 'fr': 'Français'}
+I18N = SRC / 'i18n'
+
+
+def load(name, lang):
+    f = I18N / f'{name}.{lang}.json'
+    return json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}
+
+
+def strings(page, lang):
+    d = {}
+    for l in ('de', lang):          # Deutsch als Rückfall, dann Zielsprache
+        d.update(load('common', l)); d.update(load(page, l))
+    return d
+
+
+def i18n_pages():
+    site = SRC / 'site'
+    return {p.name for p in site.glob('*.html') if '{{t:' in p.read_text(encoding='utf-8')} if site.exists() else set()
+
+
+PAGES = i18n_pages() | {'index.html'}
+
+
+def langswitch(page, lang):
+    links = ''.join(
+        f'<a href="../{l}/{page}" hreflang="{l}" lang="{l}" title="{NAME[l]}"{" aria-current=\"true\"" if l == lang else ""} '
+        f'onclick="try{{localStorage.setItem(\'pc_lang\',\'{l}\')}}catch(e){{}};this.href=this.href.split(\'#\')[0]+location.hash">{LABEL[l]}</a>'
+        for l in LANGS)
+    return ('<nav class="langsw" aria-label="Sprooch / Sprache / Langue" style="display:flex;gap:6px;margin-top:10px">' + links + '</nav>'
+            '<style>.langsw a{font:600 13px/1 system-ui,sans-serif;padding:5px 8px;border:1px solid currentColor;border-radius:4px;color:inherit;text-decoration:none;opacity:.75}'
+            '.langsw a[aria-current]{opacity:1;background:#fff;color:#482a7a}</style>')
+
+
+def render(text, page, lang):
+    T = strings(page.rsplit('.', 1)[0], lang)
+    missing = set()
+
+    def tr(m):
+        k = m.group(1)
+        if k not in T:
+            missing.add(k)
+        return html.escape(T.get(k, k), quote=True)
+    text = re.sub(r'\{\{t:([\w.-]+)\}\}', tr, text)
+    text = text.replace('{{lang}}', lang).replace('{{langswitch}}', langswitch(page, lang))
+    text = re.sub(r'\{\{link:([\w.-]+)\}\}', lambda m: m.group(1) if m.group(1) in PAGES else '../' + m.group(1), text)
+    text = text.replace('/*I18N*/null', json.dumps(T, ensure_ascii=False).replace('</', '<\\/'))
+    alt = ''.join(f'<link rel="alternate" hreflang="{l}" href="https://parteicheck.lu/{l}/{page}">' for l in LANGS)
+    text = text.replace('</head>', alt + '\n</head>', 1)
+    if missing:
+        print(f'  {lang}/{page}: {len(missing)} Schlüssel fehlen:', ', '.join(sorted(missing))[:300])
+    return text
+
+
+# ---------- Daten
+d = json.loads((SRC / 'data/stammdaten.json').read_text(encoding='utf-8'))
+d['quellen'] = json.loads((SRC / 'data/quellen.json').read_text(encoding='utf-8'))
+d['positionen'] = json.loads((SRC / 'data/positionen.json').read_text(encoding='utf-8'))
 qids = {q['id'] for q in d['quellen']}
 for p in d['positionen']:
     t = next(t for t in d['themen'] if t['id'] == p['thema'])
     assert p['quelle'] in qids, p['id']
     assert set(p['instrumente']) <= {i['id'] for i in t['instrumente']}, p['id']
-s = json.dumps(d, ensure_ascii=False).replace('</', '<\\/')
-(OUT / 'index.html').write_text((SRC / 'template.html').read_text().replace('/*DATA*/null', s))
-shutil.copy(SRC / 'logo.png', OUT / 'logo.png')
-(OUT / 'robots.txt').write_text('User-agent: *\nAllow: /\n')
+data_js = json.dumps(d, ensure_ascii=False).replace('</', '<\\/')
+
+# ---------- Seiten je Sprache
+tpl = (SRC / 'template.html').read_text(encoding='utf-8').replace('/*DATA*/null', data_js)
 site = SRC / 'site'
+for lang in LANGS:
+    (OUT / lang).mkdir(exist_ok=True)
+    (OUT / lang / 'index.html').write_text(render(tpl, 'index.html', lang), encoding='utf-8')
+    for page in sorted(PAGES - {'index.html'}):
+        (OUT / lang / page).write_text(render((site / page).read_text(encoding='utf-8'), page, lang), encoding='utf-8')
+
+# ---------- Statisches
+shutil.copy(SRC / 'logo.png', OUT / 'logo.png')
+(OUT / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: https://parteicheck.lu/sitemap.xml\n')
 if site.exists():
-    shutil.copytree(site, OUT, dirs_exist_ok=True)
-print(len(d['positionen']), 'Positionen ->', OUT)
+    for p in site.iterdir():
+        if p.is_dir():
+            shutil.copytree(p, OUT / p.name, dirs_exist_ok=True)
+        elif p.name not in PAGES:
+            shutil.copy(p, OUT / p.name)
+
+
+def redirect(page):
+    return f'''<!DOCTYPE html><html lang="lb"><head><meta charset="utf-8"><title>Parteicheck</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="https://parteicheck.lu/{DEFAULT}/{page}">
+<script>var l='{DEFAULT}';try{{var s=localStorage.getItem('pc_lang');if(['lb','de','fr'].indexOf(s)>=0)l=s}}catch(e){{}}
+location.replace(l+'/{page}'+location.search+location.hash);</script>
+<meta http-equiv="refresh" content="0; url={DEFAULT}/{page}"></head>
+<body><p><a href="lb/{page}">Lëtzebuergesch</a> · <a href="de/{page}">Deutsch</a> · <a href="fr/{page}">Français</a></p></body></html>'''
+
+
+for page in PAGES:
+    (OUT / page).write_text(redirect(page), encoding='utf-8')
+urls = [f'https://parteicheck.lu/{l}/{p}' for p in sorted(PAGES) for l in LANGS]
+(OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                 + ''.join(f'<url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
+print(len(d['positionen']), 'Positionen,', len(PAGES), 'Seiten x', len(LANGS), 'Sprachen ->', OUT)
