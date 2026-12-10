@@ -130,5 +130,6 @@
  "aktiv_src": "Quellen: Chambre des Députés Open Data (CC0): Liste des questions parlementaires (Stand {a}), Liste des présences en séances publiques (Stand {b}, deckt {z} of), Liste des votes (Stand {c}). Partei vun de Frosteller iwwer Ofstëmmungslëschten, QP-Volltexter a Sëtzungsprotokoller zougeuerdnet.",
  "chdstand": "Ofstëmmungen {a}, Gesetzer/Motiounen {b}",
  "unavailable": "net verfügbar",
- "nav_gemeinden": "Gemengen"
+ "nav_gemeinden": "Gemengen",
+ "nav_stemmcheck": "Stëmmcheck"
 }

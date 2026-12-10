@@ -130,5 +130,6 @@
  "aktiv_src": "Sources : Open Data de la Chambre des Députés (CC0) : liste des questions parlementaires (au {a}), liste des présences en séances publiques (au {b}, couvre {z}), liste des votes (au {c}). Parti des auteurs attribué via les listes de vote, les textes intégraux des QP et les comptes rendus.",
  "chdstand": "votes {a}, lois/motions {b}",
  "unavailable": "non disponible",
- "nav_gemeinden": "Communes"
+ "nav_gemeinden": "Communes",
+ "nav_stemmcheck": "Stëmmcheck"
 }

@@ -1,0 +1,396 @@
+{
+ "stand": "2026-12-10",
+ "thesen": [
+  {
+   "id": "wohnen-steuern",
+   "thema": "wohnen",
+   "text": "Der Kauf von Wohnungen und Investitionen in den Wohnungsbau sollen mit Steuererleichterungen gefördert werden.",
+   "text_lb": "De Kaf vu Wunnengen an Investissementer an de Wunnengsbau solle mat Steiererliichterunge gefërdert ginn.",
+   "text_fr": "L'achat de logements et l'investissement dans la construction doivent être soutenus par des allègements fiscaux.",
+   "info": "Gesetzespaket der Regierung (Mai 2024) zur Belebung des Wohnungsmarkts (u. a. höherer Bëllegen Akt, steuerliche Vorteile für Investoren).",
+   "info_lb": "Gesetzespak vun der Regierung (Mee 2024) fir de Wunnengsmaart unzekuerbelen (ënner anerem méi héije Bëllegen Akt, steierlech Virdeeler fir Investisseuren).",
+   "info_fr": "Paquet législatif du gouvernement (mai 2024) pour relancer le marché du logement (notamment Bëllegen Akt relevé, avantages fiscaux pour investisseurs).",
+   "abstimmungen": [
+    {
+     "datum": "2024-05-14",
+     "code": "PL 8353 - Marché du logement",
+     "richtung": 1
+    }
+   ],
+   "programm": [
+    {
+     "pos": "csv23-1",
+     "richtung": 1
+    },
+    {
+     "pos": "csv23-2",
+     "richtung": 1
+    },
+    {
+     "pos": "dp23-3",
+     "richtung": 1
+    },
+    {
+     "pos": "adr23-2",
+     "richtung": 1
+    },
+    {
+     "pos": "pir23-2",
+     "richtung": 1
+    }
+   ],
+   "pruefen": false
+  },
+  {
+   "id": "wohnen-abordable",
+   "thema": "wohnen",
+   "text": "Der Staat soll deutlich mehr bezahlbare Wohnungen bauen und fördern.",
+   "text_lb": "De Staat soll däitlech méi bezuelbar Wunnenge bauen a fërderen.",
+   "text_fr": "L'État doit construire et soutenir nettement plus de logements abordables.",
+   "info": "Abstimmung über das Gesetz zum bezahlbaren Wohnraum (Juli 2026). Eine Enthaltung kann auch Kritik an Details bedeuten.",
+   "info_lb": "Ofstëmmung iwwer d'Gesetz zum bezuelbare Wunnraum (Juli 2026). Eng Abstentioun ka och Kritik un Detailer bedeiten.",
+   "info_fr": "Vote sur la loi relative au logement abordable (juillet 2026). Une abstention peut aussi exprimer une critique de détails.",
+   "abstimmungen": [
+    {
+     "datum": "2026-07-15",
+     "code": "PL 8535 - Logements abordables",
+     "richtung": 1
+    }
+   ],
+   "programm": [
+    {
+     "pos": "dp23-1",
+     "richtung": 1
+    },
+    {
+     "pos": "lsap23-1",
+     "richtung": 1
+    },
+    {
+     "pos": "greng23-1",
+     "richtung": 1
+    },
+    {
+     "pos": "pir23-1",
+     "richtung": 1
+    }
+   ],
+   "pruefen": false
+  },
+  {
+   "id": "asylpakt",
+   "thema": "zuwanderung",
+   "text": "Luxemburg soll den EU-Migrations- und Asylpakt umsetzen.",
+   "text_lb": "Lëtzebuerg soll den EU-Migratiouns- an Asylpakt ëmsetzen.",
+   "text_fr": "Le Luxembourg doit mettre en œuvre le pacte européen sur la migration et l'asile.",
+   "info": "Umsetzungsgesetz zum EU-Pakt (Juni 2026): schnellere Verfahren an den Außengrenzen, Verteilung der Schutzsuchenden in der EU.",
+   "info_lb": "Ëmsetzungsgesetz zum EU-Pakt (Juni 2026): méi séier Prozeduren un de Baussegrenzen, Verdeelung vun de Schutzsichenden an der EU.",
+   "info_fr": "Loi de mise en œuvre du pacte européen (juin 2026) : procédures accélérées aux frontières extérieures, répartition des demandeurs dans l'UE.",
+   "abstimmungen": [
+    {
+     "datum": "2026-06-09",
+     "code": "PL 8684 - Pacte migration et asile",
+     "richtung": 1
+    }
+   ],
+   "programm": [],
+   "pruefen": false
+  },
+  {
+   "id": "platzverweis",
+   "thema": null,
+   "text": "Die Polizei soll Personen von bestimmten Orten wegweisen dürfen (Platzverweis).",
+   "text_lb": "D'Police soll Leit vu bestëmmte Plazen dierfe wegweisen (Platzverweis).",
+   "text_fr": "La police doit pouvoir éloigner des personnes de certains lieux (Platzverweis).",
+   "info": "Erweiterung des Platzverweises im Polizeigesetz (Juli 2026).",
+   "info_lb": "Erweiderung vum Platzverweis am Policegesetz (Juli 2026).",
+   "info_fr": "Extension de l'injonction d'éloignement (Platzverweis) dans la loi sur la police (juillet 2026).",
+   "abstimmungen": [
+    {
+     "datum": "2026-07-08",
+     "code": "PL 8426 - Platzverweis",
+     "richtung": 1
+    }
+   ],
+   "programm": [],
+   "pruefen": false
+  },
+  {
+   "id": "nuklear",
+   "thema": "klima",
+   "text": "Luxemburg soll seine Klage dagegen zurückziehen, dass die EU Atomkraft und Gas als nachhaltig einstuft.",
+   "text_lb": "Lëtzebuerg soll seng Plainte dogéint zréckzéien, datt d'EU Atomkraaft a Gas als nohalteg aklasséiert.",
+   "text_fr": "Le Luxembourg doit retirer son recours contre la classification par l'UE du nucléaire et du gaz comme durables.",
+   "info": "Motion der ADR (Mai 2024), abgelehnt.",
+   "info_lb": "Motioun vun der ADR (Mee 2024), ofgeleent.",
+   "info_fr": "Motion de l'ADR (mai 2024), rejetée.",
+   "abstimmungen": [
+    {
+     "datum": "2024-05-07",
+     "code": "MO 5 - HA Énergie nucléaire",
+     "richtung": 1
+    }
+   ],
+   "programm": [],
+   "pruefen": false
+  },
+  {
+   "id": "verbrenner",
+   "thema": "klima",
+   "text": "Luxemburg soll sich in der EU gegen das Aus für neue Verbrennerautos ab 2035 einsetzen.",
+   "text_lb": "Lëtzebuerg soll sech an der EU géint de Stopp fir nei Verbrennerautoen ab 2035 asetzen.",
+   "text_fr": "Le Luxembourg doit s'opposer au niveau européen à la fin des voitures neuves à moteur thermique en 2035.",
+   "info": "Motion zu Verbrennungsmotoren (Oktober 2025), abgelehnt.",
+   "info_lb": "Motioun iwwer Verbrennungsmotoren (Oktober 2025), ofgeleent.",
+   "info_fr": "Motion sur les moteurs à combustion (octobre 2025), rejetée.",
+   "abstimmungen": [
+    {
+     "datum": "2025-10-29",
+     "code": "MO - Moteurs à combustion",
+     "richtung": 1
+    }
+   ],
+   "programm": [],
+   "pruefen": true
+  },
+  {
+   "id": "chatkontrolle",
+   "thema": "digital",
+   "text": "Luxemburg soll die EU-Chatkontrolle ablehnen, also das automatische Durchsuchen privater Nachrichten.",
+   "text_lb": "Lëtzebuerg soll d'EU-Chatkontroll refuséieren, also dat automatescht Duerchsiche vu private Messagen.",
+   "text_fr": "Le Luxembourg doit refuser le « Chat Control » européen, c'est-à-dire l'analyse automatique des messages privés.",
+   "info": "Motion der Piraten „Briefgeheimnis und keine Pflicht zur Chatkontrolle“ (März 2024), abgelehnt.",
+   "info_lb": "Motioun vun de Piraten „Bréifgeheimnis a keng Flicht zur Chatkontroll“ (Mäerz 2024), ofgeleent.",
+   "info_fr": "Motion des Piraten « secret de la correspondance et pas d'obligation de Chat Control » (mars 2024), rejetée.",
+   "abstimmungen": [
+    {
+     "datum": "2024-03-14",
+     "code": "MO 1 - HA Chat control",
+     "richtung": 1
+    }
+   ],
+   "programm": [],
+   "pruefen": false
+  },
+  {
+   "id": "social-media-alter",
+   "thema": "digital",
+   "text": "Für soziale Netzwerke soll ein Mindestalter mit Altersprüfung gelten.",
+   "text_lb": "Fir sozial Netzwierker soll e Mindestalter mat Altersiwwerpréifung gëllen.",
+   "text_fr": "Les réseaux sociaux doivent être soumis à un âge minimum avec vérification de l'âge.",
+   "info": "Motion zum Zugang Jugendlicher zu sozialen Netzwerken (Januar 2026), angenommen.",
+   "info_lb": "Motioun iwwer den Accès vu Jonken op sozial Netzwierker (Januar 2026), ugeholl.",
+   "info_fr": "Motion sur l'accès des jeunes aux réseaux sociaux (janvier 2026), adoptée.",
+   "abstimmungen": [
+    {
+     "datum": "2026-01-21",
+     "code": "MO1 - HA accès jeunes réseau sociaux",
+     "richtung": 1
+    }
+   ],
+   "programm": [],
+   "pruefen": true
+  },
+  {
+   "id": "carried-interest",
+   "thema": "steuern",
+   "text": "Gewinnbeteiligungen von Fondsmanagern (Carried Interest) sollen steuerlich günstiger behandelt werden, um den Finanzplatz zu stärken.",
+   "text_lb": "Gewënnbedeelegunge vu Fongemanager (Carried Interest) solle steierlech méi gënschteg behandelt ginn, fir d'Finanzplaz ze stäerken.",
+   "text_fr": "Les parts de bénéfices des gestionnaires de fonds (carried interest) doivent être imposées plus favorablement pour renforcer la place financière.",
+   "info": "Gesetz zur Besteuerung von Carried Interest (Januar 2026).",
+   "info_lb": "Gesetz iwwer d'Besteierung vum Carried Interest (Januar 2026).",
+   "info_fr": "Loi sur l'imposition du carried interest (janvier 2026).",
+   "abstimmungen": [
+    {
+     "datum": "2026-01-22",
+     "code": "PL 8590 - Carried interest",
+     "richtung": 1
+    }
+   ],
+   "programm": [],
+   "pruefen": true
+  },
+  {
+   "id": "rentenreform",
+   "thema": "renten",
+   "text": "Die Rentenreform der Regierung (höhere Beiträge, für manche später in Rente) ist richtig.",
+   "text_lb": "D'Pensiounsreform vun der Regierung (méi héich Bäiträg, fir verschiddener méi spéit a Pensioun) ass richteg.",
+   "text_fr": "La réforme des pensions du gouvernement (cotisations plus élevées, départ plus tardif pour certains) est juste.",
+   "info": "Rentenreform, verabschiedet im Dezember 2025.",
+   "info_lb": "Pensiounsreform, gestëmmt am Dezember 2025.",
+   "info_fr": "Réforme des pensions, votée en décembre 2025.",
+   "abstimmungen": [
+    {
+     "datum": "2025-12-18",
+     "code": "PL 8634 - Réforme des pensions",
+     "richtung": 1
+    }
+   ],
+   "programm": [],
+   "pruefen": false
+  },
+  {
+   "id": "renten-referendum",
+   "thema": "renten",
+   "text": "Über die Rentenreform soll eine Volksabstimmung stattfinden.",
+   "text_lb": "Iwwer d'Pensiounsreform soll e Referendum ofgehale ginn.",
+   "text_fr": "La réforme des pensions doit être soumise à un référendum.",
+   "info": "Motion für ein Referendum zur Rentenreform (Juni 2025), abgelehnt.",
+   "info_lb": "Motioun fir e Referendum iwwer d'Pensiounsreform (Juni 2025), ofgeleent.",
+   "info_fr": "Motion pour un référendum sur la réforme des pensions (juin 2025), rejetée.",
+   "abstimmungen": [
+    {
+     "datum": "2025-06-26",
+     "code": "MO - Référendum réforme pensions",
+     "richtung": 1
+    }
+   ],
+   "programm": [],
+   "pruefen": false
+  },
+  {
+   "id": "sonntagsarbeit",
+   "thema": "kaufkraft",
+   "text": "Geschäfte sollen länger öffnen und Beschäftigte sonntags länger arbeiten dürfen.",
+   "text_lb": "Butteker solle méi laang op hunn a Salariéë sonndes méi laang dierfe schaffen.",
+   "text_fr": "Les commerces doivent pouvoir ouvrir plus longtemps et les salariés travailler plus longtemps le dimanche.",
+   "info": "Gesetze zu Sonntagsarbeit und Öffnungszeiten im Handel (Dezember 2025).",
+   "info_lb": "Gesetzer iwwer Sonndesaarbecht an Ëffnungszäiten am Commerce (Dezember 2025).",
+   "info_fr": "Lois sur le travail dominical et les heures d'ouverture dans le commerce (décembre 2025).",
+   "abstimmungen": [
+    {
+     "datum": "2025-12-18",
+     "code": "PL 8456 - Travail dominical",
+     "richtung": 1,
+     "ergebnis": "angenommen"
+    },
+    {
+     "datum": "2025-12-18",
+     "code": "PL 8472 - Heures d'ouverture",
+     "richtung": 1
+    }
+   ],
+   "programm": [],
+   "pruefen": false
+  },
+  {
+   "id": "tabak",
+   "thema": "gesundheit",
+   "text": "Für Tabak und E-Zigaretten sollen strengere Regeln gelten.",
+   "text_lb": "Fir Tubak an E-Zigarette solle méi streng Reegele gëllen.",
+   "text_fr": "Le tabac et les cigarettes électroniques doivent être soumis à des règles plus strictes.",
+   "info": "Änderung des Anti-Tabak-Gesetzes (Oktober 2025).",
+   "info_lb": "Ännerung vum Anti-Tubaksgesetz (Oktober 2025).",
+   "info_fr": "Modification de la loi antitabac (octobre 2025).",
+   "abstimmungen": [
+    {
+     "datum": "2025-10-30",
+     "code": "PL 8333 - Lutte antitabac",
+     "richtung": 1
+    }
+   ],
+   "programm": [],
+   "pruefen": false
+  },
+  {
+   "id": "ivg-verfassung",
+   "thema": "demokratie",
+   "text": "Die Freiheit zum Schwangerschaftsabbruch soll in der Verfassung stehen.",
+   "text_lb": "D'Fräiheet fir eng Schwangerschaft ofzebriechen soll an der Verfassung stoen.",
+   "text_fr": "La liberté de recourir à l'interruption volontaire de grossesse doit figurer dans la Constitution.",
+   "info": "Verfassungsänderung, in zwei Lesungen angenommen (März und Juni 2026).",
+   "info_lb": "Verfassungsännerung, an zwou Liesungen ugeholl (Mäerz a Juni 2026).",
+   "info_fr": "Révision constitutionnelle adoptée en deux lectures (mars et juin 2026).",
+   "abstimmungen": [
+    {
+     "datum": "2026-03-03",
+     "code": "PPC 8379 - Interruption volontaire de grossesse",
+     "richtung": 1
+    },
+    {
+     "datum": "2026-06-16",
+     "code": "PPC 8379 - Interruption volontaire de grossesse",
+     "richtung": 1
+    }
+   ],
+   "programm": [],
+   "pruefen": false
+  },
+  {
+   "id": "referendum-buerger",
+   "thema": "demokratie",
+   "text": "Bürgerinnen und Bürger sollen leichter Volksabstimmungen anstoßen können.",
+   "text_lb": "Bierger solle méi einfach Referenden ustoussen kënnen.",
+   "text_fr": "Les citoyens doivent pouvoir déclencher plus facilement des référendums.",
+   "info": "Motion nach einer Interpellation zu Bürgerbeteiligung und Referenden (Dezember 2025), abgelehnt.",
+   "info_lb": "Motioun no enger Interpellatioun iwwer Bierger­bedeelegung a Referenden (Dezember 2025), ofgeleent.",
+   "info_fr": "Motion à la suite d'une interpellation sur la participation citoyenne et le référendum (décembre 2025), rejetée.",
+   "abstimmungen": [
+    {
+     "datum": "2025-12-04",
+     "code": "MO1 - I - Participation citoyenne référendum",
+     "richtung": 1
+    }
+   ],
+   "programm": [],
+   "pruefen": true
+  },
+  {
+   "id": "alphabetisierung-fr",
+   "thema": "bildung",
+   "text": "Kinder sollen in der Grundschule auch auf Französisch lesen und schreiben lernen können.",
+   "text_lb": "Kanner solle an der Grondschoul och op Franséisch liesen a schreiwe léiere kënnen.",
+   "text_fr": "Les enfants doivent pouvoir apprendre à lire et à écrire aussi en français à l'école fondamentale.",
+   "info": "Gesetz zur Wahl der Alphabetisierungssprache (Dezember 2025).",
+   "info_lb": "Gesetz iwwer d'Wiel vun der Alphabetiséierungssprooch (Dezember 2025).",
+   "info_fr": "Loi sur le choix de la langue d'alphabétisation (décembre 2025).",
+   "abstimmungen": [
+    {
+     "datum": "2025-12-03",
+     "code": "PL 8587 - Langue d'alphabétisation",
+     "richtung": 1
+    }
+   ],
+   "programm": [],
+   "pruefen": false
+  },
+  {
+   "id": "creche-lb",
+   "thema": "bildung",
+   "text": "In Kinderkrippen soll mehr Luxemburgisch gesprochen werden.",
+   "text_lb": "An de Crèchë soll méi Lëtzebuergesch geschwat ginn.",
+   "text_fr": "Il faut parler davantage luxembourgeois dans les crèches.",
+   "info": "Motion zum Luxemburgischen in Kinderkrippen (März 2026), abgelehnt.",
+   "info_lb": "Motioun iwwer d'Lëtzebuergescht an de Crèchen (Mäerz 2026), ofgeleent.",
+   "info_fr": "Motion sur le luxembourgeois dans les crèches (mars 2026), rejetée.",
+   "abstimmungen": [
+    {
+     "datum": "2026-03-03",
+     "code": "MO - Luxembourgeois dans crèches",
+     "richtung": 1
+    }
+   ],
+   "programm": [],
+   "pruefen": true
+  },
+  {
+   "id": "lb-eu-sprache",
+   "thema": "bildung",
+   "text": "Luxemburgisch soll eine offizielle Sprache der EU werden.",
+   "text_lb": "Lëtzebuergesch soll eng offiziell Sprooch vun der EU ginn.",
+   "text_fr": "Le luxembourgeois doit devenir une langue officielle de l'UE.",
+   "info": "Motion der ADR (Januar 2024), abgelehnt.",
+   "info_lb": "Motioun vun der ADR (Januar 2024), ofgeleent.",
+   "info_fr": "Motion de l'ADR (janvier 2024), rejetée.",
+   "abstimmungen": [
+    {
+     "datum": "2024-01-30",
+     "code": "MO 1 - Langue officielle de l'UE",
+     "richtung": 1
+    }
+   ],
+   "programm": [],
+   "pruefen": false
+  }
+ ]
+}
