@@ -127,6 +127,41 @@ def auszug(text, pat):
     return ('… ' if bi else '') + win
 
 
+def begruendungen(reden, url_of):
+    """Redeauszüge der Herausgeber-Partei zu Thesen, deren Begründung noch fehlt (thesen.json: piraten_offen).
+    Gesucht wird in Wortmeldungen bis 3 Tage vor der Abstimmung bis zum Abstimmungstag, die die Dossiernummer
+    oder mindestens 2 Stichworte der These enthalten."""
+    pfad = ROOT / 'src/site/data/kompass/thesen.json'
+    if not pfad.exists():
+        return {}
+    partei = STAMM.get('herausgeber', 'piraten')
+    out = {}
+    for t in json.load(open(pfad, encoding='utf-8'))['thesen']:
+        if not t.get('piraten_offen') or not t.get('rede_stichworte'):
+            continue
+        pat = muster(t['rede_stichworte'])
+        nummern = [w for w in t['rede_stichworte'] if w.isdigit()]
+        tage = set()
+        for a in t['abstimmungen']:
+            d = datetime.date.fromisoformat(a['datum'])
+            tage |= {(d - datetime.timedelta(days=i)).isoformat() for i in range(4)}
+        treffer = []
+        for r in reden:
+            if r['partei'] != partei or r['datum'] not in tage or len(r['text']) < 300:
+                continue
+            if r['rolle'].lower().startswith(('président', 'presidente', 'présidente')):
+                continue
+            n = len(pat.findall(r['text']))
+            if n >= 2 or any(x in r['text'] for x in nummern):
+                treffer.append((n, r))
+        treffer.sort(key=lambda x: -x[0])
+        if treffer:
+            out[t['id']] = [{'datum': r['datum'], 'name': r['name'], 'partei': r['partei'], 'session': r['session'],
+                             'seite': r['seite'], 'auszug': auszug(r['text'], pat),
+                             'pdf': url_of[r['session']] + f"#page={r['seite']}"} for _, r in treffer[:2]]
+    return out
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     reden, quellen = [], []
@@ -177,6 +212,9 @@ def main():
         json.dump(keep, open(OUT / f'{tid}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         meta['themen'][tid] = {'treffer': len(lst), 'auszuege': len(keep)}
         print(tid, len(lst), '->', len(keep), flush=True)
+    bg = begruendungen(reden, url_of)
+    json.dump(bg, open(OUT / 'begruendungen.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('Begründungen gefunden für', sorted(bg), flush=True)
     json.dump(meta, open(OUT / 'meta.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 
