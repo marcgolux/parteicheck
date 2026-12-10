@@ -199,6 +199,276 @@
     "kurz": "EU-Migrationspakt unterstützen, faire Verteilung der Asylsuchenden.",
     "kurz_lb": "EU-Migratiounspakt ënnerstëtzen, fair Verdeelung vun den Asylsichenden.",
     "kurz_fr": "Soutien au Pacte européen, répartition équitable des DPI."
+   },
+   {
+    "thema": "klima",
+    "instrumente": [],
+    "seite": "51",
+    "zitat": "Le Gouvernement mettra en œuvre le Plan national intégré en matière d’énergie et de climat (PNEC) dans sa version actualisée de manière systématique afin que le Luxembourg atteigne ses objectifs climatiques",
+    "kurz": "Klima- und Energieplan PNEC systematisch umsetzen.",
+    "kurz_lb": "Klima- an Energieplang PNEC systematesch ëmsetzen.",
+    "kurz_fr": "Mettre en œuvre systématiquement le PNEC."
+   },
+   {
+    "thema": "klima",
+    "instrumente": [],
+    "seite": "53",
+    "zitat": "le Gouvernement lancera des appels d’offres pour des projets énergétiques d’envergure.",
+    "kurz": "Ausschreibungen für große Erneuerbaren-Projekte.",
+    "kurz_lb": "Ausschreiwunge fir grouss Projete mat erneierbarer Energie.",
+    "kurz_fr": "Appels d’offres pour de grands projets renouvelables."
+   },
+   {
+    "thema": "klima",
+    "instrumente": [],
+    "seite": "56",
+    "zitat": "afin d’atteindre l’objectif de neutralité climatique de toutes les administrations publiques au plus tard en 2030.",
+    "kurz": "Alle staatlichen Verwaltungen bis 2030 klimaneutral, PV auf öffentlichen Gebäuden.",
+    "kurz_lb": "All staatlech Verwaltunge bis 2030 klimaneutral, PV op ëffentleche Gebaier.",
+    "kurz_fr": "Administrations neutres en carbone d’ici 2030, PV sur bâtiments publics."
+   },
+   {
+    "thema": "klima",
+    "instrumente": [],
+    "seite": "58",
+    "zitat": "D'ici 2030, l'ensemble des transports publics sera neutre en matière d’émissions de gaz à effet de serre.",
+    "kurz": "Öffentlicher Verkehr bis 2030 emissionsfrei.",
+    "kurz_lb": "Ëffentlechen Transport bis 2030 emissiounsfräi.",
+    "kurz_fr": "Transports publics neutres en émissions d’ici 2030."
+   },
+   {
+    "thema": "aussen",
+    "instrumente": [],
+    "seite": "30",
+    "zitat": "L’effort de défense sera porté à un pourcent du produit intérieur brut (PIB) jusqu’en 2028.",
+    "kurz": "Verteidigungsausgaben bis 2028 auf 1 % des BIP.",
+    "kurz_lb": "Verdeedegungsausgabe bis 2028 op 1 % vum PIB.",
+    "kurz_fr": "Effort de défense porté à 1 % du PIB d’ici 2028."
+   },
+   {
+    "thema": "aussen",
+    "instrumente": [],
+    "seite": "30",
+    "zitat": "Dès lors, les efforts visant à renforcer les capacités militaires de l’Ukraine seront soutenus activement.",
+    "kurz": "Militärische Unterstützung der Ukraine aktiv fortsetzen.",
+    "kurz_lb": "Militäresch Ënnerstëtzung vun der Ukrain aktiv weiderféieren.",
+    "kurz_fr": "Soutenir activement les capacités militaires de l’Ukraine."
+   },
+   {
+    "thema": "aussen",
+    "instrumente": [],
+    "seite": "27",
+    "zitat": "L’objectif de consacrer un pour cent du revenu national brut à l’aide publique au développement (APD), y compris l’aide humanitaire, sera maintenu.",
+    "kurz": "1 % des BNE für Entwicklungshilfe beibehalten.",
+    "kurz_lb": "1 % vum RNB fir Entwécklungshëllef bäibehalen.",
+    "kurz_fr": "Maintenir 1 % du RNB pour l’APD."
+   },
+   {
+    "thema": "demokratie",
+    "instrumente": [],
+    "seite": "15",
+    "zitat": "Le Gouvernement veillera également à ce qu’un registre de transparence pour élus locaux soit mis en place.",
+    "kurz": "Transparenzregister für Gemeindepolitiker.",
+    "kurz_lb": "Transparenzregister fir Gemengepolitiker.",
+    "kurz_fr": "Registre de transparence pour élus locaux."
+   },
+   {
+    "thema": "demokratie",
+    "instrumente": [],
+    "seite": "17",
+    "zitat": "Le Gouvernement envisage de revoir les dispositions légales relatives au passage d'un scrutin majoritaire à un scrutin proportionnel, en augmentant le seuil de population de 3000 à 6000 habitants.",
+    "kurz": "Proporzwahl in Gemeinden erst ab 6.000 statt 3.000 Einwohnern.",
+    "kurz_lb": "Proporzwal a Gemengen eréischt ab 6.000 amplaz 3.000 Awunner.",
+    "kurz_fr": "Proportionnelle communale à partir de 6 000 habitants au lieu de 3 000."
+   },
+   {
+    "thema": "demokratie",
+    "instrumente": [],
+    "seite": "191",
+    "zitat": "le Plan d’action national contre le racisme et la discrimination raciale soit présenté fin 2023/début 2024.",
+    "kurz": "Nationaler Aktionsplan gegen Rassismus bis Anfang 2024.",
+    "kurz_lb": "Nationalen Aktiounsplang géint Rassismus bis Ufank 2024.",
+    "kurz_fr": "Plan d’action contre le racisme début 2024."
+   },
+   {
+    "thema": "digital",
+    "instrumente": [],
+    "seite": "5",
+    "zitat": "s'engage à garantir une couverture totale du territoire en technologie 5G et en fibre optique.",
+    "kurz": "Flächendeckend 5G und Glasfaser.",
+    "kurz_lb": "Flächendeckend 5G a Glasfaser.",
+    "kurz_fr": "Couverture totale en 5G et fibre."
+   },
+   {
+    "thema": "digital",
+    "instrumente": [],
+    "seite": "3",
+    "zitat": "finaliser l’élaboration d’une base légale pour la mise en place d’un portefeuille électronique (eWallet) officiel",
+    "kurz": "Gesetzliche Grundlage für ein offizielles eWallet.",
+    "kurz_lb": "Gesetzlech Basis fir en offiziellen eWallet.",
+    "kurz_fr": "Base légale pour un eWallet officiel."
+   },
+   {
+    "thema": "digital",
+    "instrumente": [],
+    "seite": "5",
+    "zitat": "Au niveau européen, le Gouvernement s'engage à soutenir la mise en œuvre du règlement européen sur l'intelligence artificielle (AI Act).",
+    "kurz": "Umsetzung des EU-KI-Gesetzes unterstützen.",
+    "kurz_lb": "Ëmsetzung vum EU-KI-Gesetz ënnerstëtzen.",
+    "kurz_fr": "Soutenir la mise en œuvre de l’AI Act."
+   },
+   {
+    "thema": "steuern",
+    "instrumente": [],
+    "seite": "33",
+    "zitat": "Au 1er janvier 2024, le barème d’imposition des personnes physiques sera adapté de 4 tranches indiciaires",
+    "kurz": "Steuertabelle 2024 um 4 Indextranchen anpassen.",
+    "kurz_lb": "Steierbarème 2024 ëm 4 Indextranchen upassen.",
+    "kurz_fr": "Barème adapté de 4 tranches indiciaires en 2024."
+   },
+   {
+    "thema": "steuern",
+    "instrumente": [],
+    "seite": "33",
+    "zitat": "Le Gouvernement entamera les travaux en vue de la mise en place d’une classe d’impôt unique avec l’engagement de présenter un projet de réforme pour l’année 2026.",
+    "kurz": "Einheitliche Steuerklasse, Reformentwurf bis 2026.",
+    "kurz_lb": "Eenheetlech Steierklass, Reformprojet bis 2026.",
+    "kurz_fr": "Classe d’impôt unique, projet de réforme pour 2026."
+   },
+   {
+    "thema": "steuern",
+    "instrumente": [],
+    "seite": "34",
+    "zitat": "Le Gouvernement s’engage à adapter à moyen terme les taux de l’impôt sur le revenu des collectivités et de l’impôt commercial communal de manière à les rapprocher à la moyenne applicable dans les pays de l’OCDE.",
+    "kurz": "Unternehmenssteuern auf OECD-Durchschnitt senken.",
+    "kurz_lb": "Betribssteieren op den OECD-Duerchschnëtt erofsetzen.",
+    "kurz_fr": "Rapprocher l’imposition des entreprises de la moyenne OCDE."
+   },
+   {
+    "thema": "renten",
+    "instrumente": [],
+    "seite": "101",
+    "zitat": "Une large consultation sera organisée avec la société civile sur la viabilité à long terme de notre système des retraites, ceci afin de trouver un consensus à ce sujet.",
+    "kurz": "Breite Konsultation zur Zukunft der Renten.",
+    "kurz_lb": "Breet Konsultatioun iwwer d’Zukunft vun de Pensiounen.",
+    "kurz_fr": "Large consultation sur l’avenir des retraites."
+   },
+   {
+    "thema": "renten",
+    "instrumente": [],
+    "seite": "180",
+    "zitat": "Le Gouvernement introduira une règle de cumul unique d’un revenu professionnel avec la retraite anticipée.",
+    "kurz": "Einheitliche Regel für Hinzuverdienst bei Frührente.",
+    "kurz_lb": "Eenheetlech Regel fir Niewenverdéngscht bei der Virpensioun.",
+    "kurz_fr": "Règle unique de cumul emploi-retraite anticipée."
+   },
+   {
+    "thema": "kaufkraft",
+    "instrumente": [],
+    "seite": "82",
+    "zitat": "le revenu d’inclusion sociale (REVIS) et le revenu pour personnes gravement handicapées (RPGH) seront, tout comme le salaire social minimum (SSM), régulièrement adaptés en fonction de l’évolution du niveau moyen des salaires.",
+    "kurz": "REVIS, RPGH und Mindestlohn regelmäßig an Löhne anpassen.",
+    "kurz_lb": "REVIS, RPGH a Mindestloun reegelméisseg un d’Léin upassen.",
+    "kurz_fr": "Adapter régulièrement REVIS, RPGH et SSM aux salaires."
+   },
+   {
+    "thema": "kaufkraft",
+    "instrumente": [],
+    "seite": "82",
+    "zitat": "En outre, comme le REVIS et le RPGH, l’allocation de vie chère (AVC) sera régulièrement adaptée.",
+    "kurz": "Teuerungszulage regelmäßig anpassen.",
+    "kurz_lb": "Allocation de vie chère reegelméisseg upassen.",
+    "kurz_fr": "Adapter régulièrement l’allocation de vie chère."
+   },
+   {
+    "thema": "kaufkraft",
+    "instrumente": [],
+    "seite": "52",
+    "zitat": "Le Gouvernement s’engage à respecter les mesures arrêtées par l’accord tripartite du 7 mars 2023",
+    "kurz": "Tripartite-Maßnahmen gegen Energiepreise einhalten.",
+    "kurz_lb": "Tripartite-Moossname géint Energiepräisser respektéieren.",
+    "kurz_fr": "Respecter les mesures tripartites contre les prix de l’énergie."
+   },
+   {
+    "thema": "gesundheit",
+    "instrumente": [],
+    "seite": "89",
+    "zitat": "Le Gouvernement créera au plus vite possible un cadre juridique pour les sociétés de médecins",
+    "kurz": "Rechtsrahmen für Ärztegesellschaften.",
+    "kurz_lb": "Rechtsrahmen fir Dokteschgesellschaften.",
+    "kurz_fr": "Cadre juridique pour les sociétés de médecins."
+   },
+   {
+    "thema": "gesundheit",
+    "instrumente": [],
+    "seite": "90",
+    "zitat": "Après une analyse détaillée, les services d'urgence des hôpitaux seront révisés et adaptés aux besoins réels.",
+    "kurz": "Notaufnahmen überprüfen und anpassen.",
+    "kurz_lb": "Urgencen iwwerpréiwen an upassen.",
+    "kurz_fr": "Réviser les services d’urgence."
+   },
+   {
+    "thema": "gesundheit",
+    "instrumente": [],
+    "seite": "88",
+    "zitat": "Le Gouvernement va promouvoir le concept du médecin référent",
+    "kurz": "Hausarzt als Referenzarzt fördern.",
+    "kurz_lb": "Referenzdokter förderen.",
+    "kurz_fr": "Promouvoir le médecin référent."
+   },
+   {
+    "thema": "gesundheit",
+    "instrumente": [],
+    "seite": "95",
+    "zitat": "Tous les systèmes informatiques des médecins, hôpitaux, pharmacies et autres acteurs de la santé seront harmonisés entre eux",
+    "kurz": "IT-Systeme im Gesundheitswesen vernetzen.",
+    "kurz_lb": "IT-Systemer am Gesondheetswiesen vernetzen.",
+    "kurz_fr": "Harmoniser les systèmes informatiques de santé."
+   },
+   {
+    "thema": "mobilitaet",
+    "instrumente": [],
+    "seite": "199",
+    "zitat": "la possibilité de créer d'autres liaisons de tramway rapide sera examinée",
+    "kurz": "Schnelltram Luxemburg–Esch plus weitere Linien prüfen.",
+    "kurz_lb": "Schnelltram Lëtzebuerg–Esch a weider Linne préiwen.",
+    "kurz_fr": "Tram rapide Luxembourg–Esch, autres liaisons à examiner."
+   },
+   {
+    "thema": "mobilitaet",
+    "instrumente": [],
+    "seite": "198",
+    "zitat": "L’objectif sera notamment d’améliorer la liaison ferroviaire Luxembourg-Bruxelles, d’augmenter la fréquence des trains entre Luxembourg et Thionville",
+    "kurz": "Bessere Bahn nach Brüssel, mehr Züge nach Thionville.",
+    "kurz_lb": "Besser Bunn op Bréissel, méi Zich op Diddenuewen.",
+    "kurz_fr": "Améliorer Luxembourg–Bruxelles, plus de trains vers Thionville."
+   },
+   {
+    "thema": "mobilitaet",
+    "instrumente": [],
+    "seite": "201",
+    "zitat": "La mise à quatre voies de la route du Nord N7, aux endroits où cela est possible, sera analysée.",
+    "kurz": "Vierspurigen Ausbau der N7 prüfen.",
+    "kurz_lb": "Véierspuregen Ausbau vun der N7 préiwen.",
+    "kurz_fr": "Étudier la N7 à quatre voies."
+   },
+   {
+    "thema": "bildung",
+    "instrumente": [],
+    "seite": "118",
+    "zitat": "Le projet pilote Zesumme wuessen ! Alphabetiséierung op Franséisch, qui a été mis en place, en septembre 2022 sera poursuivi et évalué scientifiquement.",
+    "kurz": "Alphabetisierung auf Französisch weiterführen und auswerten.",
+    "kurz_lb": "Alphabetiséierung op Franséisch weiderféieren an auswäerten.",
+    "kurz_fr": "Poursuivre et évaluer l’alphabétisation en français."
+   },
+   {
+    "thema": "bildung",
+    "instrumente": [],
+    "seite": "117",
+    "zitat": "Le « chèque-service accueil » (CSA) sera réformé dans l’optique d’une harmonisation des financements.",
+    "kurz": "Chèque-service accueil reformieren.",
+    "kurz_lb": "Chèque-service accueil reforméieren.",
+    "kurz_fr": "Réformer le chèque-service accueil."
    }
   ]
  },
@@ -358,6 +628,231 @@
     "kurz": "Integrationsparcours, Aufnahmevertrag und genug Sprachkurse.",
     "kurz_lb": "Integratiounsparcours, Openthaltskontrakt a genuch Sproochecoursen.",
     "kurz_fr": "Parcours d’intégration, CAI et cours de langues suffisants."
+   },
+   {
+    "thema": "klima",
+    "instrumente": [],
+    "seite": "171",
+    "zitat": "Un plan national intégré en matière d’énergie et de climat pour la période 2021-2030 sera élaboré",
+    "kurz": "Nationalen Energie- und Klimaplan 2021–2030 ausarbeiten.",
+    "kurz_lb": "Nationale Energie- a Klimaplang 2021–2030 ausschaffen.",
+    "kurz_fr": "Élaborer le PNEC 2021-2030."
+   },
+   {
+    "thema": "klima",
+    "instrumente": [],
+    "seite": "188",
+    "zitat": "Il sera impératif de veiller à la réalisation de l’objectif de 11% tel que repris dans le Plan d’action national en matière des énergies renouvelables à l’horizon 2020.",
+    "kurz": "11 % erneuerbare Energie bis 2020 erreichen, Ziel 2030 festlegen.",
+    "kurz_lb": "11 % erneierbar Energie bis 2020 erreechen, Zil fir 2030 festleeën.",
+    "kurz_fr": "Atteindre 11 % de renouvelables en 2020, fixer l’objectif 2030."
+   },
+   {
+    "thema": "klima",
+    "instrumente": [],
+    "seite": "189",
+    "zitat": "Les politiques se concentreront prioritairement sur l’énergie éolienne et la photovoltaïque.",
+    "kurz": "Vorrang für Wind- und Solarenergie.",
+    "kurz_lb": "Virrang fir Wand- a Solarenergie.",
+    "kurz_fr": "Priorité à l’éolien et au photovoltaïque."
+   },
+   {
+    "thema": "aussen",
+    "instrumente": [],
+    "seite": "227",
+    "zitat": "les efforts en matière de défense seront poursuivis au-delà de 2020, axés sur le principe de l’effort raisonnable",
+    "kurz": "Verteidigungsanstrengungen nach 2020 „angemessen“ fortsetzen.",
+    "kurz_lb": "Verdeedegungsustrengungen no 2020 „ugemooss“ weiderféieren.",
+    "kurz_fr": "Poursuivre l’effort de défense « raisonnable » après 2020."
+   },
+   {
+    "thema": "aussen",
+    "instrumente": [],
+    "seite": "224",
+    "zitat": "le Luxembourg maintiendra son objectif d’allouer 1% de son revenu national brut à l’aide publique au développement (APD).",
+    "kurz": "1 % des BNE für Entwicklungshilfe.",
+    "kurz_lb": "1 % vum RNB fir Entwécklungshëllef.",
+    "kurz_fr": "1 % du RNB pour l’APD."
+   },
+   {
+    "thema": "aussen",
+    "instrumente": [],
+    "seite": "213",
+    "zitat": "la candidature du Luxembourg au Conseil de sécurité des Nations Unies pour le mandat 2031-2032 sera activement promue.",
+    "kurz": "Kandidatur für den UN-Sicherheitsrat 2031–2032.",
+    "kurz_lb": "Kandidatur fir de UNO-Sécherheetsrot 2031–2032.",
+    "kurz_fr": "Candidature au Conseil de sécurité 2031-2032."
+   },
+   {
+    "thema": "demokratie",
+    "instrumente": [],
+    "seite": "5",
+    "zitat": "Avant le vote au Parlement et l’organisation subséquent d’un référendum, il y aura une phase de sensibilisation et d’explication",
+    "kurz": "Neue Verfassung mit Referendum und Informationsphase.",
+    "kurz_lb": "Nei Constitutioun mat Referendum an Informatiounsphas.",
+    "kurz_fr": "Nouvelle Constitution avec référendum et phase d’information."
+   },
+   {
+    "thema": "demokratie",
+    "instrumente": [],
+    "seite": "217",
+    "zitat": "Le Luxembourg soutiendra toutes les initiatives qui viseront à créer un registre obligatoire pour les lobbys pour toutes les institutions de l’UE",
+    "kurz": "Verpflichtendes EU-Lobbyregister unterstützen.",
+    "kurz_lb": "Obligatorescht EU-Lobbyregister ënnerstëtzen.",
+    "kurz_fr": "Soutenir un registre obligatoire des lobbys dans l’UE."
+   },
+   {
+    "thema": "digital",
+    "instrumente": [],
+    "seite": "16",
+    "zitat": "les lacunes du réseau à fibre optique seront comblées afin d’offrir un accès Internet à ultra-haut débit par câble dans tout le pays",
+    "kurz": "Glasfaserlücken schließen, 5G landesweit.",
+    "kurz_lb": "Glasfaserlächer zoumaachen, 5G am ganze Land.",
+    "kurz_fr": "Combler les lacunes de la fibre, 5G partout."
+   },
+   {
+    "thema": "digital",
+    "instrumente": [],
+    "seite": "13",
+    "zitat": "les logiciels « open source » seront promus, en particulier en y ayant recours dans les administrations publiques.",
+    "kurz": "Open Source und offene Formate in der Verwaltung.",
+    "kurz_lb": "Open Source an oppe Formater an der Verwaltung.",
+    "kurz_fr": "Open source et formats ouverts dans l’administration."
+   },
+   {
+    "thema": "digital",
+    "instrumente": [],
+    "seite": "14",
+    "zitat": "La mise à disposition de données ouvertes (« open data ») par les administrations publiques sera promue",
+    "kurz": "Open Data der Verwaltungen fördern.",
+    "kurz_lb": "Open Data vun de Verwaltungen förderen.",
+    "kurz_fr": "Promouvoir l’open data public."
+   },
+   {
+    "thema": "steuern",
+    "instrumente": [],
+    "seite": "118",
+    "zitat": "Le Gouvernement poursuivra de manière conséquente les efforts engagés sur la voie de l’imposition individuelle.",
+    "kurz": "Individualbesteuerung weiter vorantreiben.",
+    "kurz_lb": "Individualbesteierung weider virundreiwen.",
+    "kurz_fr": "Poursuivre la voie de l’imposition individuelle."
+   },
+   {
+    "thema": "kaufkraft",
+    "instrumente": [],
+    "seite": "117",
+    "zitat": "Le salaire net perçu par les bénéficiaires du salaire social minimum (SSM) sera augmenté de 100 € avec effet rétroactif à partir du 1er janvier 2019.",
+    "kurz": "Mindestlohn netto +100 € ab 2019.",
+    "kurz_lb": "Mindestloun netto +100 € ab 2019.",
+    "kurz_fr": "SSM net +100 € dès 2019."
+   },
+   {
+    "thema": "renten",
+    "instrumente": [],
+    "seite": "108",
+    "zitat": "Le cas échéant, les mécanismes adaptateurs prévus par la loi du 21 décembre 2012 portant réforme de l’assurance pension seront applicables.",
+    "kurz": "Rentenfinanzen beobachten, notfalls Anpassungsmechanismen der Reform 2012 anwenden.",
+    "kurz_lb": "Pensiounsfinanze suivéieren, wann néideg Mechanismen vun der Reform 2012 uwenden.",
+    "kurz_fr": "Suivre les finances, appliquer si besoin les mécanismes de la réforme 2012."
+   },
+   {
+    "thema": "kaufkraft",
+    "instrumente": [],
+    "seite": "131",
+    "zitat": "Le système actuel d’indexation automatique des traitements, salaires, pensions, rentes et autres indemnités et montants généralement adaptés, sera maintenu.",
+    "kurz": "Automatische Indexierung bleibt.",
+    "kurz_lb": "Automatesch Indexatioun bleift.",
+    "kurz_fr": "L’indexation automatique est maintenue."
+   },
+   {
+    "thema": "kaufkraft",
+    "instrumente": [],
+    "seite": "45",
+    "zitat": "En fin de législature, l’indexation des prestations familiales sans rattrapage sera réintroduite.",
+    "kurz": "Indexierung der Familienleistungen wieder einführen.",
+    "kurz_lb": "Indexatioun vun de Familljeleeschtungen erëm aféieren.",
+    "kurz_fr": "Réintroduire l’indexation des prestations familiales."
+   },
+   {
+    "thema": "kaufkraft",
+    "instrumente": [],
+    "seite": "50",
+    "zitat": "le montant, le barème et les critères d’attribution de l’allocation de vie chère seront adaptés de façon adéquate.",
+    "kurz": "Teuerungszulage gegen „working poor“ anpassen.",
+    "kurz_lb": "Allocation de vie chère géint „working poor“ upassen.",
+    "kurz_fr": "Adapter l’allocation de vie chère contre les working poor."
+   },
+   {
+    "thema": "gesundheit",
+    "instrumente": [],
+    "seite": "99",
+    "zitat": "Les travaux entrepris pour l’amélioration du fonctionnement des services d’urgence seront poursuivis de manière résolue",
+    "kurz": "Notaufnahmen nach Audit verbessern.",
+    "kurz_lb": "Urgencen no Audit verbesseren.",
+    "kurz_fr": "Améliorer les urgences selon l’audit."
+   },
+   {
+    "thema": "gesundheit",
+    "instrumente": [],
+    "seite": "102",
+    "zitat": "un recensement de la couverture actuelle et des besoins futurs en médecins et en professionnels de santé sera effectuée.",
+    "kurz": "Bedarf an Ärzten und Pflegepersonal erheben.",
+    "kurz_lb": "Besoin un Doktere a Fleegepersonal erheewen.",
+    "kurz_fr": "Recenser les besoins en médecins et soignants."
+   },
+   {
+    "thema": "gesundheit",
+    "instrumente": [],
+    "seite": "96",
+    "zitat": "un fonds d’indemnisation de l’aléa thérapeutique sera créé",
+    "kurz": "Entschädigungsfonds für Behandlungsrisiken.",
+    "kurz_lb": "Entschiedegungsfong fir Behandlungsrisiken.",
+    "kurz_fr": "Fonds d’indemnisation de l’aléa thérapeutique."
+   },
+   {
+    "thema": "mobilitaet",
+    "instrumente": [],
+    "seite": "42",
+    "zitat": "La gratuité des transports publics sera introduite sur le territoire du Grand-Duché de Luxembourg durant le premier trimestre 2020",
+    "kurz": "Gratis öffentlicher Transport ab 2020.",
+    "kurz_lb": "Gratis ëffentlechen Transport ab 2020.",
+    "kurz_fr": "Transports publics gratuits dès 2020."
+   },
+   {
+    "thema": "mobilitaet",
+    "instrumente": [],
+    "seite": "40",
+    "zitat": "objectif d’aboutir à zéro émissions sur le réseau des bus régionaux du Régime général des transports routiers (RGTR) en 2030.",
+    "kurz": "Regionalbusse bis 2030 emissionsfrei.",
+    "kurz_lb": "Regionalbussen bis 2030 emissiounsfräi.",
+    "kurz_fr": "Bus régionaux zéro émission en 2030."
+   },
+   {
+    "thema": "mobilitaet",
+    "instrumente": [],
+    "seite": "38",
+    "zitat": "un plan national de mobilité sera élaboré et adapté à la demande projetée pour l’horizon 2035.",
+    "kurz": "Nationaler Mobilitätsplan bis 2035.",
+    "kurz_lb": "Nationale Mobilitéitsplang bis 2035.",
+    "kurz_fr": "Plan national de mobilité horizon 2035."
+   },
+   {
+    "thema": "bildung",
+    "instrumente": [],
+    "seite": "58",
+    "zitat": "la gratuité de l’accueil et de l’encadrement des élèves du fondamental dans les maisons relais pendant les semaines scolaires sera également introduite.",
+    "kurz": "Gratis Maison relais für Grundschüler in Schulwochen.",
+    "kurz_lb": "Gratis Maison relais fir Grondschoulkanner an de Schoulwochen.",
+    "kurz_fr": "Maisons relais gratuites pour le fondamental."
+   },
+   {
+    "thema": "bildung",
+    "instrumente": [],
+    "seite": "89",
+    "zitat": "la gratuité des premières années de l’enseignement musical sera introduite",
+    "kurz": "Erste Jahre Musikunterricht gratis.",
+    "kurz_lb": "Éischt Joere Museksunterrecht gratis.",
+    "kurz_fr": "Premières années d’enseignement musical gratuites."
    }
   ]
  },
@@ -473,6 +968,195 @@
     "kurz": "Fast-Track für Hochqualifizierte; neue nationale Aufenthaltstitel.",
     "kurz_lb": "Fast-Track fir Héichqualifizéierter; nei national Openthaltstitelen.",
     "kurz_fr": "Fast track pour travailleurs qualifiés ; nouveaux titres de séjour."
+   },
+   {
+    "thema": "klima",
+    "instrumente": [],
+    "seite": "85",
+    "zitat": "A l’horizon 2020, au moins 11% de la consommation nationale sera couverte par le recours à des énergies renouvelables.",
+    "kurz": "Mindestens 11 % Erneuerbare bis 2020.",
+    "kurz_lb": "Mindestens 11 % Erneierbar bis 2020.",
+    "kurz_fr": "Au moins 11 % de renouvelables en 2020."
+   },
+   {
+    "thema": "klima",
+    "instrumente": [],
+    "seite": "85",
+    "zitat": "le Gouvernement entend soutenir activement les coopératives de production d’énergies au niveau communal et régional.",
+    "kurz": "Energiegenossenschaften in Gemeinden und Regionen fördern.",
+    "kurz_lb": "Energiekooperative a Gemengen a Regiounen ënnerstëtzen.",
+    "kurz_fr": "Soutenir les coopératives énergétiques locales."
+   },
+   {
+    "thema": "klima",
+    "instrumente": [],
+    "seite": "84",
+    "zitat": "le Gouvernement compte revoir la gouvernance du fonds Kyoto ainsi que la politique d’acquisition de certificats d’émission étrangers",
+    "kurz": "Kyoto-Fonds und Kauf ausländischer Emissionszertifikate überprüfen.",
+    "kurz_lb": "Kyoto-Fong an de Kaf vun auslännesche Certificaten iwwerpréiwen.",
+    "kurz_fr": "Revoir le fonds Kyoto et l’achat de certificats étrangers."
+   },
+   {
+    "thema": "aussen",
+    "instrumente": [],
+    "seite": "197",
+    "zitat": "L’effort quantitatif de la coopération luxembourgeoise sera maintenu à 1% du RNB",
+    "kurz": "Entwicklungshilfe bei 1 % des BNE halten.",
+    "kurz_lb": "Entwécklungshëllef bei 1 % vum RNB halen.",
+    "kurz_fr": "Coopération maintenue à 1 % du RNB."
+   },
+   {
+    "thema": "aussen",
+    "instrumente": [],
+    "seite": "200",
+    "zitat": "la loi modifiée du 23 juillet 1952 concernant l’organisation militaire sera revue",
+    "kurz": "Militärgesetz von 1952 überarbeiten, Weißbuch Verteidigung.",
+    "kurz_lb": "Militärgesetz vun 1952 iwwerschaffen, Wäissbuch Verdeedegung.",
+    "kurz_fr": "Revoir la loi militaire de 1952, Livre blanc défense."
+   },
+   {
+    "thema": "demokratie",
+    "instrumente": [],
+    "seite": "6",
+    "zitat": "Ensuite, en 2015 le peuple sera consulté par voie de référendum sur des questions essentielles",
+    "kurz": "Referendum 2015 (u. a. Wahlrecht ab 16, Kirchenfinanzierung).",
+    "kurz_lb": "Referendum 2015 (ënner anerem Walrecht ab 16, Finanzéierung vun de Kulten).",
+    "kurz_fr": "Référendum 2015 (vote à 16 ans, financement des cultes…)."
+   },
+   {
+    "thema": "demokratie",
+    "instrumente": [],
+    "seite": "6",
+    "zitat": "le texte de la nouvelle Constitution sera soumis, selon la procédure constitutionnelle, à un second vote d’approbation par référendum.",
+    "kurz": "Neue Verfassung per Referendum bestätigen.",
+    "kurz_lb": "Nei Constitutioun per Referendum confirméieren.",
+    "kurz_fr": "Faire approuver la nouvelle Constitution par référendum."
+   },
+   {
+    "thema": "digital",
+    "instrumente": [],
+    "seite": "68",
+    "zitat": "Les efforts pour digitaliser l’ensemble des services publics seront amplifiés",
+    "kurz": "Alle öffentlichen Dienste digitalisieren.",
+    "kurz_lb": "All ëffentlech Servicer digitaliséieren.",
+    "kurz_fr": "Digitaliser tous les services publics."
+   },
+   {
+    "thema": "steuern",
+    "instrumente": [],
+    "seite": "27",
+    "zitat": "le Gouvernement augmentera les taux de TVA (afin de compenser partiellement la perte de TVA relative au commerce électronique) tout en gardant le taux normal de la TVA le plus bas de l’Union européenne.",
+    "kurz": "Mehrwertsteuer erhöhen (Ausgleich E-Commerce), niedrigster Satz in der EU bleibt.",
+    "kurz_lb": "TVA erhéijen (Ausgläich E-Commerce), nach ëmmer de niddregsten Taux an der EU.",
+    "kurz_fr": "Hausse de la TVA, en restant au taux normal le plus bas de l’UE."
+   },
+   {
+    "thema": "steuern",
+    "instrumente": [],
+    "seite": "27",
+    "zitat": "Il analysera la possibilité de passer à une imposition individuelle pour les personnes physiques.",
+    "kurz": "Individualbesteuerung prüfen.",
+    "kurz_lb": "Individualbesteierung préiwen.",
+    "kurz_fr": "Étudier l’imposition individuelle."
+   },
+   {
+    "thema": "renten",
+    "instrumente": [],
+    "seite": "182",
+    "zitat": "Le Gouvernement confirme le principe du financement tripartite par répartition du régime d’assurance pension",
+    "kurz": "Umlagefinanzierte, dreigeteilte Rente bestätigen.",
+    "kurz_lb": "Ëmlagefinanzéiert, dräigedeelte Pensioun confirméieren.",
+    "kurz_fr": "Confirmer le financement tripartite par répartition."
+   },
+   {
+    "thema": "renten",
+    "instrumente": [],
+    "seite": "22",
+    "zitat": "Le Gouvernement redéfinira la stratégie de placement de la réserve financière de l’assurance-pension.",
+    "kurz": "Anlagestrategie der Rentenreserve neu festlegen.",
+    "kurz_lb": "Placementsstrategie vun der Pensiounsreserv nei festleeën.",
+    "kurz_fr": "Redéfinir le placement de la réserve de pension."
+   },
+   {
+    "thema": "kaufkraft",
+    "instrumente": [],
+    "seite": "34",
+    "zitat": "Le principe de l’indexation automatique des traitements, salaires, pensions, rentes et autres indemnités et montants généralement adaptés restera intact.",
+    "kurz": "Automatische Indexierung bleibt im Prinzip.",
+    "kurz_lb": "Automatesch Indexatioun bleift am Prinzip.",
+    "kurz_fr": "Le principe de l’indexation reste intact."
+   },
+   {
+    "thema": "kaufkraft",
+    "instrumente": [],
+    "seite": "34",
+    "zitat": "Ensemble avec les partenaires sociaux, la faisabilité et l’impact potentiel d’une désindexation généralisée de l’économie nationale seront analysés.",
+    "kurz": "Allgemeine Desindexierung der Wirtschaft mit Sozialpartnern prüfen.",
+    "kurz_lb": "Allgemeng Desindexéierung vun der Wirtschaft mat de Sozialpartner préiwen.",
+    "kurz_fr": "Analyser une désindexation généralisée avec les partenaires sociaux."
+   },
+   {
+    "thema": "kaufkraft",
+    "instrumente": [],
+    "seite": "4",
+    "zitat": "Il convient, dans ce contexte, de revitaliser la tripartite, élément central du modèle luxembourgeois.",
+    "kurz": "Tripartite wiederbeleben.",
+    "kurz_lb": "Tripartite nei beliewen.",
+    "kurz_fr": "Revitaliser la tripartite."
+   },
+   {
+    "thema": "gesundheit",
+    "instrumente": [],
+    "seite": "161",
+    "zitat": "le Gouvernement élaborera un cadre général de l’organisation du secteur de la santé",
+    "kurz": "Gesamtrahmen für die Organisation des Gesundheitswesens.",
+    "kurz_lb": "Gesamtrahme fir d’Organisatioun vum Gesondheetswiesen.",
+    "kurz_fr": "Cadre général d’organisation de la santé."
+   },
+   {
+    "thema": "gesundheit",
+    "instrumente": [],
+    "seite": "169",
+    "zitat": "la réforme sur la décentralisation de la psychiatrie sera poursuivie",
+    "kurz": "Dezentralisierung der Psychiatrie fortsetzen.",
+    "kurz_lb": "Dezentraliséierung vun der Psychiatrie weiderféieren.",
+    "kurz_fr": "Poursuivre la décentralisation de la psychiatrie."
+   },
+   {
+    "thema": "mobilitaet",
+    "instrumente": [],
+    "seite": "75",
+    "zitat": "Au niveau du chemin de fer, la priorité sera donnée au dédoublement de la ligne ferroviaire Luxembourg – Bettembourg",
+    "kurz": "Vorrang für zweite Bahnstrecke Luxemburg–Bettemburg.",
+    "kurz_lb": "Virrang fir zweet Bunnstreck Lëtzebuerg–Beetebuerg.",
+    "kurz_fr": "Priorité au dédoublement Luxembourg–Bettembourg."
+   },
+   {
+    "thema": "mobilitaet",
+    "instrumente": [],
+    "seite": "77",
+    "zitat": "Le Gouvernement mettra en place un réseau de P&R intégré aux transports publics",
+    "kurz": "P&R-Netz mit dem öffentlichen Verkehr verbinden.",
+    "kurz_lb": "P&R-Netz mam ëffentlechen Transport verbannen.",
+    "kurz_fr": "Réseau P&R intégré aux transports publics."
+   },
+   {
+    "thema": "bildung",
+    "instrumente": [],
+    "seite": "110",
+    "zitat": "Le Gouvernement étudiera la possibilité d’une alphabétisation parallèle en français et en allemand pour des enfants d’origine linguistique différente.",
+    "kurz": "Parallele Alphabetisierung Französisch/Deutsch prüfen.",
+    "kurz_lb": "Parallel Alphabetiséierung Franséisch/Däitsch préiwen.",
+    "kurz_fr": "Étudier l’alphabétisation parallèle français/allemand."
+   },
+   {
+    "thema": "bildung",
+    "instrumente": [],
+    "seite": "126",
+    "zitat": "Voilà pourquoi le Gouvernement vise à moyen terme la gratuité de l’accueil des enfants.",
+    "kurz": "Mittelfristig kostenlose Kinderbetreuung.",
+    "kurz_lb": "Mëttelfristeg gratis Kannerbetreiung.",
+    "kurz_fr": "Gratuité de l’accueil des enfants à moyen terme."
    }
   ]
  },
@@ -587,6 +1271,24 @@
     "kurz": "Abgelehnten Asylsuchenden beim Neuanfang im Herkunftsland helfen.",
     "kurz_lb": "Ofgewisenen Asylsichenden hëllefen, doheem nei unzefänken.",
     "kurz_fr": "Aider les déboutés à recommencer chez eux."
+   },
+   {
+    "thema": "demokratie",
+    "instrumente": [],
+    "seite": "14",
+    "zitat": "Les personnes demandent plus de participation aux processus de décision politique entre les élections : ils l’obtiennent sous forme de référendum et d’initiative populaire.",
+    "kurz": "Referendum und Volksinitiative einführen.",
+    "kurz_lb": "Referendum a Vollekinitiativ aféieren.",
+    "kurz_fr": "Introduire référendum et initiative populaire."
+   },
+   {
+    "thema": "bildung",
+    "instrumente": [],
+    "seite": "8",
+    "zitat": "Nous créons une école pilote à journée continue.",
+    "kurz": "Pilot-Ganztagsschule schaffen.",
+    "kurz_lb": "Pilot-Ganzdagsschoul schafen.",
+    "kurz_fr": "Créer une école pilote à journée continue."
    }
   ]
  }
