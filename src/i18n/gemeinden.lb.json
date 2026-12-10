@@ -10,8 +10,8 @@
  "gm_rule_infer": "D'Berichter nennen meeschtens nëmmen, wien dergéint gestëmmt oder sech enthalen huet. Déi aner present Parteie ginn als Jo gezielt a mat * markéiert (ofgeleet). Geheim Ofstëmmungen iwwer Persoune zielen net.",
  "gm_rule_theme": "D'Zouuerdnung zu den Themen geschitt automatesch iwwer Stéchwierder am Titel, wéi bei de Chamber-Ofstëmmungen, ergänzt ëm kommunal Begrëffer (z. B. Lotissement, PAP, Taux multiplicateur).",
  "gm_rule_cmp": "Kommunal an national ginn ënnerschiddlech Projeten ofgestëmmt. De Verglach weist just, wéi dacks eng Partei am selwechten Theemefeld net zoustëmmt; e seet näischt iwwer d'Grënn an ass keng Bewäertung.",
- "gm_wahl_h": "Gemenge mat Piraten am Gemengerot (Walen 2023)",
- "gm_wahl_lead": "An {n} Gemengen huet d'Piratelëscht bei de Gemengewalen vum 11. Juni 2023 op d'mannst ee Sëtz kritt. Opgelëscht sinn och Gemengen, wou si ugetruede sinn, awer keen Sëtz kruten. Spéider Wiessel (Nofolger, Parteiwiessel) sinn an dëse Kaarten net dran.",
+ "gm_wahl_h": "Gemenge mat Piraten am Gemengerot",
+ "gm_wahl_lead": "An {n} Gemenge sëtze Piraten haut am Gemengerot. Sëtz a Prozenter an de Kaarten: Gemengewalen vum 11. Juni 2023.",
  "gm_seats": "{n} Sëtz",
  "gm_pir_seats": "Piraten: {n} Sëtz, {p} %",
  "gm_elected": "Gewielt (Piraten)",
@@ -54,5 +54,11 @@
  "gm_named": "am Bericht genannt",
  "gm_inferred": "ofgeleet",
  "gm_votes_note": "* ofgeleet: am Bericht net genannt, als Zoustëmmung gezielt. Titel a Beschlosstext am Original (Franséisch).",
- "gm_none": "Keng Beschlëss fir dës Auswiel."
+ "gm_none": "Keng Beschlëss fir dës Auswiel.",
+ "gm_other_h": "Aner Gemenge mat Piratelëscht 2023",
+ "gm_commune": "Gemeng",
+ "gm_pir_2023": "Piraten 2023 (Sëtz · %)",
+ "gm_status": "Stand haut",
+ "gm_st_left": "keng Piraten méi am Gemengerot",
+ "gm_st_noseat": "2023 ugetrueden, kee Sëtz"
 }
