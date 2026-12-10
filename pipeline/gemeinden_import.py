@@ -1,6 +1,7 @@
 """Kommunale Ebene: Gemeindewahlen 2023 (elections.public.lu) und Gemeinderatsbeschlüsse.
 
-Aufruf: python3 pipeline/gemeinden_import.py [ausgabeordner]   (Standard: src/site/data/gemeinden)
+Aufruf: python3 pipeline/gemeinden_import.py [ausgabeordner] [--wahlen]   (Standard: src/site/data/gemeinden)
+  --wahlen  Wahlergebnisse 2023 neu laden (sonst bleibt wahlen2023.json, die Ergebnisse ändern sich nicht)
 
 Schreibt
   wahlen2023.json  – alle Gemeinden mit Verhältniswahl, in denen eine Piraten-Liste antrat (Listen, Sitze, Gewählte)
@@ -14,24 +15,26 @@ import datetime, html, json, pathlib, re, sys, time, urllib.request
 from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'src/site/data/gemeinden'
+ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
+OUT = pathlib.Path(ARGS[0]) if ARGS else ROOT / 'src/site/data/gemeinden'
+WAHLEN_NEU = '--wahlen' in sys.argv
 UA = 'parteicheck.lu-import/1.0 (+https://parteicheck.lu)'
 WAHL = 'https://elections.public.lu'
 
 
-def get(url, tries=3):
+def get(url, tries=4):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'de,fr'})
             with urllib.request.urlopen(req, timeout=60) as r:
                 data = r.read().decode('utf-8', 'replace')
-            time.sleep(1)
+            time.sleep(2)
             return data
         except Exception as e:  # noqa: BLE001
             if i == tries - 1:
                 raise
             print('Fehler, neuer Versuch:', url, e, file=sys.stderr)
-            time.sleep(5 * (i + 1))
+            time.sleep(20 * (i + 1))
 
 
 def txt(s):
@@ -376,11 +379,15 @@ def main():
     stamm = json.loads((ROOT / 'src/data/stammdaten.json').read_text())
     heute = datetime.date.today().isoformat()
 
-    w = wahlen2023()
-    (OUT / 'wahlen2023.json').write_text(json.dumps({
-        'stand': heute, 'quelle': f'{WAHL}/de/elections-communales/2023/resultats.html',
-        'hinweis': 'Vorläufige amtliche Ergebnisse vom 11. Juni 2023. Nur Gemeinden mit Verhältniswahl, in denen eine Piraten-Liste antrat. Spätere Wechsel im Gemeinderat (Nachrücker, Parteiwechsel) sind hier nicht enthalten.',
-        'gemeinden': w}, ensure_ascii=False, indent=0))
+    wf = OUT / 'wahlen2023.json'
+    if WAHLEN_NEU or not wf.exists():
+        w = wahlen2023()
+        wf.write_text(json.dumps({
+            'stand': heute, 'quelle': f'{WAHL}/de/elections-communales/2023/resultats.html',
+            'hinweis': 'Vorläufige amtliche Ergebnisse vom 11. Juni 2023. Nur Gemeinden mit Verhältniswahl, in denen eine Piraten-Liste antrat. Spätere Wechsel im Gemeinderat (Nachrücker, Parteiwechsel) sind hier nicht enthalten.',
+            'gemeinden': w}, ensure_ascii=False, indent=0))
+    else:
+        print('Wahlergebnisse 2023 unverändert (neu laden mit --wahlen)')
 
     jahre = list(range(2023, datetime.date.today().year + 1))
     s = petange(stamm['themen'], jahre)

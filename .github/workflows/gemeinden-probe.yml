@@ -3,6 +3,7 @@ on:
   push:
     branches: [claude/project-thread-9g7goi]
     paths: [pipeline/gemeinden_import.py, .github/workflows/gemeinden-probe.yml]
+concurrency: gemeinden-probe
 permissions:
   contents: write
 jobs:
@@ -11,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Import
-        run: python3 pipeline/gemeinden_import.py
+        run: python3 pipeline/gemeinden_import.py --wahlen
       - name: Commit
         run: |
           git config user.name "parteicheck-bot"; git config user.email "actions@users.noreply.github.com"
