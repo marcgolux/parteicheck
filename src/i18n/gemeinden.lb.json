@@ -53,7 +53,7 @@
  "gm_video": "Video",
  "gm_named": "am Bericht genannt",
  "gm_inferred": "ofgeleet",
- "gm_votes_note": "* ofgeleet: am Bericht net genannt, als Zoustëmmung gezielt. Titel a Beschlosstext am Original (Franséisch).",
+ "gm_votes_note": "* ofgeleet: am Bericht net genannt, als Zoustëmmung gezielt. Titel a Beschlosstext am Original (Franséisch). ½ = Memberen vun enger Partei hunn ënnerschiddlech gestëmmt (Majoritéit ugewisen).",
  "gm_none": "Keng Beschlëss fir dës Auswiel.",
  "gm_other_h": "Aner Gemenge mat Piratelëscht 2023",
  "gm_commune": "Gemeng",
@@ -63,5 +63,12 @@
  "gm_st_noseat": "2023 ugetrueden, kee Sëtz",
  "gm_majority": "Majorzwal (Persounewal, keng Lëschten)",
  "gm_majority_note": "Piratemember am Gemengerot; als Persoun gewielt, dat offiziellt Resultat nennt keng Partei.",
- "gm_pir_members": "Piraten am Gemengerot"
+ "gm_pir_members": "Piraten am Gemengerot",
+ "gm_assumptions": "Unnamen bei dëser Gemeng",
+ "gm_agenda_add": "Opnam an den Ordre du jour",
+ "gm_amend": "Amendement",
+ "gm_counts": "{ja} Jo · {nein} Nee · {enthaltung} Enthalung",
+ "gm_check": "nokucken",
+ "gm_check_t": "Stëmmenzuel an erkannten Nimm am Protokoll weiche vunenee of (z. B. Säitenëmbroch). W.e.g. am Bericht nokucken.",
+ "gm_split": "Fraktioun gedeelt"
 }

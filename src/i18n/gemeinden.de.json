@@ -53,7 +53,7 @@
  "gm_video": "Video",
  "gm_named": "im Bericht genannt",
  "gm_inferred": "abgeleitet",
- "gm_votes_note": "* abgeleitet: im Bericht nicht genannt, als Zustimmung gezählt. Titel und Beschlusstext im Original (Französisch).",
+ "gm_votes_note": "* abgeleitet: im Bericht nicht genannt, als Zustimmung gezählt. Titel und Beschlusstext im Original (Französisch). ½ = Mitglieder einer Partei haben unterschiedlich gestimmt (Mehrheit angezeigt).",
  "gm_none": "Keine Beschlüsse für diese Auswahl.",
  "gm_other_h": "Weitere Gemeinden mit Piraten-Liste 2023",
  "gm_commune": "Gemeinde",
@@ -63,5 +63,12 @@
  "gm_st_noseat": "2023 angetreten, kein Sitz",
  "gm_majority": "Mehrheitswahl (Personenwahl, keine Listen)",
  "gm_majority_note": "Piraten-Mitglied im Gemeinderat; gewählt als Person, das amtliche Ergebnis nennt keine Partei.",
- "gm_pir_members": "Piraten im Gemeinderat"
+ "gm_pir_members": "Piraten im Gemeinderat",
+ "gm_assumptions": "Annahmen bei dieser Gemeinde",
+ "gm_agenda_add": "Aufnahme in die Tagesordnung",
+ "gm_amend": "Änderungsantrag",
+ "gm_counts": "{ja} Ja · {nein} Nein · {enthaltung} Enthaltung",
+ "gm_check": "prüfen",
+ "gm_check_t": "Stimmenzahl und erkannte Namen im Protokoll weichen voneinander ab (z. B. Seitenumbruch). Bitte im Bericht nachsehen.",
+ "gm_split": "Fraktion gespalten"
 }

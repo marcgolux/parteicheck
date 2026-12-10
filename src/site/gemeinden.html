@@ -100,11 +100,13 @@ Promise.all([
   fetch('../data/gemeinden/wahlen2023.json').then(r => r.json()),
   fetch('../data/gemeinden/petange.json').then(r => r.json()),
   fetch('../data/gemeinden/status.json').then(r => r.json()).catch(() => null),
-]).then(([w, g, st]) => {
+  fetch('../data/gemeinden/sanem.json').then(r => r.json()).catch(() => null),
+]).then(([w, g, st, sa]) => {
   W = w; G = {petange: g}; ST = st;
+  if (sa) G.sanem = sa;
   S.parteien.forEach(p => P[p.id] = p);
   start();
-  fetch('../data/chd/abstimmungen.json').then(r => r.json()).then(c => { C = c; detail('petange'); }).catch(() => {});
+  fetch('../data/chd/abstimmungen.json').then(r => r.json()).then(c => { C = c; detail(aktG); }).catch(() => {});
 }).catch(() => { document.getElementById('gemeinden').textContent = T.load_err; });
 
 function start() {
@@ -127,8 +129,10 @@ function start() {
       rest.map(g => { const p = g.listen.find(l => l.partei === 'piraten') || {}; const bem = ST?.bemerkung?.[g.slug];
         return `<tr><td>${esc(g['name_' + LANG] || g.name)}</td><td class="n">${esc(p.sitze || 0)} · ${esc(p.prozent?.toLocaleString(LANG === 'fr' ? 'fr-FR' : 'de-DE') ?? '–')} %</td><td>${esc(bem || (p.sitze ? T.gm_st_left : T.gm_st_noseat))}</td><td class="src"><a href="${url(g.url)}">${T.gm_src_result}</a></td></tr>`; }).join('') + '</tbody></table>';
   }
-  detail('petange');
+  document.getElementById('gemeinden').onclick = e => { const a = e.target.closest('a[data-g]'); if (a) { filt.thema = filt.partei = null; detail(a.dataset.g); } };
+  detail(aktG);
 }
+const sortG = ks => ks.slice().sort((a, b) => (ST?.aktiv || []).indexOf(a) - (ST?.aktiv || []).indexOf(b));
 const sitzePir = g => (g.listen.find(l => l.partei === 'piraten') || {}).sitze || 0;
 
 function karte(g) {
@@ -141,11 +145,14 @@ function karte(g) {
   <div class="bar">${bar}</div>
   <ul class="lst">${ls.map(l => `<li class="${l.partei === 'piraten' ? 'pir' : ''}"><span><i class="chip" style="background:${pcol(l.partei)}"></i>${esc(l.liste)}</span><span>${esc(l.sitze)} · ${esc(l.prozent?.toLocaleString(LANG === 'fr' ? 'fr-FR' : 'de-DE'))} %</span></li>`).join('')}</ul>
   ${pir && pir.gewaehlt.length ? `<div class="sub" style="margin-top:6px">${T.gm_elected}: ${pir.gewaehlt.map(esc).join(', ')}</div>` : ''}
-  <div class="src" style="margin-top:6px"><a href="${url(g.url)}">${T.gm_src_result}</a> · ${hat ? `<a href="#detail">${T.gm_council_ok}</a>` : T.gm_council_soon}</div></div>`;
+  <div class="src" style="margin-top:6px"><a href="${url(g.url)}">${T.gm_src_result}</a> · ${hat ? `<a href="#detail" data-g="${esc(g.slug)}">${T.gm_council_ok}</a>` : T.gm_council_soon}</div></div>`;
 }
 
 // --- Gemeinderat ---------------------------------------------------------
 let filt = {thema: null, partei: null, nur_strittig: true};
+let aktG = 'petange';
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+const gName = slug => { const w = W.gemeinden.find(x => x.slug === slug); return w ? (w['name_' + LANG] || w.name) : G[slug].gemeinde; };
 function stance(v) { // nationale Haltung einer Partei: Mehrheit ihrer Stimmen
   const o = {ja: v.ja || 0, nein: v.nein || 0, enthaltung: v.enthaltung || 0};
   const m = Math.max(o.ja, o.nein, o.enthaltung); if (!m) return null;
@@ -155,6 +162,7 @@ function themenWorte(th) { return (th.stichworte_fr || []).map(w => w.toLowerCas
 
 function detail(slug) {
   const g = G[slug]; if (!g) return;
+  aktG = slug;
   const sitz = g.sitzungen, last = sitz.filter(s => s.anwesend.length).at(-1);
   const exec = g.schoeffenrat_parteien;
   const rat = {}; last.anwesend.forEach(a => (rat[a.partei] ||= []).push(a));
@@ -191,9 +199,11 @@ function detail(slug) {
   const rolle = id => exec.includes(id) ? T.gm_exec : T.gm_oppo;
   const natRolle = id => leg.regierung.includes(id) ? T.gov : (leg.sitze[id] ? T.opp : T.gm_not_in_chd);
 
-  let h = `<h2>${f(T.gm_council_h, {g: g.gemeinde})}</h2>
+  const tabs = Object.keys(G).length > 1 ? `<div class="filter" id="gtabs">${sortG(Object.keys(G)).map(k => `<button data-g="${esc(k)}" aria-pressed="${k === slug}">${esc(gName(k))}</button>`).join('')}</div>` : '';
+  let h = `${tabs}<h2>${f(T.gm_council_h, {g: gName(slug)})}</h2>
   <p class="lead">${f(T.gm_council_lead, {n: sitz.length, a: fmtD(von), b: fmtD(bis), p: punkte.length, s: strittig.length})}
-   <span class="src"><a href="${url(g.quelle)}">petange.lu</a></span></p>
+   <span class="src"><a href="${url(g.quelle)}">${esc(host(g.quelle))}</a></span></p>
+  ${g.annahmen ? `<details class="src"><summary>${T.gm_assumptions}</summary><ul>${g.annahmen.map(a => '<li>' + esc(a) + '</li>').join('')}</ul></details>` : ''}
   <h3>${T.gm_comp_h}</h3>
   <div class="wrap"><table><thead><tr><th>${T.party}</th><th>${T.gm_role_com}</th><th>${T.gm_role_nat}</th><th>${T.gm_members}</th></tr></thead><tbody>
   ${parteien.map(id => `<tr class="${id === 'piraten' ? 'pir' : ''}"><td><i class="chip" style="background:${pcol(id)}"></i>${esc(pname(id))}</td><td>${rolle(id)}</td><td>${natRolle(id)}</td>
@@ -219,6 +229,8 @@ function detail(slug) {
   <div class="wrap"><table><thead><tr><th>${T.gm_date}</th><th>${T.gm_item}</th><th>${T.gm_positions}</th></tr></thead><tbody id="votes"></tbody></table></div>
   <p class="src">${T.gm_votes_note}</p>`;
   document.getElementById('detail').innerHTML = h;
+  const gt = document.getElementById('gtabs');
+  if (gt) gt.onclick = e => { const b = e.target.closest('button'); if (!b) return; filt.thema = filt.partei = null; detail(b.dataset.g); };
 
   const fth = document.getElementById('fth');
   fth.innerHTML = `<button data-t="" aria-pressed="${!filt.thema}">${T.gm_all_topics}</button>` + themen.map(th => `<button data-t="${esc(th.id)}" aria-pressed="${filt.thema === th.id}">${esc(th['name_' + LANG] || th.name)}</button>`).join('');
@@ -231,9 +243,9 @@ function detail(slug) {
   const rows = strittig.filter(p => (!filt.thema || p.themen.includes(filt.thema)) && (!filt.partei || abw(p, filt.partei)))
     .sort((a, b) => b.s.datum.localeCompare(a.s.datum));
   document.getElementById('votes').innerHTML = rows.map(p => `<tr class="vote"><td class="n">${esc(fmtD(p.s.datum))}</td>
-   <td><div class="t">${esc(p.titel)}</div><div class="role">${esc(p.entscheidung)}</div>
-   <div class="lk"><a href="${url(p.s.url)}">${T.gm_report}</a>${p.audio ? `<a href="${url(p.audio)}">${T.gm_audio}</a>` : ''}${p.s.video ? `<a href="${url(p.s.video)}">${T.gm_video}</a>` : ''}</div></td>
-   <td>${sortP(Object.keys(p.parteien)).map(id => `<span class="st ${esc(p.parteien[id])}${id === 'piraten' ? ' pir' : ''}" title="${p.parteien_genannt.includes(id) ? T.gm_named : T.gm_inferred}">${esc(pname(id))}: ${esc(T['v_' + p.parteien[id]] ?? p.parteien[id])}${p.parteien_genannt.includes(id) ? '' : '*'}</span>`).join('')}</td></tr>`).join('')
+   <td><div class="t">${p.tagesordnung ? '<b>' + T.gm_agenda_add + ':</b> ' : ''}${p.amendement ? '<b>' + T.gm_amend + ':</b> ' : ''}${esc(p.titel)}</div><div class="role">${esc(p.entscheidung)}${!p.entscheidung && p.stimmen ? esc(f(T.gm_counts, p.stimmen)) : ''}${p.pruefen ? ' <span title="' + esc(T.gm_check_t) + '">⚠ ' + T.gm_check + '</span>' : ''}</div>
+   <div class="lk"><a href="${url(p.s.url)}">${T.gm_report}</a>${p.audio || p.s.audio_sitzung ? `<a href="${url(p.audio || p.s.audio_sitzung)}">${T.gm_audio}</a>` : ''}${p.s.video ? `<a href="${url(p.s.video)}">${T.gm_video}</a>` : ''}</div></td>
+   <td>${sortP(Object.keys(p.parteien)).map(id => { const sp = p.stimmen_partei && p.stimmen_partei[id]; return `<span class="st ${esc(p.parteien[id])}${id === 'piraten' ? ' pir' : ''}" title="${sp ? esc(T.gm_split + ': ' + ['ja', 'nein', 'enthaltung'].filter(k => sp[k]).map(k => sp[k] + ' ' + T['v_' + k]).join(', ')) : p.parteien_genannt.includes(id) ? T.gm_named : T.gm_inferred}">${esc(pname(id))}: ${esc(T['v_' + p.parteien[id]] ?? p.parteien[id])}${sp ? ' ½' : ''}${p.parteien_genannt.includes(id) ? '' : '*'}</span>`; }).join('')}</td></tr>`).join('')
     || `<tr><td colspan="3">${T.gm_none}</td></tr>`;
 }
 </script>
