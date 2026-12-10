@@ -112,58 +112,85 @@ def run(out):
                        'an': [x.split(',')[0].strip() for x in r['question_recipients'].split(';') if x.strip() and x.strip() != 'null'],
                        'antwort': antw})
     fragen.sort(key=lambda x: (x['datum'], int(x['nr']) if x['nr'].isdigit() else 0), reverse=True)
-    json.dump(fragen, open(out / 'fragen.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
-    # ---------- Kennzahlen
-    qp_jahr = collections.defaultdict(collections.Counter)     # partei -> jahr -> anzahl (jede Frage einmal je Partei)
-    qp_person = collections.defaultdict(collections.Counter)   # person -> leg -> anzahl
-    qp_leg = collections.defaultdict(collections.Counter)      # partei -> leg -> anzahl
-    person_partei = {}
+    # ---------- Kennzahlen, alles je Legislatur (Stichtag: Wahltag)
+    WAHL = [('2004-2009', '2004-06-13'), ('2009-2013', '2009-06-07'), ('2013-2018', '2013-10-20'),
+            ('2018-2023', '2018-10-14'), ('2023-2028', '2023-10-08')]
+
+    def leg_of(d):
+        cur = None
+        for lid, start in WAHL:
+            if d >= start:
+                cur = lid
+        return cur
+
     for q in fragen:
+        q['legislatur'] = leg_of(q['datum'])
+    json.dump(fragen, open(out / 'fragen.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    qp_jahr = collections.defaultdict(collections.Counter)     # partei -> jahr -> anzahl (jede Frage einmal je Partei)
+    qp_leg = collections.defaultdict(collections.Counter)      # partei -> legislatur -> anzahl
+    P = collections.defaultdict(lambda: collections.defaultdict(lambda: {'partei': collections.Counter(), 'qp': 0,
+                                                                        'sitzungen': collections.Counter(), 'abstimmungen': None}))
+    for q in fragen:
+        lg = q['legislatur']
         for p in set(x for x in q['parteien'] if x):
             qp_jahr[p][q['datum'][:4]] += 1
-            qp_leg[p][q['leg']] += 1
+            if lg:
+                qp_leg[p][lg] += 1
+        if not lg:
+            continue
         for a, p in zip(q['autoren'], q['parteien']):
-            qp_person[a][q['leg']] += 1
+            P[lg][a]['qp'] += 1
             if p:
-                person_partei[a] = p
+                P[lg][a]['partei'][p] += 1
     unbekannt = sum(1 for q in fragen if not any(q['parteien']))
 
-    # Anwesenheit in Sitzungen je Person
-    praes = collections.defaultdict(collections.Counter)
+    # Anwesenheit in Sitzungen
+    pr_dates = []
     for r in pr:
-        n = f"{r['FIRSTNAME']} {r['NAME']}".strip()
-        praes[n][r['MEETING_PRESENCE']] += 1
-        person_partei.setdefault(n, pid(r['POLITICAL_PARTY']))
-    # Teilnahme an Abstimmungen in der laufenden Legislatur (ab erster bis letzter Abstimmung der Person)
-    start = '2023-11-01'
-    alle = sorted({(k[0], k[1]) for k in abst if k[0] >= start})
-    pers_v = collections.defaultdict(list)
-    for (dt, vn, nk), (name, p, res) in abst.items():
-        if dt >= start:
-            pers_v[name].append((dt, res))
-            person_partei.setdefault(name, p)
-    teil = {}
-    for name, lst in pers_v.items():
-        von, bis = min(x[0] for x in lst), max(x[0] for x in lst)
-        moeglich = sum(1 for a in alle if von <= a[0] <= bis)
-        mit = sum(1 for x in lst if x[1] in ('Oui', 'Non', 'Abstention'))
-        teil[name] = {'abgestimmt': mit, 'moeglich': moeglich}
+        d = datetime.datetime.strptime(r['MEETING_DATE'][:10], '%d/%m/%Y').date().isoformat(); pr_dates.append(d)
+        lg = leg_of(d); n = f"{r['FIRSTNAME']} {r['NAME']}".strip()
+        P[lg][n]['sitzungen'][r['MEETING_PRESENCE']] += 1
+        if pid(r['POLITICAL_PARTY']):
+            P[lg][n]['partei'][pid(r['POLITICAL_PARTY'])] += 1
+    pr_dates.sort()
+    praes_zeit = collections.defaultdict(list)
+    for d in pr_dates:
+        praes_zeit[leg_of(d)].append(d)
 
-    personen = {}
-    for n in set(qp_person) | set(praes) | set(teil):
-        personen[n] = {'partei': person_partei.get(n) or partei(n, '9999'), 'qp': dict(qp_person.get(n, {})),
-                       'sitzungen': dict(praes.get(n, {})), 'abstimmungen': teil.get(n)}
-    pr_dates = sorted(datetime.datetime.strptime(r['MEETING_DATE'][:10], '%d/%m/%Y').date().isoformat() for r in pr)
+    # Teilnahme an Abstimmungen je Legislatur (zwischen erster und letzter Abstimmung der Person)
+    votes_leg = collections.defaultdict(set)
+    pers_v = collections.defaultdict(lambda: collections.defaultdict(list))
+    for (dt, vn, nk), (name, p, res) in abst.items():
+        lg = leg_of(dt[:10]); votes_leg[lg].add((dt, vn))
+        pers_v[lg][name].append((dt, res))
+        if p:
+            P[lg][name]['partei'][p] += 1
+    for lg, pv in pers_v.items():
+        alle = sorted(votes_leg[lg])
+        for name, lst in pv.items():
+            von, bis = min(x[0] for x in lst), max(x[0] for x in lst)
+            P[lg][name]['abstimmungen'] = {'abgestimmt': sum(1 for x in lst if x[1] in ('Oui', 'Non', 'Abstention')),
+                                           'moeglich': sum(1 for a in alle if von <= a[0] <= bis)}
+    legislaturen = {}
+    for lg, pers in P.items():
+        if not lg:
+            continue
+        out_p = {}
+        for n, x in pers.items():
+            pt = x['partei'].most_common(1)[0][0] if x['partei'] else partei(n, lg[:4])
+            out_p[n] = {'partei': pt, 'qp': x['qp'], 'sitzungen': dict(x['sitzungen']), 'abstimmungen': x['abstimmungen']}
+        vl = sorted(votes_leg.get(lg, []))
+        pz = praes_zeit.get(lg, [])
+        legislaturen[lg] = {'praesenz_zeitraum': [pz[0], pz[-1]] if pz else None,
+                            'abstimmungen_zeitraum': [vl[0][0][:10], vl[-1][0][:10]] if vl else None,
+                            'abstimmungen_anzahl': len(vl), 'personen': dict(sorted(out_p.items()))}
     akt = {'stand': datetime.date.today().isoformat(), 'quellen': meta,
-           'praesenz_zeitraum': [pr_dates[0], pr_dates[-1]] if pr_dates else None,
-           'abstimmungen_ab': start, 'abstimmungen_anzahl': len(alle),
            'qp_jahr': {p: dict(sorted(c.items())) for p, c in qp_jahr.items()}, 'qp_ohne_partei': unbekannt,
            'qp_leg': {p: dict(c) for p, c in qp_leg.items()},
-           'personen': dict(sorted(personen.items()))}
+           'legislaturen': dict(sorted(legislaturen.items(), reverse=True))}
     json.dump(akt, open(out / 'aktivitaet.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print(len(fragen), 'Fragen,', unbekannt, 'ohne Partei,', len(personen), 'Personen')
-
+    print(len(fragen), 'Fragen,', unbekannt, 'ohne Partei,', {k: len(v['personen']) for k, v in legislaturen.items()}, 'Personen je Legislatur')
 
 if __name__ == '__main__':
     run(sys.argv[1] if len(sys.argv) > 1 else 'data/chd')

@@ -121,7 +121,7 @@
  "qp_year_h": "Questions parlementaires par an",
  "qp_year_note": "En italique : années au gouvernement. Une question posée par plusieurs députés du même parti compte une fois. {n} questions anciennes n'ont pu être attribuées à aucun parti.",
  "deputies": "Députés",
- "deputies_note": "Toutes les personnes avec des données depuis 2018. QP par législature, présence en séance publique (excusé et mission à l'étranger comptent comme non présent, mais sont affichés séparément).",
+ "deputies_note": "Séparé par législature, puis par parti. QP : questions de la personne pendant cette législature. Présence en séance publique et votes uniquement dans la mesure où la Chambre publie des données (période indiquée pour chaque législature). « – » signifie : pas de données.",
  "n_persons": "{n} personnes",
  "name": "Nom",
  "present": "Séances, présent",
@@ -131,5 +131,11 @@
  "chdstand": "votes {a}, lois/motions {b}",
  "unavailable": "non disponible",
  "nav_gemeinden": "Communes",
+ "leg_label": "Législature {l}",
+ "qp_leg_col": "QP {l}",
+ "n_votes": "{n} votes",
+ "cover": "données de présence {p}, données de vote {v}",
+ "n_excerpts_short": "{n} extraits",
+ "aktiv_src2": "Sources : Open Data de la Chambre des Députés (CC0) : liste des questions parlementaires (au {a}), liste des présences en séances publiques (au {b}), liste des votes (au {c}). Attribution à la législature selon la date des élections. Parti des auteurs attribué via les listes de vote, les textes intégraux des QP et les comptes rendus.",
  "nav_stemmcheck": "Stëmmcheck"
 }

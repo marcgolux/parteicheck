@@ -121,7 +121,7 @@
  "qp_year_h": "Parlamentarische Fragen pro Jahr",
  "qp_year_note": "Kursiv: Jahre in der Regierung. Eine Frage mehrerer Abgeordneter derselben Partei zählt einmal. {n} ältere Fragen konnten keiner Partei zugeordnet werden.",
  "deputies": "Abgeordnete",
- "deputies_note": "Alle Personen mit Daten seit 2018. QP nach Legislatur, Anwesenheit in öffentlichen Sitzungen (entschuldigt und Auslandsmission zählen als nicht anwesend, werden aber getrennt gezeigt).",
+ "deputies_note": "Getrennt nach Legislatur, darin nach Partei. QP: Fragen der Person in dieser Legislatur. Anwesenheit in öffentlichen Sitzungen und Abstimmungen nur, soweit die Chamber Daten dazu veröffentlicht (Zeitraum steht bei jeder Legislatur). „–“ heißt: keine Daten.",
  "n_persons": "{n} Personen",
  "name": "Name",
  "present": "Sitzungen anwesend",
@@ -131,5 +131,11 @@
  "chdstand": "Abstimmungen {a}, Gesetze/Motionen {b}",
  "unavailable": "nicht verfügbar",
  "nav_gemeinden": "Gemeinden",
+ "leg_label": "Legislatur {l}",
+ "qp_leg_col": "QP {l}",
+ "n_votes": "{n} Abst.",
+ "cover": "Präsenzdaten {p}, Abstimmungsdaten {v}",
+ "n_excerpts_short": "{n} Auszüge",
+ "aktiv_src2": "Quellen: Chambre des Députés Open Data (CC0): Liste des questions parlementaires (Stand {a}), Liste des présences en séances publiques (Stand {b}), Liste des votes (Stand {c}). Zuordnung zur Legislatur nach Wahltag. Partei der Fragesteller über Abstimmungslisten, QP-Volltexte und Sitzungsprotokolle zugeordnet.",
  "nav_stemmcheck": "Stëmmcheck"
 }
