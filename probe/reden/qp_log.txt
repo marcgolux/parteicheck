@@ -1,0 +1,63 @@
+== liste-des-questions-parlementaires 30465 2026-12-10T04:30:11+00:00
+['legislature_number', 'session_number', 'question_number', 'question_title', 'question_type', 'question_authors', 'question_recipients', 'question_chd_entry_date', 'question_evacuation_date', 'response_legislature_number', 'response_session_number', 'response_deposit_date', 'response_type', 'response_authors']
+['5', '11', '2', 'Travail à mi-temps auprès de la Police et de la Gendarmerie', 'ECRITE', 'René Kollwelter, Député', 'Alex Bodry, Ministre de la Force publique', '1996-10-08 00:00:00', '1996-10-21 00:00:00', '5', '19', '1996-10-21 00:00:00', 'ECRITE', 'Alex Bodry, Ministre de la Force publique']
+['5', '11', '10', 'Les problèmes de santé liés à la pollution des immeubles', 'AVEC DEBAT', 'Jean Huss, Député', "Alex Bodry, Ministre de l'Environnement; Robert Goebbels, Ministre des Travaux publics", '1995-11-21 00:00:00', '1998-05-28 00:00:00', '5', '12', '1998-05-28 00:00:00', 'ORALE', 'Georges Wohlfart, Ministre de la Santé']
+['5', '11', '230', 'Installation de la société Euro Aim à Luxembourg', 'ECRITE', 'Lydia Mutsch, Député', 'Jean-Claude Juncker, Premier Ministre', '1996-02-13 00:00:00', '1996-10-31 00:00:00', '5', '19', '1996-10-31 00:00:00', 'ECRITE', 'Jean-Claude Juncker, Premier Ministre']
+['18', '134', '4526', 'Organisation des colonies et camps de vacances destinés aux enfants et aux jeunes', 'ECRITE', 'Djuna Bernard, Député', "Claude Meisch, Ministre de l'Éducation nationale, de l'Enfance et de la Jeunesse", '2026-07-23 00:00:00', 'null', 'null', 'null', 'null', 'null', 'null']
+['18', '134', '4527', 'Terrains situés du côté de Bonnevoie de la Gare centrale', 'ECRITE', 'Meris Sehovic, Député', 'Yuriko Backes, Ministre de la Mobilité et des Travaux publics', '2026-07-23 00:00:00', 'null', 'null', 'null', 'null', 'null', 'null']
+['18', '134', '4528', "Absence des annonces générales en langue luxembourgeoise à l'aéroport de Luxembourg", 'ECRITE', 'Fred Keup, Député', 'Yuriko Backes, Ministre de la Mobilité et des Travaux publics; Eric Thill, Ministre de la Culture,  délégué au Tourisme', '2026-07-23 00:00:00', 'null', 'null', 'null', 'null', 'null', 'null']
+  col 0 legislature_number [('17', 9095), ('18', 5051), ('16', 4508), ('7', 3729), ('6', 3263), ('15', 3192), ('5', 1626)]
+  col 1 session_number [('134', 5051), ('131', 2298), ('132', 2048), ('130', 1801), ('133', 1565), ('127', 1383), ('119', 1084), ('124', 956), ('25', 943), ('115', 943), ('88', 886), ('24', 826), ('125', 817), ('95', 807), ('23', 755)]
+  col 2 question_number distinct 8388 min 1 max 999
+  col 3 question_title distinct 26881 min " Loi antitabac " et les décisions du Conseil de Gouvernement du 19 octobre concernant l'application de la loi dans les bâtiments publics max Événements survenus au Stade de Luxembou
+  col 4 question_type [('ECRITE', 26059), ('ORALE', 2146), ('URGENTE', 1757), ('AVEC DEBAT', 502)]
+  col 5 question_authors distinct 994 min Ady Jung, Député max Yves Cruchten, Député; Roger Negri, Dépu
+  col 6 question_recipients distinct 2795 min Alex Bodry, Ministre de l'Aménagement du territoire max null
+  col 7 question_chd_entry_date distinct 6648 min 1995-02-21 00:00:00 max 2026-07-23 00:00:00
+  col 8 question_evacuation_date distinct 5924 min 1996-04-24 00:00:00 max null
+  col 9 response_legislature_number [('17', 8961), ('18', 4877), ('16', 4443), ('7', 3712), ('6', 3244), ('15', 3132), ('5', 1589), ('null', 506)]
+  col 10 response_session_number [('134', 4877), ('131', 2274), ('132', 2033), ('130', 1758), ('133', 1584), ('127', 1312), ('119', 1047), ('124', 987), ('115', 983), ('25', 939), ('88', 901), ('95', 825), ('125', 809), ('24', 794), ('23', 768)]
+  col 11 response_deposit_date distinct 6578 min 1996-04-24 00:00:00 max null
+  col 12 response_type [('ECRITE', 27143), ('ORALE', 2815), ('null', 506)]
+  col 13 response_authors distinct 2644 min Alex Bodry, Ministre de l'Aménagement du territoire max null
+== liste-des-presences-en-seances-publiques 21279 2025-03-28T13:59:54.140000+00:00
+['LEGISLATURE_NUMBER', 'SESSION_NUMBER', 'MEETING_DATE', 'MEETING_NUMBER', 'MEETING_PRESENCE', 'PERSON_TITLE', 'NAME', 'FIRSTNAME', 'POLITICAL_GROUP', 'POLITICAL_PARTY']
+['18', '134', '30/01/2024 14:30:00', 'Séance publique n° 10', 'PRESENT', 'Madame', 'Adehm', 'Diane', 'CSV', 'CSV']
+['18', '134', '30/01/2024 14:30:00', 'Séance publique n° 10', 'PRESENT', 'Madame', 'Agostino', 'Barbara', 'DP', 'DP']
+['18', '134', '30/01/2024 14:30:00', 'Séance publique n° 10', 'PRESENT', 'Monsieur', 'Arendt', 'Guy', 'DP', 'DP']
+['17', '127', '02/07/2019 14:30:00', 'Séance publique n° 30', 'PRESENT', 'Monsieur', 'Wilmes', 'Serge', '', 'CSV']
+['17', '127', '02/07/2019 14:30:00', 'Séance publique n° 30', 'PRESENT', 'Monsieur', 'Wiseler', 'Claude', 'CSV', 'CSV']
+['17', '127', '02/07/2019 14:30:00', 'Séance publique n° 30', 'PRESENT', 'Monsieur', 'Wolter', 'Michel', 'CSV', 'CSV']
+  col 0 LEGISLATURE_NUMBER [('17', 16854), ('18', 4424)]
+  col 1 SESSION_NUMBER [('134', 4424), ('131', 4376), ('132', 4320), ('133', 4260), ('130', 3598), ('127', 300)]
+  col 2 MEETING_DATE distinct 355 min 01/02/2024 14:00:00 max 31/03/2022 14:00:00
+  col 3 MEETING_NUMBER distinct 74 min Séance publique n° 1 max Séance publique n° 9
+  col 4 MEETING_PRESENCE [('PRESENT', 20188), ('EXCUSED', 947), ('FOREIGN_MISSION', 137), ('ABSENT', 6)]
+  col 5 PERSON_TITLE [('Monsieur', 14144), ('Madame', 7134)]
+  col 6 NAME distinct 100 min Adehm max Zeimet
+  col 7 FIRSTNAME distinct 80 min Alex max Yves
+  col 8 POLITICAL_GROUP [('', 10390), ('CSV', 4772), ('DP', 2943), ('LSAP', 2344), ('ADR', 829)]
+  col 9 POLITICAL_PARTY [('CSV', 7084), ('DP', 4357), ('LSAP', 3670), ('déi gréng', 2651), ('ADR', 1213), ('', 883), ('déi Lénk', 710), ('Piraten', 710)]
+== liste-des-votes-en-seances-plenieres 89434 2026-12-10T04:30:13+00:00
+['meeting_date', 'vote_name', 'vote_type', 'person_title', 'lastname', 'firstname', 'rattachement_abrv', 'rattachement_type', 'vote_result']
+['2026-07-15 19:54:46', 'MO1 - PL8727', 'Voté', 'Madame', 'Beissel', 'Simone', 'DP', 'Groupe politique', 'Non']
+['2026-07-15 19:54:46', 'MO1 - PL8727', 'Voté', 'Madame', 'Tanson', 'Sam', 'déi gréng', 'Sensibilité politique', 'Non']
+['2026-07-15 19:54:46', 'MO1 - PL8727', 'Voté', 'Monsieur', 'Sehovic', 'Meris', 'déi gréng', 'Sensibilité politique', 'Non']
+['2021-07-13 14:00:00', 'Débat étude clusters structures personnes âgées', 'Not Found', 'Monsieur', 'Hahn', 'Max', 'DP', 'Groupe politique', 'Non']
+['2021-07-13 14:00:00', 'Débat criminalité stupéfiants', 'Not Found', 'Monsieur', 'Baum', 'Gilles', 'DP', 'Groupe politique', 'Non']
+['2021-07-13 14:00:00', 'Débat criminalité stupéfiants', 'Not Found', 'Monsieur', 'Hahn', 'Max', 'DP', 'Groupe politique', 'Non']
+  col 0 meeting_date distinct 1378 min 2021-07-13 14:00:00 max 2026-07-15 19:54:46
+  col 1 vote_name distinct 1399 min  MO 1 - HA - Euthanasie max établissements d' enseignement
+  col 2 vote_type [('Premier vote constitutionnel', 40397), ('Voté', 37036), ('Not Found', 11700), ('Second vote constitutionnel', 300)]
+  col 3 person_title [('Monsieur', 58619), ('Madame', 30814)]
+  col 4 lastname distinct 92 min Adehm max Zeimet
+  col 5 firstname distinct 75 min Alex max Yves
+  col 6 rattachement_abrv [('CSV', 31289), ('DP', 19554), ('LSAP', 16396), ('déi gréng', 9252), ('ADR', 6703), ('Piraten', 3174), ('déi Lénk', 2984), ('Liberté - Fräiheet !', 81)]
+  col 7 rattachement_type [('Groupe politique', 77319), ('Sensibilité politique', 12114)]
+  col 8 vote_result [('Oui', 61714), ('Non', 24179), ('Abstention', 3048), ('Pas participé', 492)]
+== QP TXT 1524352
+2023_2028¬6¬2023-10-30¬M. Sven Clement (Piraten)¬Piraten¬Mam Gesetz vum 10. Juli 2011 iwwert dOrganisatioun vum Institut national de la statistique et des études économiques (Statec) gouf festgehalen, wéi de Statec mat vertraulechen Daten ëmgoe soll. Daten, déi direkt oder indirekt op eng Personne physique ode¬Accès international aux données du Statec¬FR+LB¬2023-11-24¬M. Lex Delles, Ministre de lÉconomie, des PME, de lÉnergie et du Tourisme¬|ad 1. Jo, de Statec bestätegt, dass Ufroen aus dem Ausland analyséiert ginn, an déi gefrote Statistiken an Donnéeë just geliwwert ginn, wa ka garantéiert ginn, dass dDonnéeën, déi erausginn, konform sinn, engersäits zum Gesetz vum 10. Juli 2011, an deem¬LB¬https://www.chd.lu/fr/question/26103¬https://wdocs-pub.chd.lu/docs/exped/0143/045/286454.pdf¬https://wdocs-pub.chd.lu/docs/exped/0143/098/286987.pdf
+2023_2028¬35¬2023-11-23¬M. Marc Goergen (Piraten)¬Piraten¬Online Glécksspiller a Wette sinn e legitimmen a milliardeschwéiere Maart, vun deem Lëtzebuerg kéint zousätzlech Steierrecettë generéieren. Verschidde Länner, wéi Malta, hunn eng attraktiv Gesetzgeebung, fir dGlécksspillindustrie op hiren Territoire unze¬Recettes fiscales sur les jeux dargent¬LB¬2023-12-22¬M. Gilles Roth, Ministre des Finances | Mme Elisabeth Margue, Ministre de la Justice¬Den Artikel 17 vum modifizéierte groussherzogleche Reglement vum 7. September 1987 betreffend Sportswette reegelt dFro vum Steiersaz follgendermoossen:|(1) Le prélèvement sur les paris relatifs aux épreuves sportives est fixé à 15 % des sommes brutes en¬FR+LB¬https://www.chd.lu/fr/question/26133¬https://wdocs-pub.chd.lu/docs/exped/0143/097/286978.pdf¬https://wdocs-pub.chd.lu/docs/exped/0144/034/288341.pdf
+2023_2028¬39¬2023-11-24¬M. Marc Goergen (Piraten)¬Piraten¬Kaméidi beanträchtegt dLiewensqualitéit a kann op Dauer krank maachen, wat vill Etüden aus de leschte Joerzéngte beleeën.|Am Code de la route ass an den Artikele 25 a 25bis virgeschriwwen, dass fir all Stroossegefierer, jee no Kategorie, eng Limitt gëllt¬Bruits émis par des véhicules¬LB¬2024-01-16¬Mme Yuriko Backes, Ministre de la Mobilité et des Travaux publics | M. Serge Wilmes, Ministre de lEnvironnement, du Climat et de la Biodiversité | M. Léon Gloden, Ministre des Affaires intérieures¬|ad 1. Den honorabelen Deputéierten erwäänt an der Aleedung zu senger Fro den nationalen Aktiounsplang géint de Kaméidi a bemierkt, datt dodra keng weider Moossname géint de Kaméidi vun eenzele Gefierer virgesi sinn. Dofir fir déischt e puer Explikatioun¬LB¬https://www.chd.lu/fr/question/26137¬https://wdocs-pub.chd.lu/docs/exped/0143/105/287055.pdf¬https://wdocs-pub.chd.lu/docs/exped/0144/080/288803.pdf
+2023_2028¬48¬2023-11-28¬M. Sven Clement | M. Ben Polidori (Piraten)¬Piraten¬De 27. November war de Familljeminister Max Hahn Invité vun der Redaktioun um RTL. An dësem Interview huet de Minister gesot, dass verschiddene Persounen, déi aktuell am Foyer Don Bosco ënnerbruecht sinn, Alternativen ugebuede gi wieren, déi dës Persounen¬Alternatives proposées aux personnes hébergées au Foyer Don Bosco¬LB¬2023-12-20¬M. Max Hahn, Ministre de la Famille, des Solidarités, du Vivre ensemble et de lAccueil¬|ad 1. Am Kontext vun der geplangter Fermeture gouf e Groupe de travail gegrënnt, fir Léisungen an Alternativen ze fannen. Sou gouf, säit Februar 2023, mat follgende Partner geschafft:| Ville de Luxembourg| Office social de la Ville de Luxembourg| Croi¬LB¬https://www.chd.lu/fr/question/26146¬https://wdocs-pub.chd.lu/docs/exped/0143/118/287180.pdf¬https://wdocs-pub.chd.lu/docs/exped/0144/023/288235.pdf
+2023_2028¬51¬2023-11-28¬M. Marc Baum (déi Lénk)¬déi Lénk¬Dans son accord de coalition le nouveau Gouvernement se prononce pour une couverture universelle des soins de santé. Selon les termes de laccord, le Gouvernement « élaborera les critères précis après une évaluation détaillée du projet pilote existant. Or¬Suite du projet pilote visant à mettre en place une couverture universelle des soins de san
