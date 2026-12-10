@@ -59,6 +59,9 @@
  "gm_commune": "Commune",
  "gm_pir_2023": "Pirates 2023 (sièges · %)",
  "gm_status": "Situation actuelle",
- "gm_st_left": "plus de Pirates au conseil communal",
- "gm_st_noseat": "liste en 2023, sans siège"
+ "gm_st_left": "plus de représentant des Pirates au conseil communal",
+ "gm_st_noseat": "liste en 2023, sans siège",
+ "gm_majority": "Scrutin majoritaire (vote nominatif, sans listes)",
+ "gm_majority_note": "Membre des Pirates au conseil communal ; élu à titre personnel, le résultat officiel n'indique pas de parti.",
+ "gm_pir_members": "Pirates au conseil communal"
 }
