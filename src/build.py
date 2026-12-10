@@ -97,7 +97,7 @@ for p in d['positionen']:
     assert set(p['instrumente']) <= {i['id'] for i in t['instrumente']}, p['id']
 data_js = json.dumps(d, ensure_ascii=False).replace('</', '<\\/')
 # Stammdaten für Unterseiten (Platzhalter /*STAMM*/null): Parteien, Themen mit Stichworten, Legislaturen
-stamm_js = json.dumps({k: d[k] for k in ('parteien', 'themen', 'legislaturen')}, ensure_ascii=False).replace('</', '<\\/')
+stamm_js = json.dumps({k: d[k] for k in ('parteien', 'themen', 'legislaturen', 'herausgeber')}, ensure_ascii=False).replace('</', '<\\/')
 
 # ---------- Seiten je Sprache
 tpl = (SRC / 'template.html').read_text(encoding='utf-8').replace('/*DATA*/null', data_js)
@@ -110,6 +110,9 @@ for lang in LANGS:
 
 # ---------- Statisches
 shutil.copy(SRC / 'logo.png', OUT / 'logo.png')
+(OUT / 'data').mkdir(exist_ok=True)   # Programmaussagen auch als Datei, z. B. für stemmcheck.html
+for n in ('positionen', 'quellen', 'stammdaten'):
+    shutil.copy(SRC / 'data' / f'{n}.json', OUT / 'data' / f'{n}.json')
 (OUT / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /intern/\nDisallow: /z.php\nSitemap: https://parteicheck.lu/sitemap.xml\n')
 if site.exists():
     for p in site.iterdir():

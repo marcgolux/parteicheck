@@ -50,7 +50,7 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 <header><div class="in">
 <a href="{{link:index.html}}"><img src="../logo.png" alt="Sensibilité Politique Piraten"></a>
 <div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem">{{t:st_title}}</div>{{langswitch}}</div>
-<nav><a href="{{link:index.html}}">{{t:st_start}}</a><a href="{{link:statistik.html}}" aria-current="page">{{t:nav_stat}}</a></nav>
+<nav><a href="{{link:index.html}}">{{t:st_start}}</a>{{ifpage:stemmcheck.html}}<a href="{{link:stemmcheck.html}}">{{t:nav_stemmcheck}}</a>{{/ifpage}}<a href="{{link:statistik.html}}" aria-current="page">{{t:nav_stat}}</a></nav>
 </div></header>
 <main>
 <h1>{{t:st_h1}}</h1>
