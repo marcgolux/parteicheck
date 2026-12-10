@@ -135,6 +135,117 @@ def budget_inventar(ablage):
     print(len(inventar), "Budget-Datensätze inventarisiert")
 
 
+RESSORT_REGELN = [  # Reihenfolge zählt: erste passende Regel gewinnt
+    ("wohnen", r"logement"), ("mobilit|transports|travaux publics|infrastructures", None),
+    ("umwelt", r"environnement|climat"), ("bildung", r"[ée]ducation"), ("gesundheit", r"sant[ée]"),
+    ("sozial", r"s[ée]curit[ée] sociale"), ("familie", r"famille"), ("arbeit", r"travail"),
+    ("wirtschaft", r"[ée]conomie"), ("justiz", r"justice"), ("inneres", r"int[ée]rieur"),
+    ("aeusseres", r"affaires [ée]trang[èe]res"), ("verteidigung", r"d[ée]fense"), ("finanzen", r"finances"),
+]
+
+
+def ressort_von(name):
+    n = name.lower()
+    for key, rx in RESSORT_REGELN:
+        if rx is None:
+            if re.search(key, n):
+                return "mobilitaet"
+        elif re.search(rx, n):
+            return key
+    return "andere"
+
+
+def zahl(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def ausgaben_blatt(zeilen, budgetjahr):
+    """zeilen: Liste von Listen (erste = Kopf). Liefert {"ist": {jahr: {nr: (name, eur)}}, "budget": {...}}"""
+    kopf = [str(c or "").strip() for c in zeilen[0]]
+    if "Type" not in kopf or "Libellé" not in kopf:
+        return None
+    i_typ, i_nr, i_lib = kopf.index("Type"), kopf.index("Numéro"), kopf.index("Libellé")
+    spalten = {}
+    for i, h in enumerate(kopf):
+        m = re.fullmatch(r"Compte provisoire (\d{4})", h)
+        if m:
+            spalten[i] = ("ist", int(m.group(1)))
+        m = re.fullmatch(r"(?:Budget vot[ée] )?(\d{4})", h)
+        if m and int(m.group(1)) == budgetjahr:
+            spalten[i] = ("budget", budgetjahr)
+    out = {"ist": {}, "budget": {}}
+    ist_ausgaben = False
+    for z in zeilen[1:]:
+        typ = str(z[i_typ] or "").strip()
+        if typ == "Chapitre":
+            ist_ausgaben = "DEPENSES" in str(z[i_lib] or "").upper()
+        if typ != "Département" or not ist_ausgaben:
+            continue
+        nr, name = str(z[i_nr]).strip(), str(z[i_lib]).strip()
+        for i, (art, jahr) in spalten.items():
+            w = zahl(z[i]) if i < len(z) else None
+            if w is None:
+                continue
+            d = out[art].setdefault(jahr, {})
+            alt = d.get(nr, (name, 0.0))
+            d[nr] = (name, alt[1] + w)
+    return out if (out["ist"] or out["budget"]) else None
+
+
+def budget_ministerien(ablage, ziel):
+    import openpyxl
+    inventar = json.loads((ablage / "inventar.json").read_text())
+    ist, budget, quellen = {}, {}, []
+    for e in inventar:
+        m = re.fullmatch(r"budget-(\d{4})", e["slug"])
+        if not m:
+            continue
+        bj = int(m.group(1))
+        for f in e["dateien"]:
+            if (f.get("format") or "").lower() != "xlsx" or not f.get("blaetter"):
+                continue
+            if not any(b["kopf"] and len(b["kopf"]) > 1 and "DEPENSES" in " ".join(map(str, b["kopf"][1])).upper() for b in f["blaetter"]):
+                continue
+            wb = openpyxl.load_workbook(io.BytesIO(get(f["url"])), read_only=True, data_only=True)
+            for ws in wb.worksheets:
+                zeilen = [list(r) for r in ws.iter_rows(values_only=True)]
+                if not zeilen:
+                    continue
+                r = ausgaben_blatt(zeilen, bj)
+                if not r:
+                    continue
+                for j, d in r["ist"].items():
+                    if j not in ist or bj > ist[j][0]:   # neuester Bericht gewinnt
+                        ist[j] = (bj, d)
+                for j, d in r["budget"].items():
+                    budget[j] = (bj, d)
+                quellen.append({"budgetjahr": bj, "url": f["url"], "seite": e.get("seite")})
+    def liste(d):
+        return sorted(({"nr": nr, "name": n, "ressort": ressort_von(n), "eur": round(w)} for nr, (n, w) in d.items()), key=lambda x: x["nr"])
+    out = {
+        "stand": datetime.date.today().isoformat(),
+        "quelle": "Ministère des Finances, Staatshaushalt (data.public.lu, Datensätze budget-JJJJ)",
+        "lizenz": "CC0 (data.public.lu)",
+        "hinweis": "Ist = Compte provisoire aus dem Haushaltsentwurf zwei Jahre später; Budget = verabschiedete Planzahlen. "
+                   "Nur Zentralstaat, laufende und Kapitalausgaben je Ministerium (Département). Zuschnitte der Ministerien ändern sich.",
+        "ist": {str(j): {"aus_budget": bj, "ministerien": liste(d)} for j, (bj, d) in sorted(ist.items())},
+        "budget": {str(j): {"aus_budget": bj, "ministerien": liste(d)} for j, (bj, d) in sorted(budget.items())},
+        "quellen": quellen,
+    }
+    (ziel / "ministerien.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
+    print("Ministerien: Ist-Jahre", sorted(ist), "Budgetjahre", sorted(budget))
+
+
+def ressorts_einbetten(ablage, ziel):
+    """Minister/Partei je Ressort und Regierung für die Seite bereitstellen."""
+    r = ablage / "ressorts.json"
+    if r.exists():
+        (ziel / "ressorts.json").write_text(r.read_text())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ziel", default="src/site/data/budget")
@@ -145,15 +256,17 @@ def main():
     ziel.mkdir(parents=True, exist_ok=True)
     ablage.mkdir(parents=True, exist_ok=True)
     fehler = 0
-    for name, fn, arg in (("cofog", cofog, ziel), ("budget", budget_inventar, ablage)):
+    schritte = (("cofog", lambda: cofog(ziel)), ("budget", lambda: budget_inventar(ablage)),
+                ("budget", lambda: budget_ministerien(ablage, ziel)), ("budget", lambda: ressorts_einbetten(ablage, ziel)))
+    for name, fn in schritte:
         if a.nur and a.nur != name:
             continue
         try:
-            fn(arg)
+            fn()
         except Exception as e:
             fehler += 1
-            print("FEHLER", name, e, file=sys.stderr)
-    sys.exit(1 if fehler == 2 or (a.nur and fehler) else 0)
+            print("FEHLER", name, repr(e), file=sys.stderr)
+    sys.exit(1 if fehler >= 3 else 0)
 
 
 if __name__ == "__main__":
