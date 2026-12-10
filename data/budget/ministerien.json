@@ -1,0 +1,5674 @@
+{
+ "stand": "2026-12-10",
+ "quelle": "Ministère des Finances, Staatshaushalt (data.public.lu, Datensätze budget-JJJJ)",
+ "lizenz": "CC0 (data.public.lu)",
+ "hinweis": "Ist = Compte provisoire aus dem Haushaltsentwurf zwei Jahre später; Budget = verabschiedete Planzahlen. Nur Zentralstaat, laufende und Kapitalausgaben je Ministerium (Département). Zuschnitte der Ministerien ändern sich.",
+ "ist": {
+  "2014": {
+   "aus_budget": 2016,
+   "ministerien": [
+    {
+     "nr": "00",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 170640087
+    },
+    {
+     "nr": "01",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 442734671
+    },
+    {
+     "nr": "02",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 101752236
+    },
+    {
+     "nr": "03",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 416638758
+    },
+    {
+     "nr": "04",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 431815165
+    },
+    {
+     "nr": "05",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 80186110
+    },
+    {
+     "nr": "06",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 197172819
+    },
+    {
+     "nr": "07",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 136778372
+    },
+    {
+     "nr": "08",
+     "name": "Ministère de la Fonction publique et de la réforme administrative",
+     "ressort": "andere",
+     "eur": 777059414
+    },
+    {
+     "nr": "09",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 620806765
+    },
+    {
+     "nr": "10/11",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 1780966551
+    },
+    {
+     "nr": "12",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 1495366467
+    },
+    {
+     "nr": "13",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 18097620
+    },
+    {
+     "nr": "14",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 116299138
+    },
+    {
+     "nr": "15",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 43472474
+    },
+    {
+     "nr": "16",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 603118202
+    },
+    {
+     "nr": "17/18",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 2767279150
+    },
+    {
+     "nr": "19",
+     "name": "Ministère de l'Agriculture, de la Viticulture et de la protection des consommateurs",
+     "ressort": "andere",
+     "eur": 52717782
+    },
+    {
+     "nr": "20/21/22",
+     "name": "Ministère du Développement durable et des infrastructures",
+     "ressort": "mobilitaet",
+     "eur": 1031332436
+    },
+    {
+     "nr": "23",
+     "name": "Ministère de l'Egalité des chances",
+     "ressort": "andere",
+     "eur": 12029537
+    },
+    {
+     "nr": "30",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 10030608
+    },
+    {
+     "nr": "31",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 20556204
+    },
+    {
+     "nr": "32",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 11971060
+    },
+    {
+     "nr": "33",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 491305
+    },
+    {
+     "nr": "34",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 131693528
+    },
+    {
+     "nr": "35",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 83941256
+    },
+    {
+     "nr": "36",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 7579526
+    },
+    {
+     "nr": "37",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 735782
+    },
+    {
+     "nr": "38",
+     "name": "Ministère de la Fonction publique et de la réforme administrative",
+     "ressort": "andere",
+     "eur": 3592280
+    },
+    {
+     "nr": "39",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 41613278
+    },
+    {
+     "nr": "40/41",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 36826152
+    },
+    {
+     "nr": "42",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 54885436
+    },
+    {
+     "nr": "43",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 20158250
+    },
+    {
+     "nr": "44",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 30898887
+    },
+    {
+     "nr": "45",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 97697084
+    },
+    {
+     "nr": "46",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 280862
+    },
+    {
+     "nr": "47",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 234460
+    },
+    {
+     "nr": "49",
+     "name": "Ministère de l'Agriculture, de la Viticulture et de la protection des consommateurs",
+     "ressort": "andere",
+     "eur": 71263987
+    },
+    {
+     "nr": "50/51/52",
+     "name": "Ministère du Développement durable et des infrastructures",
+     "ressort": "mobilitaet",
+     "eur": 443138373
+    }
+   ]
+  },
+  "2015": {
+   "aus_budget": 2017,
+   "ministerien": [
+    {
+     "nr": "00",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 164403812
+    },
+    {
+     "nr": "01",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 460136662
+    },
+    {
+     "nr": "02",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 106330912
+    },
+    {
+     "nr": "03",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 423050893
+    },
+    {
+     "nr": "04",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 480486059
+    },
+    {
+     "nr": "05",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 90367170
+    },
+    {
+     "nr": "06",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 200538742
+    },
+    {
+     "nr": "07",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 144589806
+    },
+    {
+     "nr": "08",
+     "name": "Ministère de la Fonction publique et de la réforme administrative",
+     "ressort": "andere",
+     "eur": 845477248
+    },
+    {
+     "nr": "09",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 638177639
+    },
+    {
+     "nr": "10/11",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 1872319633
+    },
+    {
+     "nr": "12",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 1489413344
+    },
+    {
+     "nr": "13",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 18704330
+    },
+    {
+     "nr": "14",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 122076930
+    },
+    {
+     "nr": "15",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 41536743
+    },
+    {
+     "nr": "16",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 636663953
+    },
+    {
+     "nr": "17/18",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 2877310713
+    },
+    {
+     "nr": "19",
+     "name": "Ministère de l'Agriculture, de la Viticulture et de la protection des consommateurs",
+     "ressort": "andere",
+     "eur": 64090609
+    },
+    {
+     "nr": "20/21/22",
+     "name": "Ministère du Développement durable et des infrastructures",
+     "ressort": "mobilitaet",
+     "eur": 1064388089
+    },
+    {
+     "nr": "23",
+     "name": "Ministère de l'Egalité des chances",
+     "ressort": "andere",
+     "eur": 13005740
+    },
+    {
+     "nr": "30",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 18671177
+    },
+    {
+     "nr": "31",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 38109780
+    },
+    {
+     "nr": "32",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 8318796
+    },
+    {
+     "nr": "33",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 953738
+    },
+    {
+     "nr": "34",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 178257951
+    },
+    {
+     "nr": "35",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 94618646
+    },
+    {
+     "nr": "36",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 9987075
+    },
+    {
+     "nr": "37",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 539654
+    },
+    {
+     "nr": "38",
+     "name": "Ministère de la Fonction publique et de la réforme administrative",
+     "ressort": "andere",
+     "eur": 1819762
+    },
+    {
+     "nr": "39",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 29083663
+    },
+    {
+     "nr": "40/41",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 75328779
+    },
+    {
+     "nr": "42",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 49927632
+    },
+    {
+     "nr": "43",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 29378627
+    },
+    {
+     "nr": "44",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 37100034
+    },
+    {
+     "nr": "45",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 102052962
+    },
+    {
+     "nr": "46",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 326117
+    },
+    {
+     "nr": "47",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 255546
+    },
+    {
+     "nr": "49",
+     "name": "Ministère de l'Agriculture, de la Viticulture et de la protection des consommateurs",
+     "ressort": "andere",
+     "eur": 116654634
+    },
+    {
+     "nr": "50/51/52",
+     "name": "Ministère du Développement durable et des infrastructures",
+     "ressort": "mobilitaet",
+     "eur": 735046929
+    }
+   ]
+  },
+  "2016": {
+   "aus_budget": 2018,
+   "ministerien": [
+    {
+     "nr": "00",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 197319324
+    },
+    {
+     "nr": "01",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 457497936
+    },
+    {
+     "nr": "02",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 109458163
+    },
+    {
+     "nr": "03",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 426591509
+    },
+    {
+     "nr": "04",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 512152867
+    },
+    {
+     "nr": "05",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 97075933
+    },
+    {
+     "nr": "06",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 198681679
+    },
+    {
+     "nr": "07",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 149939407
+    },
+    {
+     "nr": "08",
+     "name": "Ministère de la Fonction publique et de la Réforme administrative",
+     "ressort": "andere",
+     "eur": 880832934
+    },
+    {
+     "nr": "09",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 668853237
+    },
+    {
+     "nr": "10/11",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 1938545034
+    },
+    {
+     "nr": "12",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 1538284521
+    },
+    {
+     "nr": "13",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 18957866
+    },
+    {
+     "nr": "14",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 128696670
+    },
+    {
+     "nr": "15",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 70480747
+    },
+    {
+     "nr": "16",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 624955501
+    },
+    {
+     "nr": "17/18",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 2961150148
+    },
+    {
+     "nr": "19",
+     "name": "Ministère de l'Agriculture, de la Viticulture et de la Protection des Consommateurs",
+     "ressort": "andere",
+     "eur": 57199343
+    },
+    {
+     "nr": "20/21/22",
+     "name": "Ministère du Développement durable et des Infrastructures",
+     "ressort": "mobilitaet",
+     "eur": 1081370608
+    },
+    {
+     "nr": "23",
+     "name": "Ministère de l'Egalité des Chances",
+     "ressort": "andere",
+     "eur": 13186179
+    },
+    {
+     "nr": "30",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 23496171
+    },
+    {
+     "nr": "31",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 44669181
+    },
+    {
+     "nr": "32",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 8303831
+    },
+    {
+     "nr": "33",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 732267
+    },
+    {
+     "nr": "34",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 888330785
+    },
+    {
+     "nr": "35",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 129987720
+    },
+    {
+     "nr": "36",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 6285202
+    },
+    {
+     "nr": "37",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 946546
+    },
+    {
+     "nr": "38",
+     "name": "Ministère de la Fonction publique et de la Réforme administrative",
+     "ressort": "andere",
+     "eur": 1757584
+    },
+    {
+     "nr": "39",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 33860846
+    },
+    {
+     "nr": "40/41",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 78455726
+    },
+    {
+     "nr": "42",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 47180761
+    },
+    {
+     "nr": "43",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 27182656
+    },
+    {
+     "nr": "44",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 36134392
+    },
+    {
+     "nr": "45",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 105596125
+    },
+    {
+     "nr": "46",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 192973
+    },
+    {
+     "nr": "47",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 208109
+    },
+    {
+     "nr": "49",
+     "name": "Ministère de l'Agriculture, de la Viticulture et de la Protection des Consommateurs",
+     "ressort": "andere",
+     "eur": 76870067
+    },
+    {
+     "nr": "50/51/52",
+     "name": "Ministère du Développement durable et des Infrastructures",
+     "ressort": "mobilitaet",
+     "eur": 1068745975
+    }
+   ]
+  },
+  "2017": {
+   "aus_budget": 2019,
+   "ministerien": [
+    {
+     "nr": "00",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 217237835
+    },
+    {
+     "nr": "01",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 519980676
+    },
+    {
+     "nr": "02",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 100812566
+    },
+    {
+     "nr": "03",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 433776392
+    },
+    {
+     "nr": "04",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 485354739
+    },
+    {
+     "nr": "05",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 116494404
+    },
+    {
+     "nr": "06",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 212631600
+    },
+    {
+     "nr": "07",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 159128456
+    },
+    {
+     "nr": "08",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 844489164
+    },
+    {
+     "nr": "09",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 792796471
+    },
+    {
+     "nr": "10/11",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 2095735736
+    },
+    {
+     "nr": "12",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 1564740018
+    },
+    {
+     "nr": "13",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 22060533
+    },
+    {
+     "nr": "14",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 135830959
+    },
+    {
+     "nr": "15",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 43616556
+    },
+    {
+     "nr": "16",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 622361998
+    },
+    {
+     "nr": "17/18",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 3102419798
+    },
+    {
+     "nr": "19",
+     "name": "Ministère de l'Agriculture, de la Viticulture et du Développement rural",
+     "ressort": "andere",
+     "eur": 48061778
+    },
+    {
+     "nr": "20/21",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 1036944600
+    },
+    {
+     "nr": "22",
+     "name": "Ministère de l'Environnement, du Climat et du Développement durable",
+     "ressort": "umwelt",
+     "eur": 82258247
+    },
+    {
+     "nr": "23",
+     "name": "Ministère de l'Egalité entre les Femmes et les Hommes",
+     "ressort": "andere",
+     "eur": 13947113
+    },
+    {
+     "nr": "24",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 121925741
+    },
+    {
+     "nr": "25",
+     "name": "Ministère de l'Energie et de l'Aménagement du territoire",
+     "ressort": "andere",
+     "eur": 10613699
+    },
+    {
+     "nr": "26",
+     "name": "Ministère de la Protection des Consommateurs",
+     "ressort": "andere",
+     "eur": 1788960
+    },
+    {
+     "nr": "30",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 15640313
+    },
+    {
+     "nr": "31",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 68053129
+    },
+    {
+     "nr": "32",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 8068751
+    },
+    {
+     "nr": "33",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 662705
+    },
+    {
+     "nr": "34",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 79164524
+    },
+    {
+     "nr": "35",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 135710347
+    },
+    {
+     "nr": "36",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 12543494
+    },
+    {
+     "nr": "37",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 604796
+    },
+    {
+     "nr": "38",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 6542
+    },
+    {
+     "nr": "39",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 36349416
+    },
+    {
+     "nr": "40/41",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 80504961
+    },
+    {
+     "nr": "42",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 37137538
+    },
+    {
+     "nr": "43",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 24598954
+    },
+    {
+     "nr": "44",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 41256169
+    },
+    {
+     "nr": "45",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 109277405
+    },
+    {
+     "nr": "46",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 190553
+    },
+    {
+     "nr": "47",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 278480
+    },
+    {
+     "nr": "49",
+     "name": "Ministère de l'Agriculture, de la Viticulture et du Développement rural",
+     "ressort": "andere",
+     "eur": 65952896
+    },
+    {
+     "nr": "50/51",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 467360702
+    },
+    {
+     "nr": "52",
+     "name": "Ministère de l'Environnement, du Climat et du Développement durable",
+     "ressort": "umwelt",
+     "eur": 130631744
+    },
+    {
+     "nr": "53",
+     "name": "Ministère de l'Egalité entre les Femmes et les Hommes",
+     "ressort": "andere",
+     "eur": 4982
+    },
+    {
+     "nr": "54",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 43524
+    },
+    {
+     "nr": "55",
+     "name": "Ministère de l'Energie et de l'Aménagement du territoire",
+     "ressort": "andere",
+     "eur": 196505
+    },
+    {
+     "nr": "59",
+     "name": "Opérations financières",
+     "ressort": "andere",
+     "eur": 175676939
+    }
+   ]
+  },
+  "2018": {
+   "aus_budget": 2020,
+   "ministerien": [
+    {
+     "nr": "00",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 226281960
+    },
+    {
+     "nr": "01",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 534339275
+    },
+    {
+     "nr": "02",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 113018614
+    },
+    {
+     "nr": "03",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 467950806
+    },
+    {
+     "nr": "04",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 486406109
+    },
+    {
+     "nr": "05",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 90583083
+    },
+    {
+     "nr": "06",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 226309279
+    },
+    {
+     "nr": "07",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 166661718
+    },
+    {
+     "nr": "08",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 815972608
+    },
+    {
+     "nr": "09",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 857518298
+    },
+    {
+     "nr": "10/11",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 2311220767
+    },
+    {
+     "nr": "12",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 1629007391
+    },
+    {
+     "nr": "13",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 23483679
+    },
+    {
+     "nr": "14",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 142358408
+    },
+    {
+     "nr": "15",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 40769326
+    },
+    {
+     "nr": "16",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 670565903
+    },
+    {
+     "nr": "17/18",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 3347990815
+    },
+    {
+     "nr": "19",
+     "name": "Ministère de l'Agriculture, de la Viticulture et du Développement rural",
+     "ressort": "andere",
+     "eur": 47342237
+    },
+    {
+     "nr": "20/21",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 1087818291
+    },
+    {
+     "nr": "22",
+     "name": "Ministère de l'Environnement, du Climat et du Développement durable",
+     "ressort": "umwelt",
+     "eur": 86848701
+    },
+    {
+     "nr": "23",
+     "name": "Ministère de l'Egalité entre les Femmes et les Hommes",
+     "ressort": "andere",
+     "eur": 15715900
+    },
+    {
+     "nr": "24",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 141460531
+    },
+    {
+     "nr": "25",
+     "name": "Ministère de l'Energie et de l'Aménagement du territoire",
+     "ressort": "andere",
+     "eur": 11136066
+    },
+    {
+     "nr": "26",
+     "name": "Ministère de la Protection des Consommateurs",
+     "ressort": "andere",
+     "eur": 2040177
+    },
+    {
+     "nr": "30",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 14595668
+    },
+    {
+     "nr": "31",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 127128965
+    },
+    {
+     "nr": "32",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 12399462
+    },
+    {
+     "nr": "33",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 653482
+    },
+    {
+     "nr": "34",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 139548313
+    },
+    {
+     "nr": "35",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 190400346
+    },
+    {
+     "nr": "36",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 13217812
+    },
+    {
+     "nr": "37",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 699722
+    },
+    {
+     "nr": "38",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 43763
+    },
+    {
+     "nr": "39",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 39503377
+    },
+    {
+     "nr": "40/41",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 82695093
+    },
+    {
+     "nr": "42",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 37232726
+    },
+    {
+     "nr": "43",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 35094190
+    },
+    {
+     "nr": "44",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 41496072
+    },
+    {
+     "nr": "45",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 122047504
+    },
+    {
+     "nr": "46",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 102180
+    },
+    {
+     "nr": "47",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 349439
+    },
+    {
+     "nr": "49",
+     "name": "Ministère de l'Agriculture, de la Viticulture et du Développement rural",
+     "ressort": "andere",
+     "eur": 66087794
+    },
+    {
+     "nr": "50/51",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 914908196
+    },
+    {
+     "nr": "52",
+     "name": "Ministère de l'Environnement, du Climat et du Développement durable",
+     "ressort": "umwelt",
+     "eur": 128402290
+    },
+    {
+     "nr": "55",
+     "name": "Ministère de l'Energie et de l'Aménagement du territoire",
+     "ressort": "andere",
+     "eur": 56022
+    },
+    {
+     "nr": "59",
+     "name": "Opérations financières",
+     "ressort": "andere",
+     "eur": 744639948
+    }
+   ]
+  },
+  "2019": {
+   "aus_budget": 2021,
+   "ministerien": [
+    {
+     "nr": "00",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 225663722
+    },
+    {
+     "nr": "01",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 655040806
+    },
+    {
+     "nr": "02",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 133123077
+    },
+    {
+     "nr": "03",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 506695450
+    },
+    {
+     "nr": "04",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 898170324
+    },
+    {
+     "nr": "05",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 108184084
+    },
+    {
+     "nr": "06",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 241684839
+    },
+    {
+     "nr": "07",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 181625418
+    },
+    {
+     "nr": "08",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 541774358
+    },
+    {
+     "nr": "09",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 1321360832
+    },
+    {
+     "nr": "10/11",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 2520636516
+    },
+    {
+     "nr": "12",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 1706157373
+    },
+    {
+     "nr": "13",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 29818768
+    },
+    {
+     "nr": "14",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 158254823
+    },
+    {
+     "nr": "15",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 48321844
+    },
+    {
+     "nr": "16",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 872078182
+    },
+    {
+     "nr": "17/18",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 3579258668
+    },
+    {
+     "nr": "19",
+     "name": "Ministère de l'Agriculture, de la Viticulture et du Développement rural",
+     "ressort": "andere",
+     "eur": 51056121
+    },
+    {
+     "nr": "20/21",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 1151483917
+    },
+    {
+     "nr": "22",
+     "name": "Ministère de l'Environnement, du Climat et du Développement durable",
+     "ressort": "umwelt",
+     "eur": 99788184
+    },
+    {
+     "nr": "23",
+     "name": "Ministère de l'Egalité entre les Femmes et les Hommes",
+     "ressort": "andere",
+     "eur": 18325161
+    },
+    {
+     "nr": "24",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 146364964
+    },
+    {
+     "nr": "25",
+     "name": "Ministère de l'Energie et de l'Aménagement du territoire",
+     "ressort": "andere",
+     "eur": 16250777
+    },
+    {
+     "nr": "26",
+     "name": "Ministère de la Protection des Consommateurs",
+     "ressort": "andere",
+     "eur": 4456432
+    },
+    {
+     "nr": "30",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 2467003
+    },
+    {
+     "nr": "31",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 156962879
+    },
+    {
+     "nr": "32",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 13066319
+    },
+    {
+     "nr": "33",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 602530
+    },
+    {
+     "nr": "34",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 335229242
+    },
+    {
+     "nr": "35",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 208102031
+    },
+    {
+     "nr": "36",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 22661191
+    },
+    {
+     "nr": "37",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 1085061
+    },
+    {
+     "nr": "38",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 68642
+    },
+    {
+     "nr": "39",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 55668322
+    },
+    {
+     "nr": "40/41",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 86496766
+    },
+    {
+     "nr": "42",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 37178753
+    },
+    {
+     "nr": "43",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 22656137
+    },
+    {
+     "nr": "44",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 54756651
+    },
+    {
+     "nr": "45",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 128091813
+    },
+    {
+     "nr": "46",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 102992
+    },
+    {
+     "nr": "47",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 543411
+    },
+    {
+     "nr": "49",
+     "name": "Ministère de l'Agriculture, de la Viticulture et du Développement rural",
+     "ressort": "andere",
+     "eur": 63961211
+    },
+    {
+     "nr": "50/51",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 846862437
+    },
+    {
+     "nr": "52",
+     "name": "Ministère de l'Environnement, du Climat et du Développement durable",
+     "ressort": "umwelt",
+     "eur": 286859900
+    },
+    {
+     "nr": "54",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 2697
+    },
+    {
+     "nr": "55",
+     "name": "Ministère de l'Energie et de l'Aménagement du territoire",
+     "ressort": "andere",
+     "eur": 436462
+    },
+    {
+     "nr": "56",
+     "name": "Ministère de la Protection des Consommateurs",
+     "ressort": "andere",
+     "eur": 45839
+    },
+    {
+     "nr": "59",
+     "name": "Opérations financières",
+     "ressort": "andere",
+     "eur": 299772189
+    }
+   ]
+  },
+  "2020": {
+   "aus_budget": 2022,
+   "ministerien": [
+    {
+     "nr": "00",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 372374845
+    },
+    {
+     "nr": "01",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 685104941
+    },
+    {
+     "nr": "02",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 159152793
+    },
+    {
+     "nr": "03",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 594338102
+    },
+    {
+     "nr": "04",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 1167898589
+    },
+    {
+     "nr": "05",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 129417332
+    },
+    {
+     "nr": "06",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 271635196
+    },
+    {
+     "nr": "07",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 197964786
+    },
+    {
+     "nr": "08",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 654399018
+    },
+    {
+     "nr": "09",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 1382433849
+    },
+    {
+     "nr": "10/11",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 2781050504
+    },
+    {
+     "nr": "12",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 1759428502
+    },
+    {
+     "nr": "13",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 33842420
+    },
+    {
+     "nr": "14",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 230781900
+    },
+    {
+     "nr": "15",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 53226097
+    },
+    {
+     "nr": "16",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 1635264212
+    },
+    {
+     "nr": "17/18",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 3931085264
+    },
+    {
+     "nr": "19",
+     "name": "Ministère de l'Agriculture, de la Viticulture et du Développement rural",
+     "ressort": "andere",
+     "eur": 58440123
+    },
+    {
+     "nr": "20/21",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 1242765352
+    },
+    {
+     "nr": "22",
+     "name": "Ministère de l'Environnement, du Climat et du Développement durable",
+     "ressort": "umwelt",
+     "eur": 106591003
+    },
+    {
+     "nr": "23",
+     "name": "Ministère de l'Egalité entre les Femmes et les Hommes",
+     "ressort": "andere",
+     "eur": 20289354
+    },
+    {
+     "nr": "24",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 156592006
+    },
+    {
+     "nr": "25",
+     "name": "Ministère de l'Energie et de l'Aménagement du territoire",
+     "ressort": "andere",
+     "eur": 20978119
+    },
+    {
+     "nr": "26",
+     "name": "Ministère de la Protection des Consommateurs",
+     "ressort": "andere",
+     "eur": 5782077
+    },
+    {
+     "nr": "30",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 8813195
+    },
+    {
+     "nr": "31",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 174437013
+    },
+    {
+     "nr": "32",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 12505686
+    },
+    {
+     "nr": "33",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 5703418
+    },
+    {
+     "nr": "34",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 245857715
+    },
+    {
+     "nr": "35",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 630659985
+    },
+    {
+     "nr": "36",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 23989947
+    },
+    {
+     "nr": "37",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 1014157
+    },
+    {
+     "nr": "38",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 55447
+    },
+    {
+     "nr": "39",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 47223091
+    },
+    {
+     "nr": "40/41",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 95411966
+    },
+    {
+     "nr": "42",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 35514877
+    },
+    {
+     "nr": "43",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 30176400
+    },
+    {
+     "nr": "44",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 58970140
+    },
+    {
+     "nr": "45",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 181427430
+    },
+    {
+     "nr": "46",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 210758
+    },
+    {
+     "nr": "47",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 801756
+    },
+    {
+     "nr": "49",
+     "name": "Ministère de l'Agriculture, de la Viticulture et du Développement rural",
+     "ressort": "andere",
+     "eur": 64947851
+    },
+    {
+     "nr": "50/51",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 913412248
+    },
+    {
+     "nr": "52",
+     "name": "Ministère de l'Environnement, du Climat et du Développement durable",
+     "ressort": "umwelt",
+     "eur": 299517708
+    },
+    {
+     "nr": "53",
+     "name": "Ministère de l'Egalité entre les Femmes et les Hommes",
+     "ressort": "andere",
+     "eur": 27998
+    },
+    {
+     "nr": "55",
+     "name": "Ministère de l'Energie et de l'Aménagement du territoire",
+     "ressort": "andere",
+     "eur": 41209
+    },
+    {
+     "nr": "56",
+     "name": "Ministère de la Protection des Consommateurs",
+     "ressort": "andere",
+     "eur": 72363
+    },
+    {
+     "nr": "59",
+     "name": "Opérations financières",
+     "ressort": "andere",
+     "eur": 2539705321
+    }
+   ]
+  },
+  "2021": {
+   "aus_budget": 2023,
+   "ministerien": [
+    {
+     "nr": "00",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 366993880
+    },
+    {
+     "nr": "01",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 693641164
+    },
+    {
+     "nr": "02",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 149410045
+    },
+    {
+     "nr": "03",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 586444060
+    },
+    {
+     "nr": "04",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 1003663609
+    },
+    {
+     "nr": "05",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 125778585
+    },
+    {
+     "nr": "06",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 291737158
+    },
+    {
+     "nr": "07",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 208347411
+    },
+    {
+     "nr": "08",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 701365981
+    },
+    {
+     "nr": "09",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 1553545164
+    },
+    {
+     "nr": "10/11",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 2954296924
+    },
+    {
+     "nr": "12",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 1749838165
+    },
+    {
+     "nr": "13",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 36003311
+    },
+    {
+     "nr": "14",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 286259187
+    },
+    {
+     "nr": "15",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 53194387
+    },
+    {
+     "nr": "16",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 1086212045
+    },
+    {
+     "nr": "17/18",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 4062886945
+    },
+    {
+     "nr": "19",
+     "name": "Ministère de l'Agriculture, de la Viticulture et du Développement rural",
+     "ressort": "andere",
+     "eur": 57358447
+    },
+    {
+     "nr": "20/21",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 1369505407
+    },
+    {
+     "nr": "22",
+     "name": "Ministère de l'Environnement, du Climat et du Développement durable",
+     "ressort": "umwelt",
+     "eur": 108136737
+    },
+    {
+     "nr": "23",
+     "name": "Ministère de l'Egalité entre les Femmes et les Hommes",
+     "ressort": "andere",
+     "eur": 21082567
+    },
+    {
+     "nr": "24",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 193314586
+    },
+    {
+     "nr": "25",
+     "name": "Ministère de l'Energie et de l'Aménagement du territoire",
+     "ressort": "andere",
+     "eur": 20888665
+    },
+    {
+     "nr": "26",
+     "name": "Ministère de la Protection des Consommateurs",
+     "ressort": "andere",
+     "eur": 5688129
+    },
+    {
+     "nr": "30",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 4739936
+    },
+    {
+     "nr": "31",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 147510003
+    },
+    {
+     "nr": "32",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 18932197
+    },
+    {
+     "nr": "33",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 1402317
+    },
+    {
+     "nr": "34",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 162278903
+    },
+    {
+     "nr": "35",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 386242188
+    },
+    {
+     "nr": "36",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 18349627
+    },
+    {
+     "nr": "37",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 866613
+    },
+    {
+     "nr": "38",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 37645
+    },
+    {
+     "nr": "39",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 20205914
+    },
+    {
+     "nr": "40/41",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 91814494
+    },
+    {
+     "nr": "42",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 35028030
+    },
+    {
+     "nr": "43",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 30064866
+    },
+    {
+     "nr": "44",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 59659912
+    },
+    {
+     "nr": "45",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 199646445
+    },
+    {
+     "nr": "46",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 325735
+    },
+    {
+     "nr": "47",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 563481
+    },
+    {
+     "nr": "49",
+     "name": "Ministère de l'Agriculture, de la Viticulture et du Développement rural",
+     "ressort": "andere",
+     "eur": 57557472
+    },
+    {
+     "nr": "50/51",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 983975360
+    },
+    {
+     "nr": "52",
+     "name": "Ministère de l'Environnement, du Climat et du Développement durable",
+     "ressort": "umwelt",
+     "eur": 303427988
+    },
+    {
+     "nr": "54",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 14352
+    },
+    {
+     "nr": "55",
+     "name": "Ministère de l'Energie et de l'Aménagement du territoire",
+     "ressort": "andere",
+     "eur": 319304
+    },
+    {
+     "nr": "56",
+     "name": "Ministère de la Protection des Consommateurs",
+     "ressort": "andere",
+     "eur": 118978
+    },
+    {
+     "nr": "59",
+     "name": "Opérations financières",
+     "ressort": "andere",
+     "eur": 724765205
+    }
+   ]
+  },
+  "2023": {
+   "aus_budget": 2025,
+   "ministerien": [
+    {
+     "nr": "00",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 315455338
+    },
+    {
+     "nr": "01",
+     "name": "Ministère des Affaires étrangères et européennes, de la Défense, de la Coopération et du Commerce extérieur",
+     "ressort": "aeusseres",
+     "eur": 758201551
+    },
+    {
+     "nr": "02",
+     "name": "Ministère des Affaires intérieures",
+     "ressort": "inneres",
+     "eur": 2248369231
+    },
+    {
+     "nr": "03",
+     "name": "Ministère de l'Agriculture, de l'Alimentation et de la Viticulture",
+     "ressort": "andere",
+     "eur": 77840985
+    },
+    {
+     "nr": "04",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 217047646
+    },
+    {
+     "nr": "05",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 236262814
+    },
+    {
+     "nr": "06",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 379076576
+    },
+    {
+     "nr": "07",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 3624043668
+    },
+    {
+     "nr": "08",
+     "name": "Ministère de l'Egalité des genres et de la Diversité",
+     "ressort": "andere",
+     "eur": 22313254
+    },
+    {
+     "nr": "09",
+     "name": "Ministère de l'Environnement, du Climat et de la Biodiversité",
+     "ressort": "umwelt",
+     "eur": 123665744
+    },
+    {
+     "nr": "10",
+     "name": "Ministère de la Famille, des Solidarités, du Vivre ensemble et de l'Accueil",
+     "ressort": "familie",
+     "eur": 2233393797
+    },
+    {
+     "nr": "11",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 1419480734
+    },
+    {
+     "nr": "12",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 860639381
+    },
+    {
+     "nr": "13",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 283409060
+    },
+    {
+     "nr": "14",
+     "name": "Ministère du Logement et de l'Aménagement du territoire",
+     "ressort": "wohnen",
+     "eur": 81476481
+    },
+    {
+     "nr": "15",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 1588900746
+    },
+    {
+     "nr": "16",
+     "name": "Ministère de la Recherche et de l'Enseignement supérieur",
+     "ressort": "andere",
+     "eur": 637966929
+    },
+    {
+     "nr": "17",
+     "name": "Ministère de la Santé et de la Sécurité sociale",
+     "ressort": "gesundheit",
+     "eur": 5206023193
+    },
+    {
+     "nr": "18",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 44106452
+    },
+    {
+     "nr": "19",
+     "name": "Ministère du Travail",
+     "ressort": "arbeit",
+     "eur": 1150857085
+    },
+    {
+     "nr": "30",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 3046288
+    },
+    {
+     "nr": "31",
+     "name": "Ministère des Affaires étrangères et européennes, de la Défense, de la Coopération et du Commerce extérieur",
+     "ressort": "aeusseres",
+     "eur": 323391979
+    },
+    {
+     "nr": "32",
+     "name": "Ministère des Affaires intérieures",
+     "ressort": "inneres",
+     "eur": 80123946
+    },
+    {
+     "nr": "33",
+     "name": "Ministère de l'Agriculture, de l'Alimentation et de la Viticulture",
+     "ressort": "andere",
+     "eur": 80069174
+    },
+    {
+     "nr": "34",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 16191126
+    },
+    {
+     "nr": "35",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 10086
+    },
+    {
+     "nr": "36",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 409799875
+    },
+    {
+     "nr": "37",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 77758016
+    },
+    {
+     "nr": "39",
+     "name": "Ministère de l'Environnement, du Climat et de la Biodiversité",
+     "ressort": "umwelt",
+     "eur": 397948196
+    },
+    {
+     "nr": "40",
+     "name": "Ministère de la Famille, des Solidarités, du Vivre ensemble et de l'Accueil",
+     "ressort": "familie",
+     "eur": 37162815
+    },
+    {
+     "nr": "41",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 323502480
+    },
+    {
+     "nr": "42",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 43624
+    },
+    {
+     "nr": "43",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 1800337
+    },
+    {
+     "nr": "44",
+     "name": "Ministère du Logement et de l'Aménagement du territoire",
+     "ressort": "wohnen",
+     "eur": 231678870
+    },
+    {
+     "nr": "45",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 1021088358
+    },
+    {
+     "nr": "46",
+     "name": "Ministère de la Recherche et de l'Enseignement supérieur",
+     "ressort": "andere",
+     "eur": 2627070
+    },
+    {
+     "nr": "47",
+     "name": "Ministère de la Santé et de la Sécurité sociale",
+     "ressort": "gesundheit",
+     "eur": 59508475
+    },
+    {
+     "nr": "48",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 15076713
+    },
+    {
+     "nr": "49",
+     "name": "Ministère du Travail",
+     "ressort": "arbeit",
+     "eur": 171969
+    },
+    {
+     "nr": "59",
+     "name": "Opérations financières",
+     "ressort": "andere",
+     "eur": 2237026547
+    }
+   ]
+  },
+  "2024": {
+   "aus_budget": 2026,
+   "ministerien": [
+    {
+     "nr": "00",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 292394855
+    },
+    {
+     "nr": "01",
+     "name": "Ministère des Affaires étrangères et européennes, de la Défense, de la Coopération et du Commerce extérieur",
+     "ressort": "aeusseres",
+     "eur": 837320920
+    },
+    {
+     "nr": "02",
+     "name": "Ministère des Affaires intérieures",
+     "ressort": "inneres",
+     "eur": 2507730053
+    },
+    {
+     "nr": "03",
+     "name": "Ministère de l'Agriculture, de l'Alimentation et de la Viticulture",
+     "ressort": "andere",
+     "eur": 84329165
+    },
+    {
+     "nr": "04",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 235628043
+    },
+    {
+     "nr": "05",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 248961102
+    },
+    {
+     "nr": "06",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 236587104
+    },
+    {
+     "nr": "07",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 3872951265
+    },
+    {
+     "nr": "08",
+     "name": "Ministère de l'Egalité des genres et de la Diversité",
+     "ressort": "andere",
+     "eur": 27006911
+    },
+    {
+     "nr": "09",
+     "name": "Ministère de l'Environnement, du Climat et de la Biodiversité",
+     "ressort": "umwelt",
+     "eur": 130540730
+    },
+    {
+     "nr": "10",
+     "name": "Ministère de la Famille, des Solidarités, du Vivre ensemble et de l'Accueil",
+     "ressort": "familie",
+     "eur": 2330914391
+    },
+    {
+     "nr": "11",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 1229505345
+    },
+    {
+     "nr": "12",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 969683096
+    },
+    {
+     "nr": "13",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 306334393
+    },
+    {
+     "nr": "14",
+     "name": "Ministère du Logement et de l'Aménagement du territoire",
+     "ressort": "wohnen",
+     "eur": 87756828
+    },
+    {
+     "nr": "15",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 1684417765
+    },
+    {
+     "nr": "16",
+     "name": "Ministère de la Recherche et de l'Enseignement supérieur",
+     "ressort": "andere",
+     "eur": 677560817
+    },
+    {
+     "nr": "17",
+     "name": "Ministère de la Santé et de la Sécurité sociale",
+     "ressort": "gesundheit",
+     "eur": 5735949832
+    },
+    {
+     "nr": "18",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 50639517
+    },
+    {
+     "nr": "19",
+     "name": "Ministère du Travail",
+     "ressort": "arbeit",
+     "eur": 1094815437
+    },
+    {
+     "nr": "30",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 5635296
+    },
+    {
+     "nr": "31",
+     "name": "Ministère des Affaires étrangères et européennes, de la Défense, de la Coopération et du Commerce extérieur",
+     "ressort": "aeusseres",
+     "eur": 300978295
+    },
+    {
+     "nr": "32",
+     "name": "Ministère des Affaires intérieures",
+     "ressort": "inneres",
+     "eur": 71530324
+    },
+    {
+     "nr": "33",
+     "name": "Ministère de l'Agriculture, de l'Alimentation et de la Viticulture",
+     "ressort": "andere",
+     "eur": 119776453
+    },
+    {
+     "nr": "34",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 23304793
+    },
+    {
+     "nr": "35",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 28191
+    },
+    {
+     "nr": "36",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 292726510
+    },
+    {
+     "nr": "37",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 91566846
+    },
+    {
+     "nr": "39",
+     "name": "Ministère de l'Environnement, du Climat et de la Biodiversité",
+     "ressort": "umwelt",
+     "eur": 413118868
+    },
+    {
+     "nr": "40",
+     "name": "Ministère de la Famille, des Solidarités, du Vivre ensemble et de l'Accueil",
+     "ressort": "familie",
+     "eur": 54132445
+    },
+    {
+     "nr": "41",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 374396819
+    },
+    {
+     "nr": "42",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 16678
+    },
+    {
+     "nr": "43",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 2507432
+    },
+    {
+     "nr": "44",
+     "name": "Ministère du Logement et de l'Aménagement du territoire",
+     "ressort": "wohnen",
+     "eur": 257912948
+    },
+    {
+     "nr": "45",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 1146329807
+    },
+    {
+     "nr": "46",
+     "name": "Ministère de la Recherche et de l'Enseignement supérieur",
+     "ressort": "andere",
+     "eur": 2534807
+    },
+    {
+     "nr": "47",
+     "name": "Ministère de la Santé et de la Sécurité sociale",
+     "ressort": "gesundheit",
+     "eur": 54933199
+    },
+    {
+     "nr": "48",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 5685320
+    },
+    {
+     "nr": "49",
+     "name": "Ministère du Travail",
+     "ressort": "arbeit",
+     "eur": 246889
+    },
+    {
+     "nr": "58",
+     "name": "Compte de tiers",
+     "ressort": "andere",
+     "eur": 8181501662
+    },
+    {
+     "nr": "59",
+     "name": "Opérations financières",
+     "ressort": "andere",
+     "eur": 583147755
+    }
+   ]
+  }
+ },
+ "budget": {
+  "2016": {
+   "aus_budget": 2016,
+   "ministerien": [
+    {
+     "nr": "00",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 191483312
+    },
+    {
+     "nr": "01",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 466489012
+    },
+    {
+     "nr": "02",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 109772404
+    },
+    {
+     "nr": "03",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 429132531
+    },
+    {
+     "nr": "04",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 497524164
+    },
+    {
+     "nr": "05",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 96762850
+    },
+    {
+     "nr": "06",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 200865568
+    },
+    {
+     "nr": "07",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 148061879
+    },
+    {
+     "nr": "08",
+     "name": "Ministère de la Fonction publique et de la réforme administrative",
+     "ressort": "andere",
+     "eur": 879830959
+    },
+    {
+     "nr": "09",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 712735981
+    },
+    {
+     "nr": "10/11",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 1954123301
+    },
+    {
+     "nr": "12",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 1463366175
+    },
+    {
+     "nr": "13",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 19238938
+    },
+    {
+     "nr": "14",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 117251255
+    },
+    {
+     "nr": "15",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 71039068
+    },
+    {
+     "nr": "16",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 657946831
+    },
+    {
+     "nr": "17/18",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 2982575065
+    },
+    {
+     "nr": "19",
+     "name": "Ministère de l'Agriculture, de la Viticulture et de la protection des consommateurs",
+     "ressort": "andere",
+     "eur": 55480296
+    },
+    {
+     "nr": "20/21/22",
+     "name": "Ministère du Développement durable et des infrastructures",
+     "ressort": "mobilitaet",
+     "eur": 1106295030
+    },
+    {
+     "nr": "23",
+     "name": "Ministère de l'Egalité des chances",
+     "ressort": "andere",
+     "eur": 14652189
+    },
+    {
+     "nr": "30",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 19842800
+    },
+    {
+     "nr": "31",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 44183968
+    },
+    {
+     "nr": "32",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 8387371
+    },
+    {
+     "nr": "33",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 304200
+    },
+    {
+     "nr": "34",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 79109150
+    },
+    {
+     "nr": "35",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 98284181
+    },
+    {
+     "nr": "36",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 7258003
+    },
+    {
+     "nr": "37",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 1590356
+    },
+    {
+     "nr": "38",
+     "name": "Ministère de la Fonction publique et de la réforme administrative",
+     "ressort": "andere",
+     "eur": 1768000
+    },
+    {
+     "nr": "39",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 45349523
+    },
+    {
+     "nr": "40/41",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 78571400
+    },
+    {
+     "nr": "42",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 47248635
+    },
+    {
+     "nr": "43",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 27213765
+    },
+    {
+     "nr": "44",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 38060900
+    },
+    {
+     "nr": "45",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 130109907
+    },
+    {
+     "nr": "46",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 187300
+    },
+    {
+     "nr": "47",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 248947
+    },
+    {
+     "nr": "49",
+     "name": "Ministère de l'Agriculture, de la Viticulture et de la protection des consommateurs",
+     "ressort": "andere",
+     "eur": 57007300
+    },
+    {
+     "nr": "50/51/52",
+     "name": "Ministère du Développement durable et des infrastructures",
+     "ressort": "mobilitaet",
+     "eur": 645455023
+    }
+   ]
+  },
+  "2017": {
+   "aus_budget": 2017,
+   "ministerien": [
+    {
+     "nr": "00",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 201718739
+    },
+    {
+     "nr": "01",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 499426285
+    },
+    {
+     "nr": "02",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 114812506
+    },
+    {
+     "nr": "03",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 436111029
+    },
+    {
+     "nr": "04",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 495992832
+    },
+    {
+     "nr": "05",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 108241752
+    },
+    {
+     "nr": "06",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 213790262
+    },
+    {
+     "nr": "07",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 152979746
+    },
+    {
+     "nr": "08",
+     "name": "Ministère de la Fonction publique et de la réforme administrative",
+     "ressort": "andere",
+     "eur": 957202651
+    },
+    {
+     "nr": "09",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 795329527
+    },
+    {
+     "nr": "10/11",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 2007704237
+    },
+    {
+     "nr": "12",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 1575348332
+    },
+    {
+     "nr": "13",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 21787375
+    },
+    {
+     "nr": "14",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 125928085
+    },
+    {
+     "nr": "15",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 50352743
+    },
+    {
+     "nr": "16",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 595881598
+    },
+    {
+     "nr": "17/18",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 3062606763
+    },
+    {
+     "nr": "19",
+     "name": "Ministère de l'Agriculture, de la Viticulture et de la protection des consommateurs",
+     "ressort": "andere",
+     "eur": 50900833
+    },
+    {
+     "nr": "20/21/22",
+     "name": "Ministère du Développement durable et des infrastructures",
+     "ressort": "mobilitaet",
+     "eur": 1144247082
+    },
+    {
+     "nr": "23",
+     "name": "Ministère de l'Egalité des chances",
+     "ressort": "andere",
+     "eur": 15412347
+    },
+    {
+     "nr": "30",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 21428150
+    },
+    {
+     "nr": "31",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 69053675
+    },
+    {
+     "nr": "32",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 9461127
+    },
+    {
+     "nr": "33",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 304200
+    },
+    {
+     "nr": "34",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 82425400
+    },
+    {
+     "nr": "35",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 98993907
+    },
+    {
+     "nr": "36",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 13024528
+    },
+    {
+     "nr": "37",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 885800
+    },
+    {
+     "nr": "38",
+     "name": "Ministère de la Fonction publique et de la réforme administrative",
+     "ressort": "andere",
+     "eur": 16000
+    },
+    {
+     "nr": "39",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 35406100
+    },
+    {
+     "nr": "40/41",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 80602200
+    },
+    {
+     "nr": "42",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 37250664
+    },
+    {
+     "nr": "43",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 24607800
+    },
+    {
+     "nr": "44",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 43915311
+    },
+    {
+     "nr": "45",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 159204162
+    },
+    {
+     "nr": "46",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 212000
+    },
+    {
+     "nr": "47",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 284558
+    },
+    {
+     "nr": "49",
+     "name": "Ministère de l'Agriculture, de la Viticulture et de la protection des consommateurs",
+     "ressort": "andere",
+     "eur": 65932775
+    },
+    {
+     "nr": "50/51/52",
+     "name": "Ministère du Développement durable et des infrastructures",
+     "ressort": "mobilitaet",
+     "eur": 650817437
+    },
+    {
+     "nr": "53",
+     "name": "Ministère de l'Egalité des chances",
+     "ressort": "andere",
+     "eur": 6000
+    }
+   ]
+  },
+  "2018": {
+   "aus_budget": 2018,
+   "ministerien": [
+    {
+     "nr": "00",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 228017440
+    },
+    {
+     "nr": "01",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 538340043
+    },
+    {
+     "nr": "02",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 127342410
+    },
+    {
+     "nr": "03",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 459269828
+    },
+    {
+     "nr": "04",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 500607525
+    },
+    {
+     "nr": "05",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 83493759
+    },
+    {
+     "nr": "06",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 225044487
+    },
+    {
+     "nr": "07",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 162204620
+    },
+    {
+     "nr": "08",
+     "name": "Ministère de la Fonction publique et de la Réforme administrative",
+     "ressort": "andere",
+     "eur": 1095008163
+    },
+    {
+     "nr": "09",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 837805100
+    },
+    {
+     "nr": "10/11",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 2146832255
+    },
+    {
+     "nr": "12",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 1630526403
+    },
+    {
+     "nr": "13",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 22816169
+    },
+    {
+     "nr": "14",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 125915340
+    },
+    {
+     "nr": "15",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 44104146
+    },
+    {
+     "nr": "16",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 629906984
+    },
+    {
+     "nr": "17/18",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 3283408530
+    },
+    {
+     "nr": "19",
+     "name": "Ministère de l'Agriculture, de la Viticulture et de la Protection des Consommateurs",
+     "ressort": "andere",
+     "eur": 49991750
+    },
+    {
+     "nr": "20/21/22",
+     "name": "Ministère du Développement durable et des Infrastructures",
+     "ressort": "mobilitaet",
+     "eur": 1187835316
+    },
+    {
+     "nr": "23",
+     "name": "Ministère de l'Egalité des Chances",
+     "ressort": "andere",
+     "eur": 16039422
+    },
+    {
+     "nr": "30",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 20978885
+    },
+    {
+     "nr": "31",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 128516070
+    },
+    {
+     "nr": "32",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 13767309
+    },
+    {
+     "nr": "33",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 304200
+    },
+    {
+     "nr": "34",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 113683970
+    },
+    {
+     "nr": "35",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 147551751
+    },
+    {
+     "nr": "36",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 13827650
+    },
+    {
+     "nr": "37",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 744500
+    },
+    {
+     "nr": "38",
+     "name": "Ministère de la Fonction publique et de la Réforme administrative",
+     "ressort": "andere",
+     "eur": 57250
+    },
+    {
+     "nr": "39",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 43106100
+    },
+    {
+     "nr": "40/41",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 82800170
+    },
+    {
+     "nr": "42",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 37513199
+    },
+    {
+     "nr": "43",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 35163950
+    },
+    {
+     "nr": "44",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 43342746
+    },
+    {
+     "nr": "45",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 172141368
+    },
+    {
+     "nr": "46",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 121000
+    },
+    {
+     "nr": "47",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 446039
+    },
+    {
+     "nr": "49",
+     "name": "Ministère de l'Agriculture, de la Viticulture et de la Protection des Consommateurs",
+     "ressort": "andere",
+     "eur": 66214672
+    },
+    {
+     "nr": "50/51/52",
+     "name": "Ministère du Développement durable et des Infrastructures",
+     "ressort": "mobilitaet",
+     "eur": 715007426
+    }
+   ]
+  },
+  "2019": {
+   "aus_budget": 2019,
+   "ministerien": [
+    {
+     "nr": "00",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 212773016
+    },
+    {
+     "nr": "01",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 661032674
+    },
+    {
+     "nr": "02",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 132090903
+    },
+    {
+     "nr": "03",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 496756120
+    },
+    {
+     "nr": "04",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 922784189
+    },
+    {
+     "nr": "05",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 112356403
+    },
+    {
+     "nr": "06",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 242202236
+    },
+    {
+     "nr": "07",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 184332057
+    },
+    {
+     "nr": "08",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 621154309
+    },
+    {
+     "nr": "09",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 1351524163
+    },
+    {
+     "nr": "10/11",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 2456352309
+    },
+    {
+     "nr": "12",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 1712049478
+    },
+    {
+     "nr": "13",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 29475294
+    },
+    {
+     "nr": "14",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 151141559
+    },
+    {
+     "nr": "15",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 50001663
+    },
+    {
+     "nr": "16",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 839985635
+    },
+    {
+     "nr": "17/18",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 3501958074
+    },
+    {
+     "nr": "19",
+     "name": "Ministère de l'Agriculture, de la Viticulture et du Développement rural",
+     "ressort": "andere",
+     "eur": 53659984
+    },
+    {
+     "nr": "20/21",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 1161122307
+    },
+    {
+     "nr": "22",
+     "name": "Ministère de l'Environnement, du Climat et du Développement durable",
+     "ressort": "umwelt",
+     "eur": 100098422
+    },
+    {
+     "nr": "23",
+     "name": "Ministère de l'Egalité entre les Femmes et les Hommes",
+     "ressort": "andere",
+     "eur": 19492563
+    },
+    {
+     "nr": "24",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 149297050
+    },
+    {
+     "nr": "25",
+     "name": "Ministère de l'Energie et de l'Aménagement du territoire",
+     "ressort": "andere",
+     "eur": 20232752
+    },
+    {
+     "nr": "26",
+     "name": "Ministère de la Protection des Consommateurs",
+     "ressort": "andere",
+     "eur": 3982279
+    },
+    {
+     "nr": "30",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 11069938
+    },
+    {
+     "nr": "31",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 147243347
+    },
+    {
+     "nr": "32",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 13102790
+    },
+    {
+     "nr": "33",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 1804200
+    },
+    {
+     "nr": "34",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 147662300
+    },
+    {
+     "nr": "35",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 191148606
+    },
+    {
+     "nr": "36",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 24435285
+    },
+    {
+     "nr": "37",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 2840779
+    },
+    {
+     "nr": "38",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 74188
+    },
+    {
+     "nr": "39",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 42967700
+    },
+    {
+     "nr": "40/41",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 86823655
+    },
+    {
+     "nr": "42",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 37259187
+    },
+    {
+     "nr": "43",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 22765997
+    },
+    {
+     "nr": "44",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 55788086
+    },
+    {
+     "nr": "45",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 180599100
+    },
+    {
+     "nr": "46",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 151000
+    },
+    {
+     "nr": "47",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 592983
+    },
+    {
+     "nr": "49",
+     "name": "Ministère de l'Agriculture, de la Viticulture et du Développement rural",
+     "ressort": "andere",
+     "eur": 64019084
+    },
+    {
+     "nr": "50/51",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 911267151
+    },
+    {
+     "nr": "52",
+     "name": "Ministère de l'Environnement, du Climat et du Développement durable",
+     "ressort": "umwelt",
+     "eur": 288789154
+    },
+    {
+     "nr": "54",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 104000
+    },
+    {
+     "nr": "55",
+     "name": "Ministère de l'Energie et de l'Aménagement du territoire",
+     "ressort": "andere",
+     "eur": 212600
+    },
+    {
+     "nr": "56",
+     "name": "Ministère de la Protection des Consommateurs",
+     "ressort": "andere",
+     "eur": 50000
+    },
+    {
+     "nr": "59",
+     "name": "Opérations financières",
+     "ressort": "andere",
+     "eur": 246929110
+    }
+   ]
+  },
+  "2020": {
+   "aus_budget": 2020,
+   "ministerien": [
+    {
+     "nr": "00",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 226091077
+    },
+    {
+     "nr": "01",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 717760672
+    },
+    {
+     "nr": "02",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 137954016
+    },
+    {
+     "nr": "03",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 543347661
+    },
+    {
+     "nr": "04",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 978480303
+    },
+    {
+     "nr": "05",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 118488813
+    },
+    {
+     "nr": "06",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 254165473
+    },
+    {
+     "nr": "07",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 192883925
+    },
+    {
+     "nr": "08",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 760563823
+    },
+    {
+     "nr": "09",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 1468675253
+    },
+    {
+     "nr": "10/11",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 2632712717
+    },
+    {
+     "nr": "12",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 1743108042
+    },
+    {
+     "nr": "13",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 33997723
+    },
+    {
+     "nr": "14",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 168013857
+    },
+    {
+     "nr": "15",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 53036683
+    },
+    {
+     "nr": "16",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 908234161
+    },
+    {
+     "nr": "17/18",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 3732343323
+    },
+    {
+     "nr": "19",
+     "name": "Ministère de l'Agriculture, de la Viticulture et du Développement rural",
+     "ressort": "andere",
+     "eur": 55351884
+    },
+    {
+     "nr": "20/21",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 1277342885
+    },
+    {
+     "nr": "22",
+     "name": "Ministère de l'Environnement, du Climat et du Développement durable",
+     "ressort": "umwelt",
+     "eur": 104455341
+    },
+    {
+     "nr": "23",
+     "name": "Ministère de l'Egalité entre les Femmes et les Hommes",
+     "ressort": "andere",
+     "eur": 21699445
+    },
+    {
+     "nr": "24",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 162254336
+    },
+    {
+     "nr": "25",
+     "name": "Ministère de l'Energie et de l'Aménagement du territoire",
+     "ressort": "andere",
+     "eur": 21329339
+    },
+    {
+     "nr": "26",
+     "name": "Ministère de la Protection des Consommateurs",
+     "ressort": "andere",
+     "eur": 6033984
+    },
+    {
+     "nr": "30",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 10422617
+    },
+    {
+     "nr": "31",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 151928660
+    },
+    {
+     "nr": "32",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 13407556
+    },
+    {
+     "nr": "33",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 7304200
+    },
+    {
+     "nr": "34",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 85099500
+    },
+    {
+     "nr": "35",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 194068668
+    },
+    {
+     "nr": "36",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 23412665
+    },
+    {
+     "nr": "37",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 2688100
+    },
+    {
+     "nr": "38",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 64200
+    },
+    {
+     "nr": "39",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 31274700
+    },
+    {
+     "nr": "40/41",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 91628255
+    },
+    {
+     "nr": "42",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 35615170
+    },
+    {
+     "nr": "43",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 30200500
+    },
+    {
+     "nr": "44",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 60294276
+    },
+    {
+     "nr": "45",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 183793000
+    },
+    {
+     "nr": "46",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 135000
+    },
+    {
+     "nr": "47",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 853523
+    },
+    {
+     "nr": "49",
+     "name": "Ministère de l'Agriculture, de la Viticulture et du Développement rural",
+     "ressort": "andere",
+     "eur": 64996278
+    },
+    {
+     "nr": "50/51",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 962915507
+    },
+    {
+     "nr": "52",
+     "name": "Ministère de l'Environnement, du Climat et du Développement durable",
+     "ressort": "umwelt",
+     "eur": 299141750
+    },
+    {
+     "nr": "53",
+     "name": "Ministère de l'Egalité entre les Femmes et les Hommes",
+     "ressort": "andere",
+     "eur": 28000
+    },
+    {
+     "nr": "54",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 100000
+    },
+    {
+     "nr": "55",
+     "name": "Ministère de l'Energie et de l'Aménagement du territoire",
+     "ressort": "andere",
+     "eur": 182600
+    },
+    {
+     "nr": "56",
+     "name": "Ministère de la Protection des Consommateurs",
+     "ressort": "andere",
+     "eur": 87000
+    },
+    {
+     "nr": "59",
+     "name": "Opérations financières",
+     "ressort": "andere",
+     "eur": 2054204800
+    }
+   ]
+  },
+  "2021": {
+   "aus_budget": 2021,
+   "ministerien": [
+    {
+     "nr": "00",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 240543405
+    },
+    {
+     "nr": "01",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 659904792
+    },
+    {
+     "nr": "02",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 142854729
+    },
+    {
+     "nr": "03",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 570790032
+    },
+    {
+     "nr": "04",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 982283528
+    },
+    {
+     "nr": "05",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 127039103
+    },
+    {
+     "nr": "06",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 279255278
+    },
+    {
+     "nr": "07",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 198589234
+    },
+    {
+     "nr": "08",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 830022486
+    },
+    {
+     "nr": "09",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 1415481313
+    },
+    {
+     "nr": "10/11",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 2801622316
+    },
+    {
+     "nr": "12",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 1791042764
+    },
+    {
+     "nr": "13",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 35525331
+    },
+    {
+     "nr": "14",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 180697253
+    },
+    {
+     "nr": "15",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 51047968
+    },
+    {
+     "nr": "16",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 950325850
+    },
+    {
+     "nr": "17/18",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 3876722957
+    },
+    {
+     "nr": "19",
+     "name": "Ministère de l'Agriculture, de la Viticulture et du Développement rural",
+     "ressort": "andere",
+     "eur": 59318080
+    },
+    {
+     "nr": "20/21",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 1320309242
+    },
+    {
+     "nr": "22",
+     "name": "Ministère de l'Environnement, du Climat et du Développement durable",
+     "ressort": "umwelt",
+     "eur": 106489323
+    },
+    {
+     "nr": "23",
+     "name": "Ministère de l'Egalité entre les Femmes et les Hommes",
+     "ressort": "andere",
+     "eur": 22596645
+    },
+    {
+     "nr": "24",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 188701941
+    },
+    {
+     "nr": "25",
+     "name": "Ministère de l'Energie et de l'Aménagement du territoire",
+     "ressort": "andere",
+     "eur": 21912442
+    },
+    {
+     "nr": "26",
+     "name": "Ministère de la Protection des Consommateurs",
+     "ressort": "andere",
+     "eur": 6188878
+    },
+    {
+     "nr": "30",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 5815064
+    },
+    {
+     "nr": "31",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 162177353
+    },
+    {
+     "nr": "32",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 17380493
+    },
+    {
+     "nr": "33",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 3304200
+    },
+    {
+     "nr": "34",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 152557174
+    },
+    {
+     "nr": "35",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 208022845
+    },
+    {
+     "nr": "36",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 21671044
+    },
+    {
+     "nr": "37",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 2848427
+    },
+    {
+     "nr": "38",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 63861
+    },
+    {
+     "nr": "39",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 23947200
+    },
+    {
+     "nr": "40/41",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 91917817
+    },
+    {
+     "nr": "42",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 35163756
+    },
+    {
+     "nr": "43",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 30103000
+    },
+    {
+     "nr": "44",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 62733230
+    },
+    {
+     "nr": "45",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 212134080
+    },
+    {
+     "nr": "46",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 339500
+    },
+    {
+     "nr": "47",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 602278
+    },
+    {
+     "nr": "49",
+     "name": "Ministère de l'Agriculture, de la Viticulture et du Développement rural",
+     "ressort": "andere",
+     "eur": 57690145
+    },
+    {
+     "nr": "50/51",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 1028276255
+    },
+    {
+     "nr": "52",
+     "name": "Ministère de l'Environnement, du Climat et du Développement durable",
+     "ressort": "umwelt",
+     "eur": 264575000
+    },
+    {
+     "nr": "53",
+     "name": "Ministère de l'Egalité entre les Femmes et les Hommes",
+     "ressort": "andere",
+     "eur": 0
+    },
+    {
+     "nr": "54",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 100000
+    },
+    {
+     "nr": "55",
+     "name": "Ministère de l'Energie et de l'Aménagement du territoire",
+     "ressort": "andere",
+     "eur": 172800
+    },
+    {
+     "nr": "56",
+     "name": "Ministère de la Protection des Consommateurs",
+     "ressort": "andere",
+     "eur": 138470
+    },
+    {
+     "nr": "59",
+     "name": "Opérations financières",
+     "ressort": "andere",
+     "eur": 233565350
+    }
+   ]
+  },
+  "2022": {
+   "aus_budget": 2022,
+   "ministerien": [
+    {
+     "nr": "00",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 259670909
+    },
+    {
+     "nr": "01",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 801172149
+    },
+    {
+     "nr": "02",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 156033179
+    },
+    {
+     "nr": "03",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 602907676
+    },
+    {
+     "nr": "04",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 1078088045
+    },
+    {
+     "nr": "05",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 135481340
+    },
+    {
+     "nr": "06",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 303963468
+    },
+    {
+     "nr": "07",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 220614283
+    },
+    {
+     "nr": "08",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 856365558
+    },
+    {
+     "nr": "09",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 1628251222
+    },
+    {
+     "nr": "10/11",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 3084598458
+    },
+    {
+     "nr": "12",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 1856745966
+    },
+    {
+     "nr": "13",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 37396804
+    },
+    {
+     "nr": "14",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 250004482
+    },
+    {
+     "nr": "15",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 49959845
+    },
+    {
+     "nr": "16",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 1034557196
+    },
+    {
+     "nr": "17/18",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 4179805576
+    },
+    {
+     "nr": "19",
+     "name": "Ministère de l'Agriculture, de la Viticulture et du Développement rural",
+     "ressort": "andere",
+     "eur": 65127014
+    },
+    {
+     "nr": "20/21",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 1438253395
+    },
+    {
+     "nr": "22",
+     "name": "Ministère de l'Environnement, du Climat et du Développement durable",
+     "ressort": "umwelt",
+     "eur": 103880017
+    },
+    {
+     "nr": "23",
+     "name": "Ministère de l'Egalité entre les Femmes et les Hommes",
+     "ressort": "andere",
+     "eur": 22995953
+    },
+    {
+     "nr": "24",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 212014741
+    },
+    {
+     "nr": "25",
+     "name": "Ministère de l'Energie et de l'Aménagement du territoire",
+     "ressort": "andere",
+     "eur": 23700384
+    },
+    {
+     "nr": "26",
+     "name": "Ministère de la Protection des Consommateurs",
+     "ressort": "andere",
+     "eur": 6806748
+    },
+    {
+     "nr": "30",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 8910353
+    },
+    {
+     "nr": "31",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 197688686
+    },
+    {
+     "nr": "32",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 21133188
+    },
+    {
+     "nr": "33",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 2310200
+    },
+    {
+     "nr": "34",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 144978320
+    },
+    {
+     "nr": "35",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 278099960
+    },
+    {
+     "nr": "36",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 27896166
+    },
+    {
+     "nr": "37",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 3114500
+    },
+    {
+     "nr": "38",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 55384
+    },
+    {
+     "nr": "39",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 34890300
+    },
+    {
+     "nr": "40/41",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 68251710
+    },
+    {
+     "nr": "42",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 35101000
+    },
+    {
+     "nr": "43",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 35188100
+    },
+    {
+     "nr": "44",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 67561216
+    },
+    {
+     "nr": "45",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 217578500
+    },
+    {
+     "nr": "46",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 336400
+    },
+    {
+     "nr": "47",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 771289
+    },
+    {
+     "nr": "49",
+     "name": "Ministère de l'Agriculture, de la Viticulture et du Développement rural",
+     "ressort": "andere",
+     "eur": 67529590
+    },
+    {
+     "nr": "50/51",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 1050965149
+    },
+    {
+     "nr": "52",
+     "name": "Ministère de l'Environnement, du Climat et du Développement durable",
+     "ressort": "umwelt",
+     "eur": 321098940
+    },
+    {
+     "nr": "54",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 100000
+    },
+    {
+     "nr": "55",
+     "name": "Ministère de l'Energie et de l'Aménagement du territoire",
+     "ressort": "andere",
+     "eur": 64100
+    },
+    {
+     "nr": "56",
+     "name": "Ministère de la Protection des Consommateurs",
+     "ressort": "andere",
+     "eur": 127600
+    },
+    {
+     "nr": "59",
+     "name": "Opérations financières",
+     "ressort": "andere",
+     "eur": 1223010100
+    }
+   ]
+  },
+  "2023": {
+   "aus_budget": 2023,
+   "ministerien": [
+    {
+     "nr": "00",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 279838248
+    },
+    {
+     "nr": "01",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 1007042568
+    },
+    {
+     "nr": "02",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 166357909
+    },
+    {
+     "nr": "03",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 625055404
+    },
+    {
+     "nr": "04",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 1394807405
+    },
+    {
+     "nr": "05",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 151013125
+    },
+    {
+     "nr": "06",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 356879659
+    },
+    {
+     "nr": "07",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 256137750
+    },
+    {
+     "nr": "08",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 965049370
+    },
+    {
+     "nr": "09",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 1843960287
+    },
+    {
+     "nr": "10/11",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 3482831510
+    },
+    {
+     "nr": "12",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 2001673769
+    },
+    {
+     "nr": "13",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 41085755
+    },
+    {
+     "nr": "14",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 282103794
+    },
+    {
+     "nr": "15",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 62075602
+    },
+    {
+     "nr": "16",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 1101211049
+    },
+    {
+     "nr": "17/18",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 4727092557
+    },
+    {
+     "nr": "19",
+     "name": "Ministère de l'Agriculture, de la Viticulture et du Développement rural",
+     "ressort": "andere",
+     "eur": 63131120
+    },
+    {
+     "nr": "20/21",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 1616021480
+    },
+    {
+     "nr": "22",
+     "name": "Ministère de l'Environnement, du Climat et du Développement durable",
+     "ressort": "umwelt",
+     "eur": 121253313
+    },
+    {
+     "nr": "23",
+     "name": "Ministère de l'Egalité entre les Femmes et les Hommes",
+     "ressort": "andere",
+     "eur": 24418395
+    },
+    {
+     "nr": "24",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 233995731
+    },
+    {
+     "nr": "25",
+     "name": "Ministère de l'Energie et de l'Aménagement du territoire",
+     "ressort": "andere",
+     "eur": 431569584
+    },
+    {
+     "nr": "26",
+     "name": "Ministère de la Protection des Consommateurs",
+     "ressort": "andere",
+     "eur": 5086169
+    },
+    {
+     "nr": "30",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 18754374
+    },
+    {
+     "nr": "31",
+     "name": "Ministère des Affaires étrangères et européennes",
+     "ressort": "aeusseres",
+     "eur": 269217087
+    },
+    {
+     "nr": "32",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 17133639
+    },
+    {
+     "nr": "33",
+     "name": "Ministère de l'Enseignement supérieur et de la recherche",
+     "ressort": "andere",
+     "eur": 2310200
+    },
+    {
+     "nr": "34",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 134540300
+    },
+    {
+     "nr": "35",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 456337381
+    },
+    {
+     "nr": "36",
+     "name": "Ministère de la Sécurité intérieure",
+     "ressort": "inneres",
+     "eur": 42666064
+    },
+    {
+     "nr": "37",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 2803894
+    },
+    {
+     "nr": "38",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 60000
+    },
+    {
+     "nr": "39",
+     "name": "Ministère de l'Intérieur",
+     "ressort": "inneres",
+     "eur": 35400200
+    },
+    {
+     "nr": "40/41",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 77803517
+    },
+    {
+     "nr": "42",
+     "name": "Ministère de la Famille, de l'Intégration et à la Grande Région",
+     "ressort": "familie",
+     "eur": 40985767
+    },
+    {
+     "nr": "43",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 15120500
+    },
+    {
+     "nr": "44",
+     "name": "Ministère de la Santé",
+     "ressort": "gesundheit",
+     "eur": 60660302
+    },
+    {
+     "nr": "45",
+     "name": "Ministère du Logement",
+     "ressort": "wohnen",
+     "eur": 220818500
+    },
+    {
+     "nr": "46",
+     "name": "Ministère du Travail, de l'Emploi et de l'Economie sociale et solidaire",
+     "ressort": "arbeit",
+     "eur": 205000
+    },
+    {
+     "nr": "47",
+     "name": "Ministère de la Sécurité sociale",
+     "ressort": "sozial",
+     "eur": 766198
+    },
+    {
+     "nr": "49",
+     "name": "Ministère de l'Agriculture, de la Viticulture et du Développement rural",
+     "ressort": "andere",
+     "eur": 80264970
+    },
+    {
+     "nr": "50/51",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 1059877254
+    },
+    {
+     "nr": "52",
+     "name": "Ministère de l'Environnement, du Climat et du Développement durable",
+     "ressort": "umwelt",
+     "eur": 394210650
+    },
+    {
+     "nr": "54",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 100000
+    },
+    {
+     "nr": "55",
+     "name": "Ministère de l'Energie et de l'Aménagement du territoire",
+     "ressort": "andere",
+     "eur": 7857600
+    },
+    {
+     "nr": "56",
+     "name": "Ministère de la Protection des Consommateurs",
+     "ressort": "andere",
+     "eur": 2500
+    },
+    {
+     "nr": "59",
+     "name": "Opérations financières",
+     "ressort": "andere",
+     "eur": 2065784763
+    }
+   ]
+  },
+  "2024": {
+   "aus_budget": 2024,
+   "ministerien": [
+    {
+     "nr": "00",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 266545368
+    },
+    {
+     "nr": "01",
+     "name": "Ministère des Affaires étrangères et européennes, de la Défense, de la Coopération et du Commerce extérieur",
+     "ressort": "aeusseres",
+     "eur": 872705121
+    },
+    {
+     "nr": "02",
+     "name": "Ministère des Affaires intérieures",
+     "ressort": "inneres",
+     "eur": 2485243697
+    },
+    {
+     "nr": "03",
+     "name": "Ministère de l'Agriculture, de l'Alimentation et de la Viticulture",
+     "ressort": "andere",
+     "eur": 90599829
+    },
+    {
+     "nr": "04",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 232732313
+    },
+    {
+     "nr": "05",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 253800051
+    },
+    {
+     "nr": "06",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 273005332
+    },
+    {
+     "nr": "07/08",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 3938607083
+    },
+    {
+     "nr": "09",
+     "name": "Ministère de l'Egalité des genres et de la Diversité",
+     "ressort": "andere",
+     "eur": 27538473
+    },
+    {
+     "nr": "10",
+     "name": "Ministère de l'Environnement, du Climat et de la Biodiversité",
+     "ressort": "umwelt",
+     "eur": 135353786
+    },
+    {
+     "nr": "11",
+     "name": "Ministère de la Famille, des Solidarités, du Vivre ensemble et de l'Accueil",
+     "ressort": "familie",
+     "eur": 2399761198
+    },
+    {
+     "nr": "12",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 1215480072
+    },
+    {
+     "nr": "13",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 1012067090
+    },
+    {
+     "nr": "14",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 318219497
+    },
+    {
+     "nr": "15",
+     "name": "Ministère du Logement et de l'Aménagement du territoire",
+     "ressort": "wohnen",
+     "eur": 99760844
+    },
+    {
+     "nr": "16/17",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 1782245117
+    },
+    {
+     "nr": "18",
+     "name": "Ministère de la Recherche et de l'Enseignement supérieur",
+     "ressort": "andere",
+     "eur": 671290630
+    },
+    {
+     "nr": "19/20",
+     "name": "Ministère de la Santé et de la Sécurité sociale",
+     "ressort": "gesundheit",
+     "eur": 5647006015
+    },
+    {
+     "nr": "21",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 53317971
+    },
+    {
+     "nr": "22",
+     "name": "Ministère du Travail",
+     "ressort": "arbeit",
+     "eur": 1178607524
+    },
+    {
+     "nr": "30",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 18630364
+    },
+    {
+     "nr": "31",
+     "name": "Ministère des Affaires étrangères et européennes, de la Défense, de la Coopération et du Commerce extérieur",
+     "ressort": "aeusseres",
+     "eur": 315614749
+    },
+    {
+     "nr": "32",
+     "name": "Ministère des Affaires intérieures",
+     "ressort": "inneres",
+     "eur": 78810314
+    },
+    {
+     "nr": "33",
+     "name": "Ministère de l'Agriculture, de l'Alimentation et de la Viticulture",
+     "ressort": "andere",
+     "eur": 119905200
+    },
+    {
+     "nr": "34",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 22296639
+    },
+    {
+     "nr": "35",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 123062
+    },
+    {
+     "nr": "36",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 356871040
+    },
+    {
+     "nr": "37/38",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 91549592
+    },
+    {
+     "nr": "40",
+     "name": "Ministère de l'Environnement, du Climat et de la Biodiversité",
+     "ressort": "umwelt",
+     "eur": 412050483
+    },
+    {
+     "nr": "41",
+     "name": "Ministère de la Famille, des Solidarités, du Vivre ensemble et de l'Accueil",
+     "ressort": "familie",
+     "eur": 76427427
+    },
+    {
+     "nr": "42",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 143182322
+    },
+    {
+     "nr": "43",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 61000
+    },
+    {
+     "nr": "44",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 3702820
+    },
+    {
+     "nr": "45",
+     "name": "Ministère du Logement et de l'Aménagement du territoire",
+     "ressort": "wohnen",
+     "eur": 279082000
+    },
+    {
+     "nr": "46/47",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 1214140660
+    },
+    {
+     "nr": "48",
+     "name": "Ministère de la Recherche et de l'Enseignement supérieur",
+     "ressort": "andere",
+     "eur": 2555100
+    },
+    {
+     "nr": "49/50",
+     "name": "Ministère de la Santé et de la Sécurité sociale",
+     "ressort": "gesundheit",
+     "eur": 60570431
+    },
+    {
+     "nr": "51",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 5630372
+    },
+    {
+     "nr": "52",
+     "name": "Ministère du Travail",
+     "ressort": "arbeit",
+     "eur": 292000
+    },
+    {
+     "nr": "59",
+     "name": "Opérations financières",
+     "ressort": "andere",
+     "eur": 564439100
+    }
+   ]
+  },
+  "2025": {
+   "aus_budget": 2025,
+   "ministerien": [
+    {
+     "nr": "00",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 278805792
+    },
+    {
+     "nr": "01",
+     "name": "Ministère des Affaires étrangères et européennes, de la Défense, de la Coopération et du Commerce extérieur",
+     "ressort": "aeusseres",
+     "eur": 936650198
+    },
+    {
+     "nr": "02",
+     "name": "Ministère des Affaires intérieures",
+     "ressort": "inneres",
+     "eur": 2727157765
+    },
+    {
+     "nr": "03",
+     "name": "Ministère de l'Agriculture, de l'Alimentation et de la Viticulture",
+     "ressort": "andere",
+     "eur": 91358961
+    },
+    {
+     "nr": "04",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 256707529
+    },
+    {
+     "nr": "05",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 271933750
+    },
+    {
+     "nr": "06",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 184096796
+    },
+    {
+     "nr": "07",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 4263206256
+    },
+    {
+     "nr": "08",
+     "name": "Ministère de l'Egalité des genres et de la Diversité",
+     "ressort": "andere",
+     "eur": 31609319
+    },
+    {
+     "nr": "09",
+     "name": "Ministère de l'Environnement, du Climat et de la Biodiversité",
+     "ressort": "umwelt",
+     "eur": 141953183
+    },
+    {
+     "nr": "10",
+     "name": "Ministère de la Famille, des Solidarités, du Vivre ensemble et de l'Accueil",
+     "ressort": "familie",
+     "eur": 2571311370
+    },
+    {
+     "nr": "11",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 1324828945
+    },
+    {
+     "nr": "12",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 1028768814
+    },
+    {
+     "nr": "13",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 339748942
+    },
+    {
+     "nr": "14",
+     "name": "Ministère du Logement et de l'Aménagement du territoire",
+     "ressort": "wohnen",
+     "eur": 116963934
+    },
+    {
+     "nr": "15",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 1872394621
+    },
+    {
+     "nr": "16",
+     "name": "Ministère de la Recherche et de l'Enseignement supérieur",
+     "ressort": "andere",
+     "eur": 693122777
+    },
+    {
+     "nr": "17",
+     "name": "Ministère de la Santé et de la Sécurité sociale",
+     "ressort": "gesundheit",
+     "eur": 5731088406
+    },
+    {
+     "nr": "18",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 66493407
+    },
+    {
+     "nr": "19",
+     "name": "Ministère du Travail",
+     "ressort": "arbeit",
+     "eur": 1262291257
+    },
+    {
+     "nr": "30",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 16902360
+    },
+    {
+     "nr": "31",
+     "name": "Ministère des Affaires étrangères et européennes, de la Défense, de la Coopération et du Commerce extérieur",
+     "ressort": "aeusseres",
+     "eur": 443066860
+    },
+    {
+     "nr": "32",
+     "name": "Ministère des Affaires intérieures",
+     "ressort": "inneres",
+     "eur": 111482846
+    },
+    {
+     "nr": "33",
+     "name": "Ministère de l'Agriculture, de l'Alimentation et de la Viticulture",
+     "ressort": "andere",
+     "eur": 126878046
+    },
+    {
+     "nr": "34",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 31001988
+    },
+    {
+     "nr": "35",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 100000
+    },
+    {
+     "nr": "36",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 381025274
+    },
+    {
+     "nr": "37",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 64897599
+    },
+    {
+     "nr": "39",
+     "name": "Ministère de l'Environnement, du Climat et de la Biodiversité",
+     "ressort": "umwelt",
+     "eur": 318322731
+    },
+    {
+     "nr": "40",
+     "name": "Ministère de la Famille, des Solidarités, du Vivre ensemble et de l'Accueil",
+     "ressort": "familie",
+     "eur": 44879564
+    },
+    {
+     "nr": "41",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 119458604
+    },
+    {
+     "nr": "42",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 61000
+    },
+    {
+     "nr": "43",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 6526804
+    },
+    {
+     "nr": "44",
+     "name": "Ministère du Logement et de l'Aménagement du territoire",
+     "ressort": "wohnen",
+     "eur": 388320200
+    },
+    {
+     "nr": "45",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 1287953325
+    },
+    {
+     "nr": "46",
+     "name": "Ministère de la Recherche et de l'Enseignement supérieur",
+     "ressort": "andere",
+     "eur": 4555100
+    },
+    {
+     "nr": "47",
+     "name": "Ministère de la Santé et de la Sécurité sociale",
+     "ressort": "gesundheit",
+     "eur": 66849965
+    },
+    {
+     "nr": "48",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 5177500
+    },
+    {
+     "nr": "49",
+     "name": "Ministère du Travail",
+     "ressort": "arbeit",
+     "eur": 449500
+    },
+    {
+     "nr": "59",
+     "name": "Opérations financières",
+     "ressort": "andere",
+     "eur": 1649274960
+    }
+   ]
+  },
+  "2026": {
+   "aus_budget": 2026,
+   "ministerien": [
+    {
+     "nr": "00",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 287893439
+    },
+    {
+     "nr": "01",
+     "name": "Ministère des Affaires étrangères et européennes, de la Défense, de la Coopération et du Commerce extérieur",
+     "ressort": "aeusseres",
+     "eur": 1099427102
+    },
+    {
+     "nr": "02",
+     "name": "Ministère des Affaires intérieures",
+     "ressort": "inneres",
+     "eur": 2812979416
+    },
+    {
+     "nr": "03",
+     "name": "Ministère de l'Agriculture, de l'Alimentation et de la Viticulture",
+     "ressort": "andere",
+     "eur": 99817986
+    },
+    {
+     "nr": "04",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 263839692
+    },
+    {
+     "nr": "05",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 298182504
+    },
+    {
+     "nr": "06",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 341698286
+    },
+    {
+     "nr": "07",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 4557116954
+    },
+    {
+     "nr": "08",
+     "name": "Ministère de l'Egalité des genres et de la Diversité",
+     "ressort": "andere",
+     "eur": 34079685
+    },
+    {
+     "nr": "09",
+     "name": "Ministère de l'Environnement, du Climat et de la Biodiversité",
+     "ressort": "umwelt",
+     "eur": 148707522
+    },
+    {
+     "nr": "10",
+     "name": "Ministère de la Famille, des Solidarités, du Vivre ensemble et de l'Accueil",
+     "ressort": "familie",
+     "eur": 2634474061
+    },
+    {
+     "nr": "11",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 1430085658
+    },
+    {
+     "nr": "12",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 1048847098
+    },
+    {
+     "nr": "13",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 353526144
+    },
+    {
+     "nr": "14",
+     "name": "Ministère du Logement et de l'Aménagement du territoire",
+     "ressort": "wohnen",
+     "eur": 115347533
+    },
+    {
+     "nr": "15",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 1959583629
+    },
+    {
+     "nr": "16",
+     "name": "Ministère de la Recherche et de l'Enseignement supérieur",
+     "ressort": "andere",
+     "eur": 719179171
+    },
+    {
+     "nr": "17",
+     "name": "Ministère de la Santé et de la Sécurité sociale",
+     "ressort": "gesundheit",
+     "eur": 6215245698
+    },
+    {
+     "nr": "18",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 76617038
+    },
+    {
+     "nr": "19",
+     "name": "Ministère du Travail",
+     "ressort": "arbeit",
+     "eur": 1303223855
+    },
+    {
+     "nr": "30",
+     "name": "Ministère d'Etat",
+     "ressort": "andere",
+     "eur": 14784171
+    },
+    {
+     "nr": "31",
+     "name": "Ministère des Affaires étrangères et européennes, de la Défense, de la Coopération et du Commerce extérieur",
+     "ressort": "aeusseres",
+     "eur": 679050269
+    },
+    {
+     "nr": "32",
+     "name": "Ministère des Affaires intérieures",
+     "ressort": "inneres",
+     "eur": 128732944
+    },
+    {
+     "nr": "33",
+     "name": "Ministère de l'Agriculture, de l'Alimentation et de la Viticulture",
+     "ressort": "andere",
+     "eur": 125240298
+    },
+    {
+     "nr": "34",
+     "name": "Ministère de la Culture",
+     "ressort": "andere",
+     "eur": 26355348
+    },
+    {
+     "nr": "35",
+     "name": "Ministère de la Digitalisation",
+     "ressort": "andere",
+     "eur": 87500
+    },
+    {
+     "nr": "36",
+     "name": "Ministère de l'Economie",
+     "ressort": "wirtschaft",
+     "eur": 520578399
+    },
+    {
+     "nr": "37",
+     "name": "Ministère de l'Education nationale, de l'Enfance et de la Jeunesse",
+     "ressort": "bildung",
+     "eur": 167081756
+    },
+    {
+     "nr": "39",
+     "name": "Ministère de l'Environnement, du Climat et de la Biodiversité",
+     "ressort": "umwelt",
+     "eur": 372033726
+    },
+    {
+     "nr": "40",
+     "name": "Ministère de la Famille, des Solidarités, du Vivre ensemble et de l'Accueil",
+     "ressort": "familie",
+     "eur": 73159864
+    },
+    {
+     "nr": "41",
+     "name": "Ministère des Finances",
+     "ressort": "finanzen",
+     "eur": 123572920
+    },
+    {
+     "nr": "42",
+     "name": "Ministère de la Fonction publique",
+     "ressort": "andere",
+     "eur": 46000
+    },
+    {
+     "nr": "43",
+     "name": "Ministère de la Justice",
+     "ressort": "justiz",
+     "eur": 4074722
+    },
+    {
+     "nr": "44",
+     "name": "Ministère du Logement et de l'Aménagement du territoire",
+     "ressort": "wohnen",
+     "eur": 451386800
+    },
+    {
+     "nr": "45",
+     "name": "Ministère de la Mobilité et des Travaux publics",
+     "ressort": "mobilitaet",
+     "eur": 1503747065
+    },
+    {
+     "nr": "46",
+     "name": "Ministère de la Recherche et de l'Enseignement supérieur",
+     "ressort": "andere",
+     "eur": 5555100
+    },
+    {
+     "nr": "47",
+     "name": "Ministère de la Santé et de la Sécurité sociale",
+     "ressort": "gesundheit",
+     "eur": 76653657
+    },
+    {
+     "nr": "48",
+     "name": "Ministère des Sports",
+     "ressort": "andere",
+     "eur": 10796134
+    },
+    {
+     "nr": "49",
+     "name": "Ministère du Travail",
+     "ressort": "arbeit",
+     "eur": 440500
+    },
+    {
+     "nr": "58",
+     "name": "Compte de tiers",
+     "ressort": "andere",
+     "eur": 11421751645
+    },
+    {
+     "nr": "59",
+     "name": "Opérations financières",
+     "ressort": "andere",
+     "eur": 1852606296
+    }
+   ]
+  }
+ },
+ "quellen": [
+  {
+   "budgetjahr": 2016,
+   "url": "https://download.data.public.lu/resources/budget-2016/20160325-132632/pb2016prsiteinternet.xlsx",
+   "seite": "https://data.public.lu/fr/datasets/budget-2016/"
+  },
+  {
+   "budgetjahr": 2017,
+   "url": "https://download.data.public.lu/resources/budget-2017/20161012-152510/PB2017prSiteInternet_v4.xlsx",
+   "seite": "https://data.public.lu/fr/datasets/budget-2017/"
+  },
+  {
+   "budgetjahr": 2018,
+   "url": "https://download.data.public.lu/resources/budget-2018/20180312-145154/Budget-Depenses-2018.xlsx",
+   "seite": "https://data.public.lu/fr/datasets/budget-2018/"
+  },
+  {
+   "budgetjahr": 2019,
+   "url": "https://download.data.public.lu/resources/budget-2019/20201022-091141/budget-depenses-2019.xlsx",
+   "seite": "https://data.public.lu/fr/datasets/budget-2019/"
+  },
+  {
+   "budgetjahr": 2020,
+   "url": "https://download.data.public.lu/resources/budget-2020/20201022-091949/budget-depenses-2020.xlsx",
+   "seite": "https://data.public.lu/fr/datasets/budget-2020/"
+  },
+  {
+   "budgetjahr": 2021,
+   "url": "https://download.data.public.lu/resources/budget-2021/20201022-092829/budget-depenses-2021.xlsx",
+   "seite": "https://data.public.lu/fr/datasets/budget-2021/"
+  },
+  {
+   "budgetjahr": 2022,
+   "url": "https://download.data.public.lu/resources/budget-2022/20211026-105447/budget-depenses-2022.xlsx",
+   "seite": "https://data.public.lu/fr/datasets/budget-2022/"
+  },
+  {
+   "budgetjahr": 2023,
+   "url": "https://download.data.public.lu/resources/budget-2023/20221125-121717/budget-depenses-2023.xlsx",
+   "seite": "https://data.public.lu/fr/datasets/budget-2023/"
+  },
+  {
+   "budgetjahr": 2024,
+   "url": "https://download.data.public.lu/resources/budget-2024/20241210-135700/budget-depenses-2024.xlsx",
+   "seite": "https://data.public.lu/fr/datasets/budget-2024/"
+  },
+  {
+   "budgetjahr": 2025,
+   "url": "https://download.data.public.lu/resources/budget-2025/20241210-140136/budget-depenses-2025.xlsx",
+   "seite": "https://data.public.lu/fr/datasets/budget-2025/"
+  },
+  {
+   "budgetjahr": 2026,
+   "url": "https://download.data.public.lu/resources/budget-2026/20251216-061748/budget-depenses-2026.xlsx",
+   "seite": "https://data.public.lu/fr/datasets/budget-2026/"
+  }
+ ]
+}

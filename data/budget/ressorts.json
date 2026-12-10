@@ -1,0 +1,512 @@
+{
+ "hinweis": "Zuständige Minister je Ressort und Regierung, aus allgemeinem Wissen erstellt, NICHT geprüft (gegen gouvernement.lu/chd.lu prüfen). Bei Wechseln innerhalb einer Regierung sind alle genannt, Reihenfolge zeitlich. Zuständigkeitszuschnitte der Ministerien haben sich verändert.",
+ "ressorts": {
+  "finanzen": "Finanzen",
+  "wohnen": "Wohnungsbau",
+  "mobilitaet": "Verkehr/Mobilität",
+  "umwelt": "Umwelt/Klima",
+  "bildung": "Bildung",
+  "gesundheit": "Gesundheit",
+  "sozial": "Soziale Sicherheit",
+  "familie": "Familie",
+  "wirtschaft": "Wirtschaft",
+  "arbeit": "Arbeit",
+  "justiz": "Justiz",
+  "inneres": "Inneres",
+  "aeusseres": "Äußeres",
+  "verteidigung": "Verteidigung"
+ },
+ "cofog_ressort": {
+  "GF01": "finanzen",
+  "GF02": "verteidigung",
+  "GF03": "justiz",
+  "GF04": "wirtschaft",
+  "GF0405": "mobilitaet",
+  "GF05": "umwelt",
+  "GF06": "wohnen",
+  "GF0601": "wohnen",
+  "GF07": "gesundheit",
+  "GF08": "bildung",
+  "GF09": "bildung",
+  "GF10": "sozial",
+  "GF1002": "sozial",
+  "GF1004": "familie",
+  "GF1005": "arbeit"
+ },
+ "regierungen": {
+  "juncker-asselborn-1": {
+   "finanzen": [
+    [
+     "Jean-Claude Juncker",
+     "csv"
+    ]
+   ],
+   "wohnen": [
+    [
+     "Fernand Boden",
+     "csv"
+    ]
+   ],
+   "mobilitaet": [
+    [
+     "Lucien Lux",
+     "lsap"
+    ]
+   ],
+   "umwelt": [
+    [
+     "Lucien Lux",
+     "lsap"
+    ]
+   ],
+   "bildung": [
+    [
+     "Mady Delvaux-Stehres",
+     "lsap"
+    ]
+   ],
+   "gesundheit": [
+    [
+     "Mars Di Bartolomeo",
+     "lsap"
+    ]
+   ],
+   "sozial": [
+    [
+     "Mars Di Bartolomeo",
+     "lsap"
+    ]
+   ],
+   "familie": [
+    [
+     "Marie-Josée Jacobs",
+     "csv"
+    ]
+   ],
+   "wirtschaft": [
+    [
+     "Jeannot Krecké",
+     "lsap"
+    ]
+   ],
+   "arbeit": [
+    [
+     "François Biltgen",
+     "csv"
+    ]
+   ],
+   "justiz": [
+    [
+     "Luc Frieden",
+     "csv"
+    ]
+   ],
+   "inneres": [
+    [
+     "Jean-Marie Halsdorf",
+     "csv"
+    ]
+   ],
+   "aeusseres": [
+    [
+     "Jean Asselborn",
+     "lsap"
+    ]
+   ],
+   "verteidigung": [
+    [
+     "Jean-Louis Schiltz",
+     "csv"
+    ]
+   ]
+  },
+  "juncker-asselborn-2": {
+   "finanzen": [
+    [
+     "Luc Frieden",
+     "csv"
+    ]
+   ],
+   "wohnen": [
+    [
+     "Marco Schank",
+     "csv"
+    ]
+   ],
+   "mobilitaet": [
+    [
+     "Claude Wiseler",
+     "csv"
+    ]
+   ],
+   "umwelt": [
+    [
+     "Marco Schank",
+     "csv"
+    ]
+   ],
+   "bildung": [
+    [
+     "Mady Delvaux-Stehres",
+     "lsap"
+    ]
+   ],
+   "gesundheit": [
+    [
+     "Mars Di Bartolomeo",
+     "lsap"
+    ]
+   ],
+   "sozial": [
+    [
+     "Mars Di Bartolomeo",
+     "lsap"
+    ]
+   ],
+   "familie": [
+    [
+     "Marie-Josée Jacobs",
+     "csv"
+    ]
+   ],
+   "wirtschaft": [
+    [
+     "Jeannot Krecké",
+     "lsap"
+    ],
+    [
+     "Étienne Schneider",
+     "lsap"
+    ]
+   ],
+   "arbeit": [
+    [
+     "Nicolas Schmit",
+     "lsap"
+    ]
+   ],
+   "justiz": [
+    [
+     "François Biltgen",
+     "csv"
+    ],
+    [
+     "Octavie Modert",
+     "csv"
+    ]
+   ],
+   "inneres": [
+    [
+     "Jean-Marie Halsdorf",
+     "csv"
+    ]
+   ],
+   "aeusseres": [
+    [
+     "Jean Asselborn",
+     "lsap"
+    ]
+   ],
+   "verteidigung": [
+    [
+     "Jean-Marie Halsdorf",
+     "csv"
+    ]
+   ]
+  },
+  "bettel-schneider": {
+   "finanzen": [
+    [
+     "Pierre Gramegna",
+     "dp"
+    ]
+   ],
+   "wohnen": [
+    [
+     "Maggy Nagel",
+     "dp"
+    ],
+    [
+     "Marc Hansen",
+     "dp"
+    ]
+   ],
+   "mobilitaet": [
+    [
+     "François Bausch",
+     "greng"
+    ]
+   ],
+   "umwelt": [
+    [
+     "Carole Dieschbourg",
+     "greng"
+    ]
+   ],
+   "bildung": [
+    [
+     "Claude Meisch",
+     "dp"
+    ]
+   ],
+   "gesundheit": [
+    [
+     "Lydia Mutsch",
+     "lsap"
+    ]
+   ],
+   "sozial": [
+    [
+     "Romain Schneider",
+     "lsap"
+    ]
+   ],
+   "familie": [
+    [
+     "Corinne Cahen",
+     "dp"
+    ]
+   ],
+   "wirtschaft": [
+    [
+     "Étienne Schneider",
+     "lsap"
+    ]
+   ],
+   "arbeit": [
+    [
+     "Nicolas Schmit",
+     "lsap"
+    ]
+   ],
+   "justiz": [
+    [
+     "Félix Braz",
+     "greng"
+    ]
+   ],
+   "inneres": [
+    [
+     "Dan Kersch",
+     "lsap"
+    ]
+   ],
+   "aeusseres": [
+    [
+     "Jean Asselborn",
+     "lsap"
+    ]
+   ],
+   "verteidigung": [
+    [
+     "Étienne Schneider",
+     "lsap"
+    ]
+   ]
+  },
+  "bettel-2": {
+   "finanzen": [
+    [
+     "Pierre Gramegna",
+     "dp"
+    ],
+    [
+     "Yuriko Backes",
+     "dp"
+    ]
+   ],
+   "wohnen": [
+    [
+     "Sam Tanson",
+     "greng"
+    ],
+    [
+     "Henri Kox",
+     "greng"
+    ]
+   ],
+   "mobilitaet": [
+    [
+     "François Bausch",
+     "greng"
+    ]
+   ],
+   "umwelt": [
+    [
+     "Carole Dieschbourg",
+     "greng"
+    ],
+    [
+     "Joëlle Welfring",
+     "greng"
+    ]
+   ],
+   "bildung": [
+    [
+     "Claude Meisch",
+     "dp"
+    ]
+   ],
+   "gesundheit": [
+    [
+     "Étienne Schneider",
+     "lsap"
+    ],
+    [
+     "Paulette Lenert",
+     "lsap"
+    ]
+   ],
+   "sozial": [
+    [
+     "Romain Schneider",
+     "lsap"
+    ],
+    [
+     "Claude Haagen",
+     "lsap"
+    ]
+   ],
+   "familie": [
+    [
+     "Corinne Cahen",
+     "dp"
+    ]
+   ],
+   "wirtschaft": [
+    [
+     "Étienne Schneider",
+     "lsap"
+    ],
+    [
+     "Franz Fayot",
+     "lsap"
+    ]
+   ],
+   "arbeit": [
+    [
+     "Dan Kersch",
+     "lsap"
+    ],
+    [
+     "Georges Engel",
+     "lsap"
+    ]
+   ],
+   "justiz": [
+    [
+     "Félix Braz",
+     "greng"
+    ],
+    [
+     "Sam Tanson",
+     "greng"
+    ]
+   ],
+   "inneres": [
+    [
+     "Taina Bofferding",
+     "lsap"
+    ]
+   ],
+   "aeusseres": [
+    [
+     "Jean Asselborn",
+     "lsap"
+    ]
+   ],
+   "verteidigung": [
+    [
+     "François Bausch",
+     "greng"
+    ]
+   ]
+  },
+  "frieden": {
+   "finanzen": [
+    [
+     "Gilles Roth",
+     "csv"
+    ]
+   ],
+   "wohnen": [
+    [
+     "Claude Meisch",
+     "dp"
+    ]
+   ],
+   "mobilitaet": [
+    [
+     "Yuriko Backes",
+     "dp"
+    ]
+   ],
+   "umwelt": [
+    [
+     "Serge Wilmes",
+     "csv"
+    ]
+   ],
+   "bildung": [
+    [
+     "Claude Meisch",
+     "dp"
+    ]
+   ],
+   "gesundheit": [
+    [
+     "Martine Deprez",
+     "csv"
+    ]
+   ],
+   "sozial": [
+    [
+     "Martine Deprez",
+     "csv"
+    ]
+   ],
+   "familie": [
+    [
+     "Max Hahn",
+     "dp"
+    ]
+   ],
+   "wirtschaft": [
+    [
+     "Lex Delles",
+     "dp"
+    ]
+   ],
+   "arbeit": [
+    [
+     "Georges Mischo",
+     "csv"
+    ]
+   ],
+   "justiz": [
+    [
+     "Elisabeth Margue",
+     "csv"
+    ]
+   ],
+   "inneres": [
+    [
+     "Léon Gloden",
+     "csv"
+    ]
+   ],
+   "aeusseres": [
+    [
+     "Xavier Bettel",
+     "dp"
+    ]
+   ],
+   "verteidigung": [
+    [
+     "Yuriko Backes",
+     "dp"
+    ]
+   ]
+  }
+ }
+}
