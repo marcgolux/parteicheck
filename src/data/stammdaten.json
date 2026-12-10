@@ -158,7 +158,9 @@
       "erschwinglich",
       "logements publics",
       "logement abordable"
-     ]
+     ],
+     "name_lb": "Ëffentleche Wunnengsbau ausbauen",
+     "name_fr": "Développer le logement public"
     },
     {
      "id": "mietkauf",
@@ -168,7 +170,9 @@
       "location-vente",
       "location-accession",
       "rent-to-buy"
-     ]
+     ],
+     "name_lb": "Lounkaf (rent-to-buy)",
+     "name_fr": "Location-vente (rent-to-buy)"
     },
     {
      "id": "steuern",
@@ -183,7 +187,9 @@
       "exonér",
       "crédit d'impôt",
       "taux super-réduit"
-     ]
+     ],
+     "name_lb": "Steieren an Taxe beim Kaf",
+     "name_fr": "Impôts et taxes à l’achat"
     },
     {
      "id": "mieten",
@@ -198,7 +204,9 @@
       "räumung",
       "commission des loyers",
       "bail"
-     ]
+     ],
+     "name_lb": "Loyere begrenzen, Locatairë schützen",
+     "name_fr": "Limiter les loyers, protéger les locataires"
     },
     {
      "id": "verfahren",
@@ -214,7 +222,9 @@
       "autorisation de bâtir",
       "simplification administrative",
       "omnibus"
-     ]
+     ],
+     "name_lb": "Autorisatiounen beschleunegen",
+     "name_fr": "Accélérer les autorisations"
     },
     {
      "id": "quote",
@@ -227,7 +237,9 @@
       "anteil",
       "mindestzuel",
       "pourcentage de logements"
-     ]
+     ],
+     "name_lb": "Flichtquote u bezuelbare Wunnengen",
+     "name_fr": "Quota obligatoire de logements abordables"
     },
     {
      "id": "finanzierung",
@@ -241,7 +253,9 @@
       "spar",
       "fonds spécial",
       "fonds souverain"
-     ]
+     ],
+     "name_lb": "Nei Finanzéierungsfongen",
+     "name_fr": "Nouveaux fonds de financement"
     },
     {
      "id": "spekulation",
@@ -257,7 +271,9 @@
       "taxe de mobilisation",
       "inoccupation",
       "logements vacants"
-     ]
+     ],
+     "name_lb": "Spekulatioun a Bauland besteieren",
+     "name_fr": "Taxer la spéculation et les terrains"
     }
    ],
    "stichworte_fr": [
@@ -307,7 +323,11 @@
     "sozialwunneng",
     "logements abordables",
     "bezuelbar wunn"
-   ]
+   ],
+   "name_lb": "Wunnengsbau",
+   "kurz_lb": "Bezuelbare Wunnraum, Loyeren, Bauland",
+   "name_fr": "Logement",
+   "kurz_fr": "Logement abordable, loyers, terrains"
   },
   {
    "id": "zuwanderung",
@@ -347,7 +367,9 @@
       "délai",
       "protection internationale",
       "demande"
-     ]
+     ],
+     "name_lb": "Asylprozedur beschleunegen",
+     "name_fr": "Accélérer la procédure d’asile"
     },
     {
      "id": "arbeit",
@@ -358,7 +380,9 @@
       "travail",
       "marché du travail",
       "emploi des demandeurs"
-     ]
+     ],
+     "name_lb": "Aarbechtserlaabnes fir Asylsichend",
+     "name_fr": "Permis de travail pour demandeurs d’asile"
     },
     {
      "id": "rueckfuehrung",
@@ -370,7 +394,9 @@
       "ausweis",
       "expulsion",
       "verloossen"
-     ]
+     ],
+     "name_lb": "Retour an Ausweisung",
+     "name_fr": "Retour et expulsion"
     },
     {
      "id": "unterbringung",
@@ -382,7 +408,9 @@
       "hébergement",
       "structures d'accueil",
       "unterbringung"
-     ]
+     ],
+     "name_lb": "Ënnerbréngung a Verdeelung",
+     "name_fr": "Hébergement et répartition"
     },
     {
      "id": "steuerung",
@@ -392,7 +420,9 @@
       "punktesystem",
       "sélective",
       "quota d'immigration"
-     ]
+     ],
+     "name_lb": "Immigratioun stéieren an auswielen",
+     "name_fr": "Piloter et sélectionner l’immigration"
     },
     {
      "id": "sprache",
@@ -402,7 +432,9 @@
       "sprache",
       "langue luxembourgeoise",
       "lëtzebuergesch"
-     ]
+     ],
+     "name_lb": "Integratioun iwwer d’Sprooch",
+     "name_fr": "Intégration par la langue"
     },
     {
      "id": "teilhabe",
@@ -413,7 +445,9 @@
       "droit de vote",
       "listes électorales",
       "staatsbürgerschaft"
-     ]
+     ],
+     "name_lb": "Politesch Bedeelegung vun Net-Lëtzebuerger",
+     "name_fr": "Participation politique des non-Luxembourgeois"
     },
     {
      "id": "organisation",
@@ -422,7 +456,9 @@
       "ministère",
       "ministerium",
       "ministère unique"
-     ]
+     ],
+     "name_lb": "Zoustännegkeet an Organisatioun",
+     "name_fr": "Compétences et organisation"
     },
     {
      "id": "familie",
@@ -431,7 +467,9 @@
       "familienzesumme",
       "regroupement familial",
       "familiennachzug"
-     ]
+     ],
+     "name_lb": "Familljenzesummeféierung",
+     "name_fr": "Regroupement familial"
     }
    ],
    "stichworte_rede": [
@@ -454,7 +492,11 @@
     "ona",
     "accueil des",
     "foyer fir"
-   ]
+   ],
+   "name_lb": "Immigratioun an Integratioun",
+   "kurz_lb": "Asyl, Integratioun, Sprooch, Participatioun",
+   "name_fr": "Immigration et intégration",
+   "kurz_fr": "Asile, intégration, langue, participation"
   },
   {
    "id": "klima",
@@ -493,7 +535,11 @@
     "naturschutz",
     "pompe à chaleur",
     "wärmepump"
-   ]
+   ],
+   "name_lb": "Klima an Energie",
+   "kurz_lb": "Klimaschutz, Energiepräisser, Ëmwelt",
+   "name_fr": "Climat et énergie",
+   "kurz_fr": "Protection du climat, prix de l’énergie, environnement"
   },
   {
    "id": "aussen",
@@ -531,7 +577,11 @@
     "sanction",
     "aussepolitik",
     "politique étrangère"
-   ]
+   ],
+   "name_lb": "Aussepolitik a Verteidegung",
+   "kurz_lb": "Weltlag, Arméi, Europa",
+   "name_fr": "Politique étrangère et défense",
+   "kurz_fr": "Situation internationale, armée, Europe"
   },
   {
    "id": "demokratie",
@@ -569,7 +619,11 @@
     "discrimin",
     "pressefräiheet",
     "liberté de la presse"
-   ]
+   ],
+   "name_lb": "Demokratie an Extremismus",
+   "kurz_lb": "Rechtsstaat, Bedeelegung, Extremismus",
+   "name_fr": "Démocratie et extrémisme",
+   "kurz_fr": "État de droit, participation, extrémisme"
   },
   {
    "id": "digital",
@@ -600,7 +654,11 @@
     "plattform",
     "5g",
     "glasfaser"
-   ]
+   ],
+   "name_lb": "KI an Digitales",
+   "kurz_lb": "Kënschtlech Intelligenz, Donnéeën, Verwaltung",
+   "name_fr": "IA et numérique",
+   "kurz_fr": "Intelligence artificielle, données, administration"
   },
   {
    "id": "steuern",
@@ -631,7 +689,11 @@
     "classe d’impôt",
     "classe d'impôt",
     "barème"
-   ]
+   ],
+   "name_lb": "Steieren",
+   "kurz_lb": "Steierreform, individuell Besteierung",
+   "name_fr": "Impôts",
+   "kurz_fr": "Réforme fiscale, imposition individuelle"
   },
   {
    "id": "renten",
@@ -655,7 +717,11 @@
     "pensiounsalter",
     "âge de la retraite",
     "pensiounssystem"
-   ]
+   ],
+   "name_lb": "Pensiounen",
+   "kurz_lb": "Pensiounsreform, Pensiounskeess",
+   "name_fr": "Pensions",
+   "kurz_fr": "Réforme des pensions, caisse de pension"
   },
   {
    "id": "kaufkraft",
@@ -687,7 +753,11 @@
     "deierecht",
     "allocation de vie chère",
     "teuerung"
-   ]
+   ],
+   "name_lb": "Kafkraaft an Index",
+   "kurz_lb": "Index, Tripartite, Mindestloun, Präisser",
+   "name_fr": "Pouvoir d’achat et index",
+   "kurz_fr": "Index, tripartite, salaire minimum, prix"
   },
   {
    "id": "gesundheit",
@@ -720,7 +790,11 @@
     "krankekeess",
     "assurance maladie",
     "urgence"
-   ]
+   ],
+   "name_lb": "Gesondheet",
+   "kurz_lb": "Krankekeess, Spideeler, Fleeg",
+   "name_fr": "Santé",
+   "kurz_fr": "Assurance maladie, hôpitaux, soins"
   },
   {
    "id": "mobilitaet",
@@ -756,7 +830,11 @@
     "transports en commun",
     "bus",
     "parking"
-   ]
+   ],
+   "name_lb": "Mobilitéit",
+   "kurz_lb": "Ëffentlechen Transport, Stroossen, Tram",
+   "name_fr": "Mobilité",
+   "kurz_fr": "Transports publics, routes, tram"
   },
   {
    "id": "bildung",
@@ -790,7 +868,11 @@
     "schüler",
     "élève",
     "formation professionnelle"
-   ]
+   ],
+   "name_lb": "Bildung a Sproochen",
+   "kurz_lb": "Schoul, Alphabetiséierung, Sproochen",
+   "name_fr": "Éducation et langues",
+   "kurz_fr": "École, alphabétisation, langues"
   }
  ],
  "sitzordnung": [
@@ -802,5 +884,7 @@
   "csv",
   "adr"
  ],
- "herausgeber": "piraten"
+ "herausgeber": "piraten",
+ "legislaturen_hinweis_lb": "Koalitiounen a Sëtzzuelen no Walresultat, aus allgemengem Wëssen; virun der Verëffentlechung géint elections.public.lu préiwen. Fraktiounswiessel während der Legislatur sinn net beréckiichtegt.",
+ "legislaturen_hinweis_fr": "Coalitions et nombre de sièges selon le résultat électoral, de mémoire ; à vérifier avec elections.public.lu. Les changements de groupe en cours de législature ne sont pas pris en compte."
 }

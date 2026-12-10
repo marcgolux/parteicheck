@@ -8,7 +8,9 @@
   "datum": "2023-09",
   "sprache": "de",
   "url": "https://csv.lu/files/2023/09/Walprogramm_Chamberwalen_2023.pdf",
-  "abgerufen": "2026-12-10"
+  "abgerufen": "2026-12-10",
+  "typ_lb": "Walprogramm",
+  "typ_fr": "Programme électoral"
  },
  {
   "id": "csv-2018",
@@ -19,7 +21,9 @@
   "datum": "2018",
   "sprache": "de",
   "url": "https://www.csv.lu/sites/default/files/2025-08/wahlprogramm-csv-2018.pdf",
-  "abgerufen": "2026-12-10"
+  "abgerufen": "2026-12-10",
+  "typ_lb": "Walprogramm",
+  "typ_fr": "Programme électoral"
  },
  {
   "id": "dp-2023",
@@ -30,7 +34,9 @@
   "datum": "2023",
   "sprache": "lb",
   "url": "https://walen23.demokrateschpartei.lu/copy-of-themen",
-  "abgerufen": "2026-12-10"
+  "abgerufen": "2026-12-10",
+  "typ_lb": "Walprogramm (Prioritéitesäit)",
+  "typ_fr": "Programme électoral (page des priorités)"
  },
  {
   "id": "lsap-2023",
@@ -41,7 +47,9 @@
   "datum": "2023-07",
   "sprache": "fr",
   "url": "https://lsap.lu/wp-content/uploads/2023/07/LSAP_programm2023.pdf",
-  "abgerufen": "2026-12-10"
+  "abgerufen": "2026-12-10",
+  "typ_lb": "Walprogramm",
+  "typ_fr": "Programme électoral"
  },
  {
   "id": "adr-2023",
@@ -52,7 +60,9 @@
   "datum": "2023",
   "sprache": "lb",
   "url": "https://adr.lu/wp-content/uploads/2023/09/NWP-2023_integral-1.pdf",
-  "abgerufen": "2026-12-10"
+  "abgerufen": "2026-12-10",
+  "typ_lb": "Walprogramm",
+  "typ_fr": "Programme électoral"
  },
  {
   "id": "greng-2023",
@@ -63,7 +73,9 @@
   "datum": "2023-07",
   "sprache": "de",
   "url": "https://grenglokal.lu/content/uploads/sites/51/2023/07/20230705-UpdatedWahlprogrammVersion_nomKongress-1.pdf",
-  "abgerufen": "2026-12-10"
+  "abgerufen": "2026-12-10",
+  "typ_lb": "Walprogramm",
+  "typ_fr": "Programme électoral"
  },
  {
   "id": "piraten-2023-bauen",
@@ -74,7 +86,9 @@
   "datum": "2023",
   "sprache": "lb",
   "url": "https://piraten.lu/walprogramm-2023-wunnen-zu-letzebuerg-mei-wunnenge-bauen.html",
-  "abgerufen": "2026-12-10"
+  "abgerufen": "2026-12-10",
+  "typ_lb": "Walprogramm",
+  "typ_fr": "Programme électoral"
  },
  {
   "id": "piraten-2023-lounen",
@@ -85,7 +99,9 @@
   "datum": "2023",
   "sprache": "lb",
   "url": "https://piraten.lu/walprogramm-2023-wunnen-zu-letzebuerg-lounen-mei-erschwenglech-maachen.html",
-  "abgerufen": "2026-12-10"
+  "abgerufen": "2026-12-10",
+  "typ_lb": "Walprogramm",
+  "typ_fr": "Programme électoral"
  },
  {
   "id": "piraten-2023-kafen",
@@ -96,7 +112,9 @@
   "datum": "2023",
   "sprache": "lb",
   "url": "https://piraten.lu/walprogramm-2023-wunnen-zu-letzebuerg-kafen-ennerstetzen.html",
-  "abgerufen": "2026-12-10"
+  "abgerufen": "2026-12-10",
+  "typ_lb": "Walprogramm",
+  "typ_fr": "Programme électoral"
  },
  {
   "id": "lenk-2023",
@@ -107,7 +125,9 @@
   "datum": "2023-03",
   "sprache": "fr",
   "url": "https://dei-lenk.lu/wp-content/uploads/2023/03/Programme-provisoire-2023_FR.pdf",
-  "abgerufen": "2026-12-10"
+  "abgerufen": "2026-12-10",
+  "typ_lb": "Walprogramm (provisoresch)",
+  "typ_fr": "Programme électoral (provisoire)"
  },
  {
   "id": "piraten-2023-asyl",
@@ -118,6 +138,8 @@
   "datum": "2023",
   "sprache": "lb",
   "url": "https://piraten.lu/walprogramm-2023-asylpolitik.html",
-  "abgerufen": "2026-12-10"
+  "abgerufen": "2026-12-10",
+  "typ_lb": "Walprogramm",
+  "typ_fr": "Programme électoral"
  }
 ]
