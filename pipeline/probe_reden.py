@@ -1,18 +1,24 @@
-import json, urllib.request, os, sys, re, subprocess
+import json, urllib.request, os, sys, csv, io, collections
 UA={'User-Agent':'parteicheck-probe'}
 out=sys.argv[1]; os.makedirs(out,exist_ok=True)
 def get(u): return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=300).read()
-d=json.loads(get('https://data.public.lu/api/1/datasets/chamberblietchen-globalise-par-session-legislative/'))
-res={r['title']:r['url'] for r in d['resources']}
-for name in ['2010-2011.pdf','2019-2020.pdf','2005-2006.pdf']:
-    open('/tmp/x.pdf','wb').write(get(res[name]))
-    subprocess.run(['pdftotext','/tmp/x.pdf','/tmp/x.txt'])
-    t=open('/tmp/x.txt',encoding='utf-8',errors='replace').read()
-    pages=t.split('\f')
-    mid=len(pages)//2
-    open(f'{out}/raw_{name}.txt','w').write('\n=====PAGE=====\n'.join(pages[mid:mid+4]))
-    open(f'{out}/raw_{name}_p20.txt','w').write('\n=====PAGE=====\n'.join(pages[20:23]))
-    print(name,len(pages))
-# new format non-layout sample
-open('/tmp/x.pdf','wb').write(get(res['2023-2028.pdf']))
-subprocess.run(['pdftotext','-f','400','-l','403','/tmp/x.pdf',f'{out}/raw_2023_p400.txt'])
+def dec(b):
+    try: return b.decode('utf-8-sig')
+    except UnicodeDecodeError: return b.decode('latin-1')
+log=open(f'{out}/qp_log.txt','w')
+def L(*a): print(*a,file=log,flush=True)
+for slug in ['liste-des-questions-parlementaires','liste-des-presences-en-seances-publiques','liste-des-votes-en-seances-plenieres']:
+    d=json.loads(get(f'https://data.public.lu/api/1/datasets/{slug}/'))
+    r=sorted([x for x in d['resources'] if x['format']=='csv'],key=lambda x:x['last_modified'])[-1]
+    rows=list(csv.reader(io.StringIO(dec(get(r['url'])))))
+    L('==',slug,len(rows),r['last_modified']); L(rows[0])
+    for x in rows[1:4]+rows[-3:]: L([c[:150] for c in x])
+    h=rows[0]
+    for i,c in enumerate(h):
+        vals=collections.Counter(x[i] for x in rows[1:] if len(x)>i)
+        if len(vals)<40: L('  col',i,c,vals.most_common(15))
+        else: L('  col',i,c,'distinct',len(vals), 'min',min(vals),'max',max(vals)[:40])
+d=json.loads(get('https://data.public.lu/api/1/datasets/detail-des-questions-et-reponses-parlementaires-incluant-le-texte-complet/'))
+for r in d['resources']:
+    if r['format']=='txt' and '2023-2028' in r['url']:
+        t=dec(get(r['url'])); L('== QP TXT',len(t)); L(t[:4000])
