@@ -42,6 +42,7 @@ h2{font-weight:800;font-size:1.3rem;margin:1.6em 0 .5em;border-bottom:2px solid 
 .ax{font-size:11px;fill:var(--mute)}
 .gl{stroke:var(--line);stroke-width:1}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.8rem;padding:6px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-110%);display:none;z-index:2}
+.hero .kpis{display:flex;flex-wrap:wrap;gap:12px 28px;margin:6px 0 10px}.hero .kpis div{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:8px;padding:10px 16px;min-width:220px}.hero .big{font-weight:800;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.1;color:var(--acc)}.hero .kpis span:not(.big){color:var(--mute);font-size:.9rem}
 .chip{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:3px;vertical-align:-1px}
 footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
 </style>
@@ -55,6 +56,7 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 <main>
 <h1>{{t:st_h1}}</h1>
 <p class="lead">{{t:st_lead}}</p>
+<section id="schulden" class="hero" hidden></section>
 <div class="warn" id="hinweis"></div>
 <div class="leiste" id="leiste" aria-label="{{t:st_govs}}"></div>
 <div class="filter" id="filter" role="group" aria-label="{{t:st_choose}}"></div>
@@ -74,8 +76,8 @@ let D,P={},X0=2004,X1;
 
 let B=null;
 const opt=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
-Promise.all([fetch("../data/statec/reihen.json").then(r=>r.json()),opt("../data/budget/cofog.json"),opt("../data/budget/ministerien.json"),opt("../data/budget/ressorts.json")])
- .then(([d,c,m,rs])=>{D=d;B={cofog:c,min:m,rs};budgetReihen();init()})
+Promise.all([fetch("../data/statec/reihen.json").then(r=>r.json()),opt("../data/budget/cofog.json"),opt("../data/budget/ministerien.json"),opt("../data/budget/ressorts.json"),opt("../data/budget/schulden.json")])
+ .then(([d,c,m,rs,sd])=>{D=d;B={cofog:c,min:m,rs,sd};budgetReihen();init();schuldenHero()})
  .catch(()=>{document.getElementById("inhalt").textContent=tt("load_err","Daten konnten nicht geladen werden.")});
 
 function budgetReihen(){
@@ -147,12 +149,12 @@ function zeigen(thema){
   });
 }
 
-function karte(r){
+function karte(r,o={}){
   const c=document.createElement("article");c.className="card";
   const v=r.werte,dec=Math.max(...v.map(w=>(String(w[1]).split(".")[1]||"").length));
   const first=v[0],last=v[v.length-1];
   c.innerHTML=`<h3>${tt("ser_"+r.id,r.titel)}</h3><div class="unit">${tt("unit_"+r.id,r.einheit)}</div><p class="kpi">${first[0]}: <b>${fmt(first[1],dec)}</b> → ${last[0]}: <b>${fmt(last[1],dec)}</b></p>`;
-  const W=360,H=190,L=44,R=8,T=16,B=22;
+  const W=o.W||360,H=o.H||190,L=o.W?56:44,R=8,T=16,B=22;
   const x=y=>L+(y+.5-X0)/(X1-X0)*(W-L-R);
   let lo=Math.min(...v.map(w=>w[1])),hi=Math.max(...v.map(w=>w[1]));
   if(lo>0&&lo/hi<.5)lo=0; if(hi<0)hi=0;
@@ -208,6 +210,30 @@ function ministerTabelle(){
    return `<tr><td>${m.name}</td><td>${fmt(m.eur/1e6,1)}</td><td>${fmt(m.eur/tot*100,1)} %</td><td style="text-align:left">${l.map(([n,p])=>`<span class="chip" style="background:${P[p].farbe}"></span>${n} (${P[p].name})`).join("<br>")}</td></tr>`}).join("")}</table>
   <div class="src">${tt("source","Quelle")}: ${B.min.quelle}. ${tt("license","Lizenz")}: ${B.min.lizenz}. ${B.rs?tt("rs_note",B.rs.hinweis):""}</div>`;
   return d;
+}
+function schuldenHero(){
+  const sd=B.sd;if(!sd)return;
+  const box=document.getElementById("schulden");box.hidden=false;
+  const pop=Object.fromEntries((D.reihen.find(r=>r.id==="bevoelkerung")||{werte:[]}).werte);
+  const kopf=sd.mio_eur.filter(([j])=>pop[j]).map(([j,v])=>[j,Math.round(v*1e6/pop[j])]);
+  const R0={quelle:sd.quelle,lizenz:sd.lizenz,url:sd.url,ressort:"finanzen"};
+  const reihen={
+    eur:{...R0,id:"schuld_eur",titel:tt("ser_schuld_eur","Staatsschuld"),einheit:tt("unit_schuld_eur","Mio. €, Gesamtstaat (Maastricht)"),werte:sd.mio_eur},
+    bip:{...R0,id:"schuld_bip",titel:tt("ser_schuld_bip","Staatsschuld im Verhältnis zur Wirtschaftsleistung"),einheit:tt("unit_schuld_bip","% des BIP"),werte:sd.pct_bip},
+    kopf:{...R0,id:"schuld_kopf",titel:tt("ser_schuld_kopf","Staatsschuld pro Einwohner"),einheit:tt("unit_schuld_kopf","€ pro Einwohner (Bevölkerung am 31.12.)"),werte:kopf}};
+  const le=sd.mio_eur.at(-1),lb=sd.pct_bip.at(-1),lk=kopf.at(-1),fe=sd.mio_eur[0],fk=kopf[0];
+  box.innerHTML=`<h2 style="margin-top:.6em">${tt("debt_h","Staatsverschuldung")}</h2>
+  <div class="kpis">
+   <div><span class="big">${fmt(le[1]/1000,1)} ${tt("bn","Mrd. €")}</span><span>${tt("debt_total","Schulden des Gesamtstaats")} ${le[0]}<br>${fe[0]}: ${fmt(fe[1]/1000,1)} ${tt("bn","Mrd. €")}</span></div>
+   <div><span class="big">${fmt(lb[1],1)} %</span><span>${tt("debt_gdp","des BIP")} ${lb[0]}<br>${sd.pct_bip[0][0]}: ${fmt(sd.pct_bip[0][1],1)} %</span></div>
+   ${lk?`<div><span class="big">${fmt(lk[1],0)} €</span><span>${tt("debt_cap","pro Einwohner")} ${lk[0]}<br>${fk[0]}: ${fmt(fk[1],0)} €</span></div>`:""}
+  </div>
+  <div class="filter" role="group" id="schuldwahl"></div><div id="schuldkarte"></div>`;
+  const wahl=box.querySelector("#schuldwahl"),ziel=box.querySelector("#schuldkarte");
+  const zeig=k=>{ziel.innerHTML="";ziel.appendChild(karte(reihen[k],innerWidth<700?{W:380,H:230}:{W:1100,H:300}));wahl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k))};
+  [["eur",tt("btn_eur","Mio. €")],["bip",tt("unit_schuld_bip","% des BIP")],["kopf",tt("debt_cap","pro Einwohner")]].forEach(([k,l])=>{
+    if(!reihen[k].werte.length)return;const b=document.createElement("button");b.dataset.k=k;b.textContent=l;b.onclick=()=>zeig(k);wahl.appendChild(b)});
+  zeig("eur");
 }
 function nice(lo,hi,n){const s=Math.pow(10,Math.floor(Math.log10((hi-lo)/n)));const st=[1,2,2.5,5,10].map(m=>m*s).find(m=>(hi-lo)/m<=n)||s*10;const out=[];for(let t=Math.ceil(lo/st)*st;t<=hi+1e-9;t+=st)out.push(+t.toFixed(6));return out}
 function kurz(v){const a=Math.abs(v);if(a>=1e6)return fmt(v/1e6,1)+" Mio";if(a>=1e4)return fmt(v/1e3,0)+"k";return fmt(v,2)}
