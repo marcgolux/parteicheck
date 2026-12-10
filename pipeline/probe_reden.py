@@ -1,21 +1,18 @@
 import json, urllib.request, os, sys, re, subprocess
 UA={'User-Agent':'parteicheck-probe'}
 out=sys.argv[1]; os.makedirs(out,exist_ok=True)
-log=open(f'{out}/log2.txt','w')
-def L(*a): print(*a); print(*a,file=log,flush=True)
 def get(u): return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=300).read()
 d=json.loads(get('https://data.public.lu/api/1/datasets/chamberblietchen-globalise-par-session-legislative/'))
-for r in d['resources']: L('R',r['title'],r.get('filesize'),r['last_modified'],r['url'])
-d2=json.loads(get('https://data.public.lu/api/1/datasets/?q=chamberblietchen&page_size=20'))
-for x in d2['data']: L('DS',x['slug'],len(x['resources']))
-url=sorted([r for r in d['resources'] if '2023-2028' in r['url']],key=lambda r:r.get('filesize') or 0)[-1]['url']
-open('/tmp/cb.pdf','wb').write(get(url)); L('got',url)
-subprocess.run(['pdftotext','-layout','/tmp/cb.pdf','/tmp/cb.txt'])
-subprocess.run(['pdfinfo','/tmp/cb.pdf'],stdout=open(f'{out}/pdfinfo.txt','w'))
-t=open('/tmp/cb.txt',encoding='utf-8',errors='replace').read()
-L('chars',len(t))
-open(f'{out}/cb_head.txt','w').write(t[:60000])
-i=t.find('Goergen'); open(f'{out}/cb_goergen.txt','w').write(t[max(0,i-3000):i+12000])
-pat=re.compile(r'^\s*(M\.|Mme|Madame|Monsieur)\s+[A-ZÉ][^\n]{0,60}(\([^)]*\))?\s*[.:]?[-–]',re.M)
-ms=pat.findall(t); L('speakerlines',len(ms))
-open(f'{out}/cb_speakers.txt','w').write('\n'.join(m.group(0) for m in list(pat.finditer(t))[:300]))
+res={r['title']:r['url'] for r in d['resources']}
+for name in ['2010-2011.pdf','2019-2020.pdf','2005-2006.pdf']:
+    open('/tmp/x.pdf','wb').write(get(res[name]))
+    subprocess.run(['pdftotext','/tmp/x.pdf','/tmp/x.txt'])
+    t=open('/tmp/x.txt',encoding='utf-8',errors='replace').read()
+    pages=t.split('\f')
+    mid=len(pages)//2
+    open(f'{out}/raw_{name}.txt','w').write('\n=====PAGE=====\n'.join(pages[mid:mid+4]))
+    open(f'{out}/raw_{name}_p20.txt','w').write('\n=====PAGE=====\n'.join(pages[20:23]))
+    print(name,len(pages))
+# new format non-layout sample
+open('/tmp/x.pdf','wb').write(get(res['2023-2028.pdf']))
+subprocess.run(['pdftotext','-f','400','-l','403','/tmp/x.pdf',f'{out}/raw_2023_p400.txt'])
