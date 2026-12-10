@@ -1,0 +1,37 @@
+name: gemeinden-probe
+on:
+  push:
+    branches: [claude/project-thread-9g7goi]
+    paths: [.github/workflows/gemeinden-probe.yml]
+concurrency: gemeinden-probe
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PDFs holen und Text extrahieren
+        continue-on-error: true
+        run: |
+          sudo apt-get -qq install -y poppler-utils >/dev/null || true
+          mkdir -p probe && cd probe
+          while read n u; do
+            curl -sSL -m 60 -A "parteicheck.lu (nicht-kommerziell)" -o "$n.pdf" "$u" || { echo "FEHLER $n" >> log.txt; continue; }
+            pdftotext -layout "$n.pdf" "$n.txt" || echo "pdftotext-Fehler $n" >> log.txt
+            pdfinfo "$n.pdf" | grep -E 'Pages|Producer' | sed "s/^/$n: /" >> log.txt
+            rm -f "$n.pdf"; sleep 2
+          done <<'L'
+          sanem_20261127 https://www.suessem.lu/wp-content/uploads/2023/03/20261127_pv_public.pdf
+          sanem_20260116 https://www.suessem.lu/wp-content/uploads/2023/03/20260116_pv-public.pdf
+          sanem_rapport_kk26_03 https://www.suessem.lu/wp-content/uploads/2023/03/KK26_03_FR_digi-2.pdf
+          kayl_bull_0426 https://www.kayl.lu/wp-content/uploads/2026/06/Kayl-Bulletin-communal-04-2026.pdf
+          remich_buet_2606 https://bierger.remich.lu/wp-content/uploads/sites/3/2026/11/De-Buet_Nov_Dec_26_BAT_web_SP.pdf
+          L
+          curl -sSL -m 30 -A "parteicheck.lu (nicht-kommerziell)" https://www.suessem.lu/fr/seance-year/2023/ -o sanem_2023.html || true
+          ls -la >> log.txt
+      - name: Ergebnis committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add probe && git commit -qm "Probe: Gemeinderatsberichte" && git push origin HEAD:claude/project-thread-9g7goi || echo "::warning::nichts zu committen"
