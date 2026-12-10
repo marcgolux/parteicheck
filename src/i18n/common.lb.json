@@ -147,5 +147,17 @@
  "ka_in_detail": "{n} Zousoen a Koalitiounsaccorden zu dësem Punkt",
  "privacy_h": "Dateschutz",
  "privacy": "Dës Säit setzt keng Cookien a bannt keng Servicer vun Drëtte fir d'Moosse vun der Reechwäit an. Fir eng einfach Visiteursstatistik zielt eisen eegene Server d'Säitenopruffer, d'Themen, d'Sprooch, d'Aart vum Apparat (no der Fënsterbreet) an d'Websäit, vun där een hei hikomm ass. IP-Adresse ginn net gespäichert; fir verschidde Visiteuren ze zielen, gëtt just fir den aktuellen Dag en net ëmkéierbaren Hashwäert gebilt an duerno geläscht. Mat „Do Not Track“ oder „Global Privacy Control“ gëtt net gezielt. Rechtsgrondlag: berechtegt Interessi (Art. 6 Abs. 1 Bst. f DSGVO). KI-Chat checki: Deng Fro (a bei Nofroen déi lescht Messagen aus dësem Chat) gëtt fir d’Äntwert un Anthropic PBC (USA, Claude-API) geschéckt; Anthropic veraarbecht se als Optragsveraarbechter a benotzt API-Donnéeë net fir ze trainéieren. Mir späicheren de Wuertlaut net, just Zielungen (Theema, genannte Parteien, Sprooch, Schwieregkeet) an, fir datt déi selwecht Fro net nach eng Kéier gerechent gëtt, d’Äntwert bis zu 7 Deeg ënner engem net ëmkéierbaren Hashwäert. Géint Mëssbrauch zielt de Server d’Froen pro Besucher an Dag iwwer en Hashwäert, deen all Dag wiesselt, ouni IP-Adressen ze späicheren; däi Browser léist virun all Fro eng kleng Rechenaufgab (keng Cookien, keen Drëttubidder). De Verlaf bleift just an dësem Browser-Tab. Gëff keng perséinlech Donnéeën am Chat an. Rechtsgrondlag: berechtegt Interessi (Art. 6 Abs. 1 Bst. f DSGVO); Iwwerdroung an d’USA op Basis vum EU-US Data Privacy Framework respektiv vu Standardvertragsklauselen.",
- "nav_stemmcheck": "Stëmmcheck"
+ "nav_stemmcheck": "Stëmmcheck",
+ "sc_t_kick": "Nei: Stëmmcheck",
+ "sc_t_h": "Wéi eng Partei stëmmt wierklech wéi Dir?",
+ "sc_t_lead": "Keen Walversprieche-Quiz: Mir vergläichen Är Meenung mat deem, wat d’Parteien an der Chamber tatsächlech gestëmmt hunn. All Äntwert mat Quell, ëmmer mat den aktuellsten Themen.",
+ "sc_t_1": "Beäntwert kuerz Thesen zu aktuellen Themen, vu Wunnen bis Pensiounen.",
+ "sc_t_2": "Mir vergläichen mat de richtegen Ofstëmmungen an der Chamber, net mat Verspriechen.",
+ "sc_t_3": "Kuckt, wien zu Iech passt, a wou eng Partei anescht gestëmmt huet, wéi se an hirem Programm versprach huet.",
+ "sc_t_cta": "Stëmmcheck maachen",
+ "sc_t_mock_n": "Beispill",
+ "sc_t_mock_q": "D’Police soll Leit vu bestëmmte Plazen dierfe wegweisen.",
+ "sc_t_yes": "Jo",
+ "sc_t_neu": "Neutral",
+ "sc_t_no": "Nee"
 }
