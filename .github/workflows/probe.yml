@@ -10,16 +10,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Import
-        run: |
-          python3 pipeline/import_chd.py probe/chd
-          ls -la probe/chd
-          python3 - <<'PY'
-          import json
-          for f in ['abstimmungen','gesetze','motionen']:
-              d=json.load(open(f'probe/chd/{f}.json')); json.dump(d[:40],open(f'probe/chd/{f}.sample.json','w'),ensure_ascii=False,indent=1)
-          PY
+      - name: Probe Reden
+        run: python3 pipeline/probe_reden.py probe/reden || true
       - name: Commit
         run: |
           git config user.name "parteicheck-bot"; git config user.email "actions@users.noreply.github.com"
-          git add probe; git commit -m "probe import" && git push
+          git add probe; git commit -m "probe reden" && git push
