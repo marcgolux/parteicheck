@@ -134,5 +134,6 @@
  "ab_k_ges": "Gesetzesprojekte und -vorschläge",
  "ab_wort_list": "Wortmeldungen im Plenum ({n})",
  "ab_wort_note": "Je Sitzung und Tagesordnungspunkt einmal gezählt. Quelle: Liste der Wortmeldungen der Chamber, 2013 bis 2024.",
- "ab_ges_list": "Gesetzesprojekte und -vorschläge als Autor(in) ({n})"
+ "ab_ges_list": "Gesetzesprojekte und -vorschläge als Autor(in) ({n})",
+ "ab_vote_cb": "Abstimmungen vor 10/2021 (und an Tagen ohne offene Daten) wurden automatisch aus den gedruckten Sitzungsberichten (Chamberblietchen) gelesen. Einzelne Namen können fehlen; „≈“: Datum nur ungefähr bekannt."
 }

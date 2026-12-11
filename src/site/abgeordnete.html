@@ -102,7 +102,7 @@ const LANG = document.documentElement.lang;
 const tx = (k, o = {}) => String(T[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => o[x] ?? '');
 const col = c => /^#[0-9a-f]{3,8}$/i.test(String(c ?? '')) ? c : '#8a8a8a';
 const safeUrl = u => /^https?:\/\/[^\s"'<>]+$/i.test(String(u ?? '').trim()) ? String(u).trim() : null;
-const VSTART = () => { const v = (IDX.quellen?.votes?.von || ''); return v ? v.slice(5, 7) + '/' + v.slice(0, 4) : '2021'; };
+const VSTART = () => { const v = (IDX.quellen?.votes_archiv?.von || IDX.quellen?.votes?.von || ''); return v ? v.slice(5, 7) + '/' + v.slice(0, 4) : '2021'; };
 function setKids(el, ...kids) { el.replaceChildren(...kids.flat(9).filter(c => c != null && c !== false)); }
 function h(tag, a, ...kids) {
   const e = document.createElement(tag);
@@ -347,11 +347,12 @@ function stimmTabelle(vs) {
   const tb = h('tbody');
   const inp = h('input', {type: 'search', placeholder: tx('ab_vote_search'), 'aria-label': tx('ab_vote_search'), style: 'font:inherit;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);flex:1;max-width:360px'});
   const btn = h('button', {type: 'button', 'aria-pressed': 'false'}, tx('ab_only_dev'));
-  const titel = v => { const x = VOTES && VOTES.get(v[0] + '|' + v[1]); return x && x.titel ? x.titel : ''; };
+  const titel = v => { if (v[5]) return v[5]; const x = VOTES && VOTES.get(v[0] + '|' + v[1]); return x && x.titel ? x.titel : ''; };
+  const cb = vs.some(v => String(v[6] || '').startsWith('cb'));
   const draw = () => {
     const nq = norm(q);
     const xs = vs.filter(v => (!nurAbw || v[4]) && (!nq || norm(v[1] + ' ' + titel(v)).includes(nq)));
-    setKids(tb, ...xs.slice(0, 400).map(v => h('tr', {}, h('td', {class: 'n'}, dt(v[0])), h('td', {}, h('b', {}, v[1]), titel(v) ? h('div', {class: 'note'}, titel(v)) : null),
+    setKids(tb, ...xs.slice(0, 400).map(v => h('tr', {}, h('td', {class: 'n'}, (String(v[6] || '').endsWith('~') ? '≈ ' : '') + dt(v[0])), h('td', {}, h('b', {}, v[1]), titel(v) ? h('div', {class: 'note'}, titel(v)) : null),
       h('td', {}, h('span', {class: 'st ' + v[2]}, tx('ab_r_' + v[2]))), h('td', {}, v[3] ? h('span', {class: 'st ' + v[3], style: 'opacity:.75'}, tx('ab_r_' + v[3])) : '–', v[4] ? h('div', {class: 'dev'}, tx('ab_dev')) : null))));
     cnt.textContent = tx('ab_vote_count', {n: xs.length, m: vs.length});
   };
@@ -360,7 +361,7 @@ function stimmTabelle(vs) {
   inp.addEventListener('input', () => { q = inp.value; draw(); });
   wrap.append(h('b', {}, tx('ab_vote_list')), h('div', {class: 'tools'}, inp, h('span', {class: 'pills'}, btn), cnt),
     h('div', {class: 'scroll'}, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, tx('ab_date')), h('th', {}, tx('ab_vote_obj')), h('th', {}, tx('ab_vote_own')), h('th', {}, tx('ab_vote_line')))), tb)),
-    h('p', {class: 'note'}, tx('ab_vote_note')));
+    h('p', {class: 'note'}, tx('ab_vote_note')), cb ? h('p', {class: 'note'}, tx('ab_vote_cb')) : null);
   draw();
   if (!VOTES) J('../data/chd/abstimmungen.json').then(a => { VOTES = new Map(a.map(v => [v.datum + '|' + v.code, v])); draw(); }).catch(() => {});
   return wrap;

@@ -293,6 +293,57 @@ def run(out):
     log('Stimmen geladen')
     meta['stimmwerte'] = dict(werte)
     meta['votes']['von'] = min((d for d, _ in stimmen), default='')[:10]
+    # Namentliche Abstimmungen vor/neben 109 aus dem Chamberblietchen (src/data/stimmen_archiv.json, siehe stimmen_archiv.py):
+    # nur Tage, für die 109 keine Stimmen hat. Abwesend nur bei Abstimmungen, deren Namenslisten genau zum Ergebnissatz passen.
+    archiv_info = {}            # (dt, vn) -> [projet_nr, datum_genau, pruefung]
+    try:
+        sa = json.load(open(ROOT / 'src' / 'data' / 'stimmen_archiv.json', encoding='utf-8'))
+        tage109 = {d[:10] for d, _ in stimmen}
+        nk = {}
+        for i, n in enumerate(sa['namen']):
+            nk[i] = R.find(n) or R.find(n, fuzzy=True)
+
+        def partei_am(k, d):
+            ms = [m for m in mandate.get(k, []) if m['partei']]
+            for m in ms:
+                if (m['von'] or '0') <= d <= (m['bis'] or '9999'):
+                    return m['partei']
+            return min(ms, key=lambda m: abs(int((m['von'] or d)[:4]) - int(d[:4])))['partei'] if ms else ''
+
+        GEG = {'loi': 'Projet de loi', 'amendement': 'Amendement', 'motion': 'Motion', 'resolution': 'Résolution', 'ordre_du_jour': "Ordre du jour"}
+        zaehl = collections.Counter(); n_arch = 0
+        for dt, genau, sess, sea, typ, nr, pruef, lst in sa['stimmen']:
+            if not dt or dt in tage109:
+                continue
+            vn = GEG.get(typ, typ) + (f' {nr}' if typ == 'loi' and nr else f' (projet de loi {nr})' if nr else '')
+            zaehl[(dt, vn)] += 1
+            if zaehl[(dt, vn)] > 1:
+                vn += f' [{zaehl[(dt, vn)]}]'
+            s = {}
+            for r, ix in lst.items():
+                for i in ix:
+                    k = nk.get(i)
+                    if k and k not in s:
+                        s[k] = (partei_am(k, dt), r)
+            if len(s) < 3:
+                continue
+            if pruef == 2:
+                for k, ms in mandate.items():
+                    if k not in s and any((m['von'] or '9') <= dt <= (m['bis'] or '9999') for m in ms if not m.get('bis_geschaetzt')):
+                        s[k] = (partei_am(k, dt), 'a')
+                if len(s) > 60:
+                    s = {k: v for k, v in s.items() if v[1] != 'a'}
+            stimmen[(dt, vn)] = s
+            archiv_info[(dt, vn)] = [nr, genau, pruef]
+            for k, (p, r) in s.items():
+                if r != 'a' and p:
+                    zugehoerig[k].append((dt, p))
+            n_arch += 1
+        meta['votes_archiv'] = {'von': min((d for d, _ in archiv_info), default=''), 'bis': max((d for d, _ in archiv_info), default=''),
+                                'anzahl': n_arch, 'quelle': sa.get('quelle', '')}
+        log(f'Abstimmungsarchiv: {n_arch} Abstimmungen')
+    except Exception as e:
+        print('Abstimmungsarchiv übersprungen:', repr(e)[:160])
     votes_leg = collections.defaultdict(list)
     for (dt, vn) in sorted(stimmen):
         votes_leg[leg_of(dt[:10])].append((dt, vn))
@@ -412,9 +463,11 @@ def run(out):
                     mo[k].append(m)
     # Gesetzesprojekte und -vorschläge (112, ab 1965) nach Autor: Vorschläge als Abgeordnete(r), Projekte als Regierungsmitglied
     gesetze = collections.defaultdict(list)
+    gtitel = {}
     try:
         lr, meta['gesetze'] = latest_csv('liste-des-projets-et-propositions-de-lois')
         for r in lr:
+            gtitel[(r.get('LAW_NUMBER') or '').strip()] = ' '.join((r.get('LAW_TITLE') or '').split())[:300]
             dep = iso(r.get('LAW_DEPOSIT_DATE', '')[:10]) or r.get('LAW_DEPOSIT_DATE', '')[:10]
             if not dep or dep < '1994-06-12':
                 continue
@@ -505,7 +558,8 @@ def run(out):
                 linie = fr.most_common(1)[0][0] if fr else ''
                 ab = 1 if (r != 'a' and linie and r != linie and fr[linie] > fr[r]) else 0
                 abw += ab
-                liste.append([dt[:10], vn, r, linie, ab])
+                ai = archiv_info.get((dt, vn))
+                liste.append([dt[:10], vn, r, linie, ab] + ([gtitel.get(ai[0], ''), 'cb' + ('' if ai[1] else '~')] if ai else []))
             if moeglich:
                 legs[lid]['abstimmungen'] = {'ja': c['j'], 'nein': c['n'], 'enthaltung': c['e'], 'abwesend': c['a'], 'gesamt': moeglich, 'abweichend': abw,
                                             'zeitraum': [vl[0][0][:10], vl[-1][0][:10]]}
