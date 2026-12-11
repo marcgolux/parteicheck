@@ -99,15 +99,15 @@ def run(out):
     # ---------- Parlamentarische Fragen
     qr, meta['fragen'] = latest_csv('liste-des-questions-parlementaires')
     TYP = {'ECRITE': 'schriftlich', 'ORALE': 'mündlich', 'URGENTE': 'dringend', 'AVEC DEBAT': 'mit Debatte'}
-    fragen = []
+    fragen = []; fragen_alt = []   # vor 2004: nur fürs Abgeordneten-Archiv (fragen_archiv.json)
     for r in qr:
         d = r['question_chd_entry_date'][:10]
-        if d < '2004-01-01':
+        if d < '1994-01-01':
             continue
         autoren = [re.sub(r',\s*D[ée]put[ée]e?$', '', a).strip() for a in r['question_authors'].split(';') if a.strip() and a.strip() != 'null']
         parteien = [partei(a, d[:4]) for a in autoren]
         antw = r['response_deposit_date'][:10] if r['response_deposit_date'] not in ('', 'null') else ''
-        fragen.append({'nr': r['question_number'], 'leg': r['legislature_number'], 'datum': d, 'typ': TYP.get(r['question_type'], r['question_type'].lower()),
+        (fragen if d >= '2004-01-01' else fragen_alt).append({'nr': r['question_number'], 'leg': r['legislature_number'], 'datum': d, 'typ': TYP.get(r['question_type'], r['question_type'].lower()),
                        'titel': ' '.join(r['question_title'].split())[:300], 'autoren': autoren, 'parteien': parteien,
                        'an': [x.split(',')[0].strip() for x in r['question_recipients'].split(';') if x.strip() and x.strip() != 'null'],
                        'antwort': antw})
@@ -127,6 +127,7 @@ def run(out):
     for q in fragen:
         q['legislatur'] = leg_of(q['datum'])
     json.dump(fragen, open(out / 'fragen.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump(sorted(fragen_alt, key=lambda x: x['datum'], reverse=True), open(out / 'fragen_archiv.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     qp_jahr = collections.defaultdict(collections.Counter)     # partei -> jahr -> anzahl (jede Frage einmal je Partei)
     qp_leg = collections.defaultdict(collections.Counter)      # partei -> legislatur -> anzahl
     P = collections.defaultdict(lambda: collections.defaultdict(lambda: {'partei': collections.Counter(), 'qp': 0,

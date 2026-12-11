@@ -1,4 +1,4 @@
-"""Profile aller Abgeordneten seit 2004 (chd.lu Open Data, CC0, plus öffentliche Profilseiten chd.lu/fr/deputy/<id>).
+"""Profile aller Abgeordneten seit 1999 (Fragen ab 1995) (chd.lu Open Data, CC0, plus öffentliche Profilseiten chd.lu/fr/deputy/<id>).
 
 Schreibt nach <out>/:
   abgeordnete.json      Übersicht: je Person Name, Parteien, Legislaturen, Kennzahlen
@@ -17,7 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 API = 'https://data.public.lu/api/1/datasets/{}/'
 CHD = 'https://www.chd.lu'
 UA = {'User-Agent': 'parteicheck-import'}
-WAHL = [('2004-2009', '2004-06-13'), ('2009-2013', '2009-06-07'), ('2013-2018', '2013-10-20'),
+WAHL = [('1994-1999', '1994-06-12'), ('1999-2004', '1999-06-13'), ('2004-2009', '2004-06-13'), ('2009-2013', '2009-06-07'), ('2013-2018', '2013-10-20'),
         ('2018-2023', '2018-10-14'), ('2023-2028', '2023-10-08')]
 PARTY = {'csv': 'csv', 'dp': 'dp', 'lsap': 'lsap', 'adr': 'adr', 'dei greng': 'greng', 'dei lenk': 'lenk', 'piraten': 'piraten',
          'fokus': 'fokus', 'kpl': 'kpl', 'liberte - fraiheet !': 'fraiheet', 'liberte - fraiheet': 'fraiheet'}
@@ -269,7 +269,7 @@ def run(out):
     alt, meta['fruehere'] = latest_csv('liste-des-anciens-deputes')
     for r in alt:
         bis = iso(r['END_DATE'])
-        if bis and bis < '2004-06-13':
+        if bis and bis < '1994-06-12':
             continue
         k = R.add(r['FIRSTNAME'], r['NAME'], jahrgang=iso(r.get('BIRTH_DATE'))[:4])
         mandate[k].append({'von': iso(r['START_DATE']), 'bis': bis, 'partei': pid(r.get('POLITICAL_PARTY') or r.get('POLITICAL_GROUP')),
@@ -320,7 +320,7 @@ def run(out):
         if not k:
             continue
         von, bis = iso(r['rol_date_debut']), iso(r['rol_date_fin'])
-        if bis and bis < '2004-06-13':
+        if bis and bis < '1994-06-12':
             continue
         organe[k].append({'typ': r['grp_type_nom'].strip(), 'organ': ' '.join(r['grp_titre'].split()), 'rolle': r['rol_intitule'].strip(),
                           'zusatz': ' '.join((r.get('rol_volet') or '').split())[:160], 'von': von, 'bis': bis,
@@ -393,14 +393,16 @@ def run(out):
 
     log('chd-Profile fertig')
     # QP, Motionen (vom Import davor geschrieben), Reden (src/site/data/reden)
-    fragen = json.load(open(out / 'fragen.json', encoding='utf-8')) if (out / 'fragen.json').exists() else []
+    lade = lambda n: json.load(open(out / n, encoding='utf-8')) if (out / n).exists() else []
+    fragen = lade('fragen.json') + lade('fragen_archiv.json')
     qp = collections.defaultdict(list)
     for q in fragen:
+        q['legislatur'] = leg_of(q['datum'])
         for a in q['autoren']:
             k = R.find(a) or R.find(a, fuzzy=True)
             if k:
                 qp[k].append(q)
-    mots = json.load(open(out / 'motionen.json', encoding='utf-8')) if (out / 'motionen.json').exists() else []
+    mots = lade('motionen.json') + lade('motionen_archiv.json')
     mo = collections.defaultdict(list)
     for m in mots:
         for a in re.split(r',\s*(?=Monsieur|Madame)', m['autoren']):
@@ -408,6 +410,38 @@ def run(out):
                 k = R.find(a) or R.find(a, fuzzy=True)
                 if k:
                     mo[k].append(m)
+    # Gesetzesprojekte und -vorschläge (112, ab 1965) nach Autor: Vorschläge als Abgeordnete(r), Projekte als Regierungsmitglied
+    gesetze = collections.defaultdict(list)
+    try:
+        lr, meta['gesetze'] = latest_csv('liste-des-projets-et-propositions-de-lois')
+        for r in lr:
+            dep = iso(r.get('LAW_DEPOSIT_DATE', '')[:10]) or r.get('LAW_DEPOSIT_DATE', '')[:10]
+            if not dep or dep < '1994-06-12':
+                continue
+            for a in re.split(r';|,\s*(?=Monsieur|Madame|M\.|Mme)', r.get('LAW_AUTHORS') or ''):
+                a = a.split(',')[0].strip()
+                k = (R.find(a) or R.find(a, fuzzy=True)) if a else None
+                if k:
+                    gesetze[k].append([dep, (r.get('LAW_NUMBER') or '').strip(), (r.get('LAW_TYPE') or '').strip(),
+                                       ' '.join((r.get('LAW_TITLE') or '').split())[:300], (r.get('LAW_STATUS') or '').strip()])
+    except Exception as e:
+        print('Gesetze übersprungen:', repr(e)[:160])
+    # Wortmeldungen im Plenum (108, 2013–2024): je Sitzung und Tagesordnungspunkt einmal
+    wort = collections.defaultdict(dict)
+    try:
+        ir, meta['wortmeldungen'] = latest_csv('liste-des-interventions-en-seances-plenieres')
+        for r in ir:
+            d = iso(r.get('MEETING_DATE', '')[:10]) or r.get('MEETING_DATE', '')[:10]
+            k = R.find(f"{r.get('FIRSTNAME', '')} {r.get('NAME', '')}") or R.find(f"{r.get('FIRSTNAME', '')} {r.get('NAME', '')}", fuzzy=True)
+            if not k or not d:
+                continue
+            thema = ' '.join((r.get('AGENDA_ITEM') or r.get('EVENT_TITLE') or '').split())[:240]
+            wort[k].setdefault((d, thema), [d, thema, ' '.join((r.get('RUBRIQUE') or '').split())[:80]])
+        if ir:
+            meta['wortmeldungen']['von'] = min(x[0] for v in wort.values() for x in v.values())
+            meta['wortmeldungen']['bis'] = max(x[0] for v in wort.values() for x in v.values())
+    except Exception as e:
+        print('Wortmeldungen übersprungen:', repr(e)[:160])
     reden = collections.defaultdict(list)
     rd = ROOT / 'src/site/data/reden'
     for f in sorted(rd.glob('*.json')) if rd.exists() else []:
@@ -488,10 +522,17 @@ def run(out):
             r = [x for t, x in reden.get(k, []) if leg_of(x['datum']) == lid]
             if r:
                 legs[lid]['reden'] = len(r)
+            g = [x for x in gesetze.get(k, []) if leg_of(x[0]) == lid]
+            if g:
+                legs[lid]['gesetze'] = len(g)
+            w = [x for x in wort.get(k, {}).values() if leg_of(x[0]) == lid]
+            if w:
+                legs[lid]['wortmeldungen'] = len(w)
             o = [x for x in organe.get(k, []) if (x['von'] and leg_of(x['von']) == lid)]
             if o:
                 legs[lid]['organe'] = len(o)
-        legs = {l: v for l, v in legs.items() if v}
+        # eine Legislatur zählt nur mit Mandat oder eigener parlamentarischer Tätigkeit (Organe und Regierungsprojekte allein nicht)
+        legs = {l: v for l, v in legs.items() if set(v) - {'organe', 'gesetze'}}
         if not legs:
             continue
         reg = regierungsaemter(cp)
@@ -508,6 +549,8 @@ def run(out):
             'abstimmungen': sorted(liste, reverse=True),
             'fragen': [[q['nr'], q['datum'], q['typ'], q['titel'], q['an'], q['antwort']] for q in qp.get(k, [])],
             'motionen': [[m['depot'], m['typ'], m['untertyp'], m['titel'], m['status'], m['autoren']] for m in sorted(mo.get(k, []), key=lambda m: m['depot'], reverse=True)],
+            'gesetze': sorted(gesetze.get(k, []), reverse=True),
+            'wortmeldungen': sorted(wort.get(k, {}).values(), reverse=True),
             'reden': [[x['datum'], t, x['auszug'][:420], x['pdf']] for t, x in sorted(reden.get(k, []), key=lambda r: r[1]['datum'], reverse=True)],
             'finanzen': {'erklaerungen': [dict(e, auszug={k2: v for k2, v in fin[e['url']].items() if not k2.startswith('_')}) if e['url'] in fin else e for e in cp.get('erklaerungen', [])], 'taetigkeiten_aktuell': cp.get('nebentaetigkeiten_aktuell', []),
                          'taetigkeiten_frueher': cp.get('nebentaetigkeiten_frueher', []), 'abgerufen': cp.get('abgerufen', '')},
@@ -519,6 +562,7 @@ def run(out):
         index.append({'id': k, 'name': P['name'], 'nachname': P['nachname'], 'aktiv': aktiv, 'partei': partei_jetzt,
                       'parteien': list(dict.fromkeys(s['partei'] for s in seg)), 'legs': list(legs), 'wahlbezirk': prof['wahlbezirk'],
                       'regierung': bool(reg), 'wechsel': len(wechsel), 'qp': len(prof['fragen']), 'motionen': len(prof['motionen']), 'reden': len(prof['reden']),
+                      'gesetze': len(prof['gesetze']), 'wortmeldungen': len(prof['wortmeldungen']),
                       'abst': [sum(a['gesamt'] - a['abwesend'] for a in ab), sum(a['gesamt'] for a in ab), sum(a['abweichend'] for a in ab)] if ab else None,
                       'praesenz': [pz.get('PRESENT', 0), sum(pz.values())] if pz else None,
                       'erklaerungen': len(prof['finanzen']['erklaerungen'])})
