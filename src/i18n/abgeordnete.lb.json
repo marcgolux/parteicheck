@@ -26,7 +26,7 @@
  "ab_chd_profile": "Profil op chd.lu",
  "ab_k_legs": "Legislaturen zënter 2004",
  "ab_k_part": "Deelhuel un Ofstëmmungen",
- "ab_k_part_t": "{a} vun {b} nimmentlechen Ofstëmmungen (Donnéeën ab 2018)",
+ "ab_k_part_t": "{a} vun {b} nimmentlechen Ofstëmmungen (Donnéeën ab {s})",
  "ab_k_pres": "Presenz an de Sëtzungen",
  "ab_k_pres_t": "Presenz an ëffentleche Sëtzungen (Donnéeën 07/2019–03/2025)",
  "ab_k_qp": "parlamentaresch Froen",
@@ -61,7 +61,7 @@
  "ab_pres_note": "{n} Sëtzunge mat Presenzlëscht. De Presenz-Datesaz vun der Chamber geet nëmme vun 07/2019 bis 03/2025.",
  "ab_qp_year": "Parlamentaresch Froen pro Joer",
  "ab_pres_year": "Presenz pro Joer",
- "ab_no_votes_data": "Fir dës Legislatur publizéiert d'Chamber keng eenzel Stëmmen a keng Presenzlëschten als oppen Donnéeën (eenzel Stëmmen ab 2018, Presenz 07/2019–03/2025).",
+ "ab_no_votes_data": "Fir dës Legislatur publizéiert d'Chamber keng eenzel Stëmmen a keng Presenzlëschten als oppen Donnéeën (eenzel Stëmmen ab {s}, Presenz 07/2019–03/2025).",
  "ab_vote_list": "All Stëmme vun dëser Legislatur",
  "ab_vote_search": "Ofstëmmung sichen (Nummer, Titel)",
  "ab_only_dev": "nëmmen Ofwäichungen",
@@ -128,5 +128,6 @@
  "ab_kat_V": "100.001–200.000 €",
  "ab_kat_VI": "iwwer 200.000 €",
  "ab_dpc_traeger": "Käschten iwwerholl vun",
- "ab_dpc_leist": "Leeschtungen"
+ "ab_dpc_leist": "Leeschtungen",
+ "ab_mand_est": "Zäitraum geschat no Ofstëmmungen a Presenz"
 }

@@ -275,7 +275,7 @@ def run(out):
         mandate[k].append({'von': iso(r['START_DATE']), 'bis': bis, 'partei': pid(r.get('POLITICAL_PARTY') or r.get('POLITICAL_GROUP')),
                            'gruppe': (r.get('POLITICAL_GROUP') or '').strip(), 'typ': ''})
 
-    # Abstimmungen (109, ab 2018): Einzelstimmen
+    # Abstimmungen (109): Einzelstimmen (Beginn steht in meta['votes']['von'])
     log('fruehere geladen')
     vr, meta['votes'] = latest_csv('liste-des-votes-en-seances-plenieres')
     VAL = {'oui': 'j', 'non': 'n', 'abstention': 'e'}
@@ -292,6 +292,7 @@ def run(out):
         zugehoerig[k].append((r['meeting_date'][:10], p))
     log('Stimmen geladen')
     meta['stimmwerte'] = dict(werte)
+    meta['votes']['von'] = min((d for d, _ in stimmen), default='')[:10]
     votes_leg = collections.defaultdict(list)
     for (dt, vn) in sorted(stimmen):
         votes_leg[leg_of(dt[:10])].append((dt, vn))
@@ -347,10 +348,48 @@ def run(out):
         print('Finanzauszug übersprungen:', repr(e)[:160]); fin = {}
     log('Finanzauszug')
     chd_of = {}
-    for cid, x in chdp.items():
+    for cid, x in sorted(chdp.items(), key=lambda kv: not kv[1].get('aktiv')):
         k = R.find(x['name']) or R.find(x['name'], fuzzy=True)
-        if k:
+        if not k and x.get('aktiv') and x.get('name'):
+            # neu nachgerückt, noch nicht in der Open-Data-Liste
+            vn, _, nn = x['name'].partition(' ')
+            k = R.add(vn, nn, jahrgang=x.get('jahrgang', ''), wahlbezirk=x.get('wahlbezirk', ''))
+        if k and k not in chd_of:
             chd_of[k] = x
+    # chd.lu ist maßgeblich: „aktuell“ nur, wer heute auf chd.lu/fr/deputies steht (die Open-Data-Liste hinkt bei Rotationen nach);
+    # Mandatszeiten aus den „Député“-Einträgen des chd.lu-Lebenslaufs
+    if sum(1 for x in chdp.values() if x.get('aktiv')) >= 50:
+        chd_akt = {k for k, x in chd_of.items() if x.get('aktiv')}
+        for k in R.p:
+            R.p[k]['aktiv'] = k in chd_akt
+        for k, x in chd_of.items():
+            perioden = sorted({periode(z) for z, t in x.get('chambre_aktuell', []) + x.get('chambre_frueher', []) if t.strip() == 'Député'})
+            if not perioden and x.get('aktiv'):
+                von = min((periode(z)[0] for z, t in x.get('chambre_aktuell', []) if periode(z)[0]), default='')
+                perioden = [(von, '')] if von else []
+            if not perioden:
+                continue
+            alt = mandate[k]
+            def partei_in(von, bis):
+                pk = [pp for d, pp in zugehoerig.get(k, []) if von <= d <= (bis or '9999') and pp]
+                if pk:
+                    return collections.Counter(pk).most_common(1)[0][0]
+                m = next((m for m in alt if m['partei'] and (m['von'] or '0') <= (bis or '9999') and (m['bis'] or '9999') >= von), None)
+                return m['partei'] if m else pid(x.get('gruppe', ''))
+            start = perioden[0][0]
+            mandate[k] = [m for m in alt if (m['bis'] or '9999') < start] + \
+                         [{'von': v, 'bis': b, 'partei': partei_in(v, b), 'quelle': 'chd.lu'} for v, b in perioden]
+        # in der Open-Data-Liste noch als aktiv geführt, auf chd.lu nicht mehr: offenes Mandat mit letzter Aktivität schließen
+        for k, ms in mandate.items():
+            if not R.p.get(k, {}).get('aktiv'):
+                for m in ms:
+                    if not m['bis']:
+                        letzt = max((d for d, _ in zugehoerig.get(k, []) if d >= (m['von'] or '')), default=m['von'])
+                        # Nachfolger derselben Partei, der danach angefangen hat → Ende am Vortag
+                        nach = min((mm['von'] for kk in chd_akt for mm in mandate[kk] if mm.get('quelle') == 'chd.lu' and not mm['bis']
+                                    and mm['partei'] == m['partei'] and mm['von'] > letzt), default='')
+                        m['bis'] = (datetime.date.fromisoformat(nach) - datetime.timedelta(days=1)).isoformat() if nach else letzt
+                        m['bis_geschaetzt'] = True
 
     log('chd-Profile fertig')
     # QP, Motionen (vom Import davor geschrieben), Reden (src/site/data/reden)
@@ -456,7 +495,7 @@ def run(out):
         if not legs:
             continue
         reg = regierungsaemter(cp)
-        aktiv = bool(P.get('aktiv') or cp.get('aktiv'))
+        aktiv = bool(P.get('aktiv'))
         partei_jetzt = seg[-1]['partei'] if seg else (mandate[k][0]['partei'] if mandate[k] else '')
         jahr_praes = {y[6:]: dict(c) for y, c in praes.get(k, {}).items() if str(y).startswith('_jahr_')}
         prof = {

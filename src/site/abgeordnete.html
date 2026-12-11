@@ -102,6 +102,7 @@ const LANG = document.documentElement.lang;
 const tx = (k, o = {}) => String(T[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => o[x] ?? '');
 const col = c => /^#[0-9a-f]{3,8}$/i.test(String(c ?? '')) ? c : '#8a8a8a';
 const safeUrl = u => /^https?:\/\/[^\s"'<>]+$/i.test(String(u ?? '').trim()) ? String(u).trim() : null;
+const VSTART = () => { const v = (IDX.quellen?.votes?.von || ''); return v ? v.slice(5, 7) + '/' + v.slice(0, 4) : '2021'; };
 function setKids(el, ...kids) { el.replaceChildren(...kids.flat(9).filter(c => c != null && c !== false)); }
 function h(tag, a, ...kids) {
   const e = document.createElement(tag);
@@ -227,7 +228,7 @@ function profil(p) {
         p.chd_url ? h('div', {class: 'note'}, h('a', {href: p.chd_url, rel: 'noopener'}, tx('ab_chd_profile'))) : null)),
     h('div', {class: 'kpis'},
       kp(legs.length, tx('ab_k_legs')),
-      kp(abG ? pctS(abT, abG) : '–', tx('ab_k_part'), tx('ab_k_part_t', {a: NF.format(abT), b: NF.format(abG)})),
+      kp(abG ? pctS(abT, abG) : '–', tx('ab_k_part'), tx('ab_k_part_t', {a: NF.format(abT), b: NF.format(abG), s: VSTART()})),
       kp(prT ? pctS(prz.PRESENT || 0, prT) : '–', tx('ab_k_pres'), tx('ab_k_pres_t')),
       kp(NF.format(p.fragen.length), tx('ab_k_qp')),
       kp(NF.format(p.motionen.length), tx('ab_k_mot')),
@@ -276,8 +277,8 @@ function zeitleiste(p) {
         s('title', {}, LEGNAME(l.id) + (dabei ? ' · ' + pname(pa) + ': ' + (gov ? tx('gov') : tx('opp')) : ''))));
       if (dabei) g.append(s('text', {x: X(st) + 6, y: y + 16, style: 'font-weight:700;' + (gov ? 'fill:#fff' : '')}, LEGNAME(l.id) + ' · ' + (gov ? tx('gov') : tx('opp'))));
     });
-    if (k === 'mand') p.mandate.forEach(m => g.append(s('rect', {x: X(m.von), y: y + 4, width: Math.max(3, X(m.bis || HEUTE) - X(m.von)), height: 16, rx: 3, fill: pcol(m.partei)},
-      s('title', {}, dt(m.von) + ' – ' + (m.bis ? dt(m.bis) : tx('ab_today')) + ' · ' + pname(m.partei)))));
+    if (k === 'mand') p.mandate.forEach(m => g.append(s('rect', {x: X(m.von), y: y + 4, width: Math.max(3, X(m.bis || HEUTE) - X(m.von)), height: 16, rx: 3, fill: pcol(m.partei), 'fill-opacity': m.abgeleitet || m.bis_geschaetzt ? .55 : 1},
+      s('title', {}, (m.abgeleitet ? '≈ ' : '') + dt(m.von) + ' – ' + (m.bis ? (m.bis_geschaetzt ? '≈ ' : '') + dt(m.bis) : tx('ab_today')) + ' · ' + pname(m.partei) + (m.abgeleitet || m.bis_geschaetzt ? ' · ' + tx('ab_mand_est') : '')))));
     if (k === 'part') p.parteien.forEach((x, j) => {
       const bis = p.parteien[j + 1]?.von || (p.aktiv ? HEUTE : x.bis);
       g.append(s('rect', {x: X(x.von), y: y + 4, width: Math.max(3, X(bis) - X(x.von)), height: 16, rx: 3, fill: pcol(x.partei)}, s('title', {}, pname(x.partei) + ': ' + dt(x.von) + ' – ' + dt(bis))));
@@ -312,7 +313,7 @@ function legView(p, l, box) {
   const qpY = {}; p.fragen.filter(q => legOf(q[1]) === l).forEach(q => qpY[q[1].slice(0, 4)] = (qpY[q[1].slice(0, 4)] || 0) + 1);
   if (Object.keys(qpY).length) charts.append(h('div', {class: 'panel'}, h('b', {}, tx('ab_qp_year')), bars(Object.entries(qpY).sort(), pcol(pa))));
   if (yrs.length > 1) charts.append(h('div', {class: 'panel'}, h('b', {}, tx('ab_pres_year')), bars(yrs.map(y => { const o = p.praesenz_jahr[y]; const t = Object.values(o).reduce((a, b) => a + b, 0); return [y, pct(o.PRESENT || 0, t)]; }), 'var(--ja)', '%', 100)));
-  if (!A && !PZ) charts.append(h('div', {class: 'panel note'}, tx('ab_no_votes_data')));
+  if (!A && !PZ) charts.append(h('div', {class: 'panel note'}, tx('ab_no_votes_data', {s: VSTART()})));
   const qs = p.fragen.filter(q => legOf(q[1]) === l), ms = p.motionen.filter(m => legOf(m[0]) === l), rs = p.reden.filter(r => legOf(r[0]) === l);
   const vs = p.abstimmungen.filter(v => legOf(v[0]) === l);
   const org = p.organe.filter(o => o.von && legOf(o.von) === l);
