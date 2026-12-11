@@ -71,5 +71,11 @@
  "gm_check": "prüfen",
  "gm_check_t": "Stimmenzahl und erkannte Namen im Protokoll weichen voneinander ab (z. B. Seitenumbruch). Bitte im Bericht nachsehen.",
  "gm_split": "Fraktion gespalten",
- "gm_council_noparty": "Beschlüsse nur im Gemeindeblatt, ohne Angabe, wer wie gestimmt hat"
+ "gm_council_noparty": "Beschlüsse nur im Gemeindeblatt, ohne Angabe, wer wie gestimmt hat",
+ "gm_noparty_lead": "{n} Sitzungen vom {a} bis {b}, davon {s} Beschlüsse nicht einstimmig. Das Gemeindeblatt nennt nur Stimmenzahlen, nicht wer wie gestimmt hat.",
+ "gm_questions_h": "Anfragen der Parteien im Gemeinderat",
+ "gm_questions_n": "Anfragen",
+ "gm_questions_s": "Sitzungen",
+ "gm_questions_note": "Gezählt nach den Überschriften im Gemeindeblatt.",
+ "gm_result": "Stimmen"
 }

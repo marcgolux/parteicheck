@@ -71,5 +71,11 @@
  "gm_check": "nokucken",
  "gm_check_t": "Stëmmenzuel an erkannten Nimm am Protokoll weiche vunenee of (z. B. Säitenëmbroch). W.e.g. am Bericht nokucken.",
  "gm_split": "Fraktioun gedeelt",
- "gm_council_noparty": "Beschlëss nëmmen am Gemengebuet, ouni Ugab, wien wéi gestëmmt huet"
+ "gm_council_noparty": "Beschlëss nëmmen am Gemengebuet, ouni Ugab, wien wéi gestëmmt huet",
+ "gm_noparty_lead": "{n} Sëtzungen vum {a} bis {b}, dovun {s} Beschlëss net eestëmmeg. De Gemengebuet nennt nëmmen d’Zuel vun de Stëmmen, net wien wéi gestëmmt huet.",
+ "gm_questions_h": "Ufroe vun de Parteien am Gemengerot",
+ "gm_questions_n": "Ufroen",
+ "gm_questions_s": "Sëtzungen",
+ "gm_questions_note": "Gezielt no den Iwwerschrëften am Gemengebuet.",
+ "gm_result": "Stëmmen"
 }

@@ -104,10 +104,12 @@ Promise.all([
   fetch('../data/gemeinden/status.json').then(r => r.json()).catch(() => null),
   fetch('../data/gemeinden/sanem.json').then(r => r.json()).catch(() => null),
   fetch('../data/gemeinden/kayl.json').then(r => r.json()).catch(() => null),
-]).then(([w, g, st, sa, ka]) => {
+  fetch('../data/gemeinden/remich.json').then(r => r.json()).catch(() => null),
+]).then(([w, g, st, sa, ka, re_]) => {
   W = w; G = {petange: g}; ST = st;
   if (sa) G.sanem = sa;
   if (ka) G.kayl = ka;
+  if (re_) G.remich = re_;
   S.parteien.forEach(p => P[p.id] = p);
   start();
   fetch('../data/chd/abstimmungen.json').then(r => r.json()).then(c => { C = c; detail(aktG); }).catch(() => {});
@@ -135,6 +137,34 @@ function start() {
   }
   document.getElementById('gemeinden').onclick = e => { const a = e.target.closest('a[data-g]'); if (a) { filt.thema = filt.partei = null; detail(a.dataset.g); } };
   detail(aktG);
+}
+function tabsHtml(slug) {
+  return Object.keys(G).length > 1 ? `<div class="filter" id="gtabs">${sortG(Object.keys(G)).map(k => `<button data-g="${esc(k)}" aria-pressed="${k === slug}">${esc(gName(k))}</button>`).join('')}</div>` : '';
+}
+function tabsBind() {
+  const gt = document.getElementById('gtabs');
+  if (gt) gt.onclick = e => { const b = e.target.closest('button'); if (!b) return; filt.thema = filt.partei = null; detail(b.dataset.g); };
+}
+// Gemeinde ohne Angabe, wer wie gestimmt hat (Remich): nur Stimmenzahlen und Anfragen der Parteien
+function detailOhne(slug) {
+  const g = G[slug], sitz = g.sitzungen;
+  const punkte = sitz.flatMap(s => s.punkte.filter(p => !p.personal && p.stimmen).map(p => ({...p, s}))).sort((a, b) => b.s.datum.localeCompare(a.s.datum));
+  const fr = {}; sitz.forEach(s => Object.entries(s.fragen || {}).forEach(([id, n]) => { (fr[id] ||= {n: 0, s: 0}); fr[id].n += n; fr[id].s++; }));
+  const ids = sortP(Object.keys(fr));
+  document.getElementById('detail').innerHTML = `${tabsHtml(slug)}<h2>${f(T.gm_council_h, {g: gName(slug)})}</h2>
+  <p class="lead">${f(T.gm_noparty_lead, {n: sitz.length, a: fmtD(sitz[0].datum), b: fmtD(sitz.at(-1).datum), s: punkte.length})}
+   <span class="src"><a href="${url(g.quelle)}">${esc(host(g.quelle))}</a></span></p>
+  <details class="src" open><summary>${T.gm_assumptions}</summary><ul>${g.annahmen.map(a => '<li>' + esc(a) + '</li>').join('')}</ul></details>
+  <h3>${T.gm_questions_h}</h3>
+  ${ids.length ? `<div class="wrap"><table><thead><tr><th>${T.party}</th><th class="n">${T.gm_questions_n}</th><th class="n">${T.gm_questions_s}</th></tr></thead><tbody>
+  ${ids.map(id => `<tr class="${id === 'piraten' ? 'pir' : ''}"><td><i class="chip" style="background:${pcol(id)}"></i>${esc(pname(id))}</td><td class="n">${fr[id].n}</td><td class="n">${fr[id].s}</td></tr>`).join('')}
+  </tbody></table></div>` : `<p>${T.gm_none}</p>`}
+  <p class="src">${T.gm_questions_note}</p>
+  <h3>${T.gm_votes_h}</h3>
+  <div class="wrap"><table><thead><tr><th>${T.gm_date}</th><th>${T.gm_item}</th><th>${T.gm_result}</th></tr></thead><tbody>
+  ${punkte.map(p => `<tr class="vote"><td class="n">${esc(fmtD(p.s.datum))}</td><td><div class="t">${esc(p.titel)}</div><div class="lk"><a href="${url(p.s.url)}">${T.gm_report}</a></div></td><td>${esc(f(T.gm_counts, p.stimmen))}</td></tr>`).join('') || `<tr><td colspan="3">${T.gm_none}</td></tr>`}
+  </tbody></table></div>`;
+  tabsBind();
 }
 const sortG = ks => ks.slice().sort((a, b) => (ST?.aktiv || []).indexOf(a) - (ST?.aktiv || []).indexOf(b));
 const sitzePir = g => (g.listen.find(l => l.partei === 'piraten') || {}).sitze || 0;
@@ -167,6 +197,7 @@ function themenWorte(th) { return (th.stichworte_fr || []).map(w => w.toLowerCas
 function detail(slug) {
   const g = G[slug]; if (!g) return;
   aktG = slug;
+  if (g.ohne_parteien) return detailOhne(slug);
   const sitz = g.sitzungen, last = sitz.filter(s => s.anwesend.length).at(-1);
   const exec = g.schoeffenrat_parteien;
   const rat = {}; last.anwesend.forEach(a => (rat[a.partei] ||= []).push(a));

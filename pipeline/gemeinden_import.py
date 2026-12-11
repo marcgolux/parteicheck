@@ -469,6 +469,39 @@ def kayl_schreiben(stamm, heute, w):
     print('Kayl:', len(sitzungen), 'Sitzungen,', sum(len(x['punkte']) for x in sitzungen), 'Punkte,', k, 'mit Parteihaltung; Schöffenrat:', exe)
 
 
+def remich_schreiben(stamm, heute):
+    import gemeinden_blaetter as B, gemeinden_sanem as S
+    sitz = {}
+    for url in B.remich_blaetter(get):
+        try:
+            t = S.pdf_text(url, UA, layout=False)
+        except Exception as e:  # noqa: BLE001
+            print('Remich: Blatt nicht lesbar', url, e, file=sys.stderr)
+            continue
+        for s in B.parse_buet(t, partei_id):
+            if s['datum'] in sitz:
+                continue
+            s['url'] = url
+            s['anwesend'] = []
+            s['video'] = None
+            nachbearbeiten(s['punkte'], stamm['themen'])
+            sitz[s['datum']] = s
+    if not sitz:
+        raise RuntimeError('keine Sitzungen gelesen')
+    sitzungen = [sitz[d] for d in sorted(sitz)]
+    (OUT / 'remich.json').write_text(json.dumps({
+        'stand': heute, 'gemeinde': 'Remich', 'slug': 'remich', 'ohne_parteien': True,
+        'quelle': B.REMICH + '/de/publications/',
+        'annahmen': [
+            'Grundlage ist das Gemeindeblatt "De Buet" (PDF, zweisprachig). Es fasst die Beschlüsse jeder Sitzung zusammen.',
+            'Das Blatt nennt bei nicht einstimmigen Beschlüssen nur die Zahl der Ja-, Nein- und Enthaltungsstimmen, nie wer wie gestimmt hat. Eine Haltung je Partei lässt sich daher nicht ablesen.',
+            'Beschlüsse ohne Stimmenangabe gelten laut Blatt als einstimmig; sie werden hier nicht einzeln aufgeführt.',
+            'Anfragen der Parteien: gezählt nach den Überschriften im Blatt ("1re question du parti …", "Questions introduites par le parti …").',
+            'Erfasst ab Juli 2023. Personalien werden nicht ausgewertet. Text maschinell aus dem PDF gelesen; Titel können abgeschnitten sein.'],
+        'sitzungen': sitzungen}, ensure_ascii=False, separators=(',', ':')))
+    print('Remich:', len(sitzungen), 'Sitzungen,', sum(len(x['punkte']) for x in sitzungen), 'strittige Beschlüsse')
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     stamm = json.loads((ROOT / 'src/data/stammdaten.json').read_text())
@@ -500,6 +533,11 @@ def main():
             kayl_schreiben(stamm, heute, w)
         except Exception as e:  # noqa: BLE001
             print('Kayl nicht aktualisiert, alte Datei bleibt:', e, file=sys.stderr)
+    if NUR in (None, 'remich'):
+        try:
+            remich_schreiben(stamm, heute)
+        except Exception as e:  # noqa: BLE001
+            print('Remich nicht aktualisiert, alte Datei bleibt:', e, file=sys.stderr)
     if NUR not in (None, 'petange'):
         return
     s = petange(stamm['themen'], jahre)
