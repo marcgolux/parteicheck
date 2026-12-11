@@ -251,12 +251,14 @@ _N = r"[A-ZÀ-Ý][\wÀ-ÿ'’-]*(?:\s+(?:[A-ZÀ-Ý][\wÀ-ÿ'’-]*|d[aeo]s?|De|D
 NAME_RE = re.compile(r"\b(M\.|Mme\.?|MM\.|Mmes|Monsieur|Madame)\s+" + _N + r"(?:\s+et\s+(?!de\b|d’|la\b|le\b)" + _N + r")?")
 
 
-def ohne_privatnamen(titel):
+def ohne_privatnamen(titel, ratsmitglieder=()):
     """Namen von Privatpersonen (Grundstücksgeschäfte u. ä.) im Titel durch Platzhalter ersetzen.
     Firmen bleiben; Gemeinderatsmitglieder ("conseiller M. …") bleiben."""
     def rep(m):
         if re.search(r'(conseill\w*|échevin\w*|bourgmestre)\s*$', titel[:m.start()], re.I):
             return m.group(0)
+        if any(re.search(r'(?<![a-z])' + re.escape(n) + r'(?![a-z])', m.group(0).lower()) for n in ratsmitglieder):
+            return m.group(0)  # Ratsmitglieder sind keine Privatpersonen
         return '[Privatperson]'
     t = NAME_RE.sub(rep, titel)
     return re.sub(r'\[Privatperson\](?:\s*(?:,|et|et de)\s*\[Privatperson\])+', '[Privatpersonen]', t)
@@ -409,6 +411,64 @@ def sanem_schreiben(stamm, heute, jahre, w):
     print('Sanem:', len(sitz), 'Sitzungen,', n, 'Punkte,', k, 'mit Namensliste,', f, 'zu prüfen; Schöffenrat:', exe)
 
 
+def nachbearbeiten(punkte, themen, ratsmitglieder=()):
+    """Gemeinsam für PDF-Quellen: Privatnamen ersetzen, Personalien nicht auswerten, Themen zuordnen."""
+    for p in punkte:
+        p['titel'] = ohne_privatnamen(p['titel'], ratsmitglieder)
+        e = p.get('entscheidung') or ''
+        if (p.get('rubrik') and re.search(r'personnel', p['rubrik'], re.I)) or PERSONAL.search(p['titel']) \
+                or re.search(r'(M\.|Mme|Madame|Monsieur)\s+[^:]{2,40}:\s*\d+\s*voix', e) or re.search(r'\d\d\.\d\d\.(19|20)\d\d$', p['titel']):
+            p.update(personal=True, themen=[], entscheidung='')
+            for k in ('parteien', 'parteien_genannt', 'gespalten', 'stimmen_partei'):
+                p.pop(k, None)
+            continue
+        p['entscheidung'] = ohne_privatnamen(e, ratsmitglieder)
+        p['themen'] = themen_fuer(p['titel'], themen)
+
+
+def kayl_schreiben(stamm, heute, w):
+    import gemeinden_blaetter as B, gemeinden_sanem as S
+    if not w:
+        w = json.loads((OUT / 'wahlen2023.json').read_text())
+    wahl = next((g for g in w.get('gemeinden', w) if g['slug'] == 'kayl'), None)
+    mg = B.kayl_mitglieder(get, txt, partei_id, wahl)
+    print('Kayl: Ratsmitglieder', len(mg), file=sys.stderr)
+    sitz = {}
+    for url, titel in B.kayl_blaetter(get):
+        try:
+            t = S.pdf_text(url, UA)
+        except Exception as e:  # noqa: BLE001
+            print('Kayl: Blatt nicht lesbar', url, e, file=sys.stderr)
+            continue
+        for s in B.parse_blatt(t, mg, partei_id):
+            if s['datum'] in sitz and len(sitz[s['datum']]['punkte']) >= len(s['punkte']):
+                continue
+            s['url'] = url
+            s['blatt'] = titel
+            s['video'] = None
+            nachbearbeiten(s['punkte'], stamm['themen'], [x[1].split()[0].lower() for x in mg])
+            sitz[s['datum']] = s
+    if not sitz:
+        raise RuntimeError('keine Sitzungen gelesen')
+    sitzungen = [sitz[d] for d in sorted(sitz)]
+    exe = sorted({x[2] for x in mg if x[3] in ('Bürgermeister', 'Schöffe')})
+    (OUT / 'kayl.json').write_text(json.dumps({
+        'stand': heute, 'gemeinde': 'Kayl', 'slug': 'kayl',
+        'quelle': B.KAYL + '/bulletins-communaux/', 'quelle_rat': B.KAYL + '/conseil-communal/',
+        'schoeffenrat_parteien': exe,
+        'mitglieder': [{'name': x[1], 'partei': x[2], 'rolle': x[3]} for x in mg],
+        'annahmen': [
+            'Grundlage ist das "Bulletin communal" der Gemeinde (PDF, zweisprachig); gelesen wird der französische Teil. Das Blatt fasst die Beschlüsse zusammen, es ist kein Wortprotokoll.',
+            'Bei nicht einstimmigen Beschlüssen nennt das Blatt meist Parteien oder Namen in Klammern. Genannte Parteien erhalten diese Haltung; nicht genannte anwesende Parteien zählen als Ja (bei abgelehnten Anträgen als Nein). Ohne genannte Parteien wird keine Haltung abgeleitet.',
+            'Partei je Ratsmitglied laut Seite "Conseil communal" der Gemeinde, Ausgeschiedene laut Wahlergebnis 2023.',
+            'Mehrere Abstimmungen zu einem Punkt (z. B. Antrag eines Ratsmitglieds, dann Hauptbeschluss) stehen als eigene Zeilen (Nummer mit /1, /2).',
+            'Erfasst ab Juli 2023 (Amtszeit des 2023 gewählten Gemeinderats). Personalien, Wahlen von Personen und nicht öffentliche Punkte werden nicht ausgewertet.',
+            'Spaltentext aus PDF maschinell zerlegt; einzelne Punkte können fehlen oder abgeschnitten sein.'],
+        'sitzungen': sitzungen}, ensure_ascii=False, separators=(',', ':')))
+    k = sum(1 for x in sitzungen for p in x['punkte'] if p.get('parteien'))
+    print('Kayl:', len(sitzungen), 'Sitzungen,', sum(len(x['punkte']) for x in sitzungen), 'Punkte,', k, 'mit Parteihaltung; Schöffenrat:', exe)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     stamm = json.loads((ROOT / 'src/data/stammdaten.json').read_text())
@@ -435,6 +495,11 @@ def main():
             sanem_schreiben(stamm, heute, jahre, w)
         except Exception as e:  # noqa: BLE001
             print('Sanem nicht aktualisiert, alte Datei bleibt:', e, file=sys.stderr)
+    if NUR in (None, 'kayl'):
+        try:
+            kayl_schreiben(stamm, heute, w)
+        except Exception as e:  # noqa: BLE001
+            print('Kayl nicht aktualisiert, alte Datei bleibt:', e, file=sys.stderr)
     if NUR not in (None, 'petange'):
         return
     s = petange(stamm['themen'], jahre)
