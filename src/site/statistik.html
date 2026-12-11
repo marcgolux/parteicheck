@@ -13,6 +13,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Frankli
 header{background:var(--hd);color:#fff;padding:18px 20px}
 header .in{max-width:1180px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 header img{height:44px;width:auto;background:#fff;border-radius:6px;padding:3px}
+header img.pir{height:20px;padding:1px;border-radius:50%;vertical-align:-5px;margin-right:6px}
+header img.chd{height:52px;background:none;padding:0;border-radius:0}
 header a{color:#fff}
 header nav{margin-left:auto;display:flex;gap:14px;font-weight:600}
 main{max-width:1180px;margin:0 auto;padding:20px}
@@ -48,8 +50,8 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 </head>
 <body>
 <header><div class="in">
-<a href="{{link:index.html}}"><img src="../logo.png" alt="Sensibilité Politique Piraten"></a>
-<div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem">{{t:st_title}}</div>{{langswitch}}</div>
+<a href="{{link:index.html}}"><img class="chd" src="../chamber.svg" alt="parteicheck.lu – Chambre des Députés"></a>
+<div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem"><img class="pir" src="../logo.png" alt="Sensibilité Politique Piraten" title="Sensibilité Politique Piraten">{{t:st_title}}</div>{{langswitch}}</div>
 <nav><a href="{{link:index.html}}">{{t:st_start}}</a>{{ifpage:stemmcheck.html}}<a href="{{link:stemmcheck.html}}">{{t:nav_stemmcheck}}</a>{{/ifpage}}<a href="{{link:statistik.html}}" aria-current="page">{{t:nav_stat}}</a></nav>
 </div></header>
 <main>

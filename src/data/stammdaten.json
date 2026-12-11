@@ -736,7 +736,22 @@
     "carburant"
    ],
    "ausgewertet": [],
-   "instrumente": [],
+   "instrumente": [
+    {
+     "id": "familienzeit",
+     "name": "Familienzeit und Kinderbetreuung bezahlen",
+     "name_lb": "Familljenzäit a Kannerbetreiung bezuelen",
+     "name_fr": "Temps familial et garde d’enfants rémunérés",
+     "stichworte": [
+      "chèque-service",
+      "congé parental",
+      "kannerbetreiung",
+      "kinderbetreuung",
+      "garde d’enfants",
+      "temps familial"
+     ]
+    }
+   ],
    "stichworte_rede": [
     "index",
     "indexatioun",

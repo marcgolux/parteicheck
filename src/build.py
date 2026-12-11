@@ -87,6 +87,21 @@ def auslagern(text, lang, page):
 CHECKI_HEAD = '<link rel="stylesheet" href="/checki.css"><script src="/checki.js" defer></script>'
 
 
+# Eigenwerbung (Marc, 2026-12-10): reiner Text-Link, selbst gehostet, ohne Tracking/Drittanbieter-Skripte.
+AD = {'lb': ('Annonce', 'https://news24.lu', 'news24.lu', 'Aktualitéit aus Lëtzebuerg, all Dag.'),
+      'de': ('Anzeige', 'https://news24.lu', 'news24.lu', 'Nachrichten aus Luxemburg, jeden Tag.'),
+      'fr': ('Publicité', 'https://journal24.lu', 'journal24.lu', 'L’actualité du Luxembourg, chaque jour.')}
+
+
+def ad_html(lang):
+    lab, url, name, txt = AD[lang]
+    return (f'<aside class="pc-ad" aria-label="{lab}" style="max-width:1100px;margin:18px auto;padding:0 max(5vw,16px)">'
+            f'<a href="{url}" target="_blank" rel="sponsored noopener" style="display:flex;gap:10px;align-items:center;'
+            f'border:1px solid #ddd5ea;border-radius:6px;padding:10px 14px;text-decoration:none;color:inherit;font:15px/1.4 system-ui,sans-serif">'
+            f'<small style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;opacity:.6">{lab}</small>'
+            f'<b style="color:#482a7a">{name}</b><span>{html.escape(txt)}</span></a></aside>\n')
+
+
 def render(text, page, lang):
     T = strings(page.rsplit('.', 1)[0], lang)
     missing = set()
@@ -105,6 +120,7 @@ def render(text, page, lang):
     text = text.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + CSP_META, 1)
     assert CSP_META in text, page
     text = text.replace('</head>', alt + '\n' + SITE_JS + '\n' + CHECKI_HEAD + '\n</head>', 1)
+    text = re.sub(r'(<footer\b)', lambda m: ad_html(lang) + m.group(1), text, count=1)
     text = auslagern(text, lang, page)
     if missing:
         print(f'  {lang}/{page}: {len(missing)} Schlüssel fehlen:', ', '.join(sorted(missing))[:300])
