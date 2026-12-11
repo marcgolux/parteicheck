@@ -326,6 +326,20 @@ def run(out):
     chdp, frisch = chd_profile(cache)
     json.dump(chdp, open(cache_f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     meta['chd_profile'] = {'anzahl': len(chdp), 'frisch': frisch, 'stand': datetime.date.today().isoformat() if frisch else (max((x.get('abgerufen', '') for x in chdp.values()), default=''))}
+    try:
+        import finanzen_extrakt
+        # nur die neueste Interessen-Erklärung je Person und Legislatur (die Seite zeigt nur diese) + alle Kostenübernahmen
+        rev = lambda e: (e.get('datum', ''), int((re.search(r'rev(\d+)', e['url']) or [0, 0])[1]))
+        wahl = {}
+        for cid, x in chdp.items():
+            for e in x.get('erklaerungen', []):
+                key = (cid, e['leg']) if e['art'] != 'prise_en_charge' else e['url']
+                if key not in wahl or rev(e) > rev(wahl[key]):
+                    wahl[key] = e
+        fin = finanzen_extrakt.auszug(out, list(wahl.values()))
+    except Exception as e:
+        print('Finanzauszug übersprungen:', repr(e)[:160]); fin = {}
+    log('Finanzauszug')
     chd_of = {}
     for cid, x in chdp.items():
         k = R.find(x['name']) or R.find(x['name'], fuzzy=True)
@@ -442,7 +456,7 @@ def run(out):
             'fragen': [[q['nr'], q['datum'], q['typ'], q['titel'], q['an'], q['antwort']] for q in qp.get(k, [])],
             'motionen': [[m['depot'], m['typ'], m['untertyp'], m['titel'], m['status'], m['autoren']] for m in sorted(mo.get(k, []), key=lambda m: m['depot'], reverse=True)],
             'reden': [[x['datum'], t, x['auszug'][:420], x['pdf']] for t, x in sorted(reden.get(k, []), key=lambda r: r[1]['datum'], reverse=True)],
-            'finanzen': {'erklaerungen': cp.get('erklaerungen', []), 'taetigkeiten_aktuell': cp.get('nebentaetigkeiten_aktuell', []),
+            'finanzen': {'erklaerungen': [dict(e, auszug={k2: v for k2, v in fin[e['url']].items() if not k2.startswith('_')}) if e['url'] in fin else e for e in cp.get('erklaerungen', [])], 'taetigkeiten_aktuell': cp.get('nebentaetigkeiten_aktuell', []),
                          'taetigkeiten_frueher': cp.get('nebentaetigkeiten_frueher', []), 'abgerufen': cp.get('abgerufen', '')},
         }
         json.dump(prof, open(out / 'abg' / f'{k}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

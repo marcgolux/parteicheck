@@ -73,6 +73,12 @@ ul.plain li{padding:6px 0;border-bottom:1px solid var(--line);font-size:.9rem}
 ul.plain li:last-child{border:0}
 .tl-wrap{overflow-x:auto}
 details summary{cursor:pointer;font-weight:700;padding:4px 0}
+ul.fin li{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.kat{display:inline-flex;flex-direction:column;align-items:flex-end;flex:none;gap:2px}
+.kat small{font-size:.7rem;color:var(--mute);white-space:nowrap}
+.kseg{display:flex;gap:2px}
+.kseg i{display:block;width:12px;height:8px;border-radius:2px;background:var(--line)}
+.kseg i.on{background:var(--acc)}
 .btn{display:inline-block;font:inherit;font-weight:600;padding:8px 14px;border-radius:8px;border:1px solid var(--acc);color:var(--acc);text-decoration:none;background:var(--card);cursor:pointer}
 footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
 @media print{header nav,.tools,.leg-tabs{display:none}}
@@ -381,22 +387,74 @@ function bars(rows, c, unit = '', max) {
 }
 
 /* Finanzen: Erklärungen finanzieller Interessen, Berufe und andere Mandate (Angaben der Abgeordneten auf chd.lu) */
+const KAT = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI'];
+function katBadge(k) {
+  const n = KAT.indexOf(k);
+  if (n < 0) return null;
+  return h('span', {class: 'kat', title: tx('ab_kat_' + k)},
+    h('span', {class: 'kseg', 'aria-hidden': 'true'}, KAT.slice(1).map((_, i) => h('i', {class: i < n ? 'on' : ''}))),
+    h('small', {}, tx('ab_kat_' + k)));
+}
+const revOf = e => +((e.url.match(/rev(\d+)/) || [])[1] || 0);
+function erklKarte(e) {
+  const A = e.auszug;
+  const eintr = xs => h('ul', {class: 'plain fin'}, xs.map(x => typeof x === 'string' ? h('li', {}, x)
+    : h('li', {}, h('span', {}, x.name, x.anteil ? h('span', {class: 'note'}, ' · ' + x.anteil) : null), katBadge(x.kategorie))));
+  const ABS = [['vor_mandat', 'ab_fs_vor'], ['politische_mandate', 'ab_fs_pol'], ['taetigkeiten', 'ab_fs_job'], ['gremien', 'ab_fs_gremien'],
+    ['gelegentlich', 'ab_fs_gel'], ['beteiligungen_politik', 'ab_fs_bet_pol'], ['beteiligungen_einfluss', 'ab_fs_bet_einf'],
+    ['politischer_urlaub', 'ab_fs_urlaub'], ['weitere_bezuege', 'ab_fs_bezug']];
+  const U = A.unterstuetzung || {}, unt = ['finanziell', 'personal', 'material'].flatMap(k => (U[k] || []).map(t => tx('ab_fs_u_' + k) + ': ' + t));
+  const voll = ABS.filter(([k]) => (A[k] || []).length), leer = ABS.filter(([k]) => !(A[k] || []).length);
+  const bezahlt = ['politische_mandate', 'taetigkeiten', 'gremien', 'gelegentlich'].flatMap(k => A[k] || []).filter(x => KAT.indexOf(x.kategorie) > 0);
+  const maxk = bezahlt.reduce((m, x) => Math.max(m, KAT.indexOf(x.kategorie)), 0);
+  const bet = (A.beteiligungen_politik || []).length + (A.beteiligungen_einfluss || []).length;
+  const kopf = h('div', {class: 'kpis'},
+    h('div', {class: 'kpi'}, h('div', {class: 'v'}, String(bezahlt.length)), h('div', {class: 'l'}, tx('ab_fin_k_paid'))),
+    h('div', {class: 'kpi'}, h('div', {class: 'v'}, maxk ? KAT[maxk] : '–'), h('div', {class: 'l'}, tx('ab_fin_k_max'), maxk ? h('br') : null, maxk ? tx('ab_kat_' + KAT[maxk]) : null)),
+    h('div', {class: 'kpi'}, h('div', {class: 'v'}, String(bet)), h('div', {class: 'l'}, tx('ab_fin_k_bet'))),
+    h('div', {class: 'kpi'}, h('div', {class: 'v'}, String(unt.length)), h('div', {class: 'l'}, tx('ab_fin_k_unt'))));
+  return h('div', {},
+    A.lesbar === false ? h('p', {class: 'note'}, tx('ab_fin_unread')) : null,
+    kopf,
+    h('div', {class: 'cols'}, voll.map(([k, l]) => h('div', {class: 'panel'}, h('b', {}, tx(l)), eintr(A[k]))),
+      unt.length ? h('div', {class: 'panel'}, h('b', {}, tx('ab_fs_unt')), eintr(unt)) : null,
+      A.zusatz ? h('div', {class: 'panel'}, h('b', {}, tx('ab_fs_zusatz')), h('p', {style: 'font-size:.9rem'}, A.zusatz)) : null),
+    leer.length || !unt.length ? h('p', {class: 'note'}, tx('ab_fin_leer'), ' ', [...leer.map(([, l]) => tx(l)), ...(unt.length ? [] : [tx('ab_fs_unt')])].join(' · ')) : null,
+    h('p', {class: 'src'}, tx('ab_fin_auto'), ' ', h('a', {href: e.url, rel: 'noopener'}, tx('ab_decl') + ' ' + e.titel + ' (PDF, chd.lu)')));
+}
 function finanzen(p) {
   const F = p.finanzen;
   if (!p.chd_id) return h('div', {class: 'panel note'}, tx('ab_fin_none'));
   const dif = F.erklaerungen.filter(e => e.art !== 'prise_en_charge'), dpc = F.erklaerungen.filter(e => e.art === 'prise_en_charge');
   const byLeg = {}; dif.forEach(e => (byLeg[e.leg || '–'] ||= []).push(e));
   const tl = (xs) => h('ul', {class: 'plain'}, xs.map(([z, t]) => h('li', {}, h('b', {}, t), z ? h('span', {class: 'note'}, ' · ' + z.replace(/-$/, ' – ' + tx('ab_today')).replace(/aujourd'hui/, tx('ab_today')).replace(/^Jusque/, '… –')) : null)));
-  return h('div', {class: 'cols'},
-    h('div', {class: 'panel'}, h('b', {}, tx('ab_fin_dif')), h('p', {class: 'note'}, tx('ab_fin_dif_note')),
-      Object.keys(byLeg).length ? Object.keys(byLeg).sort().reverse().map(l => [h('div', {style: 'font-weight:700;margin-top:6px'}, tx('leg_label', {l: LEGNAME(l)})),
-        h('ul', {class: 'plain'}, byLeg[l].map(e => h('li', {}, h('a', {href: e.url, rel: 'noopener'}, tx('ab_decl') + ' ' + e.titel), ' ', h('span', {class: 'note'}, '(PDF, chd.lu)'))))]) : h('p', {class: 'note'}, tx('ab_fin_no_decl')),
-      dpc.length ? [h('div', {style: 'font-weight:700;margin-top:10px'}, tx('ab_fin_dpc')), h('p', {class: 'note'}, tx('ab_fin_dpc_note')), h('ul', {class: 'plain'}, dpc.map(e => h('li', {}, h('a', {href: e.url, rel: 'noopener'}, tx('ab_decl') + ' ' + e.titel))))] : null),
-    h('div', {class: 'panel'}, h('b', {}, tx('ab_fin_jobs')), h('p', {class: 'note'}, tx('ab_fin_jobs_note')),
-      F.taetigkeiten_aktuell.length ? tl(F.taetigkeiten_aktuell) : h('p', {class: 'note'}, '–'),
-      F.taetigkeiten_frueher.length ? h('details', {}, h('summary', {}, tx('ab_fin_jobs_old', {n: F.taetigkeiten_frueher.length})), tl(F.taetigkeiten_frueher)) : null,
-      h('p', {class: 'note'}, tx('ab_fin_pay'), ' ', h('a', {href: 'https://chd.lu/sites/default/files/2022-04/Code%20de%20conduite%20deputes%2020211214.pdf', rel: 'noopener'}, 'PDF, chd.lu')),
-      F.abgerufen ? h('p', {class: 'src'}, tx('ab_fin_stand', {d: dt(F.abgerufen)})) : null));
+  const link = e => h('li', {}, h('a', {href: e.url, rel: 'noopener'}, tx('ab_decl') + ' ' + e.titel), ' ', h('span', {class: 'note'}, '(PDF, chd.lu)'));
+  const legs = Object.keys(byLeg).sort().reverse();
+  const legBlock = l => {
+    const xs = byLeg[l].slice().sort((a, b) => (b.datum || '').localeCompare(a.datum || '') || revOf(b) - revOf(a));
+    const top = xs.find(e => e.auszug), rest = xs.filter(e => e !== top);
+    return h('div', {class: 'panel'}, h('b', {}, tx('ab_fin_dif') + ' · ' + tx('leg_label', {l: LEGNAME(l)})),
+      top ? erklKarte(top) : h('p', {class: 'note'}, tx('ab_fin_pending')),
+      rest.length ? (top ? h('details', {}, h('summary', {}, tx('ab_fin_older', {n: rest.length})), h('ul', {class: 'plain'}, rest.map(link)))
+        : h('ul', {class: 'plain'}, rest.map(link))) : null);
+  };
+  const dpcItem = e => {
+    const A = e.auszug;
+    return h('li', {}, A ? [h('b', {}, A.anlass || e.titel), h('div', {class: 'note'}, [A.ort, A.zeitraum].filter(Boolean).join(' · ')),
+        A.traeger ? h('div', {}, tx('ab_dpc_traeger') + ': ' + A.traeger) : null,
+        (A.leistungen || []).length ? h('div', {}, tx('ab_dpc_leist') + ': ' + A.leistungen.join(', ')) : null] : null,
+      h('a', {href: e.url, rel: 'noopener'}, tx('ab_decl') + ' ' + e.titel), ' ', h('span', {class: 'note'}, '(PDF, chd.lu)'));
+  };
+  return h('div', {},
+    h('p', {class: 'note'}, tx('ab_fin_dif_note')),
+    legs.length ? legs.map(legBlock) : h('div', {class: 'panel note'}, tx('ab_fin_no_decl')),
+    h('div', {class: 'cols'},
+      dpc.length ? h('div', {class: 'panel'}, h('b', {}, tx('ab_fin_dpc')), h('p', {class: 'note'}, tx('ab_fin_dpc_note')), h('ul', {class: 'plain'}, dpc.map(dpcItem))) : null,
+      h('div', {class: 'panel'}, h('b', {}, tx('ab_fin_jobs')), h('p', {class: 'note'}, tx('ab_fin_jobs_note')),
+        F.taetigkeiten_aktuell.length ? tl(F.taetigkeiten_aktuell) : h('p', {class: 'note'}, '–'),
+        F.taetigkeiten_frueher.length ? h('details', {}, h('summary', {}, tx('ab_fin_jobs_old', {n: F.taetigkeiten_frueher.length})), tl(F.taetigkeiten_frueher)) : null,
+        h('p', {class: 'note'}, tx('ab_fin_pay'), ' ', h('a', {href: 'https://chd.lu/sites/default/files/2022-04/Code%20de%20conduite%20deputes%2020211214.pdf', rel: 'noopener'}, 'PDF, chd.lu')),
+        F.abgerufen ? h('p', {class: 'src'}, tx('ab_fin_stand', {d: dt(F.abgerufen)})) : null)));
 }
 
 function fuss() {
