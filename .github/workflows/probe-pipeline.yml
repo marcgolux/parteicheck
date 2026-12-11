@@ -1,0 +1,23 @@
+name: probe-pipeline
+on: push
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pipeline mit Echtdaten (ohne Key, ohne Commit)
+        continue-on-error: true
+        run: |
+          if ! curl -sS -m 30 -o /dev/null https://data.public.lu/api/1/datasets/liste-des-deputes-actifs/; then echo "::warning::data.public.lu nicht erreichbar"; exit 0; fi
+          echo "ERREICHBAR"
+          git fetch -q origin main && mkdir -p out && git archive origin/main data/chd | tar -x -C /tmp && cp -r /tmp/data/chd/. out/
+          timeout 1800 python3 pipeline/import_chd.py out 2>&1 | tail -60 || true
+          python3 - <<'PY' || true
+          import json, glob
+          i = json.load(open('out/abgeordnete.json'))
+          print('Personen', len(i['personen']), 'aktiv', sum(p['aktiv'] for p in i['personen']))
+          for p in i['personen'][:3] + [p for p in i['personen'] if p['partei'] == 'piraten']:
+              print(json.dumps(p, ensure_ascii=False)[:400])
+          print('Profile', len(glob.glob('out/abg/*.json')))
+          PY
