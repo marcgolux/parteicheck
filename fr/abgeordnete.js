@@ -6,6 +6,7 @@ const LANG = document.documentElement.lang;
 const tx = (k, o = {}) => String(T[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => o[x] ?? '');
 const col = c => /^#[0-9a-f]{3,8}$/i.test(String(c ?? '')) ? c : '#8a8a8a';
 const safeUrl = u => /^https?:\/\/[^\s"'<>]+$/i.test(String(u ?? '').trim()) ? String(u).trim() : null;
+function setKids(el, ...kids) { el.replaceChildren(...kids.flat(9).filter(c => c != null && c !== false)); }
 function h(tag, a, ...kids) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(a || {})) {
@@ -50,7 +51,7 @@ let IDX = null, VOTES = null, filt = {q: '', modus: 'aktiv'};
 const cache = {};
 
 J('../data/chd/abgeordnete.json').then(d => { IDX = d; route(); addEventListener('hashchange', route); fuss(); })
-  .catch(() => { app.replaceChildren(h('p', {class: 'note'}, tx('load_err'))); });
+  .catch(() => { setKids(app, h('p', {class: 'note'}, tx('load_err'))); });
 
 function route() {
   const id = decodeURIComponent(location.hash.slice(1));
@@ -59,9 +60,9 @@ function route() {
     || IDX.personen.find(p => norm(p.nachname) && norm(id.replace(/-/g, ' ')).includes(norm(p.nachname)) && norm(id.replace(/-/g, ' ')).includes(norm(p.name).split(' ')[0]));
   if (!hit) { filt.q = id.replace(/-/g, ' '); filt.modus = 'alle'; return liste(); }
   if (cache[hit.id]) return profil(cache[hit.id]);
-  app.replaceChildren(h('p', {class: 'note'}, tx('loading')));
+  setKids(app, h('p', {class: 'note'}, tx('loading')));
   J('../data/chd/abg/' + encodeURIComponent(hit.id) + '.json').then(p => { cache[hit.id] = p; profil(p); scrollTo(0, 0); })
-    .catch(() => app.replaceChildren(h('p', {class: 'note'}, tx('load_err'))));
+    .catch(() => setKids(app, h('p', {class: 'note'}, tx('load_err'))));
 }
 
 /* ---------------- Übersicht */
@@ -72,21 +73,21 @@ function liste() {
   const pills = h('div', {class: 'pills', role: 'group', 'aria-label': tx('ab_filter')});
   const modi = [['aktiv', tx('ab_f_aktiv')], ['alle', tx('ab_f_alle')], ...LEGS.slice().reverse().map(l => [l.id, LEGNAME(l.id)]), ['regierung', tx('ab_f_reg')], ['wechsel', tx('ab_f_wechsel')]];
   const draw = () => {
-    pills.replaceChildren(...modi.map(([k, l]) => h('button', {type: 'button', 'aria-pressed': String(filt.modus === k), click: () => { filt.modus = k; draw(); }}, l)));
+    setKids(pills, ...modi.map(([k, l]) => h('button', {type: 'button', 'aria-pressed': String(filt.modus === k), click: () => { filt.modus = k; draw(); }}, l)));
     const q = norm(filt.q);
     let xs = IDX.personen.filter(p => !q || norm(p.name).includes(q) || norm(pname(p.partei)).includes(q) || norm(p.wahlbezirk).includes(q));
     xs = xs.filter(p => filt.modus === 'alle' ? true : filt.modus === 'aktiv' ? p.aktiv : filt.modus === 'regierung' ? p.regierung : filt.modus === 'wechsel' ? p.wechsel > 0 : p.legs.includes(filt.modus));
     const byP = {};
     xs.forEach(p => (byP[p.partei || 'unabh'] ||= []).push(p));
     const ps = Object.keys(byP).sort((a, b) => ord(a) - ord(b));
-    box.replaceChildren(h('p', {class: 'note'}, tx('ab_count', {n: xs.length})), ...ps.map(pid => [
+    setKids(box, h('p', {class: 'note'}, tx('ab_count', {n: xs.length})), ...ps.map(pid => [
       h('div', {class: 'grp' + (pid === HER ? ' pir' : '')}, h('span', {class: 'av', '--c': pcol(pid), style: 'width:22px;height:22px;font-size:0'}, ''), pname(pid), h('span', {class: 'note'}, '(' + byP[pid].length + ')'),
         pid === HER ? h('span', {class: 'badge', '--c': pcol(pid)}, tx('publisher')) : null),
       h('div', {class: 'grid'}, byP[pid].sort((a, b) => b.aktiv - a.aktiv || a.nachname.localeCompare(b.nachname)).map(karte))
     ]));
   };
   inp.addEventListener('input', () => { filt.q = inp.value; draw(); });
-  app.replaceChildren(
+  setKids(app,
     h('h1', {}, tx('ab_h1')), h('p', {class: 'lead'}, tx('ab_lead')),
     h('div', {class: 'tools'}, inp), pills, box,
     h('p', {class: 'src'}, tx('ab_src_list', {d: dt(IDX.stand)})));
@@ -118,7 +119,7 @@ function profil(p) {
   const rolle = l => p.parteien.length ? (inGov(parteiIn(p, l), l) ? tx('gov') : tx('opp')) : '';
   const kp = (v, l, t) => h('div', {class: 'kpi', title: t || null}, h('div', {class: 'v'}, v), h('div', {class: 'l'}, l));
   const view = h('div');
-  app.replaceChildren(
+  setKids(app,
     h('p', {}, h('a', {href: '#'}, '← ' + tx('ab_back'))),
     h('div', {class: 'hero' + (p.partei === HER ? ' pir' : ''), '--c': c},
       h('span', {class: 'av big', '--c': c, 'aria-hidden': 'true'}, init(p.name)),
@@ -219,7 +220,7 @@ function legView(p, l, box) {
   const qs = p.fragen.filter(q => legOf(q[1]) === l), ms = p.motionen.filter(m => legOf(m[0]) === l), rs = p.reden.filter(r => legOf(r[0]) === l);
   const vs = p.abstimmungen.filter(v => legOf(v[0]) === l);
   const org = p.organe.filter(o => o.von && legOf(o.von) === l);
-  box.replaceChildren(h('div', {id: 'legview'},
+  setKids(box, h('div', {id: 'legview'},
     h('h3', {}, tx('leg_label', {l: LEGNAME(l)}) + ' · ' + pname(pa) + ' · ' + (gov ? tx('gov') : tx('opp'))),
     h('div', {class: 'kpis'},
       [[A ? pctS(A.gesamt - A.abwesend, A.gesamt) : '–', tx('ab_k_part')], [PZ ? pctS(PZ.PRESENT || 0, Object.values(PZ).reduce((a, b) => a + b, 0)) : '–', tx('ab_k_pres')], [qs.length, tx('ab_k_qp')], [ms.length, tx('ab_k_mot')], [rs.length, tx('ab_k_reden')], [org.length, tx('ab_k_org')]]
@@ -245,7 +246,7 @@ function stimmTabelle(vs) {
   const draw = () => {
     const nq = norm(q);
     const xs = vs.filter(v => (!nurAbw || v[4]) && (!nq || norm(v[1] + ' ' + titel(v)).includes(nq)));
-    tb.replaceChildren(...xs.slice(0, 400).map(v => h('tr', {}, h('td', {class: 'n'}, dt(v[0])), h('td', {}, h('b', {}, v[1]), titel(v) ? h('div', {class: 'note'}, titel(v)) : null),
+    setKids(tb, ...xs.slice(0, 400).map(v => h('tr', {}, h('td', {class: 'n'}, dt(v[0])), h('td', {}, h('b', {}, v[1]), titel(v) ? h('div', {class: 'note'}, titel(v)) : null),
       h('td', {}, h('span', {class: 'st ' + v[2]}, tx('ab_r_' + v[2]))), h('td', {}, v[3] ? h('span', {class: 'st ' + v[3], style: 'opacity:.75'}, tx('ab_r_' + v[3])) : '–', v[4] ? h('div', {class: 'dev'}, tx('ab_dev')) : null))));
     cnt.textContent = tx('ab_vote_count', {n: xs.length, m: vs.length});
   };
@@ -363,6 +364,6 @@ function finanzen(p) {
 
 function fuss() {
   const q = IDX.quellen || {};
-  document.getElementById('fuss').replaceChildren(h('p', {}, tx('ab_foot', {v: dt((q.votes?.stand || '').slice(0, 10)), p: dt((q.praesenz?.stand || '').slice(0, 10))})),
+  setKids(document.getElementById('fuss'), h('p', {}, tx('ab_foot', {v: dt((q.votes?.stand || '').slice(0, 10)), p: dt((q.praesenz?.stand || '').slice(0, 10))})),
     h('p', {}, h('a', {href: '../' + LANG + '/index.html#impressum'}, tx('nav_impressum'))));
 }
