@@ -105,6 +105,25 @@ def build(src, out, d):
                 {'partei': r.get('partei'), 'thema': f.stem, 'redner': r.get('name'), 'rolle': r.get('rolle'), 'text': _clean(r.get('auszug'))[:700], 'url': r.get('pdf'),
                  'video': f"https://www.chd.lu/lb/agenda?startDate={r['datum']}&endDate={r['datum']}" if r.get('datum') else None})
 
+    # Abgeordnete: je Person und Legislatur eine Zeile mit Kennzahlen (Profil unter /<sprache>/abgeordnete.html#<id>)
+    for f in sorted((data / 'chd/abg').glob('*.json')) if (data / 'chd/abg').exists() else []:
+        a = _load(f)
+        if not a:
+            continue
+        reg = '; '.join(f"{r.get('amt')} {r.get('ressort', '')} {r.get('von', '')[:4]}-{(r.get('bis') or 'heute')[:4]}" for r in a.get('regierung', []))
+        wechsel = '; '.join(f"{w['datum']}: {w['von']} -> {w['zu']}" for w in a.get('wechsel', []))
+        for lid, L in a.get('legislaturen', {}).items():
+            ab = L.get('abstimmungen') or {}
+            pz = L.get('praesenz') or {}
+            partei = next((m.get('partei') for m in L.get('mandat', []) if m.get('partei')), a.get('partei'))
+            add('abgeordneter', partei, lid[:4] + '-12-31', f"{a['name']} abgeordneter depute deputéierten profil {partei} {a.get('wahlbezirk', '')} {reg} {wechsel}",
+                {'name': a['name'], 'partei': partei, 'legislatur': lid, 'wahlbezirk': a.get('wahlbezirk'), 'aktiv': a.get('aktiv'),
+                 'abstimmungen': {k: ab.get(k) for k in ('gesamt', 'ja', 'nein', 'enthaltung', 'abwesend', 'abweichend')} if ab else None,
+                 'praesenz_sitzungen': pz or None, 'qp': L.get('qp'), 'motionen': L.get('motionen'), 'redeauszuege': L.get('reden'),
+                 'regierungsaemter': reg, 'parteiwechsel': wechsel, 'erklaerungen_finanzen': len(a.get('finanzen', {}).get('erklaerungen', [])),
+                 'url': f"https://parteicheck.lu/lb/abgeordnete.html#{a['id']}"})
+    info['abgeordneter'] = {'hinweis': 'Einzelstimmen ab 2018, Präsenz 07/2019-03/2025; Regierungsämter und Finanzerklärungen nur für aktuelle Abgeordnete (chd.lu-Profil).'}
+
     # Gemeinderäte mit Piraten-Vertretung
     for f in sorted((data / 'gemeinden').glob('*.json')) if (data / 'gemeinden').exists() else []:
         g = _load(f)
