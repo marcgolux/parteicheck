@@ -84,7 +84,8 @@ def auslagern(text, lang, page):
 
 
 # KI-Chat checki (src/site/checki.js, checki.css, checki.php): schwebender Knopf auf allen übersetzten Seiten
-CHECKI_HEAD = '<link rel="stylesheet" href="/checki.css"><script src="/checki.js" defer></script>'
+CHECKI_HEAD = (f'<link rel="stylesheet" href="/checki.css?v={ver(SRC / "site/checki.css")}">'     # ?v= erzwingt nach Änderungen die neue Datei statt der aus dem Browser-Cache
+               f'<script src="/checki.js?v={ver(SRC / "site/checki.js")}" defer></script>')
 
 
 # Eigenwerbung (Marc, 2026-12-10): reiner Text-Link, selbst gehostet, ohne Tracking/Drittanbieter-Skripte.
