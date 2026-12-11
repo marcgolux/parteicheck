@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="lb">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deputéiert – Parteicheck</title>
+<meta name="description" content="Profiller vun alle Chamberdeputéierte säit 2004: Ofstëmmungen, Presenz, parlamentaresch Froen, Motiounen, Rieden, Parteiwiessel, Regierungsämter an Deklaratioune vu finanziellen Interessen – no Legislatur getrennt.">
+<link href="/fonts/libre-franklin.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4effb,#15101d);--card:light-dark(#fdfbff,#211a2c);--ink:light-dark(#1d1330,#efe9f7);--mute:light-dark(#5b5070,#b3a8c6);--line:light-dark(#ddd2ef,#3a2e4d);--acc:light-dark(#482a7a,#c4a8f0);--pir:light-dark(#efe6fb,#2f2342);--hd:#482a7a;--ja:light-dark(#3f8f4a,#6cc479);--nein:light-dark(#c2413b,#f07a72);--enth:light-dark(#d49a12,#f0c050);--abw:light-dark(#b9b0c9,#5d5270)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif}
+header{background:var(--hd);color:#fff;padding:18px 20px}
+header .in{max-width:1180px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header img{height:44px;width:auto;background:#fff;border-radius:6px;padding:3px}
+header a{color:#fff}
+header nav.main{margin-left:auto;display:flex;gap:14px;font-weight:600;flex-wrap:wrap}
+main{max-width:1180px;margin:0 auto;padding:20px}
+h1{font-weight:800;font-size:clamp(1.6rem,3.5vw,2.4rem);line-height:1.15;margin:.2em 0 .3em}
+h2{font-weight:800;font-size:1.3rem;margin:1.6em 0 .5em;border-bottom:2px solid var(--acc);padding-bottom:4px}
+h3{font-size:1.05rem;margin:1.2em 0 .4em}
+a{color:var(--acc)}
+.lead{max-width:780px;color:var(--mute);margin:0 0 14px}
+.note,.src{font-size:.8rem;color:var(--mute)}
+.src a{color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.tools input{font:inherit;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-width:260px;flex:1;max-width:420px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills button{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 13px;cursor:pointer;min-height:36px}
+.pills button[aria-pressed=true]{background:var(--acc);color:light-dark(#fff,#15101d);border-color:var(--acc)}
+.grp{margin:18px 0 6px;display:flex;align-items:center;gap:8px;font-weight:800}
+.grp.pir{background:var(--pir);border-radius:8px;padding:6px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.card{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:inherit;border-left:5px solid var(--c,#999)}
+.card:hover,.card:focus-visible{outline:2px solid var(--acc)}
+.card.pir{background:var(--pir)}
+.card b{display:block;line-height:1.25}
+.card small{color:var(--mute);display:block;font-size:.78rem}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;background:var(--c,#999);font-size:.95rem}
+.av.big{width:84px;height:84px;font-size:1.7rem}
+.mini{display:flex;gap:3px;margin-top:4px}
+.mini i{display:block;height:5px;border-radius:3px;background:var(--line);flex:1;overflow:hidden;position:relative}
+.mini i span{position:absolute;inset:0 auto 0 0;background:var(--c,#999)}
+.hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;border-top:6px solid var(--c,#999)}
+.hero.pir{background:var(--pir)}
+.hero h1{margin:0}
+.badge{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--c,#999);color:#fff;margin-right:6px}
+.badge.out{background:none;color:var(--ink);border:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .v{font-size:1.7rem;font-weight:800;line-height:1.1;color:var(--acc);font-variant-numeric:tabular-nums}
+.kpi .l{font-size:.8rem;color:var(--mute)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+svg text{fill:var(--ink);font:12px "Libre Franklin",system-ui,sans-serif}
+svg .m{fill:var(--mute)}
+.leg-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.leg-tabs button{font:inherit;font-weight:700;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;min-height:40px}
+.leg-tabs button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:light-dark(#fff,#15101d)}
+.leg-tabs button small{display:block;font-weight:400;font-size:.72rem;opacity:.85}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;margin-top:6px}
+.lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--k);border:2px solid var(--acc);vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:5px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:.8rem}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto;max-height:520px;overflow-y:auto}
+.st{display:inline-block;font-size:.75rem;padding:1px 7px;border-radius:4px;font-weight:700;white-space:nowrap;color:#fff}
+.st.j{background:var(--ja)}.st.n{background:var(--nein)}.st.e{background:var(--enth)}.st.a{background:var(--abw);color:var(--ink)}
+.dev{font-size:.72rem;font-weight:700;color:var(--nein);white-space:nowrap}
+ul.plain{list-style:none;margin:0;padding:0}
+ul.plain li{padding:6px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+ul.plain li:last-child{border:0}
+.tl-wrap{overflow-x:auto}
+details summary{cursor:pointer;font-weight:700;padding:4px 0}
+ul.fin li{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.kat{display:inline-flex;flex-direction:column;align-items:flex-end;flex:none;gap:2px}
+.kat small{font-size:.7rem;color:var(--mute);white-space:nowrap}
+.kseg{display:flex;gap:2px}
+.kseg i{display:block;width:12px;height:8px;border-radius:2px;background:var(--line)}
+.kseg i.on{background:var(--acc)}
+.btn{display:inline-block;font:inherit;font-weight:600;padding:8px 14px;border-radius:8px;border:1px solid var(--acc);color:var(--acc);text-decoration:none;background:var(--card);cursor:pointer}
+footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
+@media print{header nav,.tools,.leg-tabs{display:none}}
+</style>
+<link rel="alternate" hreflang="lb" href="https://parteicheck.lu/lb/abgeordnete.html"><link rel="alternate" hreflang="de" href="https://parteicheck.lu/de/abgeordnete.html"><link rel="alternate" hreflang="fr" href="https://parteicheck.lu/fr/abgeordnete.html">
+<script src="/assets/site.js?v=a425cf5887" defer></script>
+<link rel="stylesheet" href="/checki.css"><script src="/checki.js" defer></script>
+</head>
+<body>
+<header><div class="in">
+<a href="index.html"><img src="../logo.png" alt="Sensibilité Politique Piraten"></a>
+<div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem">Deputéiert</div></div>
+<nav class="main"><a href="index.html">Start</a><a href="index.html#chamber">Chamber</a><a href="stemmcheck.html">Stëmmcheck</a><a href="abgeordnete.html" aria-current="page">Deputéiert</a></nav>
+<nav class="langsw" aria-label="Sprooch / Sprache / Langue" style="display:flex;gap:6px;margin-top:10px"><a href="../lb/abgeordnete.html" hreflang="lb" lang="lb" title="Lëtzebuergesch" aria-current="true">LB</a><a href="../de/abgeordnete.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="../fr/abgeordnete.html" hreflang="fr" lang="fr" title="Français">FR</a></nav><style>.langsw a{font:600 13px/1 system-ui,sans-serif;padding:5px 8px;border:1px solid currentColor;border-radius:4px;color:inherit;text-decoration:none;opacity:.75}.langsw a[aria-current]{opacity:1;background:#fff;color:#482a7a}</style>
+</div></header>
+<main id="app"><p class="note">Gëtt gelueden …</p></main>
+<aside class="pc-ad" aria-label="Annonce" style="max-width:1100px;margin:18px auto;padding:0 max(5vw,16px)"><a href="https://news24.lu" target="_blank" rel="sponsored noopener" style="display:flex;gap:10px;align-items:center;border:1px solid #ddd5ea;border-radius:6px;padding:10px 14px;text-decoration:none;color:inherit;font:15px/1.4 system-ui,sans-serif"><small style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;opacity:.6">Annonce</small><b style="color:#482a7a">news24.lu</b><span>Aktualitéit aus Lëtzebuerg, all Dag.</span></a></aside>
+<footer id="fuss"></footer>
+<script src="abgeordnete.js?v=52e712e16e"></script>
+</body>
+</html>
