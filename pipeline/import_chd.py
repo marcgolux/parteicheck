@@ -70,19 +70,20 @@ def author_party(a, year):
     if not hist:
         g = norm(a); return next((v for k, v in PARTY.items() if k in g), '')
     ys = sorted(hist); y = max([x for x in ys if x <= year] or ys[:1]); return hist[y]
-motions = []
+motions = []; motions_alt = []   # vor 2004: nur fürs Abgeordneten-Archiv (motionen_archiv.json)
 for r in mr:
     if len(r) < 9: continue
     # Spalten: TYPE, SUBTYPE, TYPE, SUBTYPE, STATUS, DEPOSIT_DATE, EVACUATION_DATE, TITLE, AUTHORS, LINK
     dep = dmy(r[5])
-    if dep < '2004-01-01': continue
-    motions.append({'typ': r[2], 'untertyp': r[3], 'status': r[4].replace('ETAT_', '').replace('_', ' ').lower(), 'depot': dep,
+    if dep < '1994-01-01': continue
+    (motions if dep >= '2004-01-01' else motions_alt).append({'typ': r[2], 'untertyp': r[3], 'status': r[4].replace('ETAT_', '').replace('_', ' ').lower(), 'depot': dep,
         'titel': ' '.join(r[7].split())[:400], 'autoren': r[8].strip(), 'partei': author_party(r[8], dep[:4]), 'dossier': (r[9] if len(r) > 9 else '').strip()})
 for v in votes:
     l = lois.get(v['dossier']); v['titel'] = l['titel'] if l else ''
 json.dump(votes, open(OUT / 'abstimmungen.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump(sorted(lois.values(), key=lambda x: x['depot'], reverse=True), open(OUT / 'gesetze.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump(sorted(motions, key=lambda x: x['depot'], reverse=True), open(OUT / 'motionen.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump(sorted(motions_alt, key=lambda x: x['depot'], reverse=True), open(OUT / 'motionen_archiv.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 meta['importiert'] = datetime.datetime.utcnow().isoformat(timespec='seconds') + 'Z'
 json.dump(meta, open(OUT / 'meta.json', 'w'), ensure_ascii=False, indent=1)
 print(len(votes), 'Abstimmungen,', len(lois), 'Gesetze,', len(motions), 'Motionen')
