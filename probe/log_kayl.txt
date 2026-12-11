@@ -1,0 +1,3 @@
+Kayl: Ratsmitglieder 17
+Wahlergebnisse 2023 unverändert
+Kayl: 31 Sitzungen, 726 Punkte, 20 mit Parteihaltung; Schöffenrat: ['csv', 'lsap']
