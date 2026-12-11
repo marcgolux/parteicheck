@@ -1,0 +1,31 @@
+name: gemeinden-probe
+on:
+  push:
+    branches: [claude/project-thread-9g7goi]
+    paths: [.github/workflows/gemeinden-probe.yml]
+concurrency: gemeinden-probe
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: De Buet holen
+        continue-on-error: true
+        run: |
+          sudo apt-get -qq update >/dev/null; sudo apt-get -qq install -y poppler-utils >/dev/null || true
+          mkdir -p probe/raw probe/lay && cd probe
+          curl -sSL -m 60 -A "parteicheck.lu-import/1.0 (+https://parteicheck.lu)" https://bierger.remich.lu/de/publications/ -o pub.html
+          grep -o 'https\?://bierger.remich.lu/wp-content/uploads/[^"]*\.pdf' pub.html | grep -i buet | sort -u > urls.txt
+          while read u; do
+            n=$(basename "$u" .pdf)
+            curl -sSL -m 90 -A "parteicheck.lu-import/1.0 (+https://parteicheck.lu)" -o x.pdf "${u/http:/https:}" || continue
+            pdftotext x.pdf "raw/$n.txt"; pdftotext -layout x.pdf "lay/$n.txt"; rm -f x.pdf; sleep 2
+          done < urls.txt
+          rm -f pub.html; ls raw | wc -l
+      - name: Ergebnis committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add probe && git commit -qm "Probe: De Buet" && git push origin HEAD:claude/project-thread-9g7goi || echo "::warning::nichts zu committen"
