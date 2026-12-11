@@ -70,5 +70,6 @@
  "gm_counts": "{ja} Jo · {nein} Nee · {enthaltung} Enthalung",
  "gm_check": "nokucken",
  "gm_check_t": "Stëmmenzuel an erkannten Nimm am Protokoll weiche vunenee of (z. B. Säitenëmbroch). W.e.g. am Bericht nokucken.",
- "gm_split": "Fraktioun gedeelt"
+ "gm_split": "Fraktioun gedeelt",
+ "gm_council_noparty": "Beschlëss nëmmen am Gemengebuet, ouni Ugab, wien wéi gestëmmt huet"
 }

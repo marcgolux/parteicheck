@@ -1,4 +1,5 @@
-"""Gemeinderatsbeschlüsse aus Gemeindeblättern (PDF, zweispaltig): Kayl ("Bulletin communal") und Remich ("De Buet").
+"""Gemeinderatsbeschlüsse aus Gemeindeblättern (PDF, zweispaltig): Kayl ("Bulletin communal").
+(Remich "De Buet" nennt nur Stimmenzahlen, keine Parteien oder Namen: nicht ausgewertet, nur verlinkt.)
 
 Die Blätter fassen jede Sitzung zusammen: Tagesordnungspunkt, kurze Beschreibung, Abstimmung
 ("→ VOTE UNANIME." oder "→ VOTE : 10 voix pour (CSV, LSAP), 3 voix contre (DP, …)").
@@ -125,7 +126,7 @@ def parse_blatt(text, mitglieder, partei_id, start='2023-07-01'):
                     and (titel.endswith(('–', '-', ',', 'de', 'du', 'des', 'la', 'le', 'et', 'à')) or zs[i].strip()[:1].islower()) and len(titel) < 300:
                 titel += ' ' + zs[i].strip()
                 i += 1
-            titel = re.sub(r'\s+', ' ', titel.replace('- ', '-' if False else '- '))
+            titel = re.sub(r'\s+', ' ', titel)
             if nr not in s['punkte']:
                 s['punkte'][nr] = {'nr': nr, 'rubrik': rubname if nr.split('.')[0] == rub else None, 'titel': titel,
                                    'entscheidung': '', 'ergebnis': None, 'einstimmig': False}
@@ -185,32 +186,31 @@ def parse_blatt(text, mitglieder, partei_id, start='2023-07-01'):
 
 
 def bewerte(p, v, anwesend, partei_von):
-    if True:
-        if v:
-                p['entscheidung'] = re.sub(r'^→\s*', '', v)
-                if re.search(r'unanim|einstimmig', v, re.I):
-                    p.update(ergebnis='angenommen', einstimmig=True, entscheidung='')
-                elif re.search(r'secret', v, re.I):
-                    p.update(geheim=True, entscheidung='')
+    if v:
+        p['entscheidung'] = re.sub(r'^→\s*', '', v)
+        if re.search(r'unanim|einstimmig', v, re.I):
+            p.update(ergebnis='angenommen', einstimmig=True, entscheidung='')
+        elif re.search(r'secret', v, re.I):
+            p.update(geheim=True, entscheidung='')
+        else:
+            r = stimmen_lesen(v, partei_von)
+            if r['ja'] or r['nein'] or r['enthaltung']:
+                p['stimmen'] = {k: r[k] for k in ('ja', 'nein', 'enthaltung')}
+                p['ergebnis'] = 'angenommen' if r['ja'] > r['nein'] else 'abgelehnt'
+                present = sorted({a['partei'] for a in anwesend})
+                genannt = {pid: max(c, key=c.get) for pid, c in r['parteien'].items()}
+                rest = 'ja' if p['ergebnis'] == 'angenommen' else 'nein'
+                pos = {pid: genannt.get(pid, rest) for pid in present}
+                pos.update(genannt)
+                if not genannt:
+                    pass  # keine Parteien genannt: nur Stimmenzahl, keine Haltung ableiten
+                elif any(h != 'ja' for h in pos.values()) or p['ergebnis'] == 'abgelehnt':
+                    p['parteien'] = pos
+                    p['parteien_genannt'] = sorted(genannt)
                 else:
-                    r = stimmen_lesen(v, partei_von)
-                    if r['ja'] or r['nein'] or r['enthaltung']:
-                        p['stimmen'] = {k: r[k] for k in ('ja', 'nein', 'enthaltung')}
-                        p['ergebnis'] = 'angenommen' if r['ja'] > r['nein'] else 'abgelehnt'
-                        present = sorted({a['partei'] for a in anwesend})
-                        genannt = {pid: max(c, key=c.get) for pid, c in r['parteien'].items()}
-                        rest = 'ja' if p['ergebnis'] == 'angenommen' else 'nein'
-                        pos = {pid: genannt.get(pid, rest) for pid in present}
-                        pos.update(genannt)
-                        if not genannt:
-                            pass  # keine Parteien genannt: nur Stimmenzahl, keine Haltung ableiten
-                        elif any(h != 'ja' for h in pos.values()) or p['ergebnis'] == 'abgelehnt':
-                            p['parteien'] = pos
-                            p['parteien_genannt'] = sorted(genannt)
-                        else:
-                            p['einstimmig'] = True
-                        if r['ja'] == r['nein']:
-                            p['ergebnis'] = 'Stimmengleichheit'
+                    p['einstimmig'] = True
+                if r['ja'] == r['nein']:
+                    p['ergebnis'] = 'Stimmengleichheit'
 
 
 # ---------------------------------------------------------------- Kayl
@@ -251,3 +251,4 @@ def kayl_blaetter(get):
         if m and (href, titel) not in out:
             out.append((href, titel.strip()))
     return out
+

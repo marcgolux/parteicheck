@@ -70,5 +70,6 @@
  "gm_counts": "{ja} Ja · {nein} Nein · {enthaltung} Enthaltung",
  "gm_check": "prüfen",
  "gm_check_t": "Stimmenzahl und erkannte Namen im Protokoll weichen voneinander ab (z. B. Seitenumbruch). Bitte im Bericht nachsehen.",
- "gm_split": "Fraktion gespalten"
+ "gm_split": "Fraktion gespalten",
+ "gm_council_noparty": "Beschlüsse nur im Gemeindeblatt, ohne Angabe, wer wie gestimmt hat"
 }

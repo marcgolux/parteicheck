@@ -251,12 +251,14 @@ _N = r"[A-ZÀ-Ý][\wÀ-ÿ'’-]*(?:\s+(?:[A-ZÀ-Ý][\wÀ-ÿ'’-]*|d[aeo]s?|De|D
 NAME_RE = re.compile(r"\b(M\.|Mme\.?|MM\.|Mmes|Monsieur|Madame)\s+" + _N + r"(?:\s+et\s+(?!de\b|d’|la\b|le\b)" + _N + r")?")
 
 
-def ohne_privatnamen(titel):
+def ohne_privatnamen(titel, ratsmitglieder=()):
     """Namen von Privatpersonen (Grundstücksgeschäfte u. ä.) im Titel durch Platzhalter ersetzen.
     Firmen bleiben; Gemeinderatsmitglieder ("conseiller M. …") bleiben."""
     def rep(m):
         if re.search(r'(conseill\w*|échevin\w*|bourgmestre)\s*$', titel[:m.start()], re.I):
             return m.group(0)
+        if any(re.search(r'(?<![a-z])' + re.escape(n) + r'(?![a-z])', m.group(0).lower()) for n in ratsmitglieder):
+            return m.group(0)  # Ratsmitglieder sind keine Privatpersonen
         return '[Privatperson]'
     t = NAME_RE.sub(rep, titel)
     return re.sub(r'\[Privatperson\](?:\s*(?:,|et|et de)\s*\[Privatperson\])+', '[Privatpersonen]', t)
@@ -409,10 +411,10 @@ def sanem_schreiben(stamm, heute, jahre, w):
     print('Sanem:', len(sitz), 'Sitzungen,', n, 'Punkte,', k, 'mit Namensliste,', f, 'zu prüfen; Schöffenrat:', exe)
 
 
-def nachbearbeiten(punkte, themen):
+def nachbearbeiten(punkte, themen, ratsmitglieder=()):
     """Gemeinsam für PDF-Quellen: Privatnamen ersetzen, Personalien nicht auswerten, Themen zuordnen."""
     for p in punkte:
-        p['titel'] = ohne_privatnamen(p['titel'])
+        p['titel'] = ohne_privatnamen(p['titel'], ratsmitglieder)
         e = p.get('entscheidung') or ''
         if (p.get('rubrik') and re.search(r'personnel', p['rubrik'], re.I)) or PERSONAL.search(p['titel']) \
                 or re.search(r'(M\.|Mme|Madame|Monsieur)\s+[^:]{2,40}:\s*\d+\s*voix', e) or re.search(r'\d\d\.\d\d\.(19|20)\d\d$', p['titel']):
@@ -420,7 +422,7 @@ def nachbearbeiten(punkte, themen):
             for k in ('parteien', 'parteien_genannt', 'gespalten', 'stimmen_partei'):
                 p.pop(k, None)
             continue
-        p['entscheidung'] = ohne_privatnamen(e)
+        p['entscheidung'] = ohne_privatnamen(e, ratsmitglieder)
         p['themen'] = themen_fuer(p['titel'], themen)
 
 
@@ -444,7 +446,7 @@ def kayl_schreiben(stamm, heute, w):
             s['url'] = url
             s['blatt'] = titel
             s['video'] = None
-            nachbearbeiten(s['punkte'], stamm['themen'])
+            nachbearbeiten(s['punkte'], stamm['themen'], [x[1].split()[0].lower() for x in mg])
             sitz[s['datum']] = s
     if not sitz:
         raise RuntimeError('keine Sitzungen gelesen')

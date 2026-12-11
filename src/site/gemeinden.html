@@ -101,9 +101,11 @@ Promise.all([
   fetch('../data/gemeinden/petange.json').then(r => r.json()),
   fetch('../data/gemeinden/status.json').then(r => r.json()).catch(() => null),
   fetch('../data/gemeinden/sanem.json').then(r => r.json()).catch(() => null),
-]).then(([w, g, st, sa]) => {
+  fetch('../data/gemeinden/kayl.json').then(r => r.json()).catch(() => null),
+]).then(([w, g, st, sa, ka]) => {
   W = w; G = {petange: g}; ST = st;
   if (sa) G.sanem = sa;
+  if (ka) G.kayl = ka;
   S.parteien.forEach(p => P[p.id] = p);
   start();
   fetch('../data/chd/abstimmungen.json').then(r => r.json()).then(c => { C = c; detail(aktG); }).catch(() => {});
@@ -145,7 +147,7 @@ function karte(g) {
   <div class="bar">${bar}</div>
   <ul class="lst">${ls.map(l => `<li class="${l.partei === 'piraten' ? 'pir' : ''}"><span><i class="chip" style="background:${pcol(l.partei)}"></i>${esc(l.liste)}</span><span>${esc(l.sitze)} · ${esc(l.prozent?.toLocaleString(LANG === 'fr' ? 'fr-FR' : 'de-DE'))} %</span></li>`).join('')}</ul>
   ${pir && pir.gewaehlt.length ? `<div class="sub" style="margin-top:6px">${T.gm_elected}: ${pir.gewaehlt.map(esc).join(', ')}</div>` : ''}
-  <div class="src" style="margin-top:6px"><a href="${url(g.url)}">${T.gm_src_result}</a> · ${hat ? `<a href="#detail" data-g="${esc(g.slug)}">${T.gm_council_ok}</a>` : T.gm_council_soon}</div></div>`;
+  <div class="src" style="margin-top:6px"><a href="${url(g.url)}">${T.gm_src_result}</a> · ${hat ? `<a href="#detail" data-g="${esc(g.slug)}">${T.gm_council_ok}</a>` : ST?.rat_ohne_parteien?.[g.slug] ? `<a href="${url(ST.rat_ohne_parteien[g.slug])}">${T.gm_council_noparty}</a>` : T.gm_council_soon}</div></div>`;
 }
 
 // --- Gemeinderat ---------------------------------------------------------
