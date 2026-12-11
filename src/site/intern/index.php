@@ -82,13 +82,15 @@ $table = function ($k, $title, $col) use ($sum, $e, $NAMES) {
 };
 // ---------- checki (KI-Chat): Statistik ohne Wortlaut aus ../private/pc-checki/s-YYYY-MM.json
 $CK = dirname(__DIR__, 2) . '/private/pc-checki';
-$ck = ['n' => 0, 'c' => 0, 'e' => 0, 's' => [], 'l' => [], 't' => [], 'p' => [], 'x' => [], 'm' => []]; $ckc = [];
+$ck = ['n' => 0, 'c' => 0, 'e' => 0, 's' => [], 'l' => [], 't' => [], 'p' => [], 'x' => [], 'm' => [], 'b' => [], 'bs' => [], 'bt' => [], 'bm' => []]; $ckc = [];
 for ($i = $tage - 1; $i >= 0; $i--) {
     $day = gmdate('Y-m-d', time() - 86400 * $i); $mon = substr($day, 0, 7);
     if (!isset($ckc[$mon])) { $f = "$CK/s-$mon.json"; $ckc[$mon] = is_file($f) ? (json_decode(file_get_contents($f), true) ?: []) : []; }
     $d = $ckc[$mon][$day] ?? null; if (!$d) continue;
     foreach (['n', 'c', 'e'] as $k) $ck[$k] += $d[$k] ?? 0;
     foreach (['s', 'l', 't', 'p', 'x'] as $k) foreach ($d[$k] ?? [] as $n => $c) $ck[$k][$n] = ($ck[$k][$n] ?? 0) + $c;
+    foreach ($d['b'] ?? [] as $n => $c) $ck['b'][$n] = ($ck['b'][$n] ?? 0) + $c;
+    foreach (['bs', 'bt', 'bm'] as $k) foreach ($d[$k] ?? [] as $n => $vv) foreach ($vv as $v => $c) $ck[$k][$n][$v] = ($ck[$k][$n][$v] ?? 0) + $c;
     foreach ($d['m'] ?? [] as $m => $o) { $ck['m'][$m]['n'] = ($ck['m'][$m]['n'] ?? 0) + $o['n']; $ck['m'][$m]['usd'] = ($ck['m'][$m]['usd'] ?? 0) + $o['usd']; }
 }
 $ckUsd = array_sum(array_column($ck['m'], 'usd'));
@@ -105,6 +107,15 @@ $ckTab = function ($a, $title, $col, $names = []) use ($e) {
     foreach (array_slice($a, 0, 25, true) as $n => $c) $rows .= '<tr><td>' . $e($names[$n] ?? $n) . '</td><td class="n">' . $e($c) . '</td><td class="pc"><span style="width:' . round(100 * $c / $tot) . '%"></span></td></tr>';
     return '<section><h2>' . $e($title) . '</h2>' . ($rows ? '<table><tr><th></th><th class="n">' . $e($col) . '</th><th></th></tr>' . $rows . '</table>' : '<p class="muted">Noch keine Daten.</p>') . '</section>';
 };
+// Bewertungen (Daumen hoch/runter) je Gruppe: Anzahl und Anteil „hilfreich“
+$ckBew = function ($a, $title, $names = []) use ($e) {
+    uasort($a, fn($x, $y) => array_sum($y) <=> array_sum($x)); $rows = '';
+    foreach (array_slice($a, 0, 25, true) as $n => $v) {
+        $p = $v['+'] ?? 0; $m = $v['-'] ?? 0; $q = round(100 * $p / max(1, $p + $m));
+        $rows .= '<tr><td>' . $e($names[$n] ?? $n) . '</td><td class="n">' . $p . ' / ' . $m . '</td><td class="pc"><span style="width:' . $q . '%"></span></td></tr>';
+    }
+    return '<section><h2>' . $e($title) . '</h2>' . ($rows ? '<table><tr><th></th><th class="n">👍 / 👎</th><th>hilfreich</th></tr>' . $rows . '</table>' : '<p class="muted">Noch keine Bewertungen.</p>') . '</section>';
+};
 $ckModelle = [];
 foreach ($ck['m'] as $m => $o) $ckModelle[$m . ' · ' . number_format($o['usd'], 2, ',', '.') . ' $'] = $o['n'];
 $checki = '<h2 style="margin-top:28px;font-size:18px">checki (KI-Chat)</h2>'
@@ -118,7 +129,11 @@ $checki = '<h2 style="margin-top:28px;font-size:18px">checki (KI-Chat)</h2>'
     . $ckTab($ck['s'], 'Schwierigkeit (Modellwahl)', 'Fragen', ['einfach' => 'einfach (Haiku)', 'mittel' => 'mittel (Sonnet)', 'komplex' => 'komplex (Opus)', 'abseits' => 'ohne Politikbezug'])
     . $ckTab($ck['l'], 'Sprache der Seite', 'Fragen', $NAMES['l']) . $ckTab($ckModelle, 'Modellaufrufe und Kosten', 'Aufrufe')
     . $ckTab($ck['x'], 'Abgelehnt', 'Anfragen', ['besucherlimit' => 'Tageslimit je Besucher', 'tageslimit' => 'Tageslimit gesamt', 'budget' => 'Monatsbudget erreicht']) . '</div>'
-    . '<p class="muted">Gespeichert werden nur Zählungen (Thema, Partei, Schwierigkeit, Sprache, Token), nie der Wortlaut der Fragen. Kosten sind aus den Token-Zahlen geschätzt; maßgeblich ist die Abrechnung in der Anthropic-Konsole.' . ($ck['e'] ? ' Fehlgeschlagene Antworten: ' . $ck['e'] . '.' : '') . '</p>';
+    . '<h2 style="margin-top:20px;font-size:16px">Bewertungen der Antworten: ' . ($ck['b']['+'] ?? 0) . ' 👍 · ' . ($ck['b']['-'] ?? 0) . ' 👎</h2>'
+    . '<div class="grid">' . $ckBew($ck['bt'], 'nach Thema', $THEMEN + ['(ohne)' => 'ohne festes Thema'])
+    . $ckBew($ck['bs'], 'nach Schwierigkeit', ['einfach' => 'einfach (Haiku)', 'mittel' => 'mittel (Sonnet)', 'komplex' => 'komplex (Opus)', 'abseits' => 'ohne Politikbezug'])
+    . $ckBew($ck['bm'], 'nach Modell', ['?' => 'aus Zwischenspeicher']) . '</div>'
+    . '<p class="muted">Gespeichert werden nur Zählungen (Thema, Partei, Schwierigkeit, Sprache, Token, Bewertungen), nie der Wortlaut der Fragen. Kosten sind aus den Token-Zahlen geschätzt; maßgeblich ist die Abrechnung in der Anthropic-Konsole.' . ($ck['e'] ? ' Fehlgeschlagene Antworten: ' . $ck['e'] . '.' : '') . '</p>';
 $sel = implode(' ', array_map(fn($t) => $t === $tage ? "<b>$t Tage</b>" : "<a href=\"?d=$t\">$t Tage</a>", [7, 30, 90, 365]));
 $today = $days[gmdate('Y-m-d')] ?? [0, 0];
 page('Besucherstatistik', '<p class="sel">' . $sel . '</p>'
