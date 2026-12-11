@@ -132,6 +132,12 @@ class Reg:
             if m:
                 self.alias[n] = self.alias[m[0]]
                 return self.alias[m[0]]
+            # Doppelnamen (z. B. „Nancy Arendt“ / „Nancy Kemp-Arendt“): alle Teile des kürzeren Namens im längeren, eindeutig
+            t = set(parts)
+            ks = {k for a, k in self.alias.items() if len(min(t, set(a.split()), key=len)) >= 2 and (t <= set(a.split()) or set(a.split()) <= t)}
+            if len(ks) == 1:
+                self.alias[n] = ks.pop()
+                return self.alias[n]
             self.miss.add(n)
         return None
 
