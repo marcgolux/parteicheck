@@ -280,7 +280,7 @@ def remich_blaetter(get):
 def parse_buet(text, partei_id, start='2023-07-01'):
     """Remich "De Buet" (pdftotext ohne -layout): je Sitzung die nicht einstimmigen Beschlüsse mit Stimmenzahl
     und die Anfragen der Parteien. Das Blatt nennt nicht, wer wie gestimmt hat."""
-    zs = text.replace('\f', '\n').split('\n')
+    zs = re.sub(r'[\x00-\x08\x0b-\x1f]', '', text.replace('\f', '\n')).split('\n')
     koepfe = [i for i, z in enumerate(zs) if re.match(r'\s*S[ÉE]ANCE DU CONSEIL COMMUNAL', z)]
     out = []
     for n, k in enumerate(koepfe):
