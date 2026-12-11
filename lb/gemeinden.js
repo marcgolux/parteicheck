@@ -43,14 +43,6 @@ function start() {
   <div class="sub">${f(T.gm_seats, {n: g.sitze})} · ${T.gm_majority}</div>
   <p class="sub" style="margin-top:8px">${g.piraten && g.piraten.length ? T.gm_pir_members + ': ' + g.piraten.map(esc).join(', ') : T.gm_majority_note}</p>
   <div class="src"><a href="${url(g.url)}">${T.gm_src_result}</a> · ${T.gm_council_soon}</div></div>`).join('');
-  const rest = gs.filter(g => !aktiv.has(g.slug));
-  if (rest.length) {
-    document.getElementById('weitere_h').hidden = false;
-    const w = document.getElementById('weitere'); w.hidden = false;
-    w.innerHTML = `<table><thead><tr><th>${T.gm_commune}</th><th class="n">${T.gm_pir_2023}</th><th>${T.gm_status}</th><th></th></tr></thead><tbody>` +
-      rest.map(g => { const p = g.listen.find(l => l.partei === 'piraten') || {}; const bem = ST?.bemerkung?.[g.slug];
-        return `<tr><td>${esc(g['name_' + LANG] || g.name)}</td><td class="n">${esc(p.sitze || 0)} · ${esc(p.prozent?.toLocaleString(LANG === 'fr' ? 'fr-FR' : 'de-DE') ?? '–')} %</td><td>${esc(bem || (p.sitze ? T.gm_st_left : T.gm_st_noseat))}</td><td class="src"><a href="${url(g.url)}">${T.gm_src_result}</a></td></tr>`; }).join('') + '</tbody></table>';
-  }
   document.getElementById('gemeinden').onclick = e => { const a = e.target.closest('a[data-g]'); if (a) { filt.thema = filt.partei = null; detail(a.dataset.g); } };
   detail(aktG);
 }
