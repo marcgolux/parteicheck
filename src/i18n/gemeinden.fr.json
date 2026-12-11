@@ -71,5 +71,11 @@
  "gm_check": "à vérifier",
  "gm_check_t": "Le nombre de voix et les noms reconnus dans le procès-verbal ne concordent pas (p. ex. saut de page). Voir le rapport.",
  "gm_split": "groupe divisé",
- "gm_council_noparty": "Décisions publiées seulement dans le bulletin communal, sans indiquer qui a voté comment"
+ "gm_council_noparty": "Décisions publiées seulement dans le bulletin communal, sans indiquer qui a voté comment",
+ "gm_noparty_lead": "{n} séances du {a} au {b}, dont {s} décisions non unanimes. Le bulletin communal indique seulement le nombre de voix, pas qui a voté comment.",
+ "gm_questions_h": "Questions des partis au conseil communal",
+ "gm_questions_n": "Questions",
+ "gm_questions_s": "Séances",
+ "gm_questions_note": "Comptées d’après les titres du bulletin communal.",
+ "gm_result": "Voix"
 }

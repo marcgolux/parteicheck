@@ -18,12 +18,12 @@ def norm(s):
     return re.sub(r'[^a-z]+', ' ', s).strip()
 
 
-def pdf_text(url, ua):
+def pdf_text(url, ua, layout=True):
     req = urllib.request.Request(url, headers={'User-Agent': ua})
     with urllib.request.urlopen(req, timeout=90) as r, tempfile.NamedTemporaryFile(suffix='.pdf') as f:
         f.write(r.read())
         f.flush()
-        out = subprocess.run(['pdftotext', '-layout', f.name, '-'], capture_output=True, text=True, check=True).stdout
+        out = subprocess.run(['pdftotext'] + (['-layout'] if layout else []) + [f.name, '-'], capture_output=True, text=True, check=True).stdout
     time.sleep(2)
     return out
 
