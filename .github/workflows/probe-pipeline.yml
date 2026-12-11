@@ -3,24 +3,14 @@ on: push
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
       - name: Erreichbarkeit
         continue-on-error: true
         run: |
-          curl -sS -m 30 -o /dev/null -w "data.public.lu %{http_code} %{time_total}s\n" https://data.public.lu/api/1/datasets/liste-des-deputes-actifs/ || echo "::warning::data.public.lu nicht erreichbar"
-      - name: Pipeline mit Echtdaten (ohne Key, ohne Commit)
-        continue-on-error: true
-        run: |
-          git fetch -q origin main && git show origin/main:data/chd/fragen.json > /dev/null 2>&1 || true
-          mkdir -p out && git archive origin/main data/chd | tar -x -C /tmp && cp -r /tmp/data/chd/. out/ || true
-          timeout 1800 python3 pipeline/import_chd.py out 2>&1 | tail -60 || echo "::warning::Pipeline-Fehler"
-          python3 - <<'PY' || true
-          import json, glob
-          i = json.load(open('out/abgeordnete.json'))
-          print('Personen', len(i['personen']), 'aktiv', sum(p['aktiv'] for p in i['personen']))
-          for p in i['personen'][:3] + [p for p in i['personen'] if p['partei'] == 'piraten']:
-              print(json.dumps(p, ensure_ascii=False)[:400])
-          print('Profile', len(glob.glob('out/abg/*.json')))
-          PY
+          for u in https://data.public.lu/api/1/datasets/liste-des-deputes-actifs/ https://download.data.public.lu/resources/liste-des-deputes-actifs/20261022-033023/105-depute.csv https://data.public.lu/ http://data.public.lu/ https://www.data.public.lu/; do
+            curl -sS -m 20 -o /dev/null -w "$u %{http_code} %{time_total}s %{remote_ip}\n" "$u" || echo "::warning::$u nicht erreichbar"
+          done
+          getent ahosts data.public.lu | head -4; getent ahosts download.data.public.lu | head -4
+          curl -4 -sS -m 20 -o /dev/null -w "v4 %{http_code}\n" https://data.public.lu/ || true
+          curl -6 -sS -m 20 -o /dev/null -w "v6 %{http_code}\n" https://data.public.lu/ || true
