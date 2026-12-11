@@ -403,6 +403,14 @@ def run(out):
             else:
                 i += 1
         wechsel = [{'datum': b['von'], 'von': a['partei'], 'zu': b['partei']} for a, b in zip(seg, seg[1:])]
+        # frühere Mandate aktiver Abgeordneter fehlen in beiden Listen: aus Abstimmungen/Präsenz je Legislatur ableiten
+        for lid, start in WAHL:
+            ende = next((s for l2, s in WAHL if s > start), '9999')
+            if any((m['von'] or '0') < ende and (m['bis'] or '9999') >= start for m in mandate[k]):
+                continue
+            pk = sorted(x for x in zugehoerig.get(k, []) if start <= x[0] < ende)
+            if pk:
+                mandate[k].append({'von': pk[0][0], 'bis': pk[-1][0], 'partei': pk[-1][1], 'abgeleitet': True})
         legs = collections.OrderedDict()
         for lid, _ in WAHL:
             legs[lid] = {}
