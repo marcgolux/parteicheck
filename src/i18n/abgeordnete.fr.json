@@ -27,7 +27,7 @@
  "ab_k_legs": "législatures depuis 2004",
  "ab_k_part": "participation aux votes",
  "ab_k_pres": "présence en séance",
- "ab_k_part_t": "{a} sur {b} votes nominatifs (données depuis 2018)",
+ "ab_k_part_t": "{a} sur {b} votes nominatifs (données depuis {s})",
  "ab_k_pres_t": "présence en séance publique (données 07/2019–03/2025)",
  "ab_k_qp": "questions parlementaires",
  "ab_k_mot": "motions, résolutions, interpellations",
@@ -61,7 +61,7 @@
  "ab_pres_note": "{n} séances avec liste de présence. Le jeu de données de la Chambre ne couvre que 07/2019 à 03/2025.",
  "ab_qp_year": "Questions parlementaires par an",
  "ab_pres_year": "Présence par an",
- "ab_no_votes_data": "Pour cette législature, la Chambre ne publie ni votes individuels ni listes de présence en données ouvertes (votes individuels depuis 2018, présence 07/2019–03/2025).",
+ "ab_no_votes_data": "Pour cette législature, la Chambre ne publie ni votes individuels ni listes de présence en données ouvertes (votes individuels depuis {s}, présence 07/2019–03/2025).",
  "ab_vote_list": "Tous les votes de cette législature",
  "ab_vote_search": "Chercher un vote (numéro, titre)",
  "ab_only_dev": "écarts seulement",
@@ -128,5 +128,6 @@
  "ab_kat_V": "100.001–200.000 €",
  "ab_kat_VI": "plus de 200.000 €",
  "ab_dpc_traeger": "Frais pris en charge par",
- "ab_dpc_leist": "Prestations"
+ "ab_dpc_leist": "Prestations",
+ "ab_mand_est": "période estimée d’après les votes et la présence"
 }
