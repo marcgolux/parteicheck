@@ -64,7 +64,10 @@ def build(src, out, d):
 
     # Chamber: Abstimmungen
     meta = _load(data / 'chd/meta.json') or {}
+    gtitel = {g.get('nr'): g.get('titel') for g in _load(data / 'chd/gesetze.json') or []}
     for v in _load(data / 'chd/abstimmungen.json') or []:
+        if not v.get('titel') and gtitel.get(v.get('dossier')):     # Titel fehlt im Abstimmungsdatensatz oft → aus den Gesetzentwürfen
+            v = dict(v, titel=gtitel[v['dossier']])
         stimmen = '; '.join(f"{p}: " + ', '.join(f"{n} {k}" for k, n in s.items()) for p, s in (v.get('parteien') or {}).items())
         url = f"https://www.chd.lu/fr/dossier/{v['dossier']}" if v.get('dossier') else f"https://www.chd.lu/fr/agenda?startDate={v['datum']}&endDate={v['datum']}"
         add('abstimmung', list((v.get('parteien') or {}).keys()), v['datum'], f"{v.get('titel', '')} {v.get('code', '')} {v.get('art', '')}",

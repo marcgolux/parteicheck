@@ -12,7 +12,8 @@
       ex: ['Wéi hunn d’Parteien iwwer Cannabis ofgestëmmt?', 'Wat versprécht d’CSV beim Wunnengsbau?', 'Wéi eng Motioune goufen et zum Index?'],
       ph: 'Deng Fro …', send: 'Schécken', wait: 'checki sicht an den Donnéeën …',
       foot: 'KI kann Feeler maachen, kuck d’Quellen no. Deng Fro gëtt fir d’Äntwert un Anthropic (Claude) geschéckt; mir späicheren de Wortlaut net.', dsgvo: 'Dateschutz',
-      rest: 'Nach {n} Froen haut.', cache: '',
+      rest: 'Nach {n} Froen haut.', cache: '', gut: 'Hëllefräich', schlecht: 'Net hëllefräich', merci: 'Merci!',
+      thema: ['Wat soen d’Parteien zum Thema „{t}“?', 'Wéi hunn d’Parteien beim Thema „{t}“ ofgestëmmt?', 'Wat steet am Koalitiounsaccord zum Thema „{t}“?'],
       err: { limit_besucher: 'Du hues haut d’Limit vu Froen erreecht. Muer geet et weider.', limit_gesamt: 'checki mécht fir haut Paus, well vill Froe gestallt goufen. Muer geet et weider.', budget: 'checki mécht Paus bis Enn vum Mount. Merci fir däin Interessi!', nicht_eingerichtet: 'checki gëtt grad nach agericht. Probéier et geschwënn nees.', laenge: 'Deng Fro ass ze kuerz oder ze laang.', x: 'Dat huet net geklappt. Probéier et w.e.g. nach eng Kéier.' }
     },
     de: {
@@ -21,7 +22,8 @@
       ex: ['Wie haben die Parteien zu Cannabis abgestimmt?', 'Was verspricht die CSV beim Wohnungsbau?', 'Welche Motionen gab es zum Index?'],
       ph: 'Deine Frage …', send: 'Senden', wait: 'checki sucht in den Daten …',
       foot: 'KI kann Fehler machen, prüfe die Quellen. Deine Frage wird für die Antwort an Anthropic (Claude) übermittelt; wir speichern den Wortlaut nicht.', dsgvo: 'Datenschutz',
-      rest: 'Noch {n} Fragen heute.',
+      rest: 'Noch {n} Fragen heute.', gut: 'Hilfreich', schlecht: 'Nicht hilfreich', merci: 'Danke!',
+      thema: ['Was sagen die Parteien zum Thema „{t}“?', 'Wie haben die Parteien beim Thema „{t}“ abgestimmt?', 'Was steht im Koalitionsabkommen zum Thema „{t}“?'],
       err: { limit_besucher: 'Du hast heute die Höchstzahl an Fragen erreicht. Morgen geht es weiter.', limit_gesamt: 'checki macht für heute Pause, weil sehr viele Fragen gestellt wurden. Morgen geht es weiter.', budget: 'checki macht bis Monatsende Pause. Danke für dein Interesse!', nicht_eingerichtet: 'checki wird gerade noch eingerichtet. Versuch es bald wieder.', laenge: 'Deine Frage ist zu kurz oder zu lang.', x: 'Das hat nicht geklappt. Bitte versuch es noch einmal.' }
     },
     fr: {
@@ -30,7 +32,8 @@
       ex: ['Comment les partis ont-ils voté sur le cannabis ?', 'Que promet le CSV en matière de logement ?', 'Quelles motions y a-t-il eu sur l’index ?'],
       ph: 'Ta question …', send: 'Envoyer', wait: 'checki cherche dans les données …',
       foot: 'L’IA peut se tromper, vérifie les sources. Ta question est transmise à Anthropic (Claude) pour la réponse ; nous n’en conservons pas le texte.', dsgvo: 'Protection des données',
-      rest: 'Encore {n} questions aujourd’hui.',
+      rest: 'Encore {n} questions aujourd’hui.', gut: 'Utile', schlecht: 'Pas utile', merci: 'Merci !',
+      thema: ['Que disent les partis sur le thème « {t} » ?', 'Comment les partis ont-ils voté sur le thème « {t} » ?', 'Que dit l’accord de coalition sur le thème « {t} » ?'],
       err: { limit_besucher: 'Tu as atteint le nombre maximal de questions pour aujourd’hui. À demain !', limit_gesamt: 'checki fait une pause pour aujourd’hui, beaucoup de questions ont été posées. À demain !', budget: 'checki fait une pause jusqu’à la fin du mois. Merci de ton intérêt !', nicht_eingerichtet: 'checki est encore en cours d’installation. Réessaie bientôt.', laenge: 'Ta question est trop courte ou trop longue.', x: 'Cela n’a pas marché. Réessaie, s’il te plaît.' }
     }
   }[lang];
@@ -101,6 +104,19 @@
     if (r === 'u') d.textContent = t; else render(t, d);
     log.append(d); return d;
   }
+  function bewerten(d, fb) {
+    if (!fb) return;
+    var row = el('div', 'ck-fb');
+    [['+', '👍', S.gut], ['-', '👎', S.schlecht]].forEach(function (x) {
+      var b = el('button', '', x[1]); b.type = 'button'; b.title = x[2]; b.setAttribute('aria-label', x[2]);
+      b.addEventListener('click', function () {
+        row.textContent = S.merci;
+        post({ a: 'bewertung', fb: fb, v: x[0] }).catch(function () {});
+      });
+      row.append(b);
+    });
+    d.append(row);
+  }
   function info(t) { var d = el('div', 'ck-err', t); log.append(d); return d; }
   function scroll() { log.scrollTop = log.scrollHeight; }
 
@@ -108,12 +124,23 @@
   var verlauf = [];
   try { verlauf = JSON.parse(sessionStorage.getItem(KEY) || '[]') || []; } catch (e) { verlauf = []; }
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify(verlauf.slice(-20))); } catch (e) {} }
+  // Seite, auf der der Besucher gerade ist (nur Pfad und Anker, z. B. /de/#thema-wohnen), damit checki „hier“ versteht
+  function seite() { return (location.pathname + location.hash).slice(0, 160); }
+  function themaName() {
+    var m = /^#thema-([a-z0-9-]+)$/.exec(location.hash), a = m && document.querySelector('.tchip[data-t="' + m[1] + '"]');
+    return a && a.firstChild ? a.firstChild.textContent.replace(/^\d+\.\s*/, '').trim() : '';
+  }
+  function beispiele() {
+    var t = themaName();
+    if (!t) return S.ex;
+    return S.thema.map(function (q) { return q.replace('{t}', t); });
+  }
   function start() {
     log.textContent = '';
     bubble('a', S.hallo);
     if (!verlauf.length) {
       var ex = el('div', 'ck-ex');
-      S.ex.forEach(function (q) { var b = el('button', '', q); b.type = 'button'; b.addEventListener('click', function () { ask(q); }); ex.append(b); });
+      beispiele().forEach(function (q) { var b = el('button', '', q); b.type = 'button'; b.addEventListener('click', function () { ask(q); }); ex.append(b); });
       log.append(ex);
     }
     verlauf.forEach(function (m) { bubble(m.r, m.t); });
@@ -181,11 +208,11 @@
     var hist = verlauf.slice(-6);
     (aufgabe || neueAufgabe()).then(function (pow) {
       aufgabe = null;
-      return post({ a: 'frage', q: q, lang: lang, verlauf: hist, web: hp.value, pow: { salt: pow.salt, exp: pow.exp, bits: pow.bits, sig: pow.sig, n: pow.n } });
+      return post({ a: 'frage', q: q, lang: lang, seite: seite(), verlauf: hist, web: hp.value, pow: { salt: pow.salt, exp: pow.exp, bits: pow.bits, sig: pow.sig, n: pow.n } });
     }).then(function (r) {
       wait.remove();
       if (r.antwort) {
-        bubble('a', r.antwort);
+        bewerten(bubble('a', r.antwort), r.fb);
         verlauf.push({ r: 'u', t: q }, { r: 'a', t: r.antwort }); save();
         if (typeof r.rest === 'number' && r.rest <= 5) info(S.rest.replace('{n}', r.rest));
       } else info(S.err[r.fehler] || S.err.x);

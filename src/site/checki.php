@@ -16,6 +16,30 @@ header('X-Content-Type-Options: nosniff');
 const CHECKI_TYPEN = ['programm', 'koalition', 'abstimmung', 'motion', 'gesetz', 'frage', 'rede', 'gemeinde', 'statistik', 'budget', 'abgeordneter'];
 const CHECKI_PARTEIEN = ['piraten', 'csv', 'dp', 'lsap', 'adr', 'greng', 'lenk'];
 const CHECKI_LANGS = ['lb', 'de', 'fr'];
+// Gleichwertige Wortanfänge (normalisiert: klein, ohne Akzente). Ein Stichwort, das mit einem davon beginnt, sucht die ganze Gruppe.
+// Hilft, weil Chamber-Titel oft amtlich formuliert sind (Cannabis-Gesetz = „lutte contre la toxicomanie“).
+const CHECKI_SYNONYME = [
+    ['cannabis', 'canabis', 'chanvre', 'haschi', 'marihuana', 'toxicoman', 'stupefi', 'drogue', 'droge', 'drogen'],
+    ['logement', 'wunneng', 'wunnen', 'wohnung', 'wohnen', 'wohnraum', 'loyer', 'miete', 'mieter', 'locatai', 'bail ', 'immobili'],
+    ['immigr', 'zuwander', 'migrant', 'migration', 'asyl', 'refugi', 'fluechtl', 'protection internationale', 'integration', 'integratioun'],
+    ['climat', 'klima', 'co2', 'emission', 'treibhaus', 'rechauffement'],
+    ['energie', 'energy', 'strom', 'electricit', 'photovolta', 'solaire', 'eolien', 'windkraft'],
+    ['pension', 'rente', 'renten', 'pensioun', 'retraite', 'altersvers'],
+    ['impot', 'steuer', 'steier', 'fiscal', 'fiskal', 'imposition'],
+    ['index', 'indexation', 'indexatioun', 'kaufkraft', 'kafkraaft', 'pouvoir d achat', 'inflation', 'teuerung'],
+    ['sante', 'gesundheit', 'gesondheet', 'hopital', 'hopitaux', 'spidol', 'krankenhaus', 'medecin', 'medizin', 'cns', 'patient'],
+    ['mobilit', 'transport', 'verkehr', 'tram', 'autobus', 'chemin de fer', 'eisenbahn', 'bunn', 'velo', 'fahrrad'],
+    ['ecole', 'schoul', 'schule', 'enseignement', 'educat', 'bildung', 'eleve', 'schueler', 'lycee'],
+    ['defense', 'verteidig', 'armee', 'militair', 'militar', 'otan', 'nato'],
+    ['numerique', 'digital', 'intelligence artificielle', 'kunstliche intelligenz', 'kuenstliche intelligenz', 'cyber'],
+    ['salaire social minimum', 'mindestlohn', 'mindestloun', 'mindestlo', 'ssm '],
+    ['langue', 'sprache', 'sprooch', 'luxembourgeois', 'letzebuergesch', 'luxemburgisch'],
+    ['euthanas', 'sterbehilfe', 'fin de vie', 'soins palliatifs'],
+    ['avortement', 'interruption volontaire', 'abtreibung', 'schwangerschaftsabbruch', 'ivg'],
+    ['mendicite', 'bettel', 'heeschen', 'bettelverbot'],
+    ['nationalit', 'staatsangehoer', 'nationalitei', 'einbuergerung', 'naturalisation'],
+    ['referendum', 'volksabstimmung', 'constitution', 'verfassung', 'constitutionnel'],
+];
 
 $PRIV = dirname(__DIR__) . '/private';
 $DIR = "$PRIV/pc-checki";
@@ -73,6 +97,25 @@ if (($in['a'] ?? '') === 'aufgabe') {
     $exp = time() + 600;
     $bits = (int)$cfg['pow_bits'];
     raus(200, ['salt' => $salt, 'exp' => $exp, 'bits' => $bits, 'sig' => hash_hmac('sha256', "$salt|$exp|$bits", $GEHEIM), 'bereit' => $cfg['api_key'] !== '']);
+}
+// ---------- Bewertung einer Antwort (Daumen hoch/runter): nur mit dem signierten Kennzeichen der Antwort, einmal je Antwort
+if (($in['a'] ?? '') === 'bewertung') {
+    $fb = (string)($in['fb'] ?? ''); $v = (string)($in['v'] ?? '');
+    $teile = explode('.', $fb);
+    if (!in_array($v, ['+', '-'], true) || count($teile) !== 2 || !hash_equals(hash_hmac('sha256', "fb|{$teile[0]}", $GEHEIM), $teile[1])) raus(400, ['fehler' => 'eingabe']);
+    $m = json_decode((string)base64_decode(strtr($teile[0], '-_', '+/')), true);
+    if (!is_array($m) || (int)($m['z'] ?? 0) < time() - 86400) raus(400, ['fehler' => 'eingabe']);
+    $lock = fopen("$DIR/.lock", 'c'); flock($lock, LOCK_EX);
+    $bf = "$DIR/bewertet.json";
+    $benutzt = is_file($bf) ? (json_decode((string)file_get_contents($bf), true) ?: []) : [];
+    $benutzt = array_filter($benutzt, fn($z) => $z >= time() - 86400);
+    $k = substr(hash('sha256', $fb), 0, 20);
+    if (isset($benutzt[$k])) { flock($lock, LOCK_UN); raus(200, ['ok' => true]); }
+    $benutzt[$k] = time();
+    file_put_contents($bf, json_encode($benutzt));
+    flock($lock, LOCK_UN);
+    statistik(['bewertung' => $v, 'stufe' => (string)($m['s'] ?? '?'), 'themen' => (array)($m['t'] ?? []), 'modell' => (string)($m['m'] ?? '?')]);
+    raus(200, ['ok' => true]);
 }
 if (($in['a'] ?? '') !== 'frage') raus(400, ['fehler' => 'eingabe']);
 
@@ -132,18 +175,28 @@ flock($lock, LOCK_UN);
 
 if ($cfg['api_key'] === '') raus(503, ['fehler' => 'nicht_eingerichtet']);
 
+// ---------- Seite, auf der der Besucher fragt (für „hier“, „dieses Thema“)
+$stamm = json_decode((string)@file_get_contents(__DIR__ . '/data/stammdaten.json'), true) ?: [];
+$themenIds = array_map(fn($t) => $t['id'], $stamm['themen'] ?? []);
+$seite = (string)($in['seite'] ?? '');
+$kontext = '';
+if (preg_match('/#thema-([a-z0-9-]{1,30})$/', $seite, $m) && in_array($m[1], $themenIds, true)) {
+    foreach ($stamm['themen'] as $t) if ($t['id'] === $m[1]) $kontext = "Themenseite „{$t['name']}“ (Thema-ID {$t['id']})";
+} elseif (preg_match('#/abgeordnete\.html\#([a-z0-9-]{1,60})$#', $seite, $m)) $kontext = "Profil eines Abgeordneten (ID {$m[1]}, Typ „abgeordneter“)";
+elseif (preg_match('#/(stemmcheck|statistik|gemeinden|abgeordnete)\.html#', $seite, $m)) $kontext = ['stemmcheck' => 'Wahlkompass Stëmmcheck', 'statistik' => 'Statistikseite (STATEC)', 'gemeinden' => 'Gemeindeseite', 'abgeordnete' => 'Übersicht der Abgeordneten'][$m[1]];
+
 // ---------- Zwischenspeicher (nur Fragen ohne Verlauf; gilt bis zum nächsten Datenstand)
 $stand = json_decode((string)@file_get_contents("$KORPUS/stand.json"), true) ?: [];
 $version = (string)@filemtime("$KORPUS/stand.json");
 $cachef = '';
 if (!$verlauf) {
     @mkdir("$DIR/cache", 0700);
-    $cachef = "$DIR/cache/" . hash('sha256', "$lang|" . checki_norm($q) . "|$version") . '.json';
+    $cachef = "$DIR/cache/" . hash('sha256', "$lang|" . checki_norm($q) . "|$version|$kontext") . '.json';
     if (is_file($cachef) && filemtime($cachef) > time() - 86400 * (int)$cfg['cache_tage']) {
         $c = json_decode((string)file_get_contents($cachef), true);
         if (is_array($c) && isset($c['antwort'])) {
             statistik(['gecached' => true, 'lang' => $lang] + ($c['meta'] ?? []));
-            raus(200, ['antwort' => $c['antwort'], 'gecached' => true, 'rest' => $rest]);
+            raus(200, ['antwort' => $c['antwort'], 'gecached' => true, 'rest' => $rest, 'fb' => fbkennung(($c['meta'] ?? []) + ['modell' => '?'])]);
         }
     }
     if (random_int(1, 50) === 1) foreach (glob("$DIR/cache/*.json") ?: [] as $f) if (filemtime($f) < time() - 86400 * (int)$cfg['cache_tage']) @unlink($f);
@@ -153,8 +206,6 @@ set_time_limit(170);
 $kosten = [];
 
 // ---------- 1. Einstufung (kleines Modell)
-$stamm = json_decode((string)@file_get_contents(__DIR__ . '/data/stammdaten.json'), true) ?: [];
-$themenIds = array_map(fn($t) => $t['id'], $stamm['themen'] ?? []);
 $meta = ['stufe' => 'mittel', 'themen' => [], 'parteien' => []];
 $r = claude($cfg, [
     'model' => $cfg['router'],
@@ -168,7 +219,7 @@ $r = claude($cfg, [
         . "komplex = mehrere Parteien über mehrere Jahre vergleichen, Widersprüche oder Positionswechsel (Regierung vs. Opposition) herausarbeiten, Bewertung von Versprechen.\n"
         . "abseits = nichts mit Politik in Luxemburg zu tun.\n"
         . 'themen: passende IDs aus ' . json_encode($themenIds) . ' (leer, wenn keins passt). parteien: genannte Parteien aus ' . json_encode(CHECKI_PARTEIEN) . ' (Déi Gréng = greng, Déi Lénk = lenk, Piratepartei = piraten).',
-    'messages' => [['role' => 'user', 'content' => ($verlauf ? "Vorherige Frage: " . mb_substr(end($verlauf)['content'] ?? '', 0, 300) . "\n\n" : '') . "Frage: $q"]],
+    'messages' => [['role' => 'user', 'content' => ($kontext ? "Seite des Besuchers: $kontext\n" : '') . ($verlauf ? "Vorherige Frage: " . mb_substr(end($verlauf)['content'] ?? '', 0, 300) . "\n\n" : '') . "Frage: $q"]],
 ], $kosten);
 if ($r && preg_match('/\{.*\}/s', texte($r), $m) && is_array($j = json_decode($m[0], true))) {
     if (in_array($j['stufe'] ?? '', ['einfach', 'mittel', 'komplex', 'abseits'], true)) $meta['stufe'] = $j['stufe'];
@@ -205,7 +256,8 @@ $tools = [[
 $system = [['type' => 'text', 'text' => systemtext($stamm, $stand), 'cache_control' => ['type' => 'ephemeral']]];
 $sprache = ['lb' => 'Lëtzebuergesch', 'de' => 'Deutsch', 'fr' => 'Französisch'][$lang];
 $messages = $verlauf;
-$messages[] = ['role' => 'user', 'content' => "[Seitensprache: $sprache. Antworte in der Sprache der Frage.]\n\n$q"];
+$messages[] = ['role' => 'user', 'content' => "[Seitensprache: $sprache. Antworte in der Sprache der Frage."
+    . ($kontext ? " Der Besucher ist gerade auf: $kontext; Wörter wie „hier“ oder „dieses Thema“ beziehen sich darauf." : '') . "]\n\n$q"];
 $body = ['model' => $modell, 'max_tokens' => 8000, 'system' => $system, 'tools' => $tools, 'output_config' => ['effort' => $cfg['effort'][$stufe] ?? 'low']];
 $betas = [];
 if (!str_contains($modell, 'haiku')) { $body['fallbacks'] = 'default'; $betas[] = 'server-side-fallback-2026-07-01'; }   // bei Ablehnung durch Sicherheitsfilter ein anderes Modell
@@ -230,8 +282,8 @@ if ($antwort === '') { statistik(['fehler' => true, 'lang' => $lang, 'kosten' =>
 
 statistik(['lang' => $lang, 'kosten' => $kosten] + $meta);
 budgetwarnung($cfg);
-if ($cachef) file_put_contents($cachef, json_encode(['antwort' => $antwort, 'meta' => $meta], JSON_UNESCAPED_UNICODE));
-raus(200, ['antwort' => $antwort, 'gecached' => false, 'rest' => $rest]);
+if ($cachef) file_put_contents($cachef, json_encode(['antwort' => $antwort, 'meta' => $meta + ['modell' => $modell]], JSON_UNESCAPED_UNICODE));
+raus(200, ['antwort' => $antwort, 'gecached' => false, 'rest' => $rest, 'fb' => fbkennung($meta + ['modell' => $modell])]);
 
 
 // =====================================================================
@@ -287,10 +339,17 @@ function texte(array $r): string
 /** Stichwortsuche über data/checki/<typ>.tsv (Zeile: parteien \t jahr \t suchtext \t json). */
 function suche(array $a, string $korpus, array $stand): array
 {
-    $terms = [];
+    // Jedes Stichwort wird zu einer Gruppe gleichwertiger Wortanfänge (Synonyme, andere Sprachen); eine Gruppe zählt einmal.
+    $terms = []; $flat = [];
     foreach (array_slice((array)($a['begriffe'] ?? []), 0, 12) as $b) {
         $t = checki_norm((string)$b);
-        if (strlen($t) >= 3 && !in_array($t, $terms, true)) $terms[] = $t;
+        if (strlen($t) < 3 || in_array($t, $flat, true)) continue;
+        $v = [$t];
+        foreach (CHECKI_SYNONYME as $g) {
+            foreach ($g as $w) if (str_starts_with($t, $w) || (strlen($t) >= 4 && str_starts_with($w, $t))) { $v = array_merge($v, $g); break; }
+        }
+        $v = array_values(array_unique($v));
+        $terms[] = $v; $flat = array_merge($flat, $v);
     }
     if (!$terms) return ['fehler' => 'Keine brauchbaren Stichwörter (mindestens 3 Zeichen).'];
     $typen = array_values(array_intersect((array)($a['typen'] ?? []), CHECKI_TYPEN)) ?: CHECKI_TYPEN;
@@ -314,9 +373,9 @@ function suche(array $a, string $korpus, array $stand): array
             if ($partei !== '' && !str_contains(",$parteien,", ",$partei,")) continue;
             $jahr = (int)substr($line, $t1 + 1, $t2 - $t1 - 1);
             if (($von && $jahr && $jahr < $von) || ($bis && $jahr && $jahr > $bis)) continue;
-            $hay = ' ' . substr($line, $t2 + 1, $t3 - $t2 - 1);
+            $hay = ' ' . substr($line, $t2 + 1, $t3 - $t2 - 1) . ' ';
             $mask = 0; $n = 0;
-            foreach ($terms as $i => $t) if (str_contains($hay, " $t")) { $mask |= 1 << $i; $n++; }
+            foreach ($terms as $i => $v) foreach ($v as $t) if (str_contains($hay, " $t")) { $mask |= 1 << $i; $n++; break; }
             if (!$mask) continue;
             foreach ($terms as $i => $t) if ($mask & (1 << $i)) $df[$i]++;
             $kand[] = [$typ, $pos, $mask, $jahr];
@@ -349,7 +408,8 @@ function suche(array $a, string $korpus, array $stand): array
         $je[$c[0]] = ($je[$c[0]] ?? 0) + 1;
     }
     foreach ($fh as $f) fclose($f);
-    return ['treffer' => $treffer, 'trefferzahl_je_typ' => $zahl, 'trefferzahl_je_partei' => $zahlP,
+    $erw = array_values(array_diff($flat, array_map(fn($v) => $v[0], $terms)));
+    return ['treffer' => $treffer, 'gesucht_auch' => $erw, 'trefferzahl_je_typ' => $zahl, 'trefferzahl_je_partei' => $zahlP,
         'hinweis' => 'Trefferzahlen sind Stichwort-Treffer (Fundstellen mit mindestens zwei bzw. der Hälfte der Stichwörter), keine geprüfte Zählung.'];
 }
 
@@ -397,7 +457,13 @@ function statistik(array $e): void
     $d = $all[$tag] ?? [];
     $inc = function (string $k, string $n) use (&$d) { if ($n !== '') $d[$k][$n] = ($d[$k][$n] ?? 0) + 1; };
     if (isset($e['abgelehnt'])) $inc('x', $e['abgelehnt']);
-    else {
+    elseif (isset($e['bewertung'])) {
+        $v = $e['bewertung'];
+        $inc('b', $v);
+        $d['bs'][(string)$e['stufe']][$v] = ($d['bs'][(string)$e['stufe']][$v] ?? 0) + 1;
+        $d['bm'][(string)$e['modell']][$v] = ($d['bm'][(string)$e['modell']][$v] ?? 0) + 1;
+        foreach ($e['themen'] ?: ['(ohne)'] as $t) $d['bt'][(string)$t][$v] = ($d['bt'][(string)$t][$v] ?? 0) + 1;
+    } else {
         $d['n'] = ($d['n'] ?? 0) + 1;
         if (!empty($e['gecached'])) $d['c'] = ($d['c'] ?? 0) + 1;
         if (!empty($e['fehler'])) $d['e'] = ($d['e'] ?? 0) + 1;
@@ -417,6 +483,14 @@ function statistik(array $e): void
     file_put_contents("$f.tmp", json_encode($all, JSON_UNESCAPED_UNICODE));
     rename("$f.tmp", $f);
     flock($l, LOCK_UN);
+}
+
+/** Signiertes Kennzeichen einer Antwort für die Bewertung: nur Zeit, Stufe, Themen, Modell (kein Wortlaut). */
+function fbkennung(array $meta): string
+{
+    global $GEHEIM;
+    $p = rtrim(strtr(base64_encode(json_encode(['z' => time(), 's' => $meta['stufe'] ?? '?', 't' => array_slice((array)($meta['themen'] ?? []), 0, 4), 'm' => $meta['modell'] ?? '?'])), '+/', '-_'), '=');
+    return $p . '.' . hash_hmac('sha256', "fb|$p", $GEHEIM);
 }
 
 function monatskosten(array $stat): float

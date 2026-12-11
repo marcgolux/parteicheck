@@ -33,6 +33,9 @@
 .ck-ex{display:flex;flex-wrap:wrap;gap:6px}
 .ck-ex button{background:none;border:1px solid var(--ck-line);color:var(--ck-ink);border-radius:999px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer;text-align:left}
 .ck-ex button:hover{border-color:#7d5cb6}
+.ck-fb{display:flex;gap:4px;margin-top:6px;font-size:13px;color:#6b6478}
+.ck-fb button{background:none;border:1px solid var(--ck-line);border-radius:999px;padding:2px 8px;cursor:pointer;font-size:14px;line-height:1.4}
+.ck-fb button:hover{border-color:#7d5cb6}
 .ck-form{display:flex;gap:8px;padding:10px 12px 6px;border-top:1px solid var(--ck-line)}
 .ck-form textarea{flex:1;resize:none;min-height:42px;max-height:120px;padding:9px 10px;border:1px solid var(--ck-line);border-radius:8px;background:var(--ck-bot);color:var(--ck-ink);font:inherit}
 .ck-form textarea:focus{outline:2px solid #7d5cb6;border-color:transparent}
