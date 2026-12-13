@@ -189,6 +189,7 @@ const regierung = id => (per(F.z) || PER().find(p => !p.bis))?.regierung.include
 
 function aufbauen() {
   const ohne = D.quellen.filter(q => q.ohne_automatik);
+  document.getElementById('mediahuis').hidden = !ohne.length;   // Hinweisbox nur, solange Medien ausgenommen sind
   document.getElementById('mhlinks').innerHTML = ohne.map(q => `<a href="${url(q.url)}" target="_blank" rel="noopener">${esc(q.name)} ↗</a>`).join('');
   // Parteien: Piraten zuerst
   const ps = [...new Set(A.flatMap(a => a.p.concat(a.pq || [])))].concat(['piraten']).filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => prank(a) - prank(b));

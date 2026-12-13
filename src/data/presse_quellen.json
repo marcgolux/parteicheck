@@ -1,5 +1,5 @@
 {
- "hinweis": "Quellen der Presserevue. Nur Titel, Datum und Link werden übernommen, kein Text. Mediahuis-Titel (Wort, Luxembourg Times, Virgule, Contacto) sind ausgenommen: deren robots.txt widerspricht jeder automatischen Datensammlung (Art. 4 DSM-Richtlinie); Einträge nur von Hand in presse_manuell.json. parteinah: Medium steht einer Partei nahe (zählt nicht in den Statistiken je Partei). archiv: öffentliche Sitemaps für den rückwirkenden Aufbau (pipeline/presse_archiv.py), Pause = max(pause, archiv.pause) ≥ Crawl-delay.",
+ "hinweis": "Quellen der Presserevue. Nur Titel, Datum und Link werden übernommen, kein Text. Mediahuis-Titel (Wort, Luxembourg Times, Virgule, Contacto) seit 13.12.2026 per RSS (Entscheidung Marc: nicht-kommerzielles Open-Source-Transparenzprojekt, nur Titel/Datum/Link); paywall 'feed' = Feld <premium>. parteinah: Medium steht einer Partei nahe (zählt nicht in den Statistiken je Partei). archiv: öffentliche Sitemaps für den rückwirkenden Aufbau (pipeline/presse_archiv.py), Pause = max(pause, archiv.pause) ≥ Crawl-delay.",
  "quellen": [
   {
    "id": "news24",
@@ -216,28 +216,50 @@
     "nur": "luxtoday\\.lu/en/",
     "pause": 2
    }
-  }
- ],
- "ohne_automatik": [
+  },
   {
    "id": "wort",
    "name": "Luxemburger Wort",
-   "url": "https://www.wort.lu"
+   "sprache": "de",
+   "rss": [
+    "https://www.wort.lu/rss"
+   ],
+   "pause": 3,
+   "paywall": "feed",
+   "hinweis": "Mediahuis: nur /rss erreichbar (Startseite und Sitemaps 403 für GitHub Actions, 13.12.2026) → kein Archiv-Import."
   },
   {
    "id": "luxtimes",
    "name": "Luxembourg Times",
-   "url": "https://www.luxtimes.lu"
+   "sprache": "en",
+   "rss": [
+    "https://www.luxtimes.lu/rss"
+   ],
+   "pause": 3,
+   "paywall": "feed",
+   "hinweis": "Mediahuis: nur /rss erreichbar (Startseite und Sitemaps 403 für GitHub Actions, 13.12.2026) → kein Archiv-Import."
   },
   {
    "id": "virgule",
    "name": "Virgule",
-   "url": "https://www.virgule.lu"
+   "sprache": "fr",
+   "rss": [
+    "https://www.virgule.lu/rss"
+   ],
+   "pause": 3,
+   "paywall": "feed",
+   "hinweis": "Mediahuis: nur /rss erreichbar (Startseite und Sitemaps 403 für GitHub Actions, 13.12.2026) → kein Archiv-Import."
   },
   {
    "id": "contacto",
    "name": "Contacto",
-   "url": "https://www.contacto.lu"
+   "sprache": "pt",
+   "rss": [
+    "https://www.contacto.lu/rss"
+   ],
+   "pause": 3,
+   "paywall": "feed",
+   "hinweis": "Mediahuis: nur /rss erreichbar (Startseite und Sitemaps 403 für GitHub Actions, 13.12.2026) → kein Archiv-Import."
   }
  ],
  "regierung": {
@@ -246,5 +268,6 @@
    "https://gouvernement.lu/fr/actualites/toutes_actualites.rss",
    "https://gouvernement.lu/de/actualites/toutes_actualites.rss"
   ]
- }
+ },
+ "ohne_automatik": []
 }
