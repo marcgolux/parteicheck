@@ -274,6 +274,8 @@ def main():
     Q = json.loads((ROOT / 'src/data/presse_quellen.json').read_text(encoding='utf-8'))
     alt = json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else {'artikel': []}
     bekannt = {x['u']: x for x in alt['artikel']}
+    gesehen = dict.fromkeys(alt.get('gesehen', []))      # schon geprüfte Links ohne Bezug (Sitemaps/Übersichtsseiten nicht erneut abrufen)
+    basis = set(alt.get('basis', []))          # Quellen, deren Bestand beim ersten Lauf nur gemerkt wurde
     personen, gemeinden = lade_personen(), lade_gemeinden()
     log(f'{len(bekannt)} Artikel bisher, {len(personen)} Personen, {len(gemeinden)} Gemeindenamen')
     neu, status = [], {}
@@ -306,7 +308,7 @@ def main():
                     fehler.append(f'{u}: {e}')
                 time.sleep(pause)
         # Titel fehlen in normalen Sitemaps: Kopf der Artikelseite lesen (nur neue, begrenzt)
-        offen = [a for a in roh if not a['t'] and a['u'] not in bekannt]
+        offen = [a for a in roh if not a['t'] and a['u'] not in bekannt and a['u'] not in gesehen]
         offen.sort(key=lambda a: a['d'] or NOW, reverse=True)
         for a in offen[:q.get('max_seiten', 25)]:
             try:
@@ -317,6 +319,13 @@ def main():
             except Exception as e:
                 fehler.append(f'{a["u"]}: {e}')
             time.sleep(pause)
+        # Übersichtsseiten ohne Datum (chd.lu): beim ersten Lauf nur merken, sonst stünden alte Meldungen unter dem heutigen Datum
+        erst = q.get('teaser_seite') and q['id'] not in basis
+        if erst:
+            gesehen.update(dict.fromkeys(a['u'] for a in roh)); basis.add(q['id'])
+            roh = [a for a in roh if a['d']]
+        for a in offen[:q.get('max_seiten', 25)]:
+            gesehen[a['u']] = None
         roh = [a for a in roh if a['t'] and a['u'].startswith('http')]
         n_rein = 0
         for a in roh:
@@ -350,13 +359,15 @@ def main():
     gn = json.loads((ROOT / 'src/data/gemeinden_namen.json').read_text(encoding='utf-8'))['gemeinden']
     namen = {slug(n[0]): [n[0], n[1] if len(n) > 1 else n[0]] for n in gn}
     benutzt = {s for x in art for s in x['g']}
-    res = {'stand': NOW.strftime('%Y-%m-%dT%H:%M'), 'quellen': quellen, 'status': status,
+    for u in bekannt:
+        gesehen.pop(u, None)
+    res = {'stand': NOW.strftime('%Y-%m-%dT%H:%M'), 'quellen': quellen, 'status': status, 'basis': sorted(basis), 'gesehen': list(gesehen)[-6000:],
            'gemeinden': {k: v for k, v in namen.items() if k in benutzt}, 'artikel': art}
     if TEST:
         log(f'TEST: {len(neu)} neu, {len(art)} gesamt')
         for x in neu[:40]:
             log('  ', x['q'], x['d'], x['t'][:80], x['p'], x['a'], x['g'])
-    if OUT.exists() and not TEST and [x['u'] for x in alt['artikel']] == [x['u'] for x in art] and alt['artikel'] == art:
+    if OUT.exists() and not TEST and alt['artikel'] == art and alt.get('gesehen', []) == list(gesehen)[-6000:] and set(alt.get('basis', [])) == basis:
         log('keine neuen Artikel, Datei unverändert'); return
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(res, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
