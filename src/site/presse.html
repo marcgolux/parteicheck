@@ -56,11 +56,11 @@ h2{font-weight:800;font-size:1.15rem;margin:1.4em 0 .4em;border-bottom:2px solid
 .mehr{font:inherit;font-weight:600;padding:9px 18px;border-radius:8px;border:1px solid var(--acc);color:var(--acc);background:var(--card);cursor:pointer;margin:10px 0}
 .src{font-size:.8rem;color:var(--mute)}
 .nah{display:inline-block;font-size:.72rem;padding:0 6px;border-radius:4px;background:var(--pir);border:1px solid var(--acc);color:var(--ink);margin-left:4px}
-.pw{font-size:.85em;margin-left:4px;cursor:help}
+.pw{font-size:.85em;margin-right:2px;cursor:help}
 .tg.vq{border-style:dotted;opacity:.85}
 .qp{font-size:.82rem;color:var(--mute);margin-top:5px;border-left:3px solid var(--line);padding-left:8px}
 .qp a{color:var(--mute)}
-.chk{display:flex;gap:6px;align-items:center;font-size:.88rem;color:var(--ink)}
+.sel label.chk{flex-direction:row;display:flex;gap:6px;align-items:center;font-size:.88rem;color:var(--ink)}
 .chk input{min-width:0;min-height:0;width:18px;height:18px}
 table.ub{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--card)}
 table.ub th,table.ub td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -230,7 +230,7 @@ function zeichnen() {
     if (d !== tag) { tag = d; h += `<div class="tag">${esc(d)}</div>`; }
     const q = Q[a.q] || {name: a.q};
     h += `<article class="art${a.p.includes('piraten') ? ' pir' : ''}"><div class="kopf"><span class="q">${esc(q.name)}</span>${q.parteinah ? `<span class="nah" title="${esc(T.pr_nah_t)}">${esc(f(T.pr_nah, {p: pname(q.parteinah)}))}</span>` : ''} · ${a.hand ? '' : esc(dt.toLocaleTimeString(LOC, {timeZone: TZ, hour: '2-digit', minute: '2-digit'}))}${a.hand ? ' · ' + T.pr_manual : ''}</div>
-<a class="t" href="${url(a.u)}" target="_blank" rel="noopener" lang="${esc(a.l || '')}">${esc(a.t)}</a>${a.pw ? `<span class="pw" title="${esc(T.pr_pw_t)}" aria-label="${esc(T.pr_pw_t)}">🔒</span>` : ''}
+<a class="t" href="${url(a.u)}" target="_blank" rel="noopener" lang="${esc(a.l || '')}">${a.pw ? `<span class="pw" title="${esc(T.pr_pw_t)}" aria-label="${esc(T.pr_pw_t)}">🔒 </span>` : ''}${esc(a.t)}</a>
 <div>${a.p.slice().sort((x, y) => prank(x) - prank(y)).map(p => `<button type="button" class="tg${p === 'piraten' ? ' pir' : ''}" data-p="${esc(p)}"><i class="chip" style="background:${pcol(p)}"></i>${esc(pname(p))}${(a.j || []).includes(p) ? ' · ' + esc(T.pr_jugend) : ''}</button>`).join('')}${(a.pq || []).slice().sort((x, y) => prank(x) - prank(y)).map(p => `<button type="button" class="tg vq${p === 'piraten' ? ' pir' : ''}" data-p="${esc(p)}" title="${esc(T.pr_via_qp_t)}"><i class="chip" style="background:${pcol(p)}"></i>${esc(pname(p))} · ${esc(T.pr_via_qp)}</button>`).join('')}${a.a.map(x => `<button type="button" class="tg ab" data-a="${esc(x)}">${esc(AB[x]?.name || x)}</button>`).join('')}${a.g.map(g => `<button type="button" class="tg" data-g="${esc(g)}">📍 ${esc(gname(g))}</button>`).join('')}${a.zh ? ` <span class="src">${T.pr_zh}</span>` : ''}</div>${(a.qp || []).map(x => `<div class="qp">${esc(T.pr_qp_match)}: ${x.au.map(id => AB[id] ? `<a href="{{link:abgeordnete.html}}#${esc(id)}">${esc(AB[id].name)}</a>` : '').join(', ')} (${x.p.map(p => esc(pname(p))).join(', ')}), ${esc(T.pr_qp_nr)} ${esc(x.nr)} ${esc(T.pr_qp_vom)} ${esc(x.d.split('-').reverse().join('.'))}: „${esc(x.t)}“ <span title="${esc(T.pr_qp_w_t)}">[${x.w.map(esc).join(', ')}]</span></div>`).join('')}</article>`;
   }
   if (F.a && AB[F.a]) h = `<p class="src"><a href="{{link:abgeordnete.html}}#${esc(F.a)}">${f(T.pr_to_profile, {n: AB[F.a].name})} →</a></p>` + h;
