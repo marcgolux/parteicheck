@@ -110,7 +110,8 @@ def rss(url):
         d = child(it, 'pubDate', 'published', 'updated', 'date')
         desc = child(it, 'description', 'summary')
         cats = [text(c.text or c.get('term') or '') for c in it if lname(c) in ('category',)]
-        out.append({'t': text(t.text if t is not None else ''), 'u': link.strip(), 'd': datum(d.text if d is not None else ''),
+        prem = child(it, 'premium')      # Mediahuis-Feeds: <premium>true|false</premium>
+        out.append({'prem': prem is not None and (prem.text or '').strip().lower() == 'true', 't': text(t.text if t is not None else ''), 'u': link.strip(), 'd': datum(d.text if d is not None else ''),
                     'x': text(desc.text if desc is not None else '')[:600] + ' ' + ' '.join(cats), 'k': cats})
     return out
 
@@ -469,6 +470,8 @@ def main():
                 pw = q.get('paywall')
                 if pw == 'ja' and not set(a.get('k', [])) & set(q.get('frei_kategorien', [])):
                     x['pw'] = True
+                if pw == 'feed' and a.get('prem'):
+                    x['pw'] = True
                 neu.append(x)
                 bekannt[a['u']] = x; n_rein += 1
         status[q['id']] = {'gelesen': len(roh), 'neu': n_rein, 'fehler': fehler[:3]}
@@ -509,7 +512,7 @@ def main():
     art = sorted(bekannt.values(), key=lambda x: x['d'], reverse=True)
     ohne = ('id', 'name', 'sprache', 'parteinah', 'paywall')
     quellen = [{k: q[k] for k in ohne if k in q} | ({'eigen': True} if q.get('eigen') else {}) for q in Q['quellen']]
-    quellen += [{'id': q['id'], 'name': q['name'], 'url': q['url'], 'ohne_automatik': True} for q in Q['ohne_automatik']]
+    quellen += [{'id': q['id'], 'name': q['name'], 'url': q['url'], 'ohne_automatik': True} for q in Q.get('ohne_automatik', [])]
     gn = json.loads((ROOT / 'src/data/gemeinden_namen.json').read_text(encoding='utf-8'))['gemeinden']
     namen = {slug(n[0]): [n[0], n[1] if len(n) > 1 else n[0]] for n in gn}
     benutzt = {s for x in art for s in x['g']}

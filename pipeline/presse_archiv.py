@@ -1,4 +1,4 @@
-"""Presserevue-Archiv: python3 pipeline/presse_archiv.py <site-ordner> [--minuten N] [--test]
+"""Presserevue-Archiv: python3 pipeline/presse_archiv.py <site-ordner> [--minuten N] [--nur <medium>] [--test]
 
 Baut die Presserevue rückwirkend auf, gebündelt nach Regierungsperioden. Quelle sind die öffentlichen
 Sitemaps der Medien (Eintrag 'archiv' in src/data/presse_quellen.json). Ablauf je Medium:
@@ -11,13 +11,14 @@ beim nächsten Lauf dort weiter (Zustand in data/presse/archiv/intern.json).
 
 Ausgabe: <site>/data/presse/archiv/index.json (Perioden mit Zahlen) und <site>/data/presse/archiv/<periode>.json
 """
-import json, re, sys, time, datetime, threading, urllib.parse
+import json, re, sys, time, gzip, datetime, threading, urllib.parse, urllib.request
 import presse_import as PI
 
 ARCHIV = PI.SITE / 'data/presse/archiv'
 MINUTEN = float(sys.argv[sys.argv.index('--minuten') + 1]) if '--minuten' in sys.argv else 10
 ENDE = time.time() + MINUTEN * 60
 TEST = PI.TEST
+NUR = sys.argv[sys.argv.index('--nur') + 1] if '--nur' in sys.argv else None     # nur ein Medium (Test)
 
 # Regierungsperioden: Beginn = Vereidigung der Regierung (Legislaturen aus stammdaten.json: Parteien, Premier)
 PERIODEN = [('2004-2009', '2004-07-31'), ('2009-2013', '2009-07-23'), ('2013-2018', '2013-12-04'),
@@ -46,10 +47,20 @@ def schluessel(u):
     return z or (1,)
 
 
+def holen(u, n=60_000_000):
+    """Sitemap laden, auch gzip-komprimiert (.xml.gz)."""
+    if not u.endswith('.gz'):
+        return PI.get(u, n)
+    req = urllib.request.Request(u, headers={'User-Agent': PI.UA, 'Accept': '*/*'})
+    with urllib.request.urlopen(req, timeout=40) as r:
+        b = r.read(n)
+    return (gzip.decompress(b) if b[:2] == b'\x1f\x8b' else b).decode('utf-8', 'replace')
+
+
 def teilsitemaps(cfg):
     out = []
     for idx in cfg['index']:
-        root = PI.xml(PI.get(idx, 40_000_000))
+        root = PI.xml(holen(idx, 40_000_000))
         if PI.lname(root) != 'sitemapindex':      # einzelne Sitemap mit allen Artikeln (z. B. News-Sitemap)
             out.append(idx); continue
         for s in root:
@@ -62,7 +73,7 @@ def teilsitemaps(cfg):
 
 
 def eintraege(u):
-    root = PI.xml(PI.get(u, 60_000_000))
+    root = PI.xml(holen(u))
     out = []
     for s in root:
         loc = PI.child(s, 'loc')
@@ -162,7 +173,7 @@ def main():
     personen, gemeinden = PI.lade_personen(), PI.lade_gemeinden()
     ab = json.loads((PI.SITE / 'data/chd/abgeordnete.json').read_text(encoding='utf-8'))['personen'] if (PI.SITE / 'data/chd/abgeordnete.json').exists() else []
     namen = {w for p in ab for w in re.findall(r'[a-z0-9]+', PI.norm(p.get('nachname') or p['name'].split()[-1])) if len(w) >= 4}
-    ms = [Medium(q, zustand, personen, gemeinden, namen, bekannt, seit) for q in Q['quellen'] if q.get('archiv')]
+    ms = [Medium(q, zustand, personen, gemeinden, namen, bekannt, seit) for q in Q['quellen'] if q.get('archiv') and (NUR is None or q['id'] == NUR)]
     PI.log(f'Archiv: {len(ms)} Medien, {len(bekannt)} Artikel bisher, {len(namen)} Namen im Vorfilter, Laufzeit {MINUTEN} min')
     for m in ms:
         m.start()
