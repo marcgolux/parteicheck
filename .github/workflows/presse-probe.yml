@@ -6,10 +6,12 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: L'essentiel Feeds
+      - name: news24 / jornal24 / journal24
         run: |
-          for u in https://www.lessentiel.lu/fr/flux-rss https://www.lessentiel.lu/de/flux-rss https://www.lessentiel.lu/de/rss https://www.lessentiel.lu/en/flux-rss https://partner-feeds.lessentiel.lu/rss/lessentiel-de https://partner-feeds.lessentiel.lu/rss/lessentiel-de/luxemburg https://partner-feeds.lessentiel.lu/rss/lessentiel-en https://partner-feeds.lessentiel.lu/rss/lessentiel-en/luxembourg https://www.lessentiel.lu/de https://www.lessentiel.lu/en https://lessentiel.radio/ ; do
-            printf "%s " $u; curl -s -A "Mozilla/5.0 (compatible; parteicheck-presserevue/1.0)" -o /tmp/x -w "%{http_code} %{size_download} %{url_effective}\n" -m 20 -L $u || true
-            grep -oiE 'href="[^"]*(rss|feed)[^"]*"' /tmp/x | sort -u | head -30 || true
-            grep -c "<item" /tmp/x || true
+          for h in news24.lu jornal24.lu journal24.lu www.news24.lu www.jornal24.lu; do echo "== $h"; dig +short A $h; dig +short AAAA $h; done
+          for ua in "Mozilla/5.0 (compatible; parteicheck-presserevue/1.0; +https://parteicheck.lu)" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" "curl/8"; do
+            for u in https://news24.lu/ https://news24.lu/feed/ https://news24.lu/robots.txt https://jornal24.lu/ https://jornal24.lu/feed/ https://journal24.lu/ https://journal24.lu/feed/ http://news24.lu/ ; do
+              printf "%-30s %s " "${ua:0:30}" $u; curl -4 -s -A "$ua" -o /tmp/x -w "%{http_code} %{size_download} t=%{time_total} ip=%{remote_ip}\n" -m 20 $u || echo " fehler $?"
+            done
           done
+          curl -4 -sv -m 20 -o /dev/null https://news24.lu/feed/ 2>&1 | grep -E "^\*|^< " | head -30
