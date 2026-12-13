@@ -1,1 +1,1 @@
---max 4 --warten 60
+--warten 300
