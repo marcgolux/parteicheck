@@ -5,7 +5,7 @@
  "gw_h1": "Gewerkschaften a Parteien: zesummen, getraff, gelueft, kritiséiert",
  "gw_lead": "Mir werten d'Matdeelunge vun de Gewerkschaften an de Parteien an den Transparenzregister vun der Chamber aus. All Entrée féiert op d'Quell; d'Begrënnung ass eis eege Resumé.",
  "gw_rules_h": "Wéi dës Iwwersiicht entsteet",
- "gw_rule_src": "Quellen: Pressematdeelungen op de Säite vun de Gewerkschaften (an deenen eng Partei genannt gëtt), Matdeelunge vun de Parteien (an deenen eng Gewerkschaft genannt gëtt) an den Transparenzregister vun der Chamber (Treffe vu Fraktioune mat Gewerkschaften, zanter dem 15. September 2025). Presseartikele ginn net ausgewäert.",
+ "gw_rule_src": "Quellen: Pressematdeelungen op de Säite vun de Gewerkschaften (an deenen eng Partei genannt gëtt), Matdeelunge vun de Parteien (an deenen eng Gewerkschaft genannt gëtt), den Transparenzregister vun der Chamber (Treffe mat Fraktiounen, zanter dem 15. September 2025) an de Register vun de Ministertreffen. Presseartikele ginn net ausgewäert.",
  "gw_rule_art": "All Bezéiung Gewerkschaft → Partei kritt genau eng Aart: zesummen (gemeinsam Matdeelung oder Aktioun), Treffen, Luef, Kritik oder neutral (nëmme genannt). Luef a Kritik beschreiwen d'Haltung vun der Gewerkschaft zur Partei.",
  "gw_rule_ki": "D'Andeelung mécht e KI-Modell (Claude Haiku) no feste Reegelen, déi fir all Parteie gläich sinn; Feeler si méiglech. Gespäichert ginn nëmmen Titel, Datum, Link an eng eege Begrënnung an engem Saz.",
  "gw_rule_gov": "Gezielt gëtt nëmmen, wann d'Partei ausdrécklech genannt gëtt. Kritik un „der Regierung“ oder un engem Minister zielt net automatesch fir seng Partei.",
@@ -41,5 +41,8 @@
  "gw_foot": "Stand: {s} · {n} Entréeën · {o} Fundstelle waarden nach op d'Andeelung.",
  "gw_sources": "Quellen",
  "gw_src_parties": "Säite vun de Parteien",
- "gw_also": "Och bei"
+ "gw_also": "Och bei",
+ "gw_t_minister": "Ministertreffen",
+ "gw_min_title": "Treffen vu(n) {m} ({p}) mat {g}",
+ "gw_rule_min": "Ministertreffe kommen aus dem Register vun der Regierung (zanter 2024) a ziele fir d'Partei vum Minister. Do stinn natierlech nëmme Regierungsparteien (de Moment CSV an DP)."
 }

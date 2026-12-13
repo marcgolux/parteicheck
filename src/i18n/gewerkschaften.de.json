@@ -5,7 +5,7 @@
  "gw_h1": "Gewerkschaften und Parteien: gemeinsam, getroffen, gelobt, kritisiert",
  "gw_lead": "Wir werten die Mitteilungen der Gewerkschaften und der Parteien sowie das Transparenzregister der Chamber aus. Jeder Eintrag führt zur Quelle; die Begründung ist unsere eigene Zusammenfassung.",
  "gw_rules_h": "So entsteht die Übersicht",
- "gw_rule_src": "Quellen: Pressemitteilungen auf den Seiten der Gewerkschaften (in denen eine Partei genannt wird), Mitteilungen der Parteien (in denen eine Gewerkschaft genannt wird) und das Transparenzregister der Chamber (Treffen von Fraktionen mit Gewerkschaften, seit 15. September 2025). Presseartikel werden nicht ausgewertet.",
+ "gw_rule_src": "Quellen: Pressemitteilungen auf den Seiten der Gewerkschaften (in denen eine Partei genannt wird), Mitteilungen der Parteien (in denen eine Gewerkschaft genannt wird), das Transparenzregister der Chamber (Treffen mit Fraktionen, seit 15. September 2025) und das Register der Ministertreffen. Presseartikel werden nicht ausgewertet.",
  "gw_rule_art": "Jede Beziehung Gewerkschaft → Partei bekommt genau eine Art: gemeinsam (gemeinsame Mitteilung oder Aktion), Treffen, Lob, Kritik oder neutral (nur erwähnt). Lob und Kritik beschreiben die Haltung der Gewerkschaft zur Partei.",
  "gw_rule_ki": "Die Einstufung macht ein KI-Modell (Claude Haiku) nach festen, für alle Parteien gleichen Regeln; Fehler sind möglich. Gespeichert werden nur Titel, Datum, Link und eine eigene Begründung in einem Satz.",
  "gw_rule_gov": "Gezählt wird nur, wenn die Partei ausdrücklich genannt wird. Kritik an „der Regierung“ oder an einem Minister zählt nicht automatisch für seine Partei.",
@@ -41,5 +41,8 @@
  "gw_foot": "Stand: {s} · {n} Einträge · {o} Fundstellen warten noch auf die Einstufung.",
  "gw_sources": "Quellen",
  "gw_src_parties": "Seiten der Parteien",
- "gw_also": "Auch bei"
+ "gw_also": "Auch bei",
+ "gw_t_minister": "Ministertreffen",
+ "gw_min_title": "Treffen von {m} ({p}) mit {g}",
+ "gw_rule_min": "Ministertreffen stammen aus dem Register der Regierung (seit 2024) und zählen für die Partei des Ministers. Dort kommen naturgemäß nur Regierungsparteien vor (derzeit CSV und DP)."
 }

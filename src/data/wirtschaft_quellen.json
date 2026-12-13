@@ -1,0 +1,28 @@
+{
+ "_hinweis": "Quellen der Rubrik Wirtschaft & Parteien (Verbände und Kammern). Gleiche Technik und Regeln wie gewerkschaften_quellen.json. Einzelne Firmen kommen nur aus den Registern (register_import.py) und stehen auf firmen.html.",
+ "kategorie": "verband",
+ "organisationen": [
+  {"id": "uel", "name": "UEL", "voll": "Union des Entreprises Luxembourgeoises", "url": "https://www.uel.lu", "farbe": "#1d4e89",
+   "muster": "\\bUEL\\b|Union des [Ee]ntreprises [Ll]uxembourgeoises", "quellen": [{"typ": "wp", "base": "https://www.uel.lu"}, {"typ": "rss", "base": "https://www.uel.lu"}]},
+  {"id": "cc", "name": "Chambre de Commerce", "voll": "Chambre de Commerce Luxembourg", "url": "https://www.cc.lu", "farbe": "#c8102e",
+   "muster": "Chambre de [Cc]ommerce|Handelskammer|Chamber of Commerce", "quellen": [{"typ": "rss", "base": "https://www.cc.lu"}]},
+  {"id": "cdm", "name": "Chambre des Métiers", "voll": "Chambre des Métiers Luxembourg", "url": "https://www.cdm.lu", "farbe": "#e07b00",
+   "muster": "Chambre des [Mm][ée]tiers|Handwierkerkummer|Handwerkskammer", "quellen": [{"typ": "wp", "base": "https://www.cdm.lu"}, {"typ": "rss", "base": "https://www.cdm.lu"}]},
+  {"id": "fedil", "name": "FEDIL", "voll": "FEDIL – The Voice of Luxembourg's Industry", "url": "https://www.fedil.lu", "farbe": "#00747a",
+   "muster": "\\bFEDIL\\b|\\bFedil\\b", "quellen": [{"typ": "wp", "base": "https://www.fedil.lu"}, {"typ": "rss", "base": "https://www.fedil.lu"}]},
+  {"id": "abbl", "name": "ABBL", "voll": "Association des Banques et Banquiers, Luxembourg", "url": "https://www.abbl.lu", "farbe": "#5b2c83",
+   "muster": "\\bABBL\\b", "quellen": [{"typ": "wp", "base": "https://www.abbl.lu"}, {"typ": "rss", "base": "https://www.abbl.lu"}]},
+  {"id": "horesca", "name": "Horesca", "voll": "Fédération nationale des hôteliers, restaurateurs et cafetiers", "url": "https://www.horesca.lu", "farbe": "#a0522d",
+   "muster": "\\bHORESCA\\b|\\bHoresca\\b", "quellen": [{"typ": "wp", "base": "https://www.horesca.lu"}, {"typ": "rss", "base": "https://www.horesca.lu"}]},
+  {"id": "clc", "name": "clc", "voll": "Confédération luxembourgeoise du commerce", "url": "https://www.clc.lu", "farbe": "#2e8b57",
+   "muster": "\\bCLC\\b|\\bclc\\b|Confédération luxembourgeoise du commerce", "quellen": [{"typ": "wp", "base": "https://www.clc.lu"}, {"typ": "rss", "base": "https://www.clc.lu"}]},
+  {"id": "fda", "name": "Fédération des Artisans", "voll": "Fédération des Artisans", "url": "https://www.fda.lu", "farbe": "#8b6d1f",
+   "muster": "Fédération des [Aa]rtisans|Handwierkerfederatioun", "quellen": [{"typ": "wp", "base": "https://www.fda.lu"}, {"typ": "rss", "base": "https://www.fda.lu"}]},
+  {"id": "alfi", "name": "ALFI", "voll": "Association of the Luxembourg Fund Industry", "url": "https://www.alfi.lu", "farbe": "#003b5c",
+   "muster": "\\bALFI\\b", "quellen": [{"typ": "rss", "base": "https://www.alfi.lu"}]},
+  {"id": "ci", "name": "Chambre Immobilière", "voll": "Chambre Immobilière du Grand-Duché de Luxembourg", "url": "https://www.chambre-immobiliere.lu", "farbe": "#6b7b8c",
+   "muster": "Chambre [Ii]mmobili[eè]re", "quellen": [{"typ": "wp", "base": "https://www.chambre-immobiliere.lu"}, {"typ": "rss", "base": "https://www.chambre-immobiliere.lu"}]},
+  {"id": "cag", "name": "Chambre d'Agriculture", "voll": "Chambre d'Agriculture", "url": "https://www.lwk.lu", "farbe": "#4f7a28",
+   "muster": "Chambre d.Agriculture|Landwirtschaftskammer|Lëtzebuerger Bauerenzentral|Bauerenzentral", "quellen": [{"typ": "rss", "base": "https://www.lwk.lu"}]}
+ ]
+}

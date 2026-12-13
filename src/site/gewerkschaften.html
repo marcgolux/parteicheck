@@ -78,14 +78,14 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 <header><div class="in">
 <a href="{{link:index.html}}"><img class="chd" src="../chamber.svg" alt="parteicheck.lu – Chambre des Députés"></a>
 <div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem"><img class="pir" src="../logo.png" alt="Sensibilité Politique Piraten" title="Sensibilité Politique Piraten">{{t:gw_title}}</div></div>
-<nav class="main"><a href="{{link:index.html}}">{{t:gw_nav_start}}</a>{{ifpage:abgeordnete.html}}<a href="{{link:abgeordnete.html}}">{{t:ab_nav}}</a>{{/ifpage}}{{ifpage:presse.html}}<a href="{{link:presse.html}}">{{t:nav_presse}}</a>{{/ifpage}}<a href="{{link:gewerkschaften.html}}" aria-current="page">{{t:nav_gewerkschaften}}</a></nav>
+<nav class="main"><a href="{{link:index.html}}">{{t:gw_nav_start}}</a>{{ifpage:abgeordnete.html}}<a href="{{link:abgeordnete.html}}">{{t:ab_nav}}</a>{{/ifpage}}{{ifpage:presse.html}}<a href="{{link:presse.html}}">{{t:nav_presse}}</a>{{/ifpage}}<a href="{{link:gewerkschaften.html}}" data-rub="gewerkschaften">{{t:nav_gewerkschaften}}</a>{{ifpage:wirtschaft.html}}<a href="{{link:wirtschaft.html}}" data-rub="wirtschaft">{{t:nav_wirtschaft}}</a>{{/ifpage}}{{ifpage:firmen.html}}<a href="{{link:firmen.html}}">{{t:nav_firmen}}</a>{{/ifpage}}</nav>
 {{langswitch}}
 </div></header>
 <main>
 <h1>{{t:gw_h1}}</h1>
 <p class="lead">{{t:gw_lead}}</p>
 <details class="regeln"><summary>{{t:gw_rules_h}}</summary><ul>
-<li>{{t:gw_rule_src}}</li><li>{{t:gw_rule_art}}</li><li>{{t:gw_rule_ki}}</li><li>{{t:gw_rule_gov}}</li><li>{{t:gw_rule_same}}</li><li>{{t:gw_rule_reg}}</li></ul></details>
+<li>{{t:gw_rule_src}}</li><li>{{t:gw_rule_art}}</li><li>{{t:gw_rule_ki}}</li><li>{{t:gw_rule_gov}}</li><li>{{t:gw_rule_min}}</li><li>{{t:gw_rule_same}}</li><li>{{t:gw_rule_reg}}</li></ul></details>
 
 <h2>{{t:gw_filter_h}}</h2>
 <div class="filter" id="fgw" role="group" aria-label="{{t:gw_union}}"></div>
@@ -131,7 +131,10 @@ const AN = a => T['gw_a_' + a] || a;
 const SEITE = 60;
 let D, G = {}, F = {g: '', p: '', a: '', j: '', t: ''}, zeige = SEITE;
 
-fetch('../data/gewerkschaften/seite.json').then(r => r.json()).then(d => {
+/* Dieselbe Seite dient für Gewerkschaften und Wirtschaft (build.py ALIAS, Texte je Seite) */
+const RUB = /*RUBRIK*/"gewerkschaften";
+document.querySelector(`nav.main a[data-rub="${RUB}"]`)?.setAttribute('aria-current', 'page');
+fetch(`../data/${RUB}/seite.json`).then(r => r.json()).then(d => {
   D = d; D.gewerkschaften.forEach(g => G[g.id] = g);
   ausHash(); aufbauen(); zeichnen(); fuss();
   addEventListener('hashchange', () => { ausHash(); zeichnen(); });
@@ -155,7 +158,7 @@ function aufbauen() {
   document.getElementById('far').innerHTML = knopf('a', '', T.gw_all_kinds) + ARTEN.map(a => knopf('a', a, `<i class="chip a-${a}"></i>${esc(AN(a))}`)).join('');
   for (const id of ['fgw', 'fpa', 'far']) document.getElementById(id).onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = Object.keys(b.dataset)[0]; setze({[k]: b.dataset[k]}); };
   document.getElementById('fja').innerHTML = `<option value="">${T.gw_all_years}</option>` + jahre().reverse().map(j => `<option>${esc(j)}</option>`).join('');
-  document.getElementById('fty').innerHTML = `<option value="">${T.gw_all_src}</option>` + ['gewerkschaft', 'partei', 'register'].map(t => `<option value="${t}">${esc(T['gw_t_' + t])}</option>`).join('');
+  document.getElementById('fty').innerHTML = `<option value="">${T.gw_all_src}</option>` + ['gewerkschaft', 'partei', 'register', 'minister'].map(t => `<option value="${t}">${esc(T['gw_t_' + t])}</option>`).join('');
   document.getElementById('fja').onchange = e => setze({j: e.target.value});
   document.getElementById('fty').onchange = e => setze({t: e.target.value});
   document.getElementById('freset').onclick = () => setze({g: '', p: '', a: '', j: '', t: ''});
@@ -217,16 +220,18 @@ function zeichnen() {
   const dfmt = d => new Date(d + 'T12:00:00Z').toLocaleDateString(LOC, {day: 'numeric', month: 'long', year: 'numeric'});
   document.getElementById('liste').innerHTML = ms.slice(0, zeige).map(m => {
     const bs = bz.get(m).sort((x, y) => prank(x.p) - prank(y.p));
-    const titel = m.typ === 'register' ? f(T.gw_reg_title, {p: pname(m.b[0].p), g: m.g.map(g => G[g]?.name || g).join(', ')}) : m.t;
+    const gn = m.g.map(g => G[g]?.name || g).join(', ');
+    const titel = m.typ === 'register' ? f(T.gw_reg_title, {p: pname(m.b[0].p), g: gn})
+      : m.typ === 'minister' ? f(T.gw_min_title, {m: (m.abg || []).join(', '), p: [...new Set(m.b.map(b => pname(b.p)))].join(', '), g: gn}) : m.t;
     return `<article class="art${bs.some(b => b.p === 'piraten') ? ' pir' : ''}"><div class="kopf">${esc(dfmt(m.d))} · <span class="q">${esc(m.qn || m.q)}</span> · ${esc(T['gw_t_' + m.typ] || '')}</div>
-<a class="t" href="${url(m.u)}" target="_blank" rel="noopener">${esc(titel)}</a>${auch.get(m).length ? `<div class="src">${esc(T.gw_also)}: ${auch.get(m).map(x => `<a href="${url(x.u)}" target="_blank" rel="noopener">${esc(x.qn || x.q)}</a>`).join(', ')}</div>` : ''}${m.abg?.length ? `<div class="src">${esc(m.abg.join(', '))}</div>` : ''}
+<a class="t" href="${url(m.u)}" target="_blank" rel="noopener">${esc(titel)}</a>${auch.get(m).length ? `<div class="src">${esc(T.gw_also)}: ${auch.get(m).map(x => `<a href="${url(x.u)}" target="_blank" rel="noopener">${esc(x.qn || x.q)}</a>`).join(', ')}</div>` : ''}${m.abg?.length && m.typ !== 'minister' ? `<div class="src">${esc(m.abg.join(', '))}</div>` : ''}
 ${bs.map(b => `<div class="bz"><span class="n a-${esc(b.a)}">${esc(AN(b.a))}</span><span class="pp">${esc(G[b.g]?.name || b.g)} → ${esc(pname(b.p))}</span><span class="w">${esc(w(b))}</span></div>`).join('')}</article>`;
   }).join('') || `<p>${T.gw_none}</p>`;
   document.getElementById('mehr').hidden = ms.length <= zeige;
 }
 function fuss() {
   const st = D.stand ? new Date(D.stand + 'Z').toLocaleString(LOC, {dateStyle: 'medium', timeStyle: 'short'}) : '–';
-  document.getElementById('fuss').innerHTML = `<p>${f(T.gw_foot, {s: st, n: D.meldungen.length.toLocaleString(LOC), o: String(D.offen || 0)})}</p><p>${T.gw_sources}: ${D.gewerkschaften.map(g => `<a href="${url(g.url)}" target="_blank" rel="noopener">${esc(g.name)}</a>`).join(', ')}, ${esc(T.gw_src_parties)}, <a href="https://www.chd.lu/fr/registre-de-transparence" target="_blank" rel="noopener">Chambre des Députés – Registre de transparence</a></p><p><a href="../${esc(LANG)}/index.html#impressum">${T.nav_impressum}</a></p>`;
+  document.getElementById('fuss').innerHTML = `<p>${f(T.gw_foot, {s: st, n: D.meldungen.length.toLocaleString(LOC), o: String(D.offen || 0)})}</p><p>${T.gw_sources}: ${D.gewerkschaften.map(g => `<a href="${url(g.url)}" target="_blank" rel="noopener">${esc(g.name)}</a>`).join(', ')}, ${esc(T.gw_src_parties)}, <a href="https://www.chd.lu/fr/registre-de-transparence" target="_blank" rel="noopener">Chambre des Députés – Registre de transparence</a>, <a href="https://gouvernement.lu/fr/systeme-politique/gouvernement/code-deontologie.html" target="_blank" rel="noopener">Gouvernement – Registre des entrevues</a></p><p><a href="../${esc(LANG)}/index.html#impressum">${T.nav_impressum}</a></p>`;
 }
 </script>
 </body>
