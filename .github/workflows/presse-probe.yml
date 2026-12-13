@@ -6,12 +6,8 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: news24 / jornal24 / journal24
+      - name: live
         run: |
-          for h in news24.lu jornal24.lu journal24.lu www.news24.lu www.jornal24.lu; do echo "== $h"; dig +short A $h; dig +short AAAA $h; done
-          for ua in "Mozilla/5.0 (compatible; parteicheck-presserevue/1.0; +https://parteicheck.lu)" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" "curl/8"; do
-            for u in https://news24.lu/ https://news24.lu/feed/ https://news24.lu/robots.txt https://jornal24.lu/ https://jornal24.lu/feed/ https://journal24.lu/ https://journal24.lu/feed/ http://news24.lu/ ; do
-              printf "%-30s %s " "${ua:0:30}" $u; curl -4 -s -A "$ua" -o /tmp/x -w "%{http_code} %{size_download} t=%{time_total} ip=%{remote_ip}\n" -m 20 $u || echo " fehler $?"
-            done
-          done
-          curl -4 -sv -m 20 -o /dev/null https://news24.lu/feed/ 2>&1 | grep -E "^\*|^< " | head -30
+          for u in https://parteicheck.lu/lb/presse.html https://parteicheck.lu/de/presse.js https://parteicheck.lu/data/presse/artikel.json https://parteicheck.lu/presse.html; do printf "%s " $u; curl -s -o /tmp/x -w "%{http_code} %{size_download}\n" -m 20 $u; done
+          curl -s -m 20 https://parteicheck.lu/de/presse.html | grep -o "<h1>[^<]*" 
+          curl -s -m 20 https://parteicheck.lu/data/presse/artikel.json | head -c 300
