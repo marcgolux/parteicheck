@@ -23,6 +23,7 @@ UA = 'Mozilla/5.0 (compatible; parteicheck-presserevue/1.0; +https://parteicheck
 NOW = datetime.datetime.now(datetime.timezone.utc)
 SITEMAP_TAGE = 3            # aus Sitemaps nur Artikel der letzten Tage
 LOG = []
+DEBUG = []
 
 
 def log(*a):
@@ -445,6 +446,11 @@ def main():
             erstmals = h not in gz
             gz[h] = None
             # Übernahme eines Regierungs-Communiqués? (alle Artikel, nicht nur politische)
+            if TEST and comms:
+                A = schindeln(a['t'] + ' . ' + a.get('x', ''))
+                if len(A) >= 8 and a['d']:
+                    bs = max(((len(A & c['_s']) / len(A), c['t']) for c in comms if -0.5 <= tage(a['d'], c['_d']) <= 4), default=(0, ''))
+                    DEBUG.append((round(bs[0], 2), q['id'], a['t'][:60], bs[1][:60]))
             if erstmals and comms and not q.get('alle') and a['u'] not in ueber:
                 b = communique_treffer(a, comms)
                 if b:
@@ -522,6 +528,8 @@ def main():
         log(f'TEST: {len(neu)} neu, {len(art)} gesamt, {len(ue)} Übernahmen')
         for x in neu[:60]:
             log('  ', x['q'], x['d'], x['t'][:80], x['p'], x['a'], x['g'], x.get('j', ''), 'PW' if x.get('pw') else '')
+        for x in sorted(DEBUG, reverse=True)[:25]:
+            log('  SC', x)
         for x in ue[:30]:
             log('  ÜB', x['s'], x['q'], x['t'][:70], '<=', x['ct'][:70])
         for x in art:
