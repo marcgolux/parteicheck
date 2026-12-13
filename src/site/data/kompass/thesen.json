@@ -6054,6 +6054,718 @@
      "url": "https://data.public.lu/fr/datasets/chamberblietchen-globalise-par-session-legislative/"
     }
    ]
+  },
+  {
+   "id": "alpha-bericht-veroeffentlichen",
+   "thema": "bildung",
+   "frage": "Soll die Regierung den Evaluierungsbericht des LUCET zum Schulprojekt ALPHA (Lesenlernen auf Französisch) sofort veröffentlichen, bevor über die Ausweitung entschieden wird?",
+   "frage_lb": "Soll d’Regierung den Evaluatiounsbericht vum LUCET zum Schoulprojet ALPHA (Liesen léieren op Franséisch) direkt publizéieren, éier iwwer d’Ausweitung decidéiert gëtt?",
+   "frage_fr": "Le Gouvernement doit-il publier immédiatement le rapport d’évaluation du LUCET sur le projet scolaire ALPHA (alphabétisation en français) avant de décider de son extension ?",
+   "info": "Motion von Sven Clement (Piraten), Juli 2026. Abgelehnt mit CSV, DP, LSAP und déi gréng; dafür Piraten und ADR, déi Lénk enthielt sich.",
+   "info_fr": "Motion de Sven Clement (Piraten), juillet 2026. Rejetée par CSV, DP, LSAP et déi gréng ; pour : Piraten et ADR, abstention de déi Lénk.",
+   "abstimmungen": [
+    {
+     "datum": "2026-07-08",
+     "code": "MO - Rapport LUCET",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 8.7.2026",
+     "url": "https://www.chd.lu/sites/default/files/2026-09/cro_63_2023-2028.pdf"
+    }
+   ],
+   "kritik": [
+    {
+     "partei": "piraten",
+     "text": "Sven Clement: Eltern in den Pilotschulen mussten sich schon für das neue Schuljahr entscheiden, ohne den Bericht zu kennen; Entscheidungen über ALPHA müssen auf veröffentlichten Ergebnissen beruhen.",
+     "text_fr": "Sven Clement : les parents des écoles pilotes ont dû choisir sans connaître le rapport ; les décisions sur ALPHA doivent reposer sur des résultats publiés.",
+     "url": "https://www.chd.lu/sites/default/files/2026-09/cro_63_2023-2028.pdf",
+     "quelle": "Compte rendu 8.7.2026"
+    }
+   ]
+  },
+  {
+   "id": "buergerrat-gesetzlich",
+   "thema": "demokratie",
+   "frage": "Soll ein ausgeloster, repräsentativer Bürgerrat mit eigener gesetzlicher Grundlage fest in die Politik eingebunden werden?",
+   "frage_lb": "Soll e geloosten, representative Biergerrot mat enger eegener gesetzlecher Basis fest an d’Politik agebonne ginn?",
+   "frage_fr": "Faut-il instaurer un conseil citoyen représentatif, ancré dans le processus politique et doté d’un cadre juridique ?",
+   "info": "Motion von Marc Goergen (Piraten), Juni 2026. Abgelehnt mit CSV, DP und ADR; LSAP, déi gréng und déi Lénk enthielten sich.",
+   "info_fr": "Motion de Marc Goergen (Piraten), juin 2026. Rejetée par CSV, DP et ADR ; abstention de LSAP, déi gréng et déi Lénk.",
+   "abstimmungen": [
+    {
+     "datum": "2026-06-16",
+     "code": "MO - Conseil citoyen représentatif",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 16.6.2026",
+     "url": "https://www.chd.lu/sites/default/files/2026-08/cro_61_2023-2028.pdf"
+    }
+   ],
+   "kritik": [
+    {
+     "partei": "piraten",
+     "text": "Marc Goergen: Demokratie findet nur alle fünf Jahre statt; ein Bürgerrat, wie ihn auch die Cellule scientifique vorgeschlagen hat, gibt den Menschen dazwischen eine Stimme, statt Alibi-Veranstaltungen wie bei der Rentenreform.",
+     "text_fr": "Marc Goergen : la démocratie n’a lieu que tous les cinq ans ; un conseil citoyen, comme le proposait la Cellule scientifique, donne une voix aux citoyens entre les élections.",
+     "url": "https://www.chd.lu/sites/default/files/2026-08/cro_61_2023-2028.pdf",
+     "quelle": "Compte rendu 16.6.2026"
+    }
+   ]
+  },
+  {
+   "id": "buergerkammer-konzept",
+   "thema": "demokratie",
+   "frage": "Soll die Chamber innerhalb von sechs Monaten ein Konzept für eine „Bürgerkammer“ ausarbeiten, die an das Parlament angebunden ist?",
+   "frage_lb": "Soll d’Chamber bannent sechs Méint e Konzept fir eng „Biergerkummer“ ausschaffen, déi un d’Parlament gebonnen ass?",
+   "frage_fr": "La Chambre doit-elle élaborer en six mois un concept pour une « Chambre des Citoyens » rattachée au Parlement ?",
+   "info": "Resolution von Taina Bofferding (LSAP), Juni 2026. Abgelehnt mit CSV, DP und ADR; dafür LSAP, déi gréng, Piraten, déi Lénk.",
+   "info_fr": "Résolution de Taina Bofferding (LSAP), juin 2026. Rejetée par CSV, DP et ADR ; pour : LSAP, déi gréng, Piraten, déi Lénk.",
+   "abstimmungen": [
+    {
+     "datum": "2026-06-16",
+     "code": "RE - Création Chambre des Citoyens",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 16.6.2026",
+     "url": "https://www.chd.lu/sites/default/files/2026-08/cro_61_2023-2028.pdf"
+    }
+   ]
+  },
+  {
+   "id": "aktionsplan-demokratie",
+   "thema": "demokratie",
+   "frage": "Soll die Regierung einen nationalen Aktionsplan „für eine starke Demokratie“ ausarbeiten (Bürgerbeteiligung, politische Bildung, Schutz vor Desinformation)?",
+   "frage_lb": "Soll d’Regierung en nationalen Aktiounsplang „fir eng staark Demokratie“ ausschaffen (Biergerbedeelegung, politesch Bildung, Schutz géint Desinformatioun)?",
+   "frage_fr": "Le Gouvernement doit-il élaborer un « plan d’action national pour une démocratie forte » (participation citoyenne, éducation politique, protection contre la désinformation) ?",
+   "info": "Motion von Sam Tanson (déi gréng), Juni 2026. Abgelehnt mit CSV, DP und ADR; dafür déi gréng, LSAP, Piraten, déi Lénk.",
+   "info_fr": "Motion de Sam Tanson (déi gréng), juin 2026. Rejetée par CSV, DP et ADR ; pour : déi gréng, LSAP, Piraten, déi Lénk.",
+   "abstimmungen": [
+    {
+     "datum": "2026-06-16",
+     "code": "MO - Plan action démocratie",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 16.6.2026",
+     "url": "https://www.chd.lu/sites/default/files/2026-08/cro_61_2023-2028.pdf"
+    }
+   ],
+   "pruefen": true
+  },
+  {
+   "id": "covid-gesetz-verlaengern",
+   "thema": "gesundheit",
+   "frage": "Soll das Covid-Gesetz von 2020 verlängert und durch ein dauerhaftes „Pandemie-Gesetz“ ersetzt werden (u. a. Daten zur Impfung, Maskenerlaubnis)?",
+   "frage_lb": "Soll de Covid-Gesetz vun 2020 verlängert an duerch e permanent „Pandemie-Gesetz“ ersat ginn (u. a. Donnéeë vun der Impfung, Erlaabnes fir d’Mask)?",
+   "frage_fr": "La loi Covid de 2020 doit-elle être prolongée et remplacée par une loi-cadre « pandémie » permanente (données de vaccination, autorisation du masque) ?",
+   "info": "Motion von Mars Di Bartolomeo (LSAP), Juni 2026. Abgelehnt mit CSV, DP, ADR und Piraten; dafür LSAP, déi gréng, déi Lénk.",
+   "info_fr": "Motion de Mars Di Bartolomeo (LSAP), juin 2026. Rejetée par CSV, DP, ADR et Piraten ; pour : LSAP, déi gréng, déi Lénk.",
+   "abstimmungen": [
+    {
+     "datum": "2026-06-18",
+     "code": "MO - Prolongation loi Covid-19",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 18.6.2026",
+     "url": "https://www.chd.lu/sites/default/files/2026-09/cro_62_2023-2028.pdf"
+    }
+   ],
+   "kritik": [
+    {
+     "partei": "piraten",
+     "text": "Sven Clement: Die Motion zeigt zu Recht eine Lücke beim Masketragen im Strafgesetzbuch auf, aber die Piraten haben schon gegen die Verlängerungen der Covid-Gesetze gestimmt und tun das auch jetzt.",
+     "text_fr": "Sven Clement : la motion signale à raison un vide sur le port du masque dans le Code pénal, mais les Piraten ont voté contre les prolongations des lois Covid et le font encore.",
+     "url": "https://www.chd.lu/sites/default/files/2026-09/cro_62_2023-2028.pdf",
+     "quelle": "Compte rendu 18.6.2026"
+    }
+   ]
+  },
+  {
+   "id": "jugendstrafrecht-begleitung",
+   "thema": "demokratie",
+   "frage": "Soll die Umstellung auf das neue Jugendstrafrecht von unabhängigen Fachleuten (Uni Luxemburg, Kinderrechtsbeauftragte) wissenschaftlich begleitet werden?",
+   "frage_lb": "Soll d’Ëmstellung op dat neit Jugendstrofrecht vun onofhängege Fachleit (Uni Lëtzebuerg, OKaJu) wëssenschaftlech begleet ginn?",
+   "frage_fr": "La transition vers le nouveau droit pénal pour mineurs doit-elle faire l’objet d’un suivi scientifique indépendant (Université, OKaJu) ?",
+   "info": "Motion von Sam Tanson (déi gréng), Juni 2026. Abgelehnt mit CSV, DP und ADR; dafür déi gréng, LSAP, Piraten, déi Lénk.",
+   "info_fr": "Motion de Sam Tanson (déi gréng), juin 2026. Rejetée par CSV, DP et ADR ; pour : déi gréng, LSAP, Piraten, déi Lénk.",
+   "abstimmungen": [
+    {
+     "datum": "2026-06-17",
+     "code": "MO - Droit pénal des mineurs",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 17.6.2026",
+     "url": "https://www.chd.lu/sites/default/files/2026-08/cro_61_2023-2028.pdf"
+    }
+   ]
+  },
+  {
+   "id": "sonderurlaub-blutspende",
+   "thema": "gesundheit",
+   "frage": "Sollen Arbeitnehmer für eine Blutspende Sonderurlaub bekommen?",
+   "frage_lb": "Solle Salariéen fir en Bluttdon Congé extraordinaire kréien?",
+   "frage_fr": "Les salariés doivent-ils avoir droit à un congé extraordinaire pour un don de sang ?",
+   "info": "Gesetzesvorschlag 8471 (Änderung von Art. L. 233-16 Arbeitsgesetzbuch), Mai 2026. Abgelehnt mit CSV und DP; dafür LSAP, déi gréng, Piraten, déi Lénk, ADR enthielt sich.",
+   "info_fr": "Proposition de loi 8471 (article L. 233-16 du Code du travail), mai 2026. Rejetée par CSV et DP ; pour : LSAP, déi gréng, Piraten, déi Lénk ; abstention ADR.",
+   "abstimmungen": [
+    {
+     "datum": "2026-05-21",
+     "code": "PPL 8471 - Congé don de sang",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 21.5.2026",
+     "url": "https://www.chd.lu/sites/default/files/2026-07/cro_59_2023-2028.pdf"
+    }
+   ],
+   "pruefen": true
+  },
+  {
+   "id": "lebensmittelverschwendung-gesetz",
+   "thema": "klima",
+   "frage": "Soll das Ziel, die Lebensmittelverschwendung bis 2030 zu halbieren, gesetzlich festgeschrieben werden?",
+   "frage_lb": "Soll d’Zil, d’Liewensmëttelverschwendung bis 2030 ze halbéieren, gesetzlech festgeschriwwe ginn?",
+   "frage_fr": "L’objectif de réduire de moitié le gaspillage alimentaire d’ici 2030 doit-il être inscrit dans la loi ?",
+   "info": "Motion von Joëlle Welfring (déi gréng), April 2026. Abgelehnt mit CSV und DP; dafür déi gréng, déi Lénk, Piraten, ADR; LSAP enthielt sich.",
+   "info_fr": "Motion de Joëlle Welfring (déi gréng), avril 2026. Rejetée par CSV et DP ; pour : déi gréng, déi Lénk, Piraten, ADR ; abstention LSAP.",
+   "abstimmungen": [
+    {
+     "datum": "2026-04-30",
+     "code": "MO - Gaspillage alimentaire",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 30.4.2026",
+     "url": "https://www.chd.lu/sites/default/files/2026-07/cro_57_2023-2028.pdf"
+    }
+   ]
+  },
+  {
+   "id": "kommission-gewalt-kinder",
+   "thema": "gesundheit",
+   "frage": "Soll eine unabhängige nationale Kommission Gewalt gegen Kinder (auch in Institutionen) untersuchen?",
+   "frage_lb": "Soll eng onofhängeg national Kommissioun Gewalt géint Kanner (och an Institutiounen) ënnersichen?",
+   "frage_fr": "Une commission nationale indépendante doit-elle enquêter sur les violences à l’égard des enfants (y compris en institution) ?",
+   "info": "Motion von Dan Biancalana (LSAP), April 2026. Abgelehnt mit CSV und DP; dafür alle anderen.",
+   "info_fr": "Motion de Dan Biancalana (LSAP), avril 2026. Rejetée par CSV et DP ; pour : tous les autres.",
+   "abstimmungen": [
+    {
+     "datum": "2026-04-30",
+     "code": "MO - Violences à l'égard des enfants",
+     "richtung": 1,
+     "ergebnis": "abgelehnt"
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 30.4.2026",
+     "url": "https://www.chd.lu/sites/default/files/2026-07/cro_57_2023-2028.pdf"
+    }
+   ],
+   "pruefen": true
+  },
+  {
+   "id": "getrennte-schultoiletten",
+   "thema": "bildung",
+   "frage": "Sollen in allen Schulgebäuden getrennte Toiletten für Jungen und Mädchen beibehalten werden (statt gemischter Toiletten)?",
+   "frage_lb": "Sollen an alle Schoulgebaier getrennt Toilette fir Jongen a Meedercher bäibehale ginn (amplaz gemëschter Toiletten)?",
+   "frage_fr": "Faut-il maintenir des toilettes séparées pour garçons et filles dans tous les bâtiments scolaires ?",
+   "info": "Motion von Fred Keup (ADR), Februar 2026. Abgelehnt; dafür ADR und Piraten, dagegen CSV, DP, LSAP, déi gréng, déi Lénk.",
+   "info_fr": "Motion de Fred Keup (ADR), février 2026. Rejetée ; pour : ADR et Piraten ; contre : CSV, DP, LSAP, déi gréng, déi Lénk.",
+   "abstimmungen": [
+    {
+     "datum": "2026-02-12",
+     "code": "MO Toilettes séparées",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 12.2.2026",
+     "url": "https://www.chd.lu/sites/default/files/2026-04/cro_52_2023-2028.pdf"
+    }
+   ]
+  },
+  {
+   "id": "luxemburgisch-kitas-studie",
+   "thema": "zuwanderung",
+   "frage": "Soll eine Studie untersuchen, wie viel Luxemburgisch in Kinderkrippen und Maisons relais tatsächlich gesprochen wird?",
+   "frage_lb": "Soll eng Etüd ënnersichen, wéi vill Lëtzebuergesch an de Crèchen a Maisons relais tatsächlech geschwat gëtt?",
+   "frage_fr": "Une étude doit-elle analyser l’utilisation réelle du luxembourgeois dans les crèches et maisons relais ?",
+   "info": "Motion von Fred Keup (ADR), März 2026. Abgelehnt; dafür ADR und Piraten, dagegen CSV, DP, LSAP, déi gréng, déi Lénk.",
+   "info_fr": "Motion de Fred Keup (ADR), mars 2026. Rejetée ; pour : ADR et Piraten ; contre : CSV, DP, LSAP, déi gréng, déi Lénk.",
+   "abstimmungen": [
+    {
+     "datum": "2026-03-03",
+     "code": "MO - Luxembourgeois dans crèches",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 3.3.2026",
+     "url": "https://www.chd.lu/sites/default/files/2026-04/cro_52_2023-2028.pdf"
+    }
+   ],
+   "pruefen": true
+  },
+  {
+   "id": "zeugenschutz-gesetz",
+   "thema": "demokratie",
+   "frage": "Soll Luxemburg ein eigenes Gesetz zum Schutz von Zeugen in Strafverfahren bekommen?",
+   "frage_lb": "Soll Lëtzebuerg e spezifescht Gesetz fir de Schutz vun Zeien a Strofprozedure kréien?",
+   "frage_fr": "Le Luxembourg doit-il se doter d’un cadre légal spécifique pour la protection des témoins ?",
+   "info": "Motion von Dan Biancalana (LSAP), Februar 2026. Abgelehnt mit CSV und DP; dafür alle anderen.",
+   "info_fr": "Motion de Dan Biancalana (LSAP), février 2026. Rejetée par CSV et DP ; pour : tous les autres.",
+   "abstimmungen": [
+    {
+     "datum": "2026-02-11",
+     "code": "MO - Protection des témoins",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 11.2.2026",
+     "url": "https://www.chd.lu/sites/default/files/2026-04/cro_51_2023-2028.pdf"
+    }
+   ]
+  },
+  {
+   "id": "ona-kinder-unterbringung",
+   "thema": "zuwanderung",
+   "frage": "Soll die Regierung die Unterbringung von Kindern in den Flüchtlingsheimen des ONA verbessern (kindgerechte Räume, Schutzstandards)?",
+   "frage_lb": "Soll d’Regierung d’Ënnerbréngung vu Kanner an de Flüchtlingsstrukture vum ONA verbesseren (kannergerecht Raim, Schutzstandarden)?",
+   "frage_fr": "Le Gouvernement doit-il améliorer l’hébergement des enfants dans les structures de l’ONA (espaces adaptés, standards de protection) ?",
+   "info": "Motion von Claire Delcourt (LSAP), März 2026. Abgelehnt mit CSV und DP; dafür alle anderen.",
+   "info_fr": "Motion de Claire Delcourt (LSAP), mars 2026. Rejetée par CSV et DP ; pour : tous les autres.",
+   "abstimmungen": [
+    {
+     "datum": "2026-03-05",
+     "code": "MO - Hébergement enfants ONA",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 5.3.2026",
+     "url": "https://www.chd.lu/sites/default/files/2026-05/cro_53_2023-2028.pdf"
+    }
+   ],
+   "pruefen": true
+  },
+  {
+   "id": "handyverbot-schulen",
+   "thema": "bildung",
+   "frage": "Soll die Nutzung von Handys und anderen digitalen Geräten in Schulen gesetzlich verboten werden?",
+   "frage_lb": "Soll d’Notzung vun Handyen an aneren digitalen Apparater an de Schoule gesetzlech verbuede ginn?",
+   "frage_fr": "L’utilisation des téléphones et appareils numériques doit-elle être interdite dans le contexte scolaire ?",
+   "info": "Motion von Djuna Bernard (déi gréng), Juni 2025. Abgelehnt mit DP und CSV; dafür déi gréng, LSAP, Piraten, déi Lénk, ADR.",
+   "info_fr": "Motion de Djuna Bernard (déi gréng), juin 2025. Rejetée par DP et CSV ; pour : déi gréng, LSAP, Piraten, déi Lénk, ADR.",
+   "abstimmungen": [
+    {
+     "datum": "2025-06-24",
+     "code": "MO - Interdict° téléphones écoles",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 24.6.2025",
+     "url": "https://www.chd.lu/sites/default/files/2025-07/cro_35_2023-2028.pdf"
+    }
+   ],
+   "pruefen": true
+  },
+  {
+   "id": "mwst-bier-wein-horeca",
+   "thema": "kaufkraft",
+   "frage": "Soll die Mehrwertsteuer auf Bier und Wein in Restaurants und Cafés gesenkt werden?",
+   "frage_lb": "Soll d’TVA op Béier a Wäin an de Restauranten a Caféen erofgesat ginn?",
+   "frage_fr": "Le taux de TVA sur la bière et le vin dans l’Horeca doit-il être baissé ?",
+   "info": "Motion von Dan Hardy (ADR), Juni 2025. Abgelehnt; dafür nur ADR, Piraten enthielten sich.",
+   "info_fr": "Motion de Dan Hardy (ADR), juin 2025. Rejetée ; pour : ADR seule, abstention des Piraten.",
+   "abstimmungen": [
+    {
+     "datum": "2025-06-25",
+     "code": "MO - Baisse TVA bière et vin",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 25.6.2025",
+     "url": "https://www.chd.lu/sites/default/files/2025-07/cro_35_2023-2028.pdf"
+    }
+   ]
+  },
+  {
+   "id": "bataillon-arlon-finanzierung",
+   "thema": "aussen",
+   "frage": "Soll Luxemburg sich schon jetzt finanziell an der Infrastruktur für das gemeinsame belgisch-luxemburgische Bataillon in Arlon beteiligen?",
+   "frage_lb": "Soll Lëtzebuerg sech elo schonn un der Infrastruktur fir de gemeinsame belsch-lëtzebuergesche Bataillon zu Arel finanziell bedeelegen?",
+   "frage_fr": "Le Luxembourg doit-il contribuer dès maintenant au financement des infrastructures du bataillon binational belgo-luxembourgeois à Arlon ?",
+   "info": "Motion von Guy Arendt (DP), Oktober 2025. Angenommen mit CSV, DP, déi gréng und LSAP; dagegen Piraten, déi Lénk und ADR.",
+   "info_fr": "Motion de Guy Arendt (DP), octobre 2025. Adoptée par CSV, DP, déi gréng et LSAP ; contre : Piraten, déi Lénk et ADR.",
+   "abstimmungen": [
+    {
+     "datum": "2025-10-30",
+     "code": "MO - Contribution financière projet infrastructures binationales",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 30.10.2025",
+     "url": "https://www.chd.lu/sites/default/files/2025-12/cro_43_2023-2028.pdf"
+    }
+   ],
+   "kritik": [
+    {
+     "partei": "piraten",
+     "text": "Marc Goergen: Zentrale Fragen zum binationalen Bataillon sind ungeklärt, etwa wie Luxemburger Soldaten bei belgischen Inlandseinsätzen eingesetzt werden und ob sie mit Arbeitsort Arlon doppelt besteuert werden.",
+     "text_fr": "Marc Goergen : des questions essentielles sur le bataillon binational restent ouvertes, p. ex. l’engagement des soldats luxembourgeois lors d’opérations belges et leur imposition avec un lieu de travail à Arlon.",
+     "url": "https://www.chd.lu/sites/default/files/2025-12/cro_43_2023-2028.pdf",
+     "quelle": "Compte rendu 30.10.2025"
+    }
+   ]
+  },
+  {
+   "id": "buergermedien-gesetz",
+   "thema": "demokratie",
+   "frage": "Sollen nichtkommerzielle Bürgermedien (z. B. freie Radios) einen eigenen gesetzlichen Rahmen mit Förderung bekommen?",
+   "frage_lb": "Solle net-kommerziell Biergermedien (z. B. fräi Radioen) en eegene gesetzleche Kader mat Fërderung kréien?",
+   "frage_fr": "Les médias citoyens non commerciaux (p. ex. radios libres) doivent-ils obtenir un cadre légal spécifique avec soutien ?",
+   "info": "Motion von David Wagner (déi Lénk), April 2025. Abgelehnt mit CSV und DP; dafür alle anderen.",
+   "info_fr": "Motion de David Wagner (déi Lénk), avril 2025. Rejetée par CSV et DP ; pour : tous les autres.",
+   "abstimmungen": [
+    {
+     "datum": "2025-04-01",
+     "code": "MO - Médias citoyens",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 1.4.2025",
+     "url": "https://www.chd.lu/sites/default/files/2025-05/cro_31_2023-2028.pdf"
+    }
+   ],
+   "pruefen": true
+  },
+  {
+   "id": "pfas-schutz",
+   "thema": "klima",
+   "frage": "Soll die Regierung strengere Maßnahmen gegen die „Ewigkeitschemikalien“ PFAS ergreifen (Messungen, Grenzwerte, Information der Bevölkerung)?",
+   "frage_lb": "Soll d’Regierung méi streng Moossname géint d’„Éiwegkeetschemikalien“ PFAS huelen (Miessungen, Grenzwäerter, Informatioun vun de Leit)?",
+   "frage_fr": "Le Gouvernement doit-il prendre des mesures plus strictes contre les PFAS, « polluants éternels » (mesures, valeurs limites, information du public) ?",
+   "info": "Motion von Joëlle Welfring (déi gréng), März 2025. Abgelehnt mit DP und CSV; dafür déi gréng, LSAP, Piraten, déi Lénk; ADR enthielt sich.",
+   "info_fr": "Motion de Joëlle Welfring (déi gréng), mars 2025. Rejetée par DP et CSV ; pour : déi gréng, LSAP, Piraten, déi Lénk ; abstention ADR.",
+   "abstimmungen": [
+    {
+     "datum": "2025-03-18",
+     "code": "MO Risques PFAS",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 18.3.2025",
+     "url": "https://www.chd.lu/sites/default/files/2025-04/cro_29_2023-2028.pdf"
+    }
+   ],
+   "pruefen": true
+  },
+  {
+   "id": "elektromobilitaet-foerdern",
+   "thema": "mobilitaet",
+   "frage": "Soll der Staat die Elektromobilität stärker fördern (Prämien, Ladesäulen), statt Förderungen zu kürzen?",
+   "frage_lb": "Soll de Staat d’Elektromobilitéit méi ënnerstëtzen (Primmen, Luedstatiounen), amplaz Fërderungen ze kierzen?",
+   "frage_fr": "L’État doit-il davantage promouvoir l’électromobilité (primes, bornes de recharge) au lieu de réduire les aides ?",
+   "info": "Motion von Meris Sehovic (déi gréng), Januar 2025. Abgelehnt mit CSV, DP und ADR; dafür déi gréng, LSAP, Piraten, déi Lénk.",
+   "info_fr": "Motion de Meris Sehovic (déi gréng), janvier 2025. Rejetée par CSV, DP et ADR ; pour : déi gréng, LSAP, Piraten, déi Lénk.",
+   "abstimmungen": [
+    {
+     "datum": "2025-01-21",
+     "code": "MO - Promotion électromobilité",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 21.1.2025",
+     "url": "https://www.chd.lu/sites/default/files/2025-02/cro_24_2023-2028.pdf"
+    }
+   ],
+   "pruefen": true
+  },
+  {
+   "id": "mercosur-ablehnen",
+   "thema": "aussen",
+   "frage": "Soll Luxemburg das Freihandelsabkommen der EU mit den Mercosur-Staaten (Brasilien, Argentinien u. a.) in der vorliegenden Form ablehnen?",
+   "frage_lb": "Soll Lëtzebuerg de Fräihandelsaccord vun der EU mat de Mercosur-Staaten (Brasilien, Argentinien asw.) an der aktueller Form ofleenen?",
+   "frage_fr": "Le Luxembourg doit-il s’opposer à l’accord de libre-échange UE-Mercosur sous sa forme actuelle ?",
+   "info": "Motion von Sam Tanson (déi gréng), Dezember 2024. Abgelehnt mit CSV, DP und ADR; dafür déi gréng, LSAP, Piraten; déi Lénk enthielt sich.",
+   "info_fr": "Motion de Sam Tanson (déi gréng), décembre 2024. Rejetée par CSV, DP et ADR ; pour : déi gréng, LSAP, Piraten ; abstention déi Lénk.",
+   "abstimmungen": [
+    {
+     "datum": "2024-12-03",
+     "code": "MO Accord UE & Mercosur",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 3.12.2024",
+     "url": "https://www.chd.lu/sites/default/files/2025-01/CRO_21_2023-2028_Internet.pdf"
+    }
+   ],
+   "pruefen": true
+  },
+  {
+   "id": "handelsbuero-tel-aviv",
+   "thema": "aussen",
+   "frage": "Soll Luxemburg sein Handels- und Investitionsbüro in Tel Aviv schließen?",
+   "frage_lb": "Soll Lëtzebuerg säi Handels- an Investitiounsbüro zu Tel Aviv zoumaachen?",
+   "frage_fr": "Le Luxembourg doit-il fermer son Bureau de commerce et d’investissement à Tel Aviv ?",
+   "info": "Motion von David Wagner (déi Lénk), Juli 2025. Abgelehnt mit CSV, DP und ADR; dafür déi Lénk, déi gréng, LSAP, Piraten.",
+   "info_fr": "Motion de David Wagner (déi Lénk), juillet 2025. Rejetée par CSV, DP et ADR ; pour : déi Lénk, déi gréng, LSAP, Piraten.",
+   "abstimmungen": [
+    {
+     "datum": "2025-07-09",
+     "code": "MO - Bureau commerce et investissement Tel Aviv",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 9.7.2025",
+     "url": "https://www.chd.lu/sites/default/files/2025-08/cro_37_2023-2028.pdf"
+    }
+   ]
+  },
+  {
+   "id": "gewerkschaften-kollektivvertraege",
+   "thema": "kaufkraft",
+   "frage": "Sollen Kollektivverträge weiterhin nur von den national repräsentativen Gewerkschaften ausgehandelt werden dürfen?",
+   "frage_lb": "Solle Kollektivverträg weiderhin nëmme vun den national representative Gewerkschaften ausgehandelt kënne ginn?",
+   "frage_fr": "Les conventions collectives doivent-elles rester négociées uniquement par les syndicats représentatifs ?",
+   "info": "Motion von Djuna Bernard (déi gréng), Oktober 2024, im Streit um die Pläne von Arbeitsminister Mischo. Abgelehnt mit CSV und DP; dafür déi gréng, LSAP, déi Lénk, Piraten; ADR enthielt sich.",
+   "info_fr": "Motion de Djuna Bernard (déi gréng), octobre 2024, dans le conflit sur les projets du ministre Mischo. Rejetée par CSV et DP ; pour : déi gréng, LSAP, déi Lénk, Piraten ; abstention ADR.",
+   "abstimmungen": [
+    {
+     "datum": "2024-10-22",
+     "code": "MO 1 - Rôle syndicats",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 22.10.2024",
+     "url": "https://www.chd.lu/sites/default/files/2024-11/CRO_18_2023-2028_Internet.pdf"
+    }
+   ],
+   "pruefen": true
+  },
+  {
+   "id": "buergerrat-rentenreform",
+   "thema": "renten",
+   "frage": "Soll vor der Rentenreform ein ausgeloster Bürgerrat eingesetzt werden?",
+   "frage_lb": "Soll virun der Pensiounsreform e geloosten Biergerrot agesat ginn?",
+   "frage_fr": "Un conseil citoyen tiré au sort doit-il être instauré avant la réforme des pensions ?",
+   "info": "Resolution von Djuna Bernard (déi gréng), Oktober 2024. Abgelehnt mit CSV, DP, ADR und déi Lénk; dafür déi gréng und Piraten, LSAP enthielt sich.",
+   "info_fr": "Résolution de Djuna Bernard (déi gréng), octobre 2024. Rejetée par CSV, DP, ADR et déi Lénk ; pour : déi gréng et Piraten ; abstention LSAP.",
+   "abstimmungen": [
+    {
+     "datum": "2024-10-22",
+     "code": "RE « Pensiounsreform »",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 22.10.2024",
+     "url": "https://www.chd.lu/sites/default/files/2024-11/CRO_18_2023-2028_Internet.pdf"
+    }
+   ]
+  },
+  {
+   "id": "energiepreisdeckel-2025",
+   "thema": "kaufkraft",
+   "frage": "Sollen alle Maßnahmen zur Deckelung der Energiepreise um ein weiteres Jahr verlängert werden?",
+   "frage_lb": "Solle all Moossname fir d’Energiepräisser ze deckelen ëm nach ee Joer verlängert ginn?",
+   "frage_fr": "Toutes les mesures de limitation des prix de l’énergie doivent-elles être prolongées d’une année ?",
+   "info": "Motion von David Wagner (déi Lénk), Dezember 2024. Abgelehnt mit CSV und DP; dafür déi Lénk, LSAP, Piraten, ADR; déi gréng enthielten sich.",
+   "info_fr": "Motion de David Wagner (déi Lénk), décembre 2024. Rejetée par CSV et DP ; pour : déi Lénk, LSAP, Piraten, ADR ; abstention déi gréng.",
+   "abstimmungen": [
+    {
+     "datum": "2024-12-04",
+     "code": "MO Limitation des prix d'énergie",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 4.12.2024",
+     "url": "https://www.chd.lu/sites/default/files/2025-01/CRO_21_2023-2028_Internet.pdf"
+    }
+   ]
+  },
+  {
+   "id": "science-center-audit",
+   "thema": "bildung",
+   "frage": "Soll die öffentliche Finanzierung des Luxembourg Science Center von einem Audit überprüft werden?",
+   "frage_lb": "Soll d’ëffentlech Finanzéierung vum Luxembourg Science Center vun engem Audit iwwerpréift ginn?",
+   "frage_fr": "Le financement public du Luxembourg Science Center doit-il faire l’objet d’un audit ?",
+   "info": "Motion von Meris Sehovic (déi gréng), Juli 2024. Abgelehnt mit CSV und DP; dafür alle anderen.",
+   "info_fr": "Motion de Meris Sehovic (déi gréng), juillet 2024. Rejetée par CSV et DP ; pour : tous les autres.",
+   "abstimmungen": [
+    {
+     "datum": "2024-07-10",
+     "code": "Motion 1 - Audit LSC",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 10.7.2024",
+     "url": "https://www.chd.lu/sites/default/files/2024-08/CRO_15_2023-2028_Internet.pdf"
+    }
+   ],
+   "pruefen": true
+  },
+  {
+   "id": "aufnahme-schutzsuchende",
+   "thema": "zuwanderung",
+   "frage": "Soll die Regierung genug Plätze schaffen, damit alle Schutzsuchenden (auch alleinstehende Männer) sofort untergebracht werden?",
+   "frage_lb": "Soll d’Regierung genuch Plaze schafen, fir datt all Schutzsichend (och eleng Männer) direkt ënnerbruecht ginn?",
+   "frage_fr": "Le Gouvernement doit-il créer assez de places pour héberger immédiatement tous les demandeurs de protection internationale (y compris les hommes seuls) ?",
+   "info": "Motion von Djuna Bernard (déi gréng), März 2026. Abgelehnt mit CSV, DP und ADR; dafür déi gréng, LSAP, Piraten, déi Lénk.",
+   "info_fr": "Motion de Djuna Bernard (déi gréng), mars 2026. Rejetée par CSV, DP et ADR ; pour : déi gréng, LSAP, Piraten, déi Lénk.",
+   "abstimmungen": [
+    {
+     "datum": "2026-03-05",
+     "code": "MO - Accueil DPIs",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 5.3.2026",
+     "url": "https://www.chd.lu/sites/default/files/2026-05/cro_53_2023-2028.pdf"
+    }
+   ],
+   "pruefen": true
+  },
+  {
+   "id": "reform-sozialsektor-gesetz",
+   "thema": "gesundheit",
+   "frage": "Soll der gesetzliche Rahmen für soziale, familiäre und therapeutische Dienste (ASFT-Gesetz) grundlegend reformiert werden?",
+   "frage_lb": "Soll de gesetzleche Kader fir sozial, familiär an therapeutesch Servicer (ASFT-Gesetz) grondleeënd reforméiert ginn?",
+   "frage_fr": "Le cadre légal du secteur social, familial et thérapeutique (loi ASFT) doit-il être réformé en profondeur ?",
+   "info": "Motion von Djuna Bernard (déi gréng), April 2026. Abgelehnt mit DP; CSV enthielt sich; dafür alle anderen.",
+   "info_fr": "Motion de Djuna Bernard (déi gréng), avril 2026. Rejetée par DP ; abstention CSV ; pour : tous les autres.",
+   "abstimmungen": [
+    {
+     "datum": "2026-04-30",
+     "code": "MO - Réforme secteur familial",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 30.4.2026",
+     "url": "https://www.chd.lu/sites/default/files/2026-07/cro_57_2023-2028.pdf"
+    }
+   ],
+   "pruefen": true
+  },
+  {
+   "id": "nato-ags-drohnen",
+   "thema": "aussen",
+   "frage": "Soll Luxemburg sich weiter finanziell am NATO-Programm „Alliance Ground Surveillance“ (Aufklärungsdrohnen) beteiligen?",
+   "frage_lb": "Soll Lëtzebuerg sech weider finanziell um NATO-Programm „Alliance Ground Surveillance“ (Opklärungsdrounen) bedeelegen?",
+   "frage_fr": "Le Luxembourg doit-il continuer à contribuer au programme OTAN « Alliance Ground Surveillance » (drones de reconnaissance) ?",
+   "info": "PL 8485, Juli 2025. Angenommen; dagegen nur déi Lénk.",
+   "info_fr": "PL 8485, juillet 2025. Adopté ; contre : déi Lénk seule.",
+   "abstimmungen": [
+    {
+     "datum": "2025-07-09",
+     "code": "PL 8485 - Alliance Ground Surveillance",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 9.7.2025",
+     "url": "https://www.chd.lu/sites/default/files/2025-08/cro_37_2023-2028.pdf"
+    }
+   ]
+  },
+  {
+   "id": "finanzkriminalitaet-strafrecht",
+   "thema": "demokratie",
+   "frage": "Sollen Geldwäsche und Finanzkriminalität strenger bestraft und Ermittlern mehr Befugnisse gegeben werden (Reform von Strafgesetzbuch und Strafprozessordnung)?",
+   "frage_lb": "Solle Geldwäsch a Finanzkriminalitéit méi streng bestrooft ginn an d’Enquêteure méi Befugnisser kréien (Reform vum Code pénal an der Strofprozedur)?",
+   "frage_fr": "Le blanchiment et la criminalité financière doivent-ils être punis plus sévèrement, avec plus de pouvoirs d’enquête (réforme du Code pénal et du Code de procédure pénale) ?",
+   "info": "PL 8486, November 2025. Angenommen mit CSV, DP und ADR; dagegen déi gréng, Piraten, déi Lénk; LSAP enthielt sich.",
+   "info_fr": "PL 8486, novembre 2025. Adopté par CSV, DP et ADR ; contre : déi gréng, Piraten, déi Lénk ; abstention LSAP.",
+   "abstimmungen": [
+    {
+     "datum": "2025-11-20",
+     "code": "PL 8486 - Code Pénal criminalité financière",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 20.11.2025",
+     "url": "https://www.chd.lu/sites/default/files/2026-01/cro_44_2023-2028.pdf"
+    }
+   ],
+   "pruefen": true
+  },
+  {
+   "id": "fnr-reform",
+   "thema": "bildung",
+   "frage": "Soll der Forschungsfonds FNR neue Aufgaben bekommen, etwa die Verwertung von Forschungsergebnissen in Unternehmen fördern?",
+   "frage_lb": "Soll de Fuerschungsfong FNR nei Aufgabe kréien, z. B. d’Valorisatioun vu Fuerschungsresultater a Betriber fërderen?",
+   "frage_fr": "Le FNR doit-il recevoir de nouvelles missions, comme la valorisation et le transfert des résultats de recherche vers les entreprises ?",
+   "info": "PL 8580, Juni 2026. Angenommen; dagegen déi Lénk und ADR.",
+   "info_fr": "PL 8580, juin 2026. Adopté ; contre : déi Lénk et ADR.",
+   "abstimmungen": [
+    {
+     "datum": "2026-06-18",
+     "code": "PL8580 FNR & aide fin. de l'État",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu officiel, Sitzung vom 18.6.2026",
+     "url": "https://www.chd.lu/sites/default/files/2026-09/cro_62_2023-2028.pdf"
+    }
+   ]
   }
  ]
 }
