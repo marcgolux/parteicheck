@@ -69,7 +69,7 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 <header><div class="in">
 <a href="{{link:index.html}}"><img class="chd" src="../chamber.svg" alt="parteicheck.lu – Chambre des Députés"></a>
 <div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem"><img class="pir" src="../logo.png" alt="Sensibilité Politique Piraten" title="Sensibilité Politique Piraten">{{t:gm_title}}</div></div>
-<nav class="main"><a href="{{link:index.html}}">{{t:gm_nav_start}}</a>{{ifpage:stemmcheck.html}}<a href="{{link:stemmcheck.html}}">{{t:nav_stemmcheck}}</a>{{/ifpage}}<a href="{{link:gemeinden.html}}" aria-current="page">{{t:gm_nav}}</a></nav>
+<nav class="main"><a href="{{link:index.html}}">{{t:gm_nav_start}}</a>{{ifpage:stemmcheck.html}}<a href="{{link:stemmcheck.html}}">{{t:nav_stemmcheck}}</a>{{/ifpage}}<a href="{{link:gemeinden.html}}" aria-current="page">{{t:gm_nav}}</a>{{ifpage:presse.html}}<a href="{{link:presse.html}}">{{t:nav_presse}}</a>{{/ifpage}}</nav>
 {{langswitch}}
 </div></header>
 <main>
@@ -146,7 +146,7 @@ function detailOhne(slug) {
   const punkte = sitz.flatMap(s => s.punkte.filter(p => !p.personal && p.stimmen).map(p => ({...p, s}))).sort((a, b) => b.s.datum.localeCompare(a.s.datum));
   const fr = {}; sitz.forEach(s => Object.entries(s.fragen || {}).forEach(([id, n]) => { (fr[id] ||= {n: 0, s: 0}); fr[id].n += n; fr[id].s++; }));
   const ids = sortP(Object.keys(fr));
-  document.getElementById('detail').innerHTML = `${tabsHtml(slug)}<h2>${f(T.gm_council_h, {g: gName(slug)})}</h2>
+  document.getElementById('detail').innerHTML = `${tabsHtml(slug)}<h2>${f(T.gm_council_h, {g: gName(slug)})}</h2>{{ifpage:presse.html}}<p class="src"><a href="{{link:presse.html}}#g=${encodeURIComponent(slug)}">${T.pr_link} →</a></p>{{/ifpage}}
   <p class="lead">${f(T.gm_noparty_lead, {n: sitz.length, a: fmtD(sitz[0].datum), b: fmtD(sitz.at(-1).datum), s: punkte.length})}
    <span class="src"><a href="${url(g.quelle)}">${esc(host(g.quelle))}</a></span></p>
   <details class="src" open><summary>${T.gm_assumptions}</summary><ul>${g.annahmen.map(a => '<li>' + esc(a) + '</li>').join('')}</ul></details>
@@ -230,7 +230,7 @@ function detail(slug) {
   const natRolle = id => leg.regierung.includes(id) ? T.gov : (leg.sitze[id] ? T.opp : T.gm_not_in_chd);
 
   const tabs = Object.keys(G).length > 1 ? `<div class="filter" id="gtabs">${sortG(Object.keys(G)).map(k => `<button data-g="${esc(k)}" aria-pressed="${k === slug}">${esc(gName(k))}</button>`).join('')}</div>` : '';
-  let h = `${tabs}<h2>${f(T.gm_council_h, {g: gName(slug)})}</h2>
+  let h = `${tabs}<h2>${f(T.gm_council_h, {g: gName(slug)})}</h2>{{ifpage:presse.html}}<p class="src"><a href="{{link:presse.html}}#g=${encodeURIComponent(slug)}">${T.pr_link} →</a></p>{{/ifpage}}
   <p class="lead">${f(T.gm_council_lead, {n: sitz.length, a: fmtD(von), b: fmtD(bis), p: punkte.length, s: strittig.length})}
    <span class="src"><a href="${url(g.quelle)}">${esc(host(g.quelle))}</a></span></p>
   ${g.annahmen ? `<details class="src"><summary>${T.gm_assumptions}</summary><ul>${g.annahmen.map(a => '<li>' + esc(a) + '</li>').join('')}</ul></details>` : ''}

@@ -1,27 +1,147 @@
 {
  "hinweis": "Quellen der Presserevue. Nur Titel, Datum und Link werden übernommen, kein Text. Mediahuis-Titel (Wort, Luxembourg Times, Virgule, Contacto) sind ausgenommen: deren robots.txt widerspricht jeder automatischen Datensammlung (Art. 4 DSM-Richtlinie); Einträge nur von Hand in presse_manuell.json.",
  "quellen": [
-  {"id": "news24", "name": "news24.lu", "sprache": "de", "eigen": true, "rss": ["https://news24.lu/feed/"]},
-  {"id": "journal24", "name": "journal24.lu", "sprache": "de", "eigen": true, "sitemap": ["https://journal24.lu/sitemap.xml", "https://journal24.lu/pt/sitemap.xml"]},
-  {"id": "jornal24", "name": "jornal24.lu", "sprache": "pt", "eigen": true, "rss": ["https://jornal24.lu/feed/"], "sitemap": ["https://jornal24.lu/sitemap.xml"]},
-  {"id": "rtl", "name": "RTL", "sprache": "lb", "rss": ["https://www.rtl.lu/rss/headlines"]},
-  {"id": "rtl-today", "name": "RTL Today", "sprache": "en", "rss": ["https://today.rtl.lu/rss/headlines"]},
-  {"id": "tageblatt", "name": "Tageblatt", "sprache": "de", "rss": ["https://www.tageblatt.lu/news.rss"], "pause": 2},
-  {"id": "quotidien", "name": "Le Quotidien", "sprache": "fr", "rss": ["https://lequotidien.lu/feed/"]},
-  {"id": "lessentiel", "name": "L'essentiel", "sprache": "fr", "rss_seite": "https://www.lessentiel.lu/fr/flux-rss"},
-  {"id": "reporter", "name": "Reporter.lu", "sprache": "de", "rss": ["https://www.reporter.lu/feed/"]},
-  {"id": "land", "name": "d'Lëtzebuerger Land", "sprache": "de", "rss": ["https://land.lu/feed/", "https://land.lu/de/feed/"], "pause": 10},
-  {"id": "journal", "name": "Lëtzebuerger Journal", "sprache": "de", "sitemap": ["https://journal.lu/sitemap.xml"]},
-  {"id": "100komma7", "name": "Radio 100,7", "sprache": "lb", "sitemap": ["https://100komma7.lu/sitemap.xml"], "pause": 20, "max_seiten": 8},
-  {"id": "forum", "name": "forum", "sprache": "de", "rss": ["https://www.forum.lu/feed/"], "pause": 10},
-  {"id": "woxx", "name": "woxx", "sprache": "de", "rss": ["https://www.woxx.lu/feed/"]},
-  {"id": "chronicle", "name": "Chronicle.lu", "sprache": "en", "rss": ["https://www.chronicle.lu/rss", "https://www.chronicle.lu/feed"]},
-  {"id": "luxtoday", "name": "Luxtoday", "sprache": "en", "rss": ["https://luxtoday.lu/feed.xml"]}
+  {
+   "id": "news24",
+   "name": "news24.lu",
+   "sprache": "de",
+   "eigen": true,
+   "rss": [
+    "https://news24.lu/feed/"
+   ]
+  },
+  {
+   "id": "journal24",
+   "name": "journal24.lu",
+   "sprache": "de",
+   "eigen": true,
+   "sitemap": [
+    "https://journal24.lu/sitemap.xml",
+    "https://journal24.lu/pt/sitemap.xml"
+   ]
+  },
+  {
+   "id": "jornal24",
+   "name": "jornal24.lu",
+   "sprache": "pt",
+   "eigen": true,
+   "rss": [
+    "https://jornal24.lu/feed/"
+   ],
+   "sitemap": [
+    "https://jornal24.lu/sitemap.xml"
+   ]
+  },
+  {
+   "id": "rtl",
+   "name": "RTL",
+   "sprache": "lb",
+   "rss": [
+    "https://www.rtl.lu/rss/headlines"
+   ]
+  },
+  {
+   "id": "rtl-today",
+   "name": "RTL Today",
+   "sprache": "en",
+   "rss": [
+    "https://today.rtl.lu/rss/headlines"
+   ]
+  },
+  {
+   "id": "tageblatt",
+   "name": "Tageblatt",
+   "sprache": "de",
+   "rss": [
+    "https://www.tageblatt.lu/news.rss"
+   ],
+   "pause": 2
+  },
+  {
+   "id": "quotidien",
+   "name": "Le Quotidien",
+   "sprache": "fr",
+   "rss_seite": "https://lequotidien.lu/"
+  },
+  {
+   "id": "lessentiel",
+   "name": "L'essentiel",
+   "sprache": "fr",
+   "rss_seite": "https://www.lessentiel.lu/fr/flux-rss"
+  },
+  {
+   "id": "reporter",
+   "name": "Reporter.lu",
+   "sprache": "de",
+   "rss": [
+    "https://www.reporter.lu/feed/"
+   ]
+  },
+  {
+   "id": "land",
+   "name": "d'Lëtzebuerger Land",
+   "sprache": "de",
+   "rss": [
+    "https://land.lu/feed/",
+    "https://land.lu/de/feed/"
+   ],
+   "pause": 10
+  },
+  {
+   "id": "journal",
+   "name": "Lëtzebuerger Journal",
+   "sprache": "de",
+   "sitemap": [
+    "https://journal.lu/sitemap.xml"
+   ]
+  },
+  {
+   "id": "100komma7",
+   "name": "Radio 100,7",
+   "sprache": "lb",
+   "sitemap": [
+    "https://www.100komma7.lu/sitemap.news.xml"
+   ],
+   "pause": 20,
+   "max_seiten": 8
+  },
+  {
+   "id": "woxx",
+   "name": "woxx",
+   "sprache": "de",
+   "rss": [
+    "https://www.woxx.lu/feed/"
+   ]
+  },
+  {
+   "id": "luxtoday",
+   "name": "Luxtoday",
+   "sprache": "en",
+   "rss": [
+    "https://luxtoday.lu/feed.xml"
+   ]
+  }
  ],
  "ohne_automatik": [
-  {"id": "wort", "name": "Luxemburger Wort", "url": "https://www.wort.lu"},
-  {"id": "luxtimes", "name": "Luxembourg Times", "url": "https://www.luxtimes.lu"},
-  {"id": "virgule", "name": "Virgule", "url": "https://www.virgule.lu"},
-  {"id": "contacto", "name": "Contacto", "url": "https://www.contacto.lu"}
+  {
+   "id": "wort",
+   "name": "Luxemburger Wort",
+   "url": "https://www.wort.lu"
+  },
+  {
+   "id": "luxtimes",
+   "name": "Luxembourg Times",
+   "url": "https://www.luxtimes.lu"
+  },
+  {
+   "id": "virgule",
+   "name": "Virgule",
+   "url": "https://www.virgule.lu"
+  },
+  {
+   "id": "contacto",
+   "name": "Contacto",
+   "url": "https://www.contacto.lu"
+  }
  ]
 }

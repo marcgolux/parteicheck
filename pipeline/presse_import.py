@@ -30,10 +30,18 @@ def log(*a):
     LOG.append(s); print(s, flush=True)
 
 
-def get(url, n=3_000_000, timeout=20):
+def get(url, n=3_000_000, timeout=25, versuche=2):
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': '*/*'})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read(n).decode('utf-8', 'replace')
+    for i in range(versuche):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read(n).decode('utf-8', 'replace')
+        except urllib.error.HTTPError:
+            raise
+        except Exception:
+            if i + 1 == versuche:
+                raise
+            time.sleep(5)
 
 
 def norm(s):
@@ -112,7 +120,7 @@ def rss_entdecken(seite):
     base = seite
     urls = []
     for m in re.finditer(r'href=["\']([^"\']+)["\']', h):
-        u = urllib.parse.urljoin(base, html.unescape(m.group(1)))
+        u = urllib.parse.urljoin(base, html.unescape(m.group(1))).split('#')[0]
         if re.search(r'rss|feed', u, re.I) and u != seite and urllib.parse.urlparse(u).netloc.endswith(urllib.parse.urlparse(seite).netloc.split('.', 1)[-1]):
             urls.append(u)
     urls = list(dict.fromkeys(urls))
@@ -124,7 +132,7 @@ def rss_entdecken(seite):
 
 def sitemap(url, tage, tiefe=0):
     """Artikel-URLs mit Datum aus einer Sitemap; Sitemap-Index: nur die neuesten Teil-Sitemaps."""
-    root = xml(get(url))
+    root = xml(get(url, 40_000_000))
     grenze = NOW - datetime.timedelta(days=tage)
     if lname(root) == 'sitemapindex' and tiefe < 2:
         subs = []
@@ -135,7 +143,7 @@ def sitemap(url, tage, tiefe=0):
         neu = [u for d, u in subs if d and d >= grenze]
         if not neu:   # ohne lastmod: Teil-Sitemaps mit Beitrags-/Artikelbezug, letzte zuerst
             neu = [u for d, u in subs if re.search(r'post|article|artikel|news|beitr', u, re.I)][-3:] or [u for d, u in subs][-2:]
-        neu = [u for u in neu if not re.search(r'categor|tag|author|page|taxonom|user', u, re.I)][:6]
+        neu = [u for u in neu if not re.search(r'categor|tag|author|page|taxonom|user|show|episode|podcast|video|image', u, re.I)][:6]
         out = []
         for u in neu:
             try:
@@ -155,9 +163,13 @@ def sitemap(url, tage, tiefe=0):
                 d = datum(c.text) if n == 'publication_date' or d is None else d
             if n == 'title' and c.text:
                 t = text(c.text)
-        if d and d >= grenze:
+        if (d and d >= grenze) or d is None:
             out.append({'u': loc.text.strip(), 'd': d, 't': t, 'x': ''})
-    return out
+    datiert = [a for a in out if a['d']]
+    if datiert:
+        return datiert
+    # ohne Datumsangaben: die zuletzt gelisteten Artikel-URLs (Startseiten/Rubriken überspringen)
+    return [a for a in out if urllib.parse.urlparse(a['u']).path.strip('/').count('/') >= 1 or len(urllib.parse.urlparse(a['u']).path) > 30][-40:]
 
 
 def seitenkopf(u):
@@ -191,7 +203,7 @@ PARTEIEN = [
 ]
 PARTEIEN_RE = [(p, re.compile(r)) for p, r in PARTEIEN]
 GEM_KONTEXT = r'(?:Gemeinde|Gemeng|Gemengerot|Gemeinderat|Gemengerot|Schäffen|Schöffen|commune(?: de| d’| d\')?|conseil communal|collège échevinal|bourgmestre|Buergermeeschter|Bürgermeister(?:in)?|échevin|municipality|mayor|Stad|Ville de|Stadt)'
-POLITIK = re.compile(r'Gemengerot|Gemeinderat|Gemengen?rot|conseil communal|Schäffen|Schöffen|échevin|bourgmestre|Buergermeeschter|Bürgermeister|mayor|municipal council|council|Gemeindebudget|budget communal|\bPAG\b|\bPAP\b|Gemengewalen|élections communales|Gemeindewahl|Opposition|Majoritéit|Mehrheit|majorité|motion|Motioun|Petitioun', re.I)
+POLITIK = re.compile(r'Gemengerot|Gemeinderat|Gemengen?rot|conseil communal|conseiller communal|Schäffen|Schöffen|échevin|bourgmestre|Buergermeeschter|Bürgermeister|\bmayor\b|(?:city|municipal|communal) council|councillor|Gemeindebudget|Gemengebudget|budget communal|\bPAG\b|\bPAP\b|Gemengewalen|élections communales|Gemeindewahl|Opposition|Gemengepolitik|Kommunalpolitik|politique communale', re.I)
 
 
 def lade_personen():
@@ -279,11 +291,13 @@ def main():
                 time.sleep(pause)
             # Titel fehlen in normalen Sitemaps: Kopf der Artikelseite lesen (nur neue, begrenzt)
             offen = [a for a in roh if not a['t'] and a['u'] not in bekannt]
-            offen.sort(key=lambda a: a['d'], reverse=True)
+            offen.sort(key=lambda a: a['d'] or NOW, reverse=True)
             for a in offen[:q.get('max_seiten', 25)]:
                 try:
                     a['t'], a['x'], d = seitenkopf(a['u'])
                     a['d'] = d or a['d']
+                    if a['d'] and a['d'] < NOW - datetime.timedelta(days=SITEMAP_TAGE + 4):
+                        a['t'] = ''       # alter Artikel aus einer Sitemap ohne Datum: nicht aufnehmen
                 except Exception as e:
                     fehler.append(f'{a["u"]}: {e}')
                 time.sleep(pause)
@@ -317,7 +331,11 @@ def main():
     art = sorted(bekannt.values(), key=lambda x: x['d'], reverse=True)
     quellen = [{k: q[k] for k in ('id', 'name', 'sprache') if k in q} | ({'eigen': True} if q.get('eigen') else {}) for q in Q['quellen']]
     quellen += [{'id': q['id'], 'name': q['name'], 'url': q['url'], 'ohne_automatik': True} for q in Q['ohne_automatik']]
-    res = {'stand': NOW.strftime('%Y-%m-%dT%H:%M'), 'quellen': quellen, 'status': status, 'artikel': art}
+    gn = json.loads((ROOT / 'src/data/gemeinden_namen.json').read_text(encoding='utf-8'))['gemeinden']
+    namen = {slug(n[0]): [n[0], n[1] if len(n) > 1 else n[0]] for n in gn}
+    benutzt = {s for x in art for s in x['g']}
+    res = {'stand': NOW.strftime('%Y-%m-%dT%H:%M'), 'quellen': quellen, 'status': status,
+           'gemeinden': {k: v for k, v in namen.items() if k in benutzt}, 'artikel': art}
     if TEST:
         log(f'TEST: {len(neu)} neu, {len(art)} gesamt')
         for x in neu[:40]:
