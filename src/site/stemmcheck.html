@@ -34,7 +34,10 @@ h2{font-weight:800;font-size:1.3rem;margin:1.6em 0 .5em;border-bottom:2px solid 
 .ans .ja{border-color:#2e7d32}.ans .nein{border-color:#c62828}.ans .neu{border-color:#a07a00}
 .ans .sel{outline:3px solid var(--acc);outline-offset:2px}
 .meta{font-size:.85rem;color:var(--mute);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.these{font-size:clamp(1.2rem,2.6vw,1.55rem);font-weight:800;line-height:1.3;margin:10px 0}
+.these{font-size:clamp(1.2rem,2.6vw,1.55rem);font-weight:800;line-height:1.3;margin:10px 0 4px}
+.qlink{font-size:.85rem;margin:0 0 6px}.qlink a{color:var(--acc)}
+.aufl{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.aufl .st{font-size:.85rem;padding:3px 8px}
 .prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 14px}
 .prog i{display:block;height:100%;background:var(--acc)}
 .tag{display:inline-block;font-size:.75rem;padding:1px 7px;border-radius:999px;border:1px solid var(--line);margin-right:4px}
@@ -103,7 +106,7 @@ const tx = (o, k) => o[k + '_' + LANG] || o[k];
 const P = {}; S.parteien.forEach(p => P[p.id] = p);
 const ORDER = S.parteien.map(p => p.id).sort((a, b) => (b === S.herausgeber) - (a === S.herausgeber)); // Herausgeber zuerst, sonst Stammdaten-Reihenfolge
 const THEMA = Object.fromEntries(S.themen.map((t, i) => [t.id, Object.assign({rang: i}, t)]));
-const AUTO_MAX = 8, AUTO_TAGE = 365;
+const AUTO_MAX = 8, AUTO_TAGE = 365, RUNDE = 12;   // Fragen pro Runde, zufällig aus dem Pool
 
 // ---- Parteiposition aus einer Abstimmung: Mehrheit der abgegebenen Stimmen der Fraktion (+1 ja, 0 Enthaltung, -1 nein)
 function haltung(c) {
@@ -123,7 +126,7 @@ function voteLink(v) {
   return esc(v.dossier ? `https://www.chd.lu/fr/dossier/${e(v.dossier)}` : `https://www.chd.lu/de/agenda?startDate=${e(v.datum)}&endDate=${e(v.datum)}`);
 }
 
-let BG = {}, A, POS, Q, NEU = [], THESEN = [], antw = {}, gew = {}, idx = 0, view = 'start';
+let BG = {}, A, POS, Q, NEU = [], THESEN = [], antw = {}, gew = {}, idx = 0, view = 'start', runde = [], gestellt = [], offen = null;
 
 Promise.all(['../data/kompass/thesen.json', '../data/chd/abstimmungen.json', '../data/positionen.json', '../data/quellen.json']
   .map(u => fetch(u).then(r => r.json()))).then(([th, ab, pos, qu]) => {
@@ -175,6 +178,39 @@ function aufbauen(kuratiert) {
   THESEN.sort((x, y) => rang(x) - rang(y) || y.datum.localeCompare(x.datum));
 }
 
+// ---- Runden: je Runde RUNDE zufällige, noch nicht gestellte Fragen, reihum über die Themen gemischt (Zufall gleich für alle Parteien)
+function mische(xs) { const a = xs.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function rest() { return THESEN.filter(t => !gestellt.includes(t.id)); }
+function neueRunde() {
+  const gruppen = {};
+  mische(rest()).forEach(t => (gruppen[t.thema || '-'] = gruppen[t.thema || '-'] || []).push(t));
+  const reihen = mische(Object.values(gruppen)), r = [];
+  while (r.length < RUNDE && reihen.some(g => g.length)) for (const g of reihen) { if (g.length && r.length < RUNDE) r.push(g.shift()); }
+  runde = r.map(t => t.id); gestellt.push(...runde); idx = 0; offen = null; view = runde.length ? 'frage' : 'ergebnis';
+}
+const TH = id => THESEN.find(t => t.id === id);
+function quelleLink(t) {   // direkt unter der Frage: Gesetz/Dossier bzw. Motionstext
+  const v = t.votes.at(-1).a;
+  if (v.dossier && v.art !== 'Motion') return `<a href="${voteLink(v)}" rel="noopener">${fh(T.sc_link_law, {nr: v.dossier})} ↗</a>`;
+  const q = (t.quellen || [])[0];
+  return q ? `<a href="${url(q.url)}" rel="noopener">${T.sc_link_motion} ↗</a>` : `<a href="${voteLink(v)}" rel="noopener">${T.sc_link_vote} ↗</a>`;
+}
+function pirGrund(t) {   // Begründung der Piraten (Herausgeber), falls erfasst
+  const k = (t.kritik || []).find(k => k.partei === S.herausgeber);
+  if (k) return `${esc(tx(k, 'text'))} <a class="src" href="${url(k.url)}" rel="noopener">${esc(k.quelle)}</a>`;
+  const rd = (BG[t.id] || [])[0];
+  if (rd) return `„${esc(rd.auszug)}“ <a class="src" href="${url(rd.pdf)}" rel="noopener">${fh(T.sc_rede, {name: rd.name, d: fmtD(rd.datum), s: rd.seite})}</a>`;
+  return t.piraten_offen ? `<i>${T.sc_folgt}</i>` : '';
+}
+function aufloesung(t) {   // nach der Antwort: so haben alle Parteien gestimmt (Herausgeber zuerst, gleiche Darstellung für alle)
+  const reg = regierung(t.datum), lbl = v => v === 1 ? T.sc_yes : v === -1 ? T.sc_no : T.sc_neutral;
+  const pg = pirGrund(t);
+  return `<div class="aufl"><b>${T.sc_chamber_voted}</b><div style="margin:6px 0">${ORDER.filter(id => t.pos[id] !== null).map(id =>
+    `<span class="st v${t.pos[id]}${id === S.herausgeber ? ' pir' : ''}" title="${esc(zaehl(t, id))}">${esc(P[id].name)}: ${lbl(t.pos[id])}<span class="role"> ${reg.includes(id) ? T.sc_gov_abbr : T.sc_opp_abbr}</span></span>`).join('')}</div>
+    ${pg ? `<p style="margin:.4em 0"><b>${fh(T.sc_pir_why, {p: kritikName(S.herausgeber)})}</b> ${pg}</p>` : ''}
+    <div class="row" style="justify-content:flex-end"><button class="btn pri" id="next">${T.sc_next} →</button></div></div>`;
+}
+
 // ---- Wertung: gleiche Regel für alle Parteien
 // Pro These: 2 Punkte bei gleicher Antwort, 1 Punkt wenn eine Seite neutral ist, 0 bei Gegensatz; doppelt gewichtete Thesen zählen zweifach.
 // Thesen, die übersprungen wurden oder zu denen eine Partei keine Stimme abgegeben hat, zählen für diese Partei nicht.
@@ -217,35 +253,38 @@ function zeigen() {
   const el = document.getElementById('app');
   if (view === 'start') {
     el.innerHTML = `<h1>${T.sc_h1}</h1><p class="lead">${T.sc_lead}</p>
-    <div class="card"><p style="margin-top:0">${fh(T.sc_intro, {n: THESEN.length, d: fmtD(A.map(a => a.datum).sort().at(-1))})}</p>
+    <div class="card"><p style="margin-top:0">${fh(T.sc_intro, {n: THESEN.length, k: Math.min(RUNDE, THESEN.length), d: fmtD(A.map(a => a.datum).sort().at(-1))})}</p>
     <p class="src">${T.sc_privacy}</p>
     <div class="row"><button class="btn pri" id="go">${T.sc_start}</button></div></div>`;
-    document.getElementById('go').onclick = () => { view = 'frage'; idx = 0; zeigen(); };
+    document.getElementById('go').onclick = () => { neueRunde(); zeigen(); };
     return;
   }
   if (view === 'frage') {
-    const t = THESEN[idx], u = antw[t.id];
+    const t = TH(runde[idx]), u = antw[t.id], N = runde.length;
     const th = t.thema && THEMA[t.thema];
     const beantwortet = Object.values(antw).filter(x => x !== 'skip').length;
     el.innerHTML = `<div class="card">
-    <div class="meta"><span>${fh(T.sc_counter, {i: idx + 1, n: THESEN.length})}</span>
+    <div class="meta"><span>${fh(T.sc_counter, {i: idx + 1, n: N})}${gestellt.length > N ? ' · ' + fh(T.sc_round_no, {r: Math.ceil(gestellt.length / RUNDE)}) : ''}</span>
       <span>${th ? `<span class="tag">${esc(tx(th, 'name'))}</span>` : `<span class="tag">${T.sc_other_topic}</span>`}</span></div>
-    <div class="prog"><i style="width:${100 * idx / THESEN.length}%"></i></div>
-    <div class="these">${esc(tx(t, 'text'))}</div>
+    <div class="prog"><i style="width:${100 * idx / N}%"></i></div>
+    <div class="these">${esc(tx(t, 'frage') || tx(t, 'text'))}</div>
+    <div class="qlink">${quelleLink(t)}</div>
     <details><summary>${T.sc_context}</summary>${kontext(t)}</details>
     <div class="ans">
       <button class="btn ja${u === 1 ? ' sel' : ''}" data-v="1">${T.sc_yes}</button>
       <button class="btn neu${u === 0 ? ' sel' : ''}" data-v="0">${T.sc_neutral}</button>
       <button class="btn nein${u === -1 ? ' sel' : ''}" data-v="-1">${T.sc_no}</button></div>
+    ${offen === t.id ? aufloesung(t) : ''}
     <div class="row" style="justify-content:space-between">
       <span class="row"><button class="btn small" id="back" ${idx ? '' : 'disabled'}>← ${T.sc_back}</button>
       <button class="btn small" id="skip">${T.sc_skip}</button>
       <button class="btn small" id="w" aria-pressed="${!!gew[t.id]}">★ ${T.sc_weight}</button></span>
       ${beantwortet >= 5 ? `<button class="btn small" id="fin">${T.sc_show_now}</button>` : ''}</div></div>`;
-    const weiter = () => { idx++; if (idx >= THESEN.length) view = 'ergebnis'; zeigen(); };
-    el.querySelectorAll('.ans .btn').forEach(b => b.onclick = () => { antw[t.id] = +b.dataset.v; weiter(); });
+    const weiter = () => { offen = null; idx++; if (idx >= N) view = 'ergebnis'; zeigen(); };
+    el.querySelectorAll('.ans .btn').forEach(b => b.onclick = () => { antw[t.id] = +b.dataset.v; offen = t.id; zeigen(); const n = document.getElementById('next'); if (n) { n.focus({preventScroll: true}); n.scrollIntoView({block: 'nearest'}); } });
+    const nx = document.getElementById('next'); if (nx) nx.onclick = weiter;
     document.getElementById('skip').onclick = () => { antw[t.id] = 'skip'; weiter(); };
-    document.getElementById('back').onclick = () => { idx = Math.max(0, idx - 1); zeigen(); };
+    document.getElementById('back').onclick = () => { offen = null; idx = Math.max(0, idx - 1); zeigen(); };
     document.getElementById('w').onclick = () => { gew[t.id] = !gew[t.id]; zeigen(); };
     const fin = document.getElementById('fin'); if (fin) fin.onclick = () => { view = 'ergebnis'; zeigen(); };
     return;
@@ -267,14 +306,15 @@ function zeigen() {
   <ul class="res">${rangliste.map(x => `<li class="${x.id === S.herausgeber ? 'pir' : ''}"><span>${platz(x)}.</span><span><span class="chip" style="background:${col(P[x.id].farbe)}"></span>${esc(P[x.id].name)}</span>
     <span class="bar"><i style="width:${x.pct}%;background:${col(P[x.id].farbe)}"></i></span><span class="n">${x.pct} %</span>${x.n < nMax || diffs[x.id] ? `<span class="role" style="grid-column:2/5;margin-top:-4px">${[x.n < nMax ? fh(T.sc_basis, {n: x.n}) : '', diffs[x.id] ? fh(T.sc_ndiff, {n: diffs[x.id]}) : ''].filter(Boolean).join(' · ')}</span>` : ''}</li>`).join('')}</ul>
   <p class="src">${T.sc_res_note}</p>
+  ${rest().length ? `<div class="card" style="margin:14px 0"><b>${fh(T.sc_more_h, {n: rest().length})}</b><p class="src" style="margin:.3em 0 .6em">${T.sc_more_lead}</p><button class="btn pri" id="more">${fh(T.sc_more, {k: Math.min(RUNDE, rest().length)})}</button></div>` : `<p class="src">${T.sc_all_done}</p>`}
   <div class="row"><button class="btn small" id="edit">${T.sc_edit}</button><button class="btn small" id="reset">${T.sc_reset}</button></div>
   <h2>${T.sc_detail_h}</h2><p class="src">${T.sc_detail_lead}</p>
   <div class="wrap"><table><thead><tr><th>${T.sc_these}</th><th>${T.sc_you}</th><th>${T.sc_parties}</th></tr></thead><tbody>
-  ${THESEN.map(t => {
+  ${gestellt.map(TH).map(t => {
     const reg = regierung(t.datum);
     const prog = {};
     (t.programm || []).forEach(x => { const p = POS[x.pos]; if (!p) return; const q = Q[p.quelle]; if (!q) return; (prog[q.partei] = prog[q.partei] || []).push({p, q, r: x.richtung}); });
-    return `<tr><td>${esc(tx(t, 'text'))}
+    return `<tr><td>${esc(tx(t, 'frage') || tx(t, 'text'))}
       <details><summary>${T.sc_context}</summary>${kontext(t)}</details>
       ${Object.keys(prog).length ? `<details><summary>${T.sc_said}</summary>${ORDER.filter(id => prog[id]).map(id => prog[id].map(({p, q}) =>
         `<div class="src"><b>${esc(P[id].name)}</b>, ${esc(tx(q, 'titel'))}${p.seite ? ' ' + T.page_abbr + ' ' + esc(p.seite) : ''}: <a href="${url(q.url)}" rel="noopener">${esc(tx(p, 'kurz'))}</a></div>`).join('')).join('')}</details>` : ''}</td>
@@ -287,8 +327,9 @@ function zeigen() {
   }).join('')}</tbody></table></div>
   <p class="src">${T.sc_legend}</p>
   ${NEU.length ? `<h2>${T.sc_neu_h}</h2><p class="src">${T.sc_neu_lead}</p><ul class="src">${NEU.map(a => `<li>${esc(fmtD(a.datum))}: <a href="${voteLink(a)}" rel="noopener">${esc(a.code)}</a> (${esc(T['r_' + a.ergebnis] || a.ergebnis)})</li>`).join('')}</ul>` : ''}`;
-  document.getElementById('edit').onclick = () => { view = 'frage'; idx = 0; zeigen(); };
-  document.getElementById('reset').onclick = () => { antw = {}; gew = {}; view = 'start'; zeigen(); };
+  document.getElementById('edit').onclick = () => { runde = gestellt.slice(); view = 'frage'; idx = 0; offen = null; zeigen(); };
+  document.getElementById('reset').onclick = () => { antw = {}; gew = {}; gestellt = []; runde = []; view = 'start'; zeigen(); };
+  const more = document.getElementById('more'); if (more) more.onclick = () => { neueRunde(); zeigen(); window.scrollTo(0, 0); };
   window.scrollTo(0, 0);
 }
 </script>
