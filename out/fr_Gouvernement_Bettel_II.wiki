@@ -1,0 +1,447 @@
+{{Infobox Gouvernement
+| nom              = Gouvernement Bettel II<br>{{lb}} <small>{{lang|lb|''Regierung Bettel II''}}</small>
+| pays             = Luxembourg
+| régime           = [[Luxembourg|Grand-duché de Luxembourg]]
+| image            = Obisk predsednika vlade Luksemburga - 22. 2. 2023 (52704746470) (cropped).jpg
+| taille image     = 
+| légende          = Le [[Premier ministre du Luxembourg|Premier ministre]] [[Xavier Bettel]], en {{date-|2023}}.
+<!-- Informations générales -->
+| titre président  = [[Grand-duc de Luxembourg|Grand-duc]]
+| président        = [[Henri (grand-duc de Luxembourg)|Henri]]
+| titre chef       = [[Premier ministre du Luxembourg|Premier ministre]]
+| chef             = [[Xavier Bettel]]
+| titre chef2      = [[Vice-Premier ministre du Luxembourg|Vice-Premiers ministres]]
+| chef2            = [[Etienne Schneider]] / [[Dan Kersch]] / [[Paulette Lenert]] <br>[[Félix Braz]] / [[François Bausch]]
+| élection         = [[Élections législatives luxembourgeoises de 2018|14 octobre 2018]]
+| législature      = [[Trente-quatrième législature du Luxembourg|{{34e}}]]
+| début            = 05-12-2018
+| fin              = 17-11-2023
+<!-- Composition initiale -->
+| coalition        = [[Parti démocratique (Luxembourg)|DP]]-[[Parti ouvrier socialiste luxembourgeois|LSAP]]-[[Les Verts (Luxembourg)|Gréng]]
+| ministres        = 17
+| femmes           = 5
+| hommes           = 12
+| age              = 50 ans et 3 mois
+<!-- Représentation -->
+| parlement        = [[Chambre des députés (Luxembourg)|Chambre des députés]]
+| sièges           = {{Infobox Parti politique/Sièges|31|60|hex=#87CEFA}}
+| précédent        = [[Gouvernement Bettel I|Bettel I]]
+| suivant          = [[Gouvernement Luc Frieden|Frieden]]
+}}
+
+Le '''gouvernement Bettel II''' ({{en langue|lb|Regierung Bettel II}}) est le [[Gouvernement du Luxembourg|gouvernement du grand-duché de Luxembourg]] du {{date|5 décembre 2018}} au {{date|17 novembre 2023}}, sous la [[Trente-quatrième législature du Luxembourg|{{34e|législature}}]] de la [[Chambre des députés (Luxembourg)|Chambre des députés]].
+
+Selon sa composition, il peut faire référence au :
+* '''gouvernement Bettel-Schneider-Braz''' du {{date-|5 décembre 2018}} au {{date-|11 octobre 2019}} ;
+* '''gouvernement Bettel-Schneider-Bausch''' du {{date-|11 octobre 2019}} au {{date-|4 février 2020}} ;
+* '''gouvernement Bettel-Kersch-Bausch''' du {{date-|4 février 2020}} au {{date-|5 janvier 2022}} ;
+* '''gouvernement Bettel-Lenert-Bausch''' du {{date-|5 janvier 2022}} au {{date-|17 novembre 2023}}.
+
+Il est dirigé par le libéral [[Xavier Bettel]], à nouveau vainqueur des [[Élections législatives luxembourgeoises de 2018|élections législatives]] et constitué d'une coalition entre le [[Parti démocratique (Luxembourg)|Parti démocratique]], le [[Parti ouvrier socialiste luxembourgeois]] et le parti [[Les Verts (Luxembourg)|Les Verts]]. Il succède au [[gouvernement Bettel-Schneider]].
+
+== Historique du mandat ==
+Le [[Premier ministre du Luxembourg|Premier ministre]] libéral [[Xavier Bettel]] dirige à nouveau ce gouvernement reconduit et soutenu par une coalition centriste dite [[Coalition Gambia|« gambienne »]] {{incise|les couleurs des partis politiques membres de la coalition rappellent celles du drapeau de la [[République de Gambie]]}}, entre le [[Parti ouvrier socialiste luxembourgeois]] (LSAP), le [[Parti démocratique (Luxembourg)|Parti démocratique]] (DP) et [[Les Verts (Luxembourg)|Les Verts]] (Gréng). Ensemble, ils disposent de 31 députés sur 60, soit 51,6 % des sièges de la [[Chambre des députés (Luxembourg)|Chambre des députés]].
+
+Il est formé à la suite des [[Élections législatives luxembourgeoises de 2018|élections législatives du 14 octobre 2018]]. Il succède donc au [[gouvernement Bettel-Schneider]].
+
+Le Premier ministre et son gouvernement prennent officiellement leurs fonctions le {{date-|5 décembre}}<ref>{{Lien web |titre=Arrêté grand-ducal du 5 décembre 2018 portant attribution des compétences ministérielles aux membres du Gouvernement. |url=http://legilux.public.lu/eli/etat/leg/agd/2018/12/05/a1098/jo |site=legilux.public.lu |périodique=Mémorial |date=5 décembre 2018 |consulté le=2018-12-06}}.</ref>. Le socialiste [[Etienne Schneider]] est complété dans ses fonctions de [[Vice-Premier ministre du Luxembourg|vice-Premier ministre]] par l'écologiste [[Félix Braz]].
+
+Le {{date|22 août 2019}}, Félix Braz est victime d’une attaque cardiaque en Belgique durant ses vacances. De fait, il reste toujours hospitalisé en soins intensifs et ne peut exercer ses fonctions de ministre. Lors du conseil de gouvernement de rentrée qui a lieu le {{date-|6 septembre}}, le Premier ministre, Xavier Bettel informe, en concertation avec le parti Les Verts, que le Grand-Duc a signé un arrêté grand-ducal attribuant temporairement le ministère de la Justice à la Ministre, [[Sam Tanson]]<ref>{{Article |auteur1=Thierry Raizer |titre=«Félix Braz reste membre de ce gouvernement» |périodique=Paperjam News |date=6 septembre 2019 |lire en ligne=https://paperjam.lu/article/felix-braz-reste-membre-ce-gou}}.</ref>{{,}}<ref>{{Lien web |titre=État de santé de Félix Braz – Situation au 06.09.2019 |url=https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2019/09-septembre/06-sante-braz.html |site=gouvernement.lu |date=6 septembre 2019 |consulté le=8 septembre 2019}}.</ref>{{,}}<ref>{{Lien web |titre=Arrêté grand-ducal du 6 septembre 2019 portant attribution à titre temporaire du Ministère de la Justice. |url=http://legilux.public.lu/eli/etat/leg/agd/2019/09/06/a592/jo |site=legilux.public.lu |périodique=Mémorial |date=6 septembre 2019 |consulté le=2019-09-08}}.</ref>. Le parti vote également la nomination d'[[Henri Kox]] pour reprendre le portefeuille du Logement libéré par la ministre<ref>{{Article |titre=Kox confirmé comme ministre par Déi Gréng |périodique=L'essentiel |date=2 octobre 2019 |lire en ligne=http://www.lessentiel.lu/fr/luxembourg/story/kox-confirme-comme-ministre-par-dei-greng-19243430 |consulté le=2019-10-11}}</ref>. Le nouveau gouvernement présenté par le [[Xavier Bettel|Premier ministre]] est validé par le [[Grand-duc de Luxembourg|Grand-duc]] le {{date-|11 octobre}}<ref>{{Article |titre=Un nouveau visage pour le gouvernement |périodique=Luxemburger Wort |date=2019-10-11 |lire en ligne=https://www.wort.lu/fr/luxembourg/un-nouveau-visage-pour-le-gouvernement-5da0329cda2cc1784e34d63c |consulté le=2019-10-11}}</ref>.
+
+Le {{date|4 février 2020}}, [[Franz Fayot]] fait son entrée au gouvernement en tant que ministre de la Coopération et de l'Action humanitaire et ministre de l'Économie en raison de la démission d'Etienne Schneider. [[Dan Kersch]] est nommé Vice-Premier ministre en gardant ses portefeuilles ministériels. Quant à [[Paulette Lenert]], elle est nommée ministre de la Santé et ministre déléguée à la Sécurité sociale, en gardant son portefeuille de ministre de la Protection des consommateurs<ref>{{Article |titre=Remaniement: Étienne Schneider quitte le gouvernement aujourd'hui |périodique=RTL 5minutes |date=4 février 2020 |lire en ligne=https://5minutes.rtl.lu/actu/luxembourg/a/1465812.html |consulté le=2020-02-04}}.</ref>{{,}}<ref>{{Lien web |titre=Arrêté grand-ducal du 4 février 2020 portant attribution des compétences ministérielles aux membres du Gouvernement |url=http://legilux.public.lu/eli/etat/leg/agd/2020/02/04/a47/jo |site=legilux.public.lu |périodique=Mémorial |date=4 février 2020 |consulté le=2020-02-04}}.</ref>. En {{date-|juillet 2020}}, Henri Kox voit ses compétences ministérielles évoluer. Il est ainsi nommé ministre chargé de la Sécurité intérieure et n'est plus sous la tutelle de [[François Bausch]] à la suite d'une décision prise en [[Conseil de gouvernement du Luxembourg|Conseil de gouvernement]]. En revanche, François Bausch conserve les portefeuilles de la Défense, de la Mobilité et des Travaux publics<ref>{{Lien web |titre=Arrêté grand-ducal du 23 juillet 2020 portant attribution des compétences ministérielles aux membres du Gouvernement |url=http://legilux.public.lu/eli/etat/leg/agd/2020/07/23/a631/jo |site=legilux.public.lu |périodique=Mémorial |date=23 juillet 2020 |consulté le=2020-07-23}}.</ref>{{,}}<ref>{{Article |auteur1=Maurice Fick |titre=Henri Kox propulsé ministre de la Sécurité intérieure |périodique=Luxemburger Wort |date=2020-07-23 |lire en ligne=https://www.wort.lu/fr/luxembourg/henri-kox-propulse-ministre-de-la-securite-interieure-5f195b35da2cc1784e36245e |consulté le=2020-07-23}}.</ref>. 
+
+== Composition ==
+=== Initiale (5 décembre 2018) ===
+{| class="wikitable"
+|-
+! scope=col | Portefeuille
+! colspan=2 scope=col | Titulaire
+! scope=col | Parti
+|-
+| bgcolor="#DDDDDD" | '''[[Premier ministre du Luxembourg|Premier ministre]]'''<br>Ministre d'État<br>Ministre des Communications et des Médias<br>Ministre des Cultes<br>Ministre de la Digitalisation<br>Ministre de la Réforme administrative
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Xavier Bettel]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#EEEEEE" | [[Vice-Premier ministre du Luxembourg|Vice-Premier ministre]]<br>Ministre de l'Économie<br>Ministre de la Santé
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Etienne Schneider]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#EEEEEE" | [[Vice-Premier ministre du Luxembourg|Vice-Premier ministre]]<br>Ministre de la Justice
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[Félix Braz]] <small>(jusqu'au [[6 septembre|06]]/[[Septembre 2019|09]]/[[2019]])</small>
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Affaires étrangères et européennes<br>Ministre de l'Immigration et de l'Asile
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Jean Asselborn]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Agriculture, de la Viticulture et du Développement rural<br>Ministre de la Sécurité sociale
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Romain Schneider]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Défense<br>Ministre de la Mobilité et des Travaux publics<br>Ministre de la Sécurité intérieure
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[François Bausch]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Finances
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Pierre Gramegna]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Sports<br>Ministre du Travail, de l'Emploi et de l'Économie sociale et solidaire
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Dan Kersch]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Éducation nationale, de l'Enfance et de la Jeunesse<br>Ministre de l'Enseignement supérieur et de la Recherche
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Claude Meisch]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Famille et de l'Intégration<br>Ministre à la Grande Région
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Corinne Cahen]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Environnement, du Climat et du Développement durable
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[Carole Dieschbourg]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Fonction publique<br>Ministre aux Relations avec le Parlement<br>Ministre délégué à la Digitalisation<br>Ministre délégué à la Réforme administrative
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Marc Hansen (1971)|Marc Hansen]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Aménagement du territoire<br>Ministre de l'Énergie
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[Claude Turmes]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Coopération et de l'Action humanitaire<br>Ministre de la Protection des consommateurs
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Paulette Lenert]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Culture<br>Ministre du Logement<br>Ministre de la Justice <small>(à partir du [[6 septembre|06]]/[[Septembre 2019|09]]/[[2019]])</small>
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[Sam Tanson]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Égalité entre les femmes et les hommes<br>Ministre de l'Intérieur
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Taina Bofferding]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Classes moyennes<br>Ministre du Tourisme
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Lex Delles]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+|}
+
+=== Remaniement du 11 octobre 2019 ===
+* Les nouveaux ministres sont indiqués en gras, ceux ayant changé d'attributions en italique.
+{| class="wikitable"
+|-
+! scope=col | Portefeuille
+! colspan=2 scope=col | Titulaire
+! scope=col | Parti
+|-
+| bgcolor="#DDDDDD" | '''[[Premier ministre du Luxembourg|Premier ministre]]'''<br>Ministre d'État<br>Ministre des Communications et des Médias<br>Ministre des Cultes<br>Ministre de la Digitalisation<br>Ministre de la Réforme administrative
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Xavier Bettel]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#EEEEEE" | [[Vice-Premier ministre du Luxembourg|Vice-Premier ministre]]<br>Ministre de l'Économie<br>Ministre de la Santé
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Etienne Schneider]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#EEEEEE" | [[Vice-Premier ministre du Luxembourg|Vice-Premier ministre]]<br>Ministre de la Défense<br>Ministre de la Mobilité et des Travaux publics<br>Ministre de la Sécurité intérieure
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| ''[[François Bausch]]''
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Affaires étrangères et européennes<br>Ministre de l'Immigration et de l'Asile
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Jean Asselborn]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Agriculture, de la Viticulture et du Développement rural<br>Ministre de la Sécurité sociale
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Romain Schneider]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Justice<br>Ministre de la Culture
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| ''[[Sam Tanson]]''
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Finances
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Pierre Gramegna]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Sports<br>Ministre du Travail, de l'Emploi et de l’Économie sociale et solidaire
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Dan Kersch]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Éducation nationale, de l'Enfance et de la Jeunesse<br>Ministre de l'Enseignement supérieur et de la Recherche
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Claude Meisch]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Famille et de l'Intégration<br>Ministre à la Grande Région
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Corinne Cahen]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Environnement, du Climat et du Développement durable
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[Carole Dieschbourg]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Fonction publique<br>Ministre aux Relations avec le Parlement<br>Ministre délégué à la Digitalisation<br>Ministre délégué à la Réforme administrative
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Marc Hansen (1971)|Marc Hansen]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Aménagement du territoire<br>Ministre de l'Énergie
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[Claude Turmes]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Coopération et de l'Action humanitaire<br>Ministre de la Protection des consommateurs
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Paulette Lenert]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Égalité entre les femmes et les hommes<br>Ministre de l'Intérieur
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Taina Bofferding]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Classes moyennes<br>Ministre du Tourisme
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Lex Delles]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre du Logement<br>Ministre délégué à la Sécurité intérieure<br>Ministre délégué à la Défense
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| '''[[Henri Kox]]'''
+| [[Les Verts (Luxembourg)|Gréng]]
+|}
+
+=== Remaniement du 4 février 2020 ===
+* Les nouveaux ministres sont indiqués en gras, ceux ayant changé d'attributions en italique.
+{| class="wikitable"
+|-
+! scope=col | Portefeuille
+! colspan=2 scope=col | Titulaire
+! scope=col | Parti
+|-
+| bgcolor="#DDDDDD" | '''[[Premier ministre du Luxembourg|Premier ministre]]'''<br>Ministre d'État<br>Ministre des Communications et des Médias<br>Ministre des Cultes<br>Ministre de la Digitalisation<br>Ministre de la Réforme administrative
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Xavier Bettel]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#EEEEEE" | [[Vice-Premier ministre du Luxembourg|Vice-Premier ministre]]<br>Ministre des Sports<br>Ministre du Travail, de l'Emploi et de l’Économie sociale et solidaire
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| ''[[Dan Kersch]]''
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#EEEEEE" | [[Vice-Premier ministre du Luxembourg|Vice-Premier ministre]]<br>Ministre de la Défense<br>Ministre de la Mobilité et des Travaux publics<br>Ministre de la Sécurité intérieure
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[François Bausch]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Affaires étrangères et européennes<br>Ministre de l'Immigration et de l'Asile
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Jean Asselborn]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Agriculture, de la Viticulture et du Développement rural<br>Ministre de la Sécurité sociale
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Romain Schneider]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Justice<br>Ministre de la Culture
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[Sam Tanson]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Finances
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Pierre Gramegna]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Éducation nationale, de l'Enfance et de la Jeunesse<br>Ministre de l'Enseignement supérieur et de la Recherche
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Claude Meisch]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Famille et de l'Intégration<br>Ministre à la Grande Région
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Corinne Cahen]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Environnement, du Climat et du Développement durable
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[Carole Dieschbourg]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Fonction publique<br>Ministre aux Relations avec le Parlement<br>Ministre délégué à la Digitalisation<br>Ministre délégué à la Réforme administrative
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Marc Hansen (1971)|Marc Hansen]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Aménagement du territoire<br>Ministre de l'Énergie
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[Claude Turmes]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Protection des consommateurs<br>Ministre de la Santé<br>Ministre déléguée à la Sécurité sociale
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| ''[[Paulette Lenert]]''
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Égalité entre les femmes et les hommes<br>Ministre de l'Intérieur
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Taina Bofferding]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Classes moyennes<br>Ministre du Tourisme
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Lex Delles]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre du Logement<br>Ministre délégué à la Sécurité intérieure<br>Ministre délégué à la Défense
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[Henri Kox]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Coopération et de l'Action humanitaire<br>Ministre de l'Économie
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| '''[[Franz Fayot]]'''
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|}
+
+=== Remaniement du 5 janvier 2022 ===
+* Les nouveaux ministres sont indiqués en gras, ceux ayant changé d'attributions en italique.
+{| class="wikitable"
+|-
+! scope=col | Portefeuille
+! colspan=2 scope=col | Titulaire
+! scope=col | Parti
+|-
+| bgcolor="#DDDDDD" | '''[[Premier ministre du Luxembourg|Premier ministre]]'''<br>Ministre d'État<br>Ministre des Communications et des Médias<br>Ministre des Cultes<br>Ministre de la Digitalisation<br>Ministre de la Réforme administrative
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Xavier Bettel]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#EEEEEE" | [[Vice-Premier ministre du Luxembourg|Vice-Premier ministre]]<br>Ministre de la Protection des consommateurs<br>Ministre de la Santé<br>Ministre déléguée à la Sécurité sociale
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| ''[[Paulette Lenert]]''
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#EEEEEE" | [[Vice-Premier ministre du Luxembourg|Vice-Premier ministre]]<br>Ministre de la Défense<br>Ministre de la Mobilité et des Travaux publics
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[François Bausch]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Affaires étrangères et européennes<br>Ministre de l'Immigration et de l'Asile
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Jean Asselborn]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Agriculture, de la Viticulture et du Développement rural<br>Ministre de la Sécurité sociale
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| '''[[Claude Haagen]]'''
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Justice<br>Ministre de la Culture
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[Sam Tanson]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Finances
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| '''[[Yuriko Backes]]'''
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Sports<br>Ministre du Travail, de l'Emploi et de l’Économie sociale et solidaire
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| '''[[Georges Engel]]'''
+| [[Parti démocratique (Luxembourg)|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Éducation nationale, de l'Enfance et de la Jeunesse<br>Ministre de l'Enseignement supérieur et de la Recherche
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Claude Meisch]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Famille et de l'Intégration<br>Ministre à la Grande Région
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Corinne Cahen]] <small>(jusqu'au 15/06/2023)</small><br>[[Max Hahn]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Environnement, du Climat et du Développement durable
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[Carole Dieschbourg]] <small>(jusqu'au 22/04/2022)</small><br>[[Claude Turmes]] <small>[[intérim (droit constitutionnel)|a.i.]]</small><br>[[Joëlle Welfring]] <small>(à partir du 02/05/2022)</small>
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Fonction publique<br>Ministre aux Relations avec le Parlement<br>Ministre délégué à la Digitalisation<br>Ministre délégué à la Réforme administrative
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Marc Hansen (1971)|Marc Hansen]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Aménagement du territoire<br>Ministre de l'Énergie
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[Claude Turmes]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Égalité entre les femmes et les hommes<br>Ministre de l'Intérieur
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Taina Bofferding]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Classes moyennes<br>Ministre du Tourisme
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Lex Delles]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre du Logement<br>Ministre de la Sécurité intérieure
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[Henri Kox]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Coopération et de l'Action humanitaire<br>Ministre de l'Économie
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Franz Fayot]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|}
+
+== Notes et références ==
+{{Références}}
+
+== Voir aussi ==
+=== Articles connexes ===
+* [[Liste des gouvernements du Luxembourg]]
+* [[Gouvernement Bettel-Schneider]]
+* [[Élections législatives luxembourgeoises de 2018]]
+
+=== Lien externe ===
+* {{Lien web |langue=fr |titre=Le gouvernement luxembourgeois |url=https://gouvernement.lu/fr.html |site=gouvernement.lu |date=2017-06-13 |consulté le=2018-11-29}}
+
+{{Palette|Gouvernement Bettel-Schneider-Braz|Gouvernements du Luxembourg}}
+{{Portail|années 2010|politique au Luxembourg|années 2020}}
+
+[[Catégorie:Gouvernement du Luxembourg|Bettel-Schneider-Braz]]
+[[Catégorie:2018 au Luxembourg]]
+[[Catégorie:2018 en politique]]

@@ -1,0 +1,74 @@
+{{Infobox Regierung
+|Name              = Regierung Juncker-Asselborn I
+|Regierung         = [[Luxemburgische Regierung|Regierung des Großherzogtums Luxemburg]]
+|Bild              = Juncker EPP Summit October 2010.jpg
+|Legende           = Jean-Claude Juncker
+|Titel Chef        = [[Premierminister von Luxemburg|Premierminister]]
+|Chef              = [[Jean-Claude Juncker]]
+|Wahl              = [[Kammerwahl 2004|2004]]
+|Legislaturperiode = [[Kammerwahl 2004|21.]]
+|Ernannt durch     = [[Großherzog von Luxemburg|Großherzog]] [[Henri (Luxemburg)|Henri]]
+|Beginn            = 2004-07-31
+|Ende              = 2009-07-23
+|Vorgänger         = [[Regierung Juncker-Polfer]]
+|Nachfolger        = [[Regierung Juncker-Asselborn II]]
+|Koalition         = [[Schwarz-rote Koalition|CSV, LSAP]]
+|Minister          = 15
+|Parlament         = [[Abgeordnetenkammer (Luxemburg)|luxemburgische Abgeordnetenkammer]]
+|Sitze             = 38
+|Gesamtsitze       = 60
+}}
+Die '''Regierung Juncker-Asselborn I''', alternativ auch '''Regierung Juncker III''', wurde am 31. Juli 2004 vereidigt. Die Regierung stützte sich unter der Führung von [[Jean-Claude Juncker]] auf eine große Koalition aus [[Chrëschtlech Sozial Vollekspartei|Christlich Sozialer Volkspartei]] (CSV) und der [[Lëtzebuerger Sozialistesch Aarbechterpartei|Luxemburgischen Sozialistischen Arbeiterpartei]] (LSAP). Nach fünf Jahren schied die liberale [[Demokratesch Partei|Demokratische Partei]] (DP) wieder aus der Regierung aus. Am 22. Februar 2006 übernahm [[Jean-Louis Schiltz]] das Verteidigungsministerium von [[Luc Frieden]]. Die Regierung war bis zum 23. Juli 2009 im Amt.
+
+== Zusammensetzung des Kabinetts ==
+{| class="wikitable"
+|+ Kabinett Jean-Claude Juncker III – 31. Juli 2004 – 23. Juli 2009
+|-
+! style="background:#FFDEAD" align="left"|Name
+! style="background:#FFDEAD" align="left"|Amt
+! style="background:#FFDEAD" align="left"|Partei
+|-
+| [[Jean-Claude Juncker]] || Premierminister<br />Staatsminister<br />Finanzminister || [[Chrëschtlech Sozial Vollekspartei|CSV]]
+|-
+| [[Jean Asselborn]] || Minister für Äußeres und Immigration<br />Vizepremierminister || [[Lëtzebuerger Sozialistesch Aarbechterpartei|LSAP]]
+|-
+| [[Fernand Boden]] || Minister für Landwirtschaft, Weinbau und ländliche Entwicklung<br />Minister für den Mittelstand, Tourismus und Wohnungsbau || CSV
+|-
+| [[Marie-Josée Jacobs]] || Ministerin für Familie und Integration<br />Ministerin für Chancengleichheit || CSV
+|-
+| [[Mady Delvaux-Stehres]] || Ministerin für Bildung und berufliche Ausbildung || LSAP
+|-
+| [[Luc Frieden]] || Justizminister<br />Schatz- und Budgetminister<br />Verteidigungsminister <small>bis zum 22. Februar 2006</small> || CSV
+|-
+| [[François Biltgen]] || Minister für Arbeit und Beschäftigung<br />Minister für Kultur, Hochschule und Forschung<br />Kultusminister || CSV
+|-
+| [[Jeannot Krecké]] || Minister für Wirtschaft und Außenhandel<br />Sportminister || LSAP
+|-
+| [[Mars Di Bartolomeo]] || Minister für Gesundheit und soziale Sicherheit || LSAP
+|-
+| [[Lucien Lux]] || Umweltminister<br />Transportminister || LSAP
+|-
+| [[Jean-Marie Halsdorf]] || Minister für Inneres und Landesplanung || CSV
+|-
+| [[Claude Wiseler]] || Minister für den öffentlichen Dienst und administrative Reform<br />Minister für öffentliche Bauten || CSV
+|-
+| [[Jean-Louis Schiltz]] || Minister für Kooperation und humanitäre Aktion<br />Delegierter Minister für Kommunikation<br />Verteidigungsminister <small>ab dem 22. Februar 2006</small> || CSV
+|-
+| [[Nicolas Schmit]] || Delegierter Minister für Äußeres und Immigration || LSAP
+|-
+! style="background:#FFDEAD" align="left"|Name
+! style="background:#FFDEAD" align="left"|Amt
+! style="background:#FFDEAD" align="left"|Partei
+|-
+| [[Octavie Modert]] || Staatssekretärin für die Beziehungen zum Parlament<br />Staatssekretärin für Landwirtschaft, Weinbau und ländliche Entwicklung<br />Staatssekretärin für Kultur, Hochschule und Forschung || CSV
+|}
+
+== Weblinks ==
+* [https://gouvernement.lu/de/gouvernement/anciens-membres-gouvernement/juncker-asselborn-I.html Regierung Juncker-Asselborn I] auf der Website der luxemburgischen Regierung
+
+{{Navigationsleiste Luxemburgische Regierungen}}
+
+[[Kategorie:Kabinett (Luxemburg)|JunckerAsselborn #01]]
+[[Kategorie:Aufgelöst 2009]]
+[[Kategorie:Jean-Claude Juncker]]
+[[Kategorie:Große Koalition]]

@@ -1,0 +1,244 @@
+{{Confusion|Gouvernement Pierre Frieden}}
+{{Infobox Gouvernement
+| nom              = Gouvernement Luc Frieden<br>{{lb}} <small>{{lang|lb|''Regierung Frieden''}}</small>
+| pays             = Luxembourg
+| régime           = [[Luxembourg|Grand-duché de Luxembourg]]
+| image            = Luc Frieden EP 2025 (cropped).jpg
+| taille image     = 
+| légende          = Le [[Premier ministre du Luxembourg|Premier ministre]] [[Luc Frieden]], en {{date-|2025}}.
+<!-- Informations générales -->
+| titre président  = [[Grand-duc de Luxembourg|Grand-duc]]
+| président        = [[Henri (grand-duc de Luxembourg)|Henri]]<br>[[Guillaume V (grand-duc de Luxembourg)|Guillaume V]]
+| titre chef       = [[Premier ministre du Luxembourg|Premier ministre]]
+| chef             = [[Luc Frieden]]
+| titre chef2      = [[Vice-Premier ministre du Luxembourg|Vice-Premier ministre]]
+| chef2            = [[Xavier Bettel]]
+| élection         = [[Élections législatives luxembourgeoises de 2023|8 octobre 2023]]
+| législature      = [[Législature 2023-2028 de la Chambre des députés du Luxembourg|{{35e}}]]
+| début            = 17-11-2023
+| fin              = 
+<!-- Composition initiale -->
+| coalition        = [[Parti populaire chrétien-social (Luxembourg)|CSV]]-[[Parti démocratique (Luxembourg)|DP]]
+| ministres        = 15
+| femmes           = 5
+| hommes           = 10
+| age              = 48 ans et 1 mois
+<!-- Représentation -->
+| parlement        = [[Chambre des députés (Luxembourg)|Chambre des députés]]
+| sièges           = {{Infobox Parti politique/Sièges|35|60|hex=#FFC300}}
+| précédent        = [[Gouvernement Bettel II|Bettel II]]
+| suivant          = 
+}}
+
+Le '''gouvernement Frieden''' ({{en langue|lb|Regierung Frieden}}) ou '''gouvernement Frieden-Bettel''' est le [[Gouvernement du Luxembourg|gouvernement du grand-duché de Luxembourg]] depuis le {{date|17 novembre 2023}}, sous la [[Législature 2023-2028 de la Chambre des députés du Luxembourg|{{35e|législature}}]] de la [[Chambre des députés (Luxembourg)|Chambre des députés]].
+
+Il est dirigé par le chrétien-social [[Luc Frieden]], dont le parti est arrivé en tête des [[Élections législatives luxembourgeoises de 2023|élections législatives]] et constitué d'une coalition entre le [[Parti populaire chrétien-social (Luxembourg)|Parti populaire chrétien-social]] (CSV) et le [[Parti démocratique (Luxembourg)|Parti démocratique]] (DP). Il succède au [[gouvernement Bettel II]].
+
+== Historique du mandat ==
+{{Section vide}}
+
+== Composition ==
+=== Initiale (17 novembre 2023) ===
+{| class="wikitable"
+|-
+! scope="col" | Portefeuille
+! colspan=2 scope=col | Titulaire
+! scope=col | Parti
+|-
+| bgcolor="#DDDDDD" | '''[[Premier ministre du Luxembourg|Premier ministre]]'''
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Luc Frieden]]
+| [[Parti populaire chrétien-social (Luxembourg)|CSV]]
+|-
+| bgcolor="#EEEEEE" | [[Vice-Premier ministre du Luxembourg|Vice-Premier ministre]]<br>[[Ministère des Affaires étrangères et européennes (Luxembourg)|Ministre des Affaires étrangères]] et du Commerce extérieur<br>Ministre de la Coopération et de l'Action humanitaire
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Xavier Bettel]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | [[Ministère de l'Agriculture, de l'Alimentation et de la Viticulture|Ministre de l'Agriculture, de l'Alimentation et de la Viticulture]]<br>[[Direction de la Protection des consommateurs|Ministre de la Protection des consommateurs]]
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Martine Hansen]]
+| [[Parti populaire chrétien-social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | [[Ministère de l'Éducation nationale, de l'Enfance et de la Jeunesse|Ministre de l'Éducation nationale, de l'Enfance et de la Jeunesse]]<br>[[Ministère du Logement et de l'Aménagement du territoire|Ministre du Logement et de l'Aménagement du territoire]]
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Claude Meisch]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | [[Ministère de l'Économie (Luxembourg)|Ministre de l'Économie, des PME, de l'Énergie et du Tourisme]]
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Lex Delles]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Défense<br>[[Ministère de l'Égalité des genres et de la Diversité|Ministre de l'Égalité des genres et de la Diversité]]<br>[[Ministère de la Mobilité et des Travaux publics|Ministre de la Mobilité et des Travaux publics]]
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Yuriko Backes]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | [[Ministère de la Famille, des Solidarités, du Vivre ensemble et de l'Accueil|Ministre de la Famille, des Solidarités, du Vivre ensemble et de l'Accueil]]
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Max Hahn]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | [[Ministère des Finances (Luxembourg)|Ministre des Finances]]
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Gilles Roth]]
+| [[Parti populaire chrétien-social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | [[Ministère de la Santé (Luxembourg)|Ministre de la Santé et de la Sécurité sociale]]
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Martine Deprez]]
+| [[Parti populaire chrétien-social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | [[Ministère des Affaires intérieures (Luxembourg)|Ministre des Affaires intérieures]]
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Léon Gloden]]
+| [[Parti populaire chrétien-social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | [[Ministère de la Digitalisation|Ministre de la Digitalisation]]<br>[[Ministère de la Recherche et de l'Enseignement supérieur|Ministre de la Recherche et de l'Enseignement supérieur]]
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Stéphanie Obertin]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | [[Ministère des Sports (Luxembourg)|Ministre des Sports]]<br>[[Ministère du Travail (Luxembourg)|Ministre du Travail]]
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Georges Mischo]]
+| [[Parti populaire chrétien-social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | [[Ministère de l'Environnement, du Climat et de la Biodiversité|Ministre de l'Environnement, du Climat et de la Biodiversité]]<br>[[Ministère de la Fonction publique (Luxembourg)|Ministre de la Fonction publique]]
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Serge Wilmes]]
+| [[Parti populaire chrétien-social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | [[Ministère de la Justice (Luxembourg)|Ministre de la Justice]]<br>Ministre déléguée auprès du Premier ministre, chargée des Médias et de la Connectivité<br>Ministre déléguée auprès du Premier ministre, chargée des Relations avec le Parlement
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Elisabeth Margue]]
+| [[Parti populaire chrétien-social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | [[Ministère de la Culture (Luxembourg)|Ministre de la Culture]]<br>Ministre délégué au Tourisme
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Eric Thill]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+|}
+
+=== Remaniement du 11 décembre 2025 ===
+* Les nouveaux ministres sont indiqués en gras, ceux ayant changé d'attributions en italique.
+{| class="wikitable"
+|-
+!Portrait
+! scope="col" | Portefeuille
+! colspan=2 scope=col | Titulaire
+! scope=col | Parti
+|-
+| [[Fichier:Luc Frieden EP 2025 (cropped).jpg|80px]]
+| bgcolor="#DDDDDD" | '''[[Premier ministre du Luxembourg|Premier ministre]]'''
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Luc Frieden]]
+| [[Parti populaire chrétien-social (Luxembourg)|CSV]]
+|-
+| [[Fichier:Xavier Bettel 2025 (cropped).jpg|80px]]
+| bgcolor="#EEEEEE" | [[Vice-Premier ministre du Luxembourg|Vice-Premier ministre]]<br>[[Ministère des Affaires étrangères et européennes (Luxembourg)|Ministre des Affaires étrangères]] et du Commerce extérieur<br>Ministre de la Coopération et de l'Action humanitaire
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Xavier Bettel]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| [[Fichier:Martine Hansen 2024 (cropped).jpg|80px]]
+| bgcolor="#FFFFFF" | [[Ministère de l'Agriculture, de l'Alimentation et de la Viticulture|Ministre de l'Agriculture, de l'Alimentation et de la Viticulture]]<br>[[Direction de la Protection des consommateurs|Ministre de la Protection des consommateurs]]<br>[[Ministère des Sports (Luxembourg)|Ministre des Sports]]
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| ''[[Martine Hansen]]''
+| [[Parti populaire chrétien-social (Luxembourg)|CSV]]
+|-
+| [[Fichier:Claude Meisch (DP) (cropped).jpg|80px]]
+| bgcolor="#FFFFFF" | [[Ministère de l'Éducation nationale, de l'Enfance et de la Jeunesse|Ministre de l'Éducation nationale, de l'Enfance et de la Jeunesse]]<br>[[Ministère du Logement et de l'Aménagement du territoire|Ministre du Logement et de l'Aménagement du territoire]]
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Claude Meisch]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| [[Fichier:EU2024BE 240208 Informal meeting of competitiveness ministers (internal market and industry La Biomista Genk - 112.jpg|80px]]
+| bgcolor="#FFFFFF" | [[Ministère de l'Économie (Luxembourg)|Ministre de l'Économie, des PME, de l'Énergie et du Tourisme]]
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Lex Delles]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| [[Fichier:Yuriko Backes EC 2025 (cropped).jpg|80px]]
+| bgcolor="#FFFFFF" | Ministre de la Défense<br>[[Ministère de l'Égalité des genres et de la Diversité|Ministre de l'Égalité des genres et de la Diversité]]<br>[[Ministère de la Mobilité et des Travaux publics|Ministre de la Mobilité et des Travaux publics]]
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Yuriko Backes]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| [[Fichier:Max Hahn - Bettembourg 01 (cropped).jpg|80px]]
+| bgcolor="#FFFFFF" | [[Ministère de la Famille, des Solidarités, du Vivre ensemble et de l'Accueil|Ministre de la Famille, des Solidarités, du Vivre ensemble et de l'Accueil]]
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Max Hahn]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| [[Fichier:Gilles Roth 2025 (cropped).jpg|80px]]
+| bgcolor="#FFFFFF" | [[Ministère des Finances (Luxembourg)|Ministre des Finances]]
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Gilles Roth]]
+| [[Parti populaire chrétien-social (Luxembourg)|CSV]]
+|-
+| [[Fichier:Martine Deprez.jpeg|80px]]
+| bgcolor="#FFFFFF" | [[Ministère de la Santé (Luxembourg)|Ministre de la Santé et de la Sécurité sociale]]
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Martine Deprez]]
+| [[Parti populaire chrétien-social (Luxembourg)|CSV]]
+|-
+| [[Fichier:Leon Gloden Porträtfoto.jpg|80px]]
+| bgcolor="#FFFFFF" | [[Ministère des Affaires intérieures (Luxembourg)|Ministre des Affaires intérieures]]
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Léon Gloden]]
+| [[Parti populaire chrétien-social (Luxembourg)|CSV]]
+|-
+| [[Fichier:Stéphanie Obertin.jpg|80px]]
+| bgcolor="#FFFFFF" | [[Ministère de la Digitalisation|Ministre de la Digitalisation]]<br>[[Ministère de la Recherche et de l'Enseignement supérieur|Ministre de la Recherche et de l'Enseignement supérieur]]
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Stéphanie Obertin]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| [[Fichier:Marc Spautz 2024 (cropped).jpg|80px]]
+| bgcolor="#FFFFFF" | [[Ministère du Travail (Luxembourg)|Ministre du Travail]]
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| '''[[Marc Spautz]]'''
+| [[Parti populaire chrétien-social (Luxembourg)|CSV]]
+|-
+| [[Fichier:Serge Wilmes EC 2025 (cropped).jpg|80px]]
+| bgcolor="#FFFFFF" | [[Ministère de l'Environnement, du Climat et de la Biodiversité|Ministre de l'Environnement, du Climat et de la Biodiversité]]<br>[[Ministère de la Fonction publique (Luxembourg)|Ministre de la Fonction publique]]
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Serge Wilmes]]
+| [[Parti populaire chrétien-social (Luxembourg)|CSV]]
+|-
+| [[Fichier:Elisabeth Margue 2025 (cropped).jpg|80px]]
+| bgcolor="#FFFFFF" | [[Ministère de la Justice (Luxembourg)|Ministre de la Justice]]<br>Ministre déléguée auprès du Premier ministre, chargée des Médias et de la Connectivité<br>Ministre déléguée auprès du Premier ministre, chargée des Relations avec le Parlement
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Elisabeth Margue]]
+| [[Parti populaire chrétien-social (Luxembourg)|CSV]]
+|-
+| [[Fichier:Eric Thill, Internationale Festival vun der BD zu Conter 2024 (cropped).jpg|80px]]
+| bgcolor="#FFFFFF" | [[Ministère de la Culture (Luxembourg)|Ministre de la Culture]]<br>Ministre délégué au Tourisme
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Eric Thill]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+|}
+
+== Notes et références ==
+{{Références}}
+
+== Voir aussi ==
+=== Articles connexes ===
+* [[Liste des gouvernements du Luxembourg]]
+* [[Gouvernement Bettel II]]
+* [[Élections législatives luxembourgeoises de 2023]]
+
+=== Lien externe ===
+* {{Lien web |langue=fr |titre=Le gouvernement luxembourgeois |url=https://gouvernement.lu/fr.html |site=gouvernement.lu |date=2023-11-17 |consulté le=2023-11-17}}
+
+{{Palette|Gouvernement Frieden-Bettel|Gouvernements du Luxembourg|Gouvernements de l'UE}}
+{{Portail|années 2020|politique au Luxembourg}}
+
+[[Catégorie:Gouvernement du Luxembourg|Luc Frieden]]
+[[Catégorie:Gouvernement en fonction dans l'Union européenne|Luxembourg]]
+[[Catégorie:2023 au Luxembourg]]
+[[Catégorie:2023 en politique]]

@@ -1,0 +1,377 @@
+{{Infobox Gouvernement
+| nom              = Gouvernement Bettel I<br/>{{lb}} <small>''Regierung Bettel I''</small>
+| pays             = Luxembourg
+| régime           = [[Luxembourg|Grand-duché de Luxembourg]]
+| image            = Tallinn Digital Summit. Handshake Xavier Bettel and Jüri Ratas (36718144533) CROP BETTEL.jpg
+| taille image     = 0.70
+| légende          = Le [[Premier ministre du Luxembourg|Premier ministre]] [[Xavier Bettel]], le {{date-|29 septembre 2017}}.
+<!-- Informations générales -->
+| titre président  = [[Grand-duc de Luxembourg|Grand-duc]]
+| président        = [[Henri (grand-duc de Luxembourg)|Henri]]
+| titre chef       = [[Premier ministre du Luxembourg|Premier ministre]]
+| chef             = [[Xavier Bettel]]
+| titre chef2      = [[Vice-Premier ministre du Luxembourg|Vice-Premier ministre]]
+| chef2            = [[Etienne Schneider]]
+| élection         = [[Élections législatives luxembourgeoises de 2013|20 octobre 2013]]
+| législature      = [[Législature 2013-2018 de la Chambre des députés du Luxembourg|2013-2018]]
+| début            = 04-12-2013
+| fin              = 05-12-2018
+<!-- Composition initiale -->
+| coalition        = [[Parti ouvrier socialiste luxembourgeois|LSAP]]-[[Parti démocratique (Luxembourg)|DP]]-[[Les Verts (Luxembourg)|Gréng]]
+| ministres        = 15
+| secrétaires      = 3
+| femmes           = 5
+| hommes           = 13
+| age              = 49 ans et 9 mois
+<!-- Représentation -->
+| parlement        = [[Chambre des députés (Luxembourg)|Chambre des députés]]
+| sièges           = {{Infobox Parti politique/Sièges|32|60|hex=#87CEFA}}
+| précédent        = [[Gouvernement Juncker-Asselborn II|Juncker-Asselborn II]]
+| suivant          = [[Gouvernement Bettel II|Bettel II]]
+}}
+
+Le '''gouvernement Bettel I''' ({{en lang|lb|Regierung Bettel I}}) est le gouvernement du [[Luxembourg|grand-duché de Luxembourg]] du {{date|4 décembre 2013}} au {{date|5 décembre 2018}}, durant la législature 2013-2018 de la [[Chambre des députés (Luxembourg)|Chambre des députés]], sous la direction de [[Xavier Bettel]].
+
+== Historique du mandat ==
+Dirigé par le nouveau [[Premier ministre du Luxembourg|Premier ministre]] libéral [[Xavier Bettel]], précédemment bourgmestre de [[Luxembourg (ville)|Luxembourg]], ce gouvernement est constitué et soutenu par une [[Gouvernement de coalition|coalition]] [[centrisme|centriste]] dite [[Coalition Gambia|« gambienne »]] (les couleurs des partis politiques membres de la coalition rappellent du [[Drapeau de la Gambie|drapeau]] de la [[Gambie|République de Gambie]]), entre le [[Parti ouvrier socialiste luxembourgeois]] (LSAP), le [[Parti démocratique (Luxembourg)|Parti démocratique]] (DP) et [[Les Verts (Luxembourg)|Les Verts]] (DG). Ensemble, ils disposent de 32 députés sur 60, soit 53,3 % des sièges de la [[Chambre des députés (Luxembourg)|Chambre des députés]].
+
+Il est formé à la suite des [[Élections législatives luxembourgeoises de 2013|élections législatives anticipées du 20 octobre 2013]]. Il succède donc au [[gouvernement Juncker-Asselborn II]], dirigé par [[Jean-Claude Juncker]], au pouvoir depuis {{date-|janvier 1995}}, constitué et soutenu par une « grande coalition » entre le [[Parti populaire chrétien-social (Luxembourg)|Parti populaire chrétien-social]] (CSV) et le LSAP.
+
+Au cours du scrutin, la majorité sortante est reconduite, mais le CSV perd trois députés, restant de loin le premier parti du Luxembourg. Juncker étant pris dans un scandale politique touchant les [[Service de renseignement de l’État du Luxembourg|services de renseignement]] (SREL), placés sous sa tutelle, des négociations débutent en vue de constituer une coalition majoritaire sans le CSV, ce qui constituerait une première depuis le gouvernement formé en 1974 par le libéral [[Gaston Thorn]].
+
+Le LSAP ayant stagné à 13 députés, il décide de laisser la direction de l'exécutif au candidat du DP, Bettel, dont la formation a pour sa part connu une progression nette puisqu'elle a remporté quatre nouveaux sièges et atteint également le chiffre de 13 députés.
+
+Le Premier ministre et son gouvernement prennent officiellement leurs fonctions le {{date-|4 décembre 2013-}}<ref>{{Lien web |langue=fr |titre=Arrêté grand-ducal du 4 décembre 2013 portant attribution des compétences ministérielles aux membres du Gouvernement. - Legilux |url=http://legilux.public.lu/eli/etat/leg/agd/2013/12/04/n15/jo |site=legilux.public.lu |consulté le=2018-06-07}}</ref>, seulement six semaines après la tenue du scrutin. Le socialiste [[Etienne Schneider]] succède alors à son collègue de parti [[Jean Asselborn]] dans les fonctions de Vice-Premier ministre, tandis que les écologistes intègrent l'exécutif pour la première fois de leur existence.
+
+À la suite de la démission de [[Maggy Nagel]] le {{date-|18 décembre 2015}}, Bettel procède à un [[remaniement ministériel]] au cours duquel il prend la direction du ministère de la Culture.
+
+== Composition ==
+=== Initiale (4 décembre 2013) ===
+{| class="wikitable"
+|-
+! scope=col | Portefeuille
+! colspan=2 scope=col | Titulaire
+! scope=col | Parti
+|-
+| bgcolor="#DDDDDD" | '''[[Premier ministre du Luxembourg|Premier ministre]]'''<br>Ministre des Communications et des Médias<br>Ministre des Cultes
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Xavier Bettel]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#EEEEEE" | Vice-Premier ministre<br>Ministre de l'Économie<br>Ministre de la Sécurité intérieure<br>Ministre de la Défense
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Etienne Schneider]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Affaires étrangères et européennes<br>Ministre de l'Immigration et de l'Asile
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Jean Asselborn]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Justice
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[Félix Braz]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre du Travail, de l'Emploi et de l'Économie sociale et solidaire
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Nicolas Schmit]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Sécurité sociale<br>Ministre de la Coopération et de l'Action humanitaire<br>Ministre des Sports
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Romain Schneider]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre du Développement durable et des Infrastructures
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[François Bausch]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Agriculture, de la Viticulture et de la Protection des consommateurs<br>Ministre des Relations avec le Parlement
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Fernand Etgen]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Culture<br>Ministre du Logement
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Maggy Nagel]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Finances
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Pierre Gramegna]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Santé<br>Ministre de l'Égalité des chances
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Lydia Mutsch]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Intérieur<br>Ministre de la Fonction publique et de la Réforme administrative
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Daniel Kersch]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Éducation nationale, de l'Enfance et de la Jeunesse<br>Ministre de l'Enseignement supérieur et de la Recherche
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Claude Meisch]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Famille et de l'Intégration<br>Ministre de la Grande Région
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Corinne Cahen]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Environnement
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[Carole Dieschbourg]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| Secrétaire d'État au Développement durable et aux Infrastructures
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[Camille Gira]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| Secrétaire d'État à l'Éducation nationale, à l'Enfance et à la Jeunesse<br>Secrétaire d'État à l'Enseignement supérieur et à la Recherche
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[André Bauler]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| Secrétaire d'État à l'Économie<br>Secrétaire d'État à la Sécurité intérieure<br>Secrétaire d'État à la Défense
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Francine Closener]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|}
+
+=== Remaniement du 28 mars 2014 ===
+* Les nouveaux ministres sont indiqués en gras, ceux ayant changé d'attributions en italique.
+
+André Bauler quitte le gouvernement pour des raisons de santé<ref>{{Lien web |langue=fr |titre=Arrêté grand-ducal du 28 mars 2014 accordant démission honorable à Monsieur André BAULER, Secrétaire d'État. - Legilux |url=http://legilux.public.lu/eli/etat/leg/agd/2014/03/28/n1/jo |site=legilux.public.lu |consulté le=2018-07-21}}</ref>. Marc Hansen entre au gouvernement<ref>{{Lien web |langue=fr |titre=Arrêté grand-ducal du 28 mars 2014 portant nomination de Monsieur Marc HANSEN à la fonction de Secrétaire d'État. - Legilux |url=http://legilux.public.lu/eli/etat/leg/agd/2014/03/28/n2/jo |site=legilux.public.lu |consulté le=2018-07-21}}</ref>. Il est nommé secrétaire d’État à l’Éducation nationale, à l’Enfance et à la Jeunesse, secrétaire d’État à l’Enseignement supérieur et à la Recherche et secrétaire d’État au Logement.
+
+À la suite du remaniement ministériel du {{date-|28 mars 2014}}, le gouvernement est constitué comme suit.
+
+{| class="wikitable"
+|-
+! scope=col | Portefeuille
+! colspan=2 scope=col | Titulaire
+! scope=col | Parti
+|-
+| bgcolor="#DDDDDD" | '''[[Premier ministre du Luxembourg|Premier ministre]]'''<br>Ministre des Communications et des Médias<br>Ministre des Cultes
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Xavier Bettel]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#EEEEEE" | Vice-Premier ministre<br>Ministre de l'Économie<br>Ministre de la Sécurité intérieure<br>Ministre de la Défense
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Etienne Schneider]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Affaires étrangères et européennes<br>Ministre de l'Immigration et de l'Asile
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Jean Asselborn]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Justice
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[Félix Braz]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre du Travail, de l'Emploi et de l'Économie sociale et solidaire
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Nicolas Schmit]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Sécurité sociale<br>Ministre de la Coopération et de l'Action humanitaire<br>Ministre des Sports
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Romain Schneider]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre du Développement durable et des Infrastructures
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[François Bausch]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Agriculture, de la Viticulture et de la Protection des consommateurs<br>Ministre des Relations avec le Parlement
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Fernand Etgen]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Culture<br>Ministre du Logement
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Maggy Nagel]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Finances
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Pierre Gramegna]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Santé<br>Ministre de l'Égalité des chances
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Lydia Mutsch]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Intérieur<br>Ministre de la Fonction publique et de la Réforme administrative
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Daniel Kersch]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Éducation nationale, de l'Enfance et de la Jeunesse<br>Ministre de l'Enseignement supérieur et de la Recherche
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Claude Meisch]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Famille et de l'Intégration<br>Ministre de la Grande Région
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Corinne Cahen]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Environnement
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[Carole Dieschbourg]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| Secrétaire d'État au Développement durable et aux Infrastructures
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[Camille Gira]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| Secrétaire d'État à l'Économie<br>Secrétaire d'État à la Sécurité intérieure<br>Secrétaire d'État à la Défense
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Francine Closener]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| Secrétaire d'État à l'Éducation nationale, à l'Enfance et à la Jeunesse<br>Secrétaire d'État à l'Enseignement supérieur et à la Recherche<br>Secrétaire d'État au Logement
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| '''[[Marc Hansen (1971)|Marc Hansen]]'''
+| [[Parti démocratique (Luxembourg)|DP]]
+|}
+
+=== Remaniement du 18 décembre 2015 ===
+* Les nouveaux ministres sont indiqués en gras, ceux ayant changé d'attributions en italique.
+
+Maggy Nagel quitte le gouvernement. Xavier Bettel est nommé ministre de la Culture. Marc Hansen est nommé ministre du Logement et ministre délégué à l’Enseignement supérieur et à la Recherche. Guy Arendt est nommé secrétaire d’État à la Culture.
+
+À la suite du remaniement ministériel du {{date-|18 décembre 2015}}<ref>{{Lien web |langue=fr |titre=Arrêté grand-ducal du 18 décembre 2015 portant attribution des compétences ministérielles aux membres du Gouvernement. - Legilux |url=http://legilux.public.lu/eli/etat/leg/agd/2015/12/18/n4/jo |site=legilux.public.lu |consulté le=2018-06-07}}</ref>, le gouvernement est constitué comme suit.
+
+{| class="wikitable"
+|-
+! Portefeuille
+! colspan=2 | Titulaire
+! Parti
+|-
+| bgcolor="#DDDDDD" | '''[[Premier ministre du Luxembourg|Premier ministre]]'''<br>Ministre des Communications et des Médias<br>Ministre des Cultes<br>Ministre de la Culture
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| ''[[Xavier Bettel]]''
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#EEEEEE" | Vice-Premier ministre<br>Ministre de l'Économie<br>Ministre de la Sécurité intérieure<br>Ministre de la Défense
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Etienne Schneider]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Affaires étrangères et européennes<br>Ministre de l'Immigration et de l'Asile
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Jean Asselborn]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Justice
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[Félix Braz]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre du Travail, de l'Emploi et de l'Économie sociale et solidaire
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Nicolas Schmit]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Sécurité sociale<br>Ministre de la Coopération et de l'Action humanitaire<br>Ministre des Sports
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Romain Schneider]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre du Développement durable et des Infrastructures
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[François Bausch]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Agriculture, de la Viticulture et de la Protection des consommateurs<br>Ministre des Relations avec le Parlement
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Fernand Etgen]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Finances
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Pierre Gramegna]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Santé<br>Ministre de l'Égalité des chances
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Lydia Mutsch]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Intérieur<br>Ministre de la Fonction publique et de la Réforme administrative
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Daniel Kersch]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Éducation nationale, de l'Enfance et de la Jeunesse<br>Ministre de l'Enseignement supérieur et de la Recherche
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Claude Meisch]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Famille et de l'Intégration<br>Ministre de la Grande Région
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| [[Corinne Cahen]]
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Environnement
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[Carole Dieschbourg]]
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| bgcolor="#FFFFFF" | Ministre du Logement<br>Ministre délégué à l'Enseignement supérieur et à la Recherche
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| ''[[Marc Hansen (1971)|Marc Hansen]]''
+| [[Parti démocratique (Luxembourg)|DP]]
+|-
+| Secrétaire d'État au Développement durable et aux Infrastructures
+| {{Infobox Parti politique luxembourgeois/couleurs|DG}} |
+| [[Camille Gira]] <small>(décès le [[16 mai|16]]/[[Mai 2018|05]]/[[2018]])</small><br/>[[Claude Turmes]] <small>(à partir du [[20 juin|20]]/[[Juin 2018|05]]/[[2018]]<ref>{{Lien web |langue=fr |titre=Arrêté grand-ducal du 20 juin 2018 portant nomination de Monsieur Claude TURMES à la fonction de Secrétaire d’État. - Legilux |url=http://legilux.public.lu/eli/etat/leg/agd/2018/06/20/a496/jo |site=legilux.public.lu |consulté le=2018-07-08}}</ref>)</small>
+| [[Les Verts (Luxembourg)|Gréng]]
+|-
+| Secrétaire d'État à l'Économie<br>Secrétaire d'État à la Sécurité intérieure<br>Secrétaire d'État à la Défense
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Francine Closener]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| Secrétaire d'État à la Culture
+| {{Infobox Parti politique luxembourgeois/couleurs|DP}} |
+| '''[[Guy Arendt]]'''
+| [[Parti démocratique (Luxembourg)|DP]]
+|}
+
+== Notes et références ==
+{{Traduction/Référence|lb|Regierung Bettel-Schneider|1889657}}
+=== Notes ===
+{{Références|groupe=N}}
+
+=== Références ===
+{{Références}}
+
+== Voir aussi ==
+=== Articles connexes ===
+* [[Liste des gouvernements du Luxembourg]]
+* [[Gouvernement Juncker-Asselborn II]]
+* [[Élections législatives luxembourgeoises de 2013]]
+
+=== Lien externe ===
+* {{Lien web |langue=fr |titre=gouvernement.lu // Le gouvernement luxembourgeois |url=https://gouvernement.lu/fr.html |date=2017-06-13 |consulté le=2018-06-07}}
+
+{{Palette|Gouvernement Bettel-Schneider|Gouvernements du Luxembourg}}
+{{Portail|années 2010|politique au Luxembourg}}
+
+[[Catégorie:Gouvernement du Luxembourg|Bettel-Schneider]]
+[[Catégorie:2013 au Luxembourg]]
+[[Catégorie:2013 en politique]]

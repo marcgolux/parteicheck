@@ -1,0 +1,38 @@
+Die '''Regierung Frieden''' wurde in [[Luxemburg]] am 29. März 1958 von [[Liste der Premierminister von Luxemburg|Premierminister]] [[Pierre Frieden]] von der [[Chrëschtlech Sozial Vollekspartei]] (CSV) gebildet. Sie löste die [[Regierung Bech-Bodson]] ab und blieb bis zur Ablösung durch die [[Regierung Werner-Schaus I]] am 2. März 1959 im Amt. Der Regierung gehörten Vertreter der Chrëschtlech Sozial Vollekspartei (CSV) sowie der [[Lëtzebuerger Sozialistesch Aarbechterpartei]] (LSAP) an.
+
+== Minister ==
+Der Regierung gehörten folgende Minister an:
+{| class="wikitable"
+|-
+! Amt !! Amtsinhaber !! Partei !! Beginn der Amtszeit !! Ende der Amtszeit
+|-
+| [[Liste der Premierminister von Luxemburg|Premierminister]], Staatsminister || [[Pierre Frieden]] || [[Chrëschtlech Sozial Vollekspartei|CSV]] || 29. März 1958 || 2. März 1959
+|-
+| Bildungsminister und Innenminister || Pierre Frieden || CSV || 29. März 1958 || 2. März 1959
+|-
+| Minister für Familien und Bevölkerung || Pierre Frieden || CSV || 29. März 1958 || 2. März 1959
+|-
+| [[Liste der Außenminister Luxemburgs|Außenminister]] und Außenhandelsminister || [[Joseph Bech]] || CSV || 29. März 1958 || 2. März 1959
+|-
+| Justizminister, Minister für öffentliche Arbeiten und [[Liste der Verkehrsminister Luxemburgs|Verkehrsminister]] || [[Victor Bodson]] ||  [[Lëtzebuerger Sozialistesch Aarbechterpartei|LSAP]] || 29. März 1958 || 2. März 1959
+|-
+| Minister für Arbeit, soziale Sicherheit und Bergbau || [[Nicolas Biever]] || LSAP || 29. März 1958 || 2. März 1959
+|-
+| Minister für soziale Fürsorge|| Nicolas Biever || LSAP || 29. März 1958 || 2. März 1959
+|-
+| Finanzminister und [[Liste der Verteidigungsminister Luxemburgs|Verteidigungsminister]] || [[Pierre Werner]] || CSV || 29. März 1958 || 2. März 1959
+|-
+| Landwirtschaftsminister und Minister für Volksgesundheit || [[Emile Colling]] || CSV || 29. März 1958 || 2. März 1959
+|-
+| Wirtschaftsminister || [[Paul Wilwertz]] || LSAP || 29. März 1958 || 2. März 1959
+|}
+
+== Weblinks ==
+* [https://web.archive.org/web/20171230155752/https://www.gouvernement.lu/1828371/Gouvernements_depuis_1848-version_2011.pdf ''Les gouvernements du Grand-Duché de Luxembourg depuis 1848''], Ausgabe 2011
+* [http://www.kolumbus.fi/~mb3069/dokumentit/frieden.htm Regierung Frieden]
+* [http://rulers.org/luxgov.html Luxembourg: Key Ministries]
+
+{{Navigationsleiste Luxemburgische Regierungen}}
+
+[[Kategorie:Kabinett (Luxemburg)|Frieden]]
+[[Kategorie:Große Koalition]]

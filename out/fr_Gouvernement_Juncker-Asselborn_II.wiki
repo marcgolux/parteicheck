@@ -1,0 +1,318 @@
+{{ébauche|politique luxembourgeoise}}
+{{Infobox Gouvernement
+| nom              = Gouvernement Juncker-Asselborn II<br/>''Regierung Juncker-Asselborn II'' {{lb}}
+| pays             = Luxembourg
+| régime           = [[Grand-Duché de Luxembourg]]
+| image           = Juncker Asselborn 2015 (cropped).jpg
+| taille image    = 
+| légende         = Jean-Claude Juncker et Jean Asselborn en 2015.
+| blason           = 
+| taille blason    = 
+| variante         = 
+<!-- Informations générales -->
+| titre président  = [[Grand-duc de Luxembourg|Grand-Duc]]
+| président        = [[Henri (grand-duc de Luxembourg)|Henri de Luxembourg]]
+| titre chef       = [[Premier ministre du Luxembourg|Premier ministre]]
+| chef             = [[Jean-Claude Juncker]]
+| titre chef2      = Vice-Premier ministre
+| chef2            = [[Jean Asselborn]]
+| élection         = [[Élections législatives luxembourgeoises de 2009|7 juin 2009]]
+| législature      = {{XXIIe}}
+| début            = 23-07-2009
+| fin              = 4-12-2013
+<!-- Composition initiale -->
+| coalition        = [[Parti chrétien-social (Luxembourg)|CSV]]-[[Parti ouvrier socialiste luxembourgeois|LSAP]]
+| parti politique  = 
+| ministres        = 15
+| secrétaires      = 0
+| femmes           = 4
+| hommes           = 11
+| age              = 53 ans et 2 mois
+<!-- Représentation -->
+| parlement        = [[Chambre des députés (Luxembourg)|Chambre des députés]]
+| sièges           = {{Infobox Parti politique/Sièges|39|60|hex=#FF911D}}
+| opposition       = 
+| précédent        = [[Gouvernement Juncker-Asselborn I]]
+| suivant          = [[Gouvernement Bettel I]]
+}}
+
+Le '''gouvernement Juncker-Asselborn II''' ({{Langue avec nom|lb|''Regierung Juncker-Asselborn II''}}), est le [[Politique au Luxembourg|gouvernement]] du [[Luxembourg]] en fonction du {{Date|23 juillet 2009}} au {{Date|4 décembre 2013}}.
+
+== Les élections ==
+Le [[Parti chrétien-social (Luxembourg)|Parti chrétien-social]] sort vainqueur du scrutin du {{date|7 juin 2009}}. Il obtient 38,04 % des suffrages et 26 mandats. Son partenaire de coalition, le [[Parti ouvrier socialiste luxembourgeois]], perd un siège et ne dispose plus que de 13 élus à la nouvelle [[Chambre des députés (Luxembourg)|Chambre des députés]]. Il reste cependant la deuxième formation politique du pays en nombre de mandats. Le [[Parti démocratique (Luxembourg)|Parti démocratique]], qui avait déjà subi des pertes importantes aux élections précédentes en 2004, ne garde plus que neuf sièges (10 en 2004 et 15 en 1999). Le parti écologiste [[Déi Gréng]] confirme ses bons résultats de 2004 et parvient à se maintenir à sept mandats. L’ADR, qui en {{date|avril 2006}} a changé son nom d’Aktiounskomitee fir Demokratie a Rentegerechtegkeet en Alternativ Demokratesch Reformpartei, ne réussit pas à élargir sa base électorale et n’obtient que quatre sièges (cinq en 2004). Par contre, le parti de gauche Déi Lénk, absent entre 2004 et 2009, est à nouveau présent au sein de la Chambre des députés avec un élu. Les deux autres formations inscrites aux élections, le Parti communiste et la [[Biergerlëscht]], ne gagnent aucun siège. À l’issue du scrutin, le Parti chrétien-social entame des négociations de coalition avec le Parti ouvrier socialiste luxembourgeois pour former « un gouvernement de la continuité et de la responsabilité ». L’accord de coalition est signé le {{date|20 juillet}} et trois jours plus tard a lieu la cérémonie d’assermentation du nouveau gouvernement au [[château de Colmar-Berg]].
+
+== Composition ==
+=== Initiale (23 juillet 2009) ===
+À la suite des élections législatives du {{date|7 juin 2009}}, le gouvernement est constitué comme suit.
+
+{| class="wikitable"
+|-
+! scope=col | Portefeuille
+! colspan=2 scope=col | Titulaire
+! scope=col | Parti
+|-
+| bgcolor="#DDDDDD" | '''[[Premier ministre du Luxembourg|Premier ministre]]'''<br>Ministre d'État<br/>Ministre du Trésor
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Jean-Claude Juncker]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#EEEEEE" | Vice-Premier ministre<br>Ministre des Affaires étrangères
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Jean Asselborn]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Famille et de l'Intégration<br>Ministre de la Coopération et de l'Aide humanitaire
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Marie-Josée Jacobs]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Éducation nationale et de la Formation professionnelle
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Mady Delvaux-Stehres]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Finances
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Luc Frieden]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Justice<br>Ministre de Fonction publique et de la Réforme administrative<br>Ministre de l'Enseignement supérieur et de la Recherche<br>Ministre des Communications et des Médias<br>Ministre de la Religion
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[François Biltgen]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Économie et du Commerce extérieur
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Jeannot Krecké]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Santé<br>Ministre de la Sécurité sociale
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Mars Di Bartolomeo]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Intérieur et à la Grande Région<br>Ministre de la Défense
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Jean-Marie Halsdorf]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | Ministre du Développement durable et des Infrastructures
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Claude Wiseler]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | Ministre du Travail, de l'Emploi et de l'Immigration
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Nicolas Schmit]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Culture<br>Ministre des Relations avec le Parlement<br>Ministre de la Simplification administrative <small>(auprès du Premier ministre)</small><br>Ministre déléguée à la Fonction publique et la Réforme administrative
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Octavie Modert]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | Ministre du Logement<br>Ministre délégué pour le Développement durable et les Infrastructures
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Marco Schank]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Classes moyennes et du Tourisme<br>Ministre de l'Égalité des chances
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Françoise Hetto-Gaasch]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Agriculture, de la Viticulture et du Développement rural<br>Ministre des Sports<br>Ministre délégué à l'Économie solidaire
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Romain Schneider]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|}
+
+=== Remaniement du {{date|1er février 2012}} ===
+[[Jeannot Krecké]] quitte le gouvernement. Entre au gouvernement [[Étienne Schneider]] qui est nommé ministre de l'Économie et du Commerce extérieur.
+
+À la suite du remaniement ministériel du {{date|1er février 2012}}, le gouvernement est constitué comme suit.
+
+{| class="wikitable"
+|-
+! scope=col | Portefeuille
+! colspan=2 scope=col | Titulaire
+! scope=col | Parti
+|-
+| bgcolor="#DDDDDD" | '''[[Premier ministre du Luxembourg|Premier ministre]]'''<br>Ministre d'État<br/>Ministre du Trésor
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Jean-Claude Juncker]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#EEEEEE" | Vice-Premier ministre<br>Ministre des Affaires étrangères
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Jean Asselborn]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Famille et de l'Intégration<br>Ministre de la Coopération et de l'Aide humanitaire
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Marie-Josée Jacobs]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Éducation nationale et de la Formation professionnelle
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Mady Delvaux-Stehres]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Finances
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Luc Frieden]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Justice<br>Ministre de Fonction publique et de la Réforme administrative<br>Ministre de l'Enseignement supérieur et de la Recherche<br>Ministre des Communications et des Médias<br>Ministre de la Religion
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[François Biltgen]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Santé<br>Ministre de la Sécurité sociale
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Mars Di Bartolomeo]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Intérieur et à la Grande Région<br>Ministre de la Défense
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Jean-Marie Halsdorf]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | Ministre du Développement durable et des Infrastructures
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Claude Wiseler]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | Ministre du Travail, de l'Emploi et de l'Immigration
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Nicolas Schmit]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Culture<br>Ministre des Relations avec le Parlement<br>Ministre de la Simplification administrative <small>(auprès du Premier ministre)</small><br>Ministre déléguée à la Fonction publique et la Réforme administrative
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Octavie Modert]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | Ministre du Logement<br>Ministre délégué pour le Développement durable et les Infrastructures
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Marco Schank]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Classes moyennes et du Tourisme<br>Ministre de l'Égalité des chances
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Françoise Hetto-Gaasch]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Agriculture, de la Viticulture et du Développement rural<br>Ministre des Sports<br>Ministre délégué à l'Économie solidaire
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Romain Schneider]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Économie et du Commerce extérieur
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Étienne Schneider]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|}
+
+=== Remaniement du 30 avril 2013 ===
+[[François Biltgen]] et [[Marie-Josée Jacobs]] quittent le gouvernement. [[Jean-Claude Juncker]] est nommé ministre des Cultes. [[Luc Frieden]] est nommé ministre des Communications et des Médias. [[Octavie Modert]] est nommée ministre de la Justice et ministre de la Fonction publique et de la Réforme administrative. Entrent au gouvernement [[Marc Spautz]] et [[Martine Hansen]]. Marc Spautz est nommé ministre de la Famille et de l'Intégration, ministre de la Coopération et de l'Action humanitaire et ministre aux Relations avec le Parlement. Martine Hansen est nommée ministre de l'Enseignement supérieur et de la Recherche.
+
+À la suite du remaniement ministériel du {{date|30 avril 2013}}, le gouvernement est constitué comme suit.
+
+{| class="wikitable"
+|-
+! scope=col | Portefeuille
+! colspan=2 scope=col | Titulaire
+! scope=col | Parti
+|-
+| bgcolor="#DDDDDD" | '''[[Premier ministre du Luxembourg|Premier ministre]]'''<br>Ministre d'État<br/>Ministre du Trésor<br/>Ministre des Cultes
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Jean-Claude Juncker]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#EEEEEE" | Vice-Premier ministre<br>Ministre des Affaires étrangères
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Jean Asselborn]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Éducation nationale et de la Formation professionnelle
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Mady Delvaux-Stehres]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Finances<br/>Ministre des Communications et des Médias
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Luc Frieden]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Santé<br>Ministre de la Sécurité sociale
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Mars Di Bartolomeo]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Intérieur et à la Grande Région<br>Ministre de la Défense
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Jean-Marie Halsdorf]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | Ministre du Développement durable et des Infrastructures
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Claude Wiseler]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | Ministre du Travail, de l'Emploi et de l'Immigration
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Nicolas Schmit]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Justice<br/>Ministre de la Culture<br>Ministre de la Fonction publique et à la Réforme administrative<br/>Ministre à la Simplification administrative <small>(auprès du Premier ministre)</small>
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Octavie Modert]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | Ministre du Logement<br>Ministre délégué pour le Développement durable et les Infrastructures
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Marco Schank]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | Ministre des Classes moyennes et du Tourisme<br>Ministre de l'Égalité des chances
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Françoise Hetto-Gaasch]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Agriculture, de la Viticulture et du Développement rural<br>Ministre des Sports<br>Ministre délégué à l'Économie solidaire
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Romain Schneider]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Économie et du Commerce extérieur
+| {{Infobox Parti politique luxembourgeois/couleurs|LSAP}} |
+| [[Étienne Schneider]]
+| [[Parti ouvrier socialiste luxembourgeois|LSAP]]
+|-
+| bgcolor="#FFFFFF" | Ministre de la Famille et de l'Intégration<br/>Ministre de la Coopération et de l'Action humanitaire<br/>Ministre aux Relations avec le Parlement
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Marc Spautz]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|-
+| bgcolor="#FFFFFF" | Ministre de l'Enseignement supérieur et de la Recherche
+| {{Infobox Parti politique luxembourgeois/couleurs|CSV}} |
+| [[Martine Hansen]]
+| [[Parti populaire chrétien social (Luxembourg)|CSV]]
+|}
+
+== Notes et références ==
+* {{Les gouvernements du Grand-Duché de Luxembourg depuis 1848}}
+
+== Voir aussi ==
+=== Articles connexes ===
+* [[Politique du Luxembourg]]
+* [[Liste des gouvernements du Luxembourg]]
+* [[Gouvernement Juncker-Asselborn I]]
+
+{{Palette|Gouvernements du Luxembourg}}
+{{Portail|années 2010|politique au Luxembourg}}
+
+[[Catégorie:Gouvernement du Luxembourg|Juncker-Asselborn II]]
+[[Catégorie:2009 en politique]]
+[[Catégorie:2009 au Luxembourg]]

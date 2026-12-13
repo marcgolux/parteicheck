@@ -1,0 +1,84 @@
+{{Infobox Regierung
+|Name              = Regierung Juncker-Asselborn II
+|Regierung         = [[Luxemburgische Regierung|Regierung des Großherzogtums Luxemburg]]
+|Bild              = Juncker EPP Summit October 2010.jpg
+|Legende           = Jean-Claude Juncker
+|Titel Chef        = [[Premierminister von Luxemburg|Premierminister]]
+|Chef              = [[Jean-Claude Juncker]]
+|Wahl              = [[Kammerwahl 2009|2009]]
+|Legislaturperiode = [[Kammerwahl 2009|22.]]
+|Ernannt durch     = [[Großherzog von Luxemburg|Großherzog]] [[Henri (Luxemburg)|Henri]]
+|Beginn            = 2009-07-23
+|Ende              = 2013-12-04
+|Vorgänger         = [[Regierung Juncker-Asselborn I]]
+|Nachfolger        = [[Regierung Bettel-Schneider]]
+|Koalition         = [[Schwarz-rote Koalition|CSV, LSAP]]
+|Minister          = 15
+|Parlament         = [[Abgeordnetenkammer (Luxemburg)|luxemburgische Abgeordnetenkammer]]
+|Sitze             = 39
+|Gesamtsitze       = 60
+}}
+Die '''Regierung Juncker-Asselborn II''', alternativ auch '''Regierung Juncker IV''', war eine Regierung [[Luxemburg]]s, die vom 23. Juli 2009 bis zum 4. Dezember 2013 im Amt war.
+
+Die Regierung wurde am 23. Juli 2009 vereidigt. Sie stützte sich unter der Führung von [[Jean-Claude Juncker]] wie auch in den fünf Jahren davor auf eine große Koalition aus [[Chrëschtlech Sozial Vollekspartei|Christlich Sozialer Volkspartei]] (CSV) und der [[Lëtzebuerger Sozialistesch Aarbechterpartei|Luxemburgischen Sozialistischen Arbeiterpartei]] (LSAP). Die LSAP entzog wegen einer Geheimdienstaffäre der Regierung am 10. Juli 2013 das Vertrauen, so dass am 20. Oktober 2013 [[vorgezogene Neuwahl]]en stattfanden.
+
+== Zusammensetzung des Kabinetts ==
+{| class="wikitable"
+|+ Kabinett Jean-Claude Juncker IV – 23. Juli 2009 – 4. Dezember 2013
+|- class="hintergrundfarbe8"
+! Name
+! Amt
+! Partei
+|-
+| [[Jean-Claude Juncker]] || Premierminister<br />Staatsminister<br />Schatzminister<br />Kultusminister <small>ab dem 30. April 2013</small>|| [[Chrëschtlech Sozial Vollekspartei|CSV]]
+|-
+| [[Jean Asselborn]] || Außenminister<br />Vizepremierminister || [[Lëtzebuerger Sozialistesch Aarbechterpartei|LSAP]]
+|-
+| [[Marie-Josée Jacobs]] || Ministerin für Familie und Integration <small>bis zum 30. April 2013</small><br />Ministerin für Kooperation und humanitäre Aktion <small>bis zum 30. April 2013</small>|| CSV
+|-
+| [[Mady Delvaux-Stehres]] || Ministerin für Bildung und berufliche Ausbildung || LSAP
+|-
+| [[Luc Frieden]] || Finanzminister<br />Minister für Kommunikation und Medien <small>ab dem 30. April 2013</small> || CSV
+|-
+| [[François Biltgen]] || Justizminister <small>bis zum 30. April 2013</small><br /> Minister für den öffentlichen Dienst und administrative Reform <small>bis zum 30. April 2013</small><br />Minister für Hochschule und Forschung <small>bis zum 30. April 2013</small><br />Minister für Kommunikation und Medien <small>bis zum 30. April 2013</small><br />Kultusminister <small>bis zum 30. April 2013</small> || CSV
+|-
+| [[Jeannot Krecké]] || Minister für Wirtschaft und Außenhandel <small>bis zum 1. Februar 2012</small> || LSAP
+|-
+| [[Mars Di Bartolomeo]] || Minister für Gesundheit und soziale Sicherheit || LSAP
+|-
+| [[Marco Schank]] || Minister für Wohnungsbau<br />Delegierter Minister für nachhaltige Entwicklung und Infrastruktur || CSV
+|-
+| [[Jean-Marie Halsdorf]] || Minister für Inneres und Großregion<br />Verteidigungsminister || CSV
+|-
+| [[Claude Wiseler]] || Minister für nachhaltige Entwicklung und Infrastruktur || CSV
+|-
+| [[Nicolas Schmit]] || Minister für Arbeit, Beschäftigung und Immigration || LSAP
+|-
+| [[Françoise Hetto-Gaasch]] || Ministerin für den Mittelstand und Tourismus<br />Ministerin für Chancengleichheit || CSV
+|-
+| [[Octavie Modert]] || Ministerin für Kultur<br />Ministerin für die Beziehungen zum Parlament <small>bis zum 30. April 2013</small><br />Ministerin für die administrative Vereinfachung gegenüber dem Premierminister<br />(Delegierte) Ministerin für den öffentlichen Dienst und administrative Reform<br />Justizministerin <small>ab dem 30. April 2013</small> || CSV
+|-
+| [[Romain Schneider]] || Minister für Landwirtschaft, Weinbau und ländliche Entwicklung<br />Sportminister<br />Delegierter Minister für die Solidarwirtschaft || LSAP
+|-
+| [[Etienne Schneider]] || Minister für Wirtschaft und Außenhandel <small>ab dem 1. Februar 2012</small> || LSAP
+|-
+| [[Marc Spautz]] || Minister für Familie und Integration <small>ab dem 30. April 2013</small><br />Minister für Kooperation und humanitäre Aktion <small>ab dem 30. April 2013</small><br />Minister für die Beziehungen zum Parlament <small>ab dem 30. April 2013</small> || CSV
+|-
+| [[Martine Hansen]] || Ministerin für Hochschule und Forschung <small>ab dem 30. April 2013</small> || CSV
+|-
+|colspan="3"| <small>Quelle: [https://www.gouvernement.lu/1722064/20130430-20131204 Service Information et Presse]</small>
+|}
+
+== Weblinks ==
+* [https://gouvernement.lu/de/gouvernement/anciens-membres-gouvernement/juncker-asselborn-II.html Regierung Juncker-Asselborn II] auf der Website der luxemburgischen Regierung
+<!--- nicht mehr verfügbar
+* [http://www.gouvernement.lu/970133/20090723-20120201 Offizielle Kabinettsliste 23. Juli 2009 – 1. Februar 2012]
+* [http://www.gouvernement.lu/969941/20120201-20130430 Offizielle Kabinettsliste 1. Februar 2012 – 30. April 2013]
+* [https://www.gouvernement.lu/1722064/20130430-20131204 Offizielle Kabinettsliste 30. April 2013 – 4. Dezember 2013]
+--->
+{{Navigationsleiste Luxemburgische Regierungen}}
+
+[[Kategorie:Kabinett (Luxemburg)|JunckerAsselborn #02]]
+[[Kategorie:Aufgelöst 2013]]
+[[Kategorie:Jean-Claude Juncker]]
+[[Kategorie:Große Koalition]]
