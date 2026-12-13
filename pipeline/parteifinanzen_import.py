@@ -31,8 +31,9 @@ PARTEIEN = [('piraten', r'pirat'), ('csv', r'(^|[^a-z])csv'), ('dp', r'(^|[^a-z]
 PARTEI_IDS = [p for p, _ in PARTEIEN]
 
 N = {'type': ['number', 'null']}
+Z = {'type': 'number'}                     # Bilanz-Schema: Unions sind begrenzt (max. 16) → fehlende Werte über „fehlend“
 _gruppe = lambda felder: {'type': 'object', 'additionalProperties': False, 'required': list(felder),
-                          'properties': {k: dict(N, description=v) for k, v in felder.items()}}
+                          'properties': {k: dict(Z, description=v) for k, v in felder.items()}}
 EINNAHMEN = {
     'dotation': 'Financement public: dotation annuelle (montant forfaitaire + variable), ohne Wahlkampferstattung',
     'wahlkampf': 'Financement public: remboursement / participation aux frais de campagnes électorales',
@@ -59,7 +60,7 @@ BILANZ = {
     'ergebnis': 'Résultat de l\'exercice: Gewinn positiv, Verlust negativ'}
 SCHEMA_BILANZ = {
     'type': 'object', 'additionalProperties': False,
-    'required': ['lesbar', 'partei', 'geschaeftsjahr', 'einnahmen', 'ausgaben', 'bilanz', 'vorjahr', 'hinweis'],
+    'required': ['lesbar', 'partei', 'geschaeftsjahr', 'einnahmen', 'ausgaben', 'bilanz', 'vorjahr', 'fehlend', 'hinweis'],
     'properties': {
         'lesbar': {'type': 'boolean', 'description': 'false, wenn Zahlen nicht sicher lesbar sind'},
         'partei': {'type': 'string', 'description': 'Name der Partei wie im Dokument'},
@@ -68,6 +69,10 @@ SCHEMA_BILANZ = {
         'vorjahr': _gruppe({'einnahmen_gesamt': 'Summe Erträge des Vorjahres, falls als Vergleichsspalte angegeben',
                             'ausgaben_gesamt': 'Summe Aufwendungen des Vorjahres, falls angegeben',
                             'aktiva': 'Bilanzsumme des Vorjahres, falls angegeben'}),
+        'fehlend': {'type': 'array', 'items': {'type': 'string', 'enum': [f'{g}.{k}' for g, d in
+                    (('einnahmen', EINNAHMEN), ('ausgaben', AUSGABEN), ('bilanz', BILANZ)) for k in d] +
+                    ['vorjahr.einnahmen_gesamt', 'vorjahr.ausgaben_gesamt', 'vorjahr.aktiva']},
+                    'description': 'alle Felder, die im Dokument nicht vorkommen oder unleserlich sind (dort 0 eintragen)'},
         'hinweis': {'type': 'string', 'description': 'kurz auf Deutsch: Besonderheiten (z. B. nur Einnahmen-Ausgaben-Rechnung, '
                                                      'Konten der Sektionen enthalten/nicht enthalten, unleserliche Stellen); sonst ""'}}}
 ANWEISUNG_BILANZ = """Das Dokument enthält die Jahresrechnung („comptes et bilan“) einer luxemburgischen politischen Partei,
@@ -76,11 +81,11 @@ wie sie nach dem Parteienfinanzierungsgesetz von 2007 bei der Chamber hinterlegt
 - Nimm die Spalte des Geschäftsjahres, nicht die Vergleichsspalte des Vorjahres (die gehört nach „vorjahr“).
 - Ordne jede Ertrags- und Aufwandszeile genau einem Feld zu, so dass die Felder zusammen die Summe ergeben. Fasse
   Unterpositionen zusammen. Was nicht passt, kommt in „sonstige“.
-- Steht eine Position nicht im Dokument, setze null (nicht 0). Erfinde nichts, rechne nichts aus, was nicht dasteht;
+- Steht eine Position nicht im Dokument, trage 0 ein UND nimm das Feld in „fehlend“ auf (ein echter Betrag 0,00 gehört nicht nach „fehlend“). Erfinde nichts, rechne nichts aus, was nicht dasteht;
   nur Summen über Unterpositionen eines Feldes darfst du bilden.
 - Alte Dokumente (vor 2013) haben oft ein anderes Schema oder nur eine Einnahmen-Ausgaben-Rechnung: ordne sinngemäß zu
   und vermerke es im Hinweis.
-- Ist ein Betrag unleserlich, setze null und vermerke es; ist das ganze Dokument nicht sicher lesbar, lesbar=false."""
+- Ist ein Betrag unleserlich, 0 + „fehlend“ und im Hinweis vermerken; ist das ganze Dokument nicht sicher lesbar, lesbar=false."""
 
 FESTSTELLUNG = {'type': 'object', 'additionalProperties': False,
                 'required': ['partei', 'partei_name', 'art', 'text_de', 'text_fr', 'text_lb', 'seite'],
@@ -208,6 +213,10 @@ def batch_abholen(client, zustand, extrakt, docs):
                 x = json.loads(next(c.text for c in m.content if c.type == 'text'))
             except Exception as e:
                 print('Antwort nicht lesbar:', url[-50:], repr(e)[:80]); fehler += 1; continue
+            for pfad in x.pop('fehlend', []):          # fehlende Werte als null speichern
+                g, k = pfad.split('.')
+                if isinstance(x.get(g), dict) and k in x[g]:
+                    x[g][k] = None
             x['_modell'] = m.model
             x['_gelesen'] = datetime.date.today().isoformat()
             x['_tokens'] = [m.usage.input_tokens, m.usage.output_tokens]
@@ -312,7 +321,9 @@ def seite(docs, extrakt):
             vj = extrakt[z['quelle']]['vorjahr']
             if v and vj['einnahmen_gesamt'] is not None and not nah(vj['einnahmen_gesamt'], v['einnahmen']['gesamt'], 0.05):
                 v['pruef'].append(f'Folgejahr nennt andere Vorjahreseinnahmen ({vj["einnahmen_gesamt"]:,.0f} €)')
+    q = json.loads(QUELLEN.read_text(encoding='utf-8')) if QUELLEN.exists() else {}
     return {'stand': datetime.date.today().isoformat(), 'quelle_seite': SEITEN[0],
+            'wahlen': q.get('wahlen', {}), 'parteien_extra': q.get('parteien_extra', []),
             'parteien': jahre, 'berichte': berichte,
             'dokumente': len(docs), 'gelesen': sum(1 for u in docs if u in extrakt)}
 
