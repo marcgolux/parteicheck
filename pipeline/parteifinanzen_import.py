@@ -214,7 +214,8 @@ def batch_abholen(client, zustand, extrakt, docs):
             extrakt[url] = x; ok += 1
         else:
             fehler += 1
-            print('nicht gelesen:', url[-60:], r.result.type, getattr(getattr(r.result, 'message', None), 'stop_reason', ''))
+            info = r.result.error.error if r.result.type == 'errored' else getattr(getattr(r.result, 'message', None), 'stop_reason', '')
+            print('nicht gelesen:', url[-60:], r.result.type, str(info)[:400])
     print(f'Batch {bid}: {ok} gelesen, {fehler} Fehler (werden beim nächsten Lauf neu versucht)')
     zustand.pop('batch', None); zustand.pop('batch_urls', None)
     return True
@@ -266,8 +267,8 @@ def seite(docs, extrakt):
     cc_dot = {}                                             # (partei, jahr) -> Dotation laut Cour des comptes
     for u, d in docs.items():
         x = extrakt.get(u)
-        if not x or d['art'] != 'cc':
-            continue
+        if not x or d['art'] != 'cc' or x['art'] != 'jahresbericht':
+            continue                                        # Regel: nur reguläre Jahresberichte, keine Sonderberichte
         j = x['geschaeftsjahr']
         for z in x['dotation_tabelle']:
             if z['partei'] != 'andere':

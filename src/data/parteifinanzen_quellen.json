@@ -1,13 +1,6 @@
 {
- "_hinweis": "Zusätzliche Dokumente für die Rubrik Parteifinanzen, die nicht auf chd.lu/de/parteienfinanzierung verlinkt sind. Gleiche Regeln für alle Parteien: jeder Sonderbericht der Cour des comptes zu einer Partei oder Fraktion/Sensibilité gehört hierher.",
- "dokumente": [
-  {
-   "url": "https://cour-des-comptes.public.lu/dam-assets/fr/rapports/rapports-speciaux/2026/rs-sensibilit-politique-piraten-vf.pdf",
-   "art": "cc",
-   "jahr": 2026,
-   "titel": "Rapport spécial: Sensibilité politique Piraten (2026)"
-  }
- ],
+ "_hinweis": "Zusätzliche Dokumente für die Rubrik Parteifinanzen, die nicht auf chd.lu/de/parteienfinanzierung verlinkt sind. Regel (Marc, 2026-12-13): nur reguläre Jahresberichte der Cour des comptes, keine Sonderberichte zu einzelnen Parteien oder Fraktionen – gilt für alle.",
+ "dokumente": [],
  "wahlen": {
   "_quelle": "elections.public.lu (2009–2023, Stimmenanteil national, ungewichtet); 2004: en.wikipedia.org/wiki/2004_Luxembourg_general_election",
   "2004": {
