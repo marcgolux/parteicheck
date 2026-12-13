@@ -4,9 +4,13 @@ jobs:
   p:
     runs-on: ubuntu-latest
     continue-on-error: true
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: main, path: site }
+      - uses: actions/checkout@v4
+        with: { ref: claude/presse-tageblatt-1797173525, path: srcrepo }
       - run: |
           set +e
           python3 mh.py || echo "::warning::exit $?"
