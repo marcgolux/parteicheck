@@ -30,7 +30,8 @@
    ],
    "sitemap": [
     "https://jornal24.lu/sitemap.xml"
-   ]
+   ],
+   "hinweis": "Domain zeigt am 13.12.2026 auf eine Parkseite (parkingcrew.net)"
   },
   {
    "id": "chd",
@@ -70,9 +71,18 @@
   },
   {
    "id": "lessentiel",
-   "name": "L'essentiel",
+   "name": "L'essentiel (FR)",
    "sprache": "fr",
    "rss_seite": "https://www.lessentiel.lu/fr/flux-rss"
+  },
+  {
+   "id": "lessentiel-de",
+   "name": "L'essentiel (DE)",
+   "sprache": "de",
+   "rss": [
+    "https://partner-feeds.lessentiel.lu/rss/lessentiel-de/luxemburg",
+    "https://partner-feeds.lessentiel.lu/rss/lessentiel-de"
+   ]
   },
   {
    "id": "reporter",
