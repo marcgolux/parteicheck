@@ -17,15 +17,7 @@ jobs:
       - name: Presse-Import testen
         continue-on-error: true
         timeout-minutes: 15
-        run: echo skip | tee probe/probe/presse-log.txt
-      - name: Feed-Kandidaten
-        continue-on-error: true
-        run: |
-          for u in https://www.chd.lu/fr/breves ; do
-            printf "%s " $u; curl -s -A "Mozilla/5.0 (compatible; parteicheck-presserevue/1.0)" -o /tmp/x -w "%{http_code} %{size_download} %{time_total}\n" -m 25 -L $u; head -c 1500 /tmp/x | tr '\n' ' ' | cut -c1-1500; echo
-          done 2>&1 | tee -a probe/probe/presse-log.txt
-          curl -s -A "Mozilla/5.0" -m 20 https://www.chd.lu/fr/actualites | grep -oiE '<a [^>]*href="/fr/[^"]+"[^>]*>[^<]{0,120}' | sort | uniq | head -150 | tee -a probe/probe/presse-log.txt
-          curl -s -A "Mozilla/5.0" -m 20 https://www.chd.lu/fr/actualites | grep -oiE '(datetime="[^"]+"|[0-9]{2}/[0-9]{2}/[0-9]{4}|class="[^"]*(teaser|card|news|date)[^"]*")' | head -40 | tee -a probe/probe/presse-log.txt
+        run: python3 srcrepo/pipeline/presse_import.py site --test | tee probe/probe/presse-log.txt
       - name: Ergebnis sichern
         working-directory: probe
         run: |
