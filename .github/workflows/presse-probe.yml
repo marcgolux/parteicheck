@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Newsseiten prüfen
         continue-on-error: true
-        timeout-minutes: 25
+        timeout-minutes: 15
         run: python3 probe/presse_probe.py probe/presse.json
       - name: Ergebnis sichern
         run: |
