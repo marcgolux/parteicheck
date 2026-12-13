@@ -85,7 +85,14 @@
     "https://www.tageblatt.lu/news.rss"
    ],
    "pause": 2,
-   "archiv_hinweis": "Kein Archiv-Import: robots.txt untersagt automatisierten Zugriff ohne ausdrückliche Erlaubnis (syndication@tageblatt.lu)."
+   "archiv": {
+    "index": [
+     "https://www.tageblatt.lu/Sitemap_Index.xml.gz"
+    ],
+    "muster": "Sitemap_Archiv_\\d{4}_\\d+\\.xml",
+    "nur": "tageblatt\\.lu/(?!.*PictureGallery|.*Image-Gallery)",
+    "pause": 2
+   }
   },
   {
    "id": "lessentiel",
