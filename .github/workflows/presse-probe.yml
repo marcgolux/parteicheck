@@ -6,18 +6,9 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: probe
-        run: |
-          set +e
-          UA="Mozilla/5.0 (compatible; parteicheck-presserevue/1.0; +https://parteicheck.lu)"
-          set +e
-          curl -s -m 20 -A "$UA" https://gouvernement.lu/fr/actualites/toutes_actualites.rss | head -c 2500
-          echo "=== Feed-Items roh"
-          for u in https://www.tageblatt.lu/news.rss https://land.lu/feed/ https://www.reporter.lu/feed/ https://www.rtl.lu/rss/national https://partner-feeds.lessentiel.lu/rss/lessentiel-fr/luxembourg https://woxx.lu/feed/; do echo "=== $u"; curl -s -m 20 -A "$UA" $u | python3 -c "
-          import sys,re; s=sys.stdin.read(); its=re.findall(r'<item>(.*?)</item>',s,re.S)
-          print(len(its)); [print(re.sub(r'<description>.*?</description>|<content:encoded>.*?</content:encoded>','<desc/>',i,flags=re.S)[:900].replace(chr(10),' ')) for i in its[:2]]
-          import collections; print(collections.Counter(t for i in its for t in re.findall(r'<(\w[\w:]*)',i)))
-          print('cats', collections.Counter(c for i in its for c in re.findall(r'<category[^>]*>(?:<!\[CDATA\[)?([^<\]]*)',i)).most_common(25))
-          "; done
-          echo "=== Jugend"
-          for u in https://www.csj.lu https://jdl.lu https://www.jsl.lu https://jonkgreng.lu https://www.adrenalin.lu https://www.jonklenk.lu https://www.jonk-piraten.lu https://piraten.lu ; do printf "%s " $u; curl -s -m 15 -A "$UA" -o /tmp/x -w "%{http_code} %{url_effective}\n" -L $u; grep -oiE '<link[^>]+(rss|atom)[^>]*>' /tmp/x | head -3; done
+      - uses: actions/checkout@v4
+        with: { ref: main, path: site }
+      - uses: actions/checkout@v4
+        with: { ref: claude/presse-ausbau-1797166053, path: srcrepo }
+      - name: Test
+        run: python3 srcrepo/pipeline/presse_import.py site --test
