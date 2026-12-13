@@ -1,5 +1,5 @@
 {
- "hinweis": "Quellen der Presserevue. Nur Titel, Datum und Link werden übernommen, kein Text. Mediahuis-Titel (Wort, Luxembourg Times, Virgule, Contacto) sind ausgenommen: deren robots.txt widerspricht jeder automatischen Datensammlung (Art. 4 DSM-Richtlinie); Einträge nur von Hand in presse_manuell.json.",
+ "hinweis": "Quellen der Presserevue. Nur Titel, Datum und Link werden übernommen, kein Text. Mediahuis-Titel (Wort, Luxembourg Times, Virgule, Contacto) sind ausgenommen: deren robots.txt widerspricht jeder automatischen Datensammlung (Art. 4 DSM-Richtlinie); Einträge nur von Hand in presse_manuell.json. parteinah: Medium steht einer Partei nahe (zählt nicht in den Statistiken je Partei).",
  "quellen": [
   {
    "id": "news24",
@@ -8,7 +8,8 @@
    "eigen": true,
    "rss": [
     "https://news24.lu/feed/"
-   ]
+   ],
+   "parteinah": "piraten"
   },
   {
    "id": "journal24",
@@ -18,7 +19,8 @@
    "sitemap": [
     "https://journal24.lu/sitemap.xml",
     "https://journal24.lu/pt/sitemap.xml"
-   ]
+   ],
+   "parteinah": "piraten"
   },
   {
    "id": "jornal24",
@@ -31,7 +33,8 @@
    "sitemap": [
     "https://jornal24.lu/sitemap.xml"
    ],
-   "hinweis": "Domain zeigt am 13.12.2026 auf eine Parkseite (parkingcrew.net)"
+   "hinweis": "Domain zeigt am 13.12.2026 auf eine Parkseite (parkingcrew.net)",
+   "parteinah": "piraten"
   },
   {
    "id": "chd",
@@ -90,7 +93,8 @@
    "sprache": "de",
    "rss": [
     "https://www.reporter.lu/feed/"
-   ]
+   ],
+   "paywall": "ja"
   },
   {
    "id": "land",
@@ -100,7 +104,14 @@
     "https://land.lu/feed/",
     "https://land.lu/de/feed/"
    ],
-   "pause": 10
+   "pause": 10,
+   "paywall": "ja",
+   "frei_kategorien": [
+    "Accès libre",
+    "Frei zugänglich",
+    "Libre accès",
+    "Free access"
+   ]
   },
   {
    "id": "journal",
@@ -158,5 +169,12 @@
    "name": "Contacto",
    "url": "https://www.contacto.lu"
   }
- ]
+ ],
+ "regierung": {
+  "hinweis": "Communiqués der Regierung (gouvernement.lu, RSS). Nur Titel + Anriss, um wörtliche Übernahmen in Medien zu erkennen.",
+  "rss": [
+   "https://gouvernement.lu/fr/actualites/toutes_actualites.rss",
+   "https://gouvernement.lu/de/actualites/toutes_actualites.rss"
+  ]
+ }
 }

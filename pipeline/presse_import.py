@@ -23,6 +23,7 @@ UA = 'Mozilla/5.0 (compatible; parteicheck-presserevue/1.0; +https://parteicheck
 NOW = datetime.datetime.now(datetime.timezone.utc)
 SITEMAP_TAGE = 3            # aus Sitemaps nur Artikel der letzten Tage
 LOG = []
+DEBUG = []
 
 
 def log(*a):
@@ -110,7 +111,7 @@ def rss(url):
         desc = child(it, 'description', 'summary')
         cats = [text(c.text or c.get('term') or '') for c in it if lname(c) in ('category',)]
         out.append({'t': text(t.text if t is not None else ''), 'u': link.strip(), 'd': datum(d.text if d is not None else ''),
-                    'x': text(desc.text if desc is not None else '')[:600] + ' ' + ' '.join(cats)})
+                    'x': text(desc.text if desc is not None else '')[:600] + ' ' + ' '.join(cats), 'k': cats})
     return out
 
 
@@ -213,6 +214,18 @@ PARTEIEN = [
     ('konservativ', r'\b[dD][eé]i [kK]onservativ\b|\bDie Konservativen\b|\bles Conservateurs\b'),
 ]
 PARTEIEN_RE = [(p, re.compile(r)) for p, r in PARTEIEN]
+# Jugendorganisationen: zählen für die Mutterpartei, werden aber eigens gekennzeichnet (Feld j)
+JUGEND = [
+    ('piraten', r'\bJonk Piraten\b|\bJunge Piraten\b|\bJeunes Pirates\b|\bYoung Pirates\b'),
+    ('csv', r'\bCSJ\b|\bChr[eë]schtlech[- ]Sozial Jugend\b'),
+    ('dp', r'\bJDL\b|\bJonk Demokraten\b|\bJeunes Démocrates\b|\bJunge Demokraten\b'),
+    ('lsap', r'\bJSL\b|\bJonk Sozialisten\b|\bJeunesses? [Ss]ocialistes?\b|\bJunge Sozialisten\b'),
+    ('greng', r'\b[dD][eé]i [jJ]onk [gG]r[eé]ng\b|\bJonk Gr[eé]ng\b|\bJeunes Verts\b'),
+    ('adr', r'\b[aA]drenalin\b(?=[^.]{0,80}(?:ADR|Jugend|jeunes|jonk|Partei|parti))|\bADRenalin\b|\bADR[- ]Jugend\b'),
+    ('lenk', r'\b[dD][eé]i [jJ]onk [lL][eé]nk\b|\bJonk L[eé]nk\b'),
+    ('kpl', r'\bJCL\b|\bJonk Kommunisten\b|\bJeunesse communiste\b'),
+]
+JUGEND_RE = [(p, re.compile(r)) for p, r in JUGEND]
 GEM_KONTEXT = r'(?:Gemeinde|Gemeng|Gemengerot|Gemeinderat|Gemengerot|Schäffen|Schöffen|commune(?: de| d’| d\')?|conseil communal|collège échevinal|bourgmestre|Buergermeeschter|Bürgermeister(?:in)?|échevin|municipality|mayor|Stad|Ville de|Stadt)'
 POLITIK = re.compile(r'Gemengerot|Gemeinderat|Gemengen?rot|conseil communal|conseiller communal|Schäffen|Schöffen|échevin|bourgmestre|Buergermeeschter|Bürgermeister|\bmayor\b|(?:city|municipal|communal) council|councillor|Gemeindebudget|Gemengebudget|budget communal|\bPAG\b|\bPAP\b|Gemengewalen|élections communales|Gemeindewahl|Opposition|Gemengepolitik|Kommunalpolitik|politique communale', re.I)
 
@@ -258,6 +271,8 @@ def zuordnen(a, personen, gemeinden):
     roh = a['t'] + ' . ' + a.get('x', '')
     n = norm(roh)
     p = {pid for pid, r in PARTEIEN_RE if r.search(roh)}
+    j = {pid for pid, r in JUGEND_RE if r.search(roh)}
+    p |= j
     ab = []
     for sid, partei, r in personen:
         if r.search(n):
@@ -266,18 +281,114 @@ def zuordnen(a, personen, gemeinden):
                 p.add(partei)
     g = sorted({s for s, r in gemeinden if r.search(n)})
     rein = bool(p or ab or (g and POLITIK.search(roh)))
+    a['_j'] = sorted(j)
     return rein, sorted(p), sorted(set(ab)), g
+
+
+# ---------------------------------------------------------------- Textvergleich (Communiqués, Anfragen)
+STOP = set('''aber alle als also am an auch auf aus bei bis da das dass de dem den der des die dies doch du ein eine einem einen einer eines er es fir fur für gëtt hat hatte hier ich ihr im in ist ja je kann mat mir mit muss nach net no nur ob oder op sech sei sich sie sind so sou um und uns vu vum vun war was wee wéi wie wird zu zum zur
+a au aux avec ce ces cette dans des du elle en est et il ils la le les leur lui mais ne ni nous ont ou par pas plus pour qu que qui sa se ses son sont sur un une vous été être aussi comme entre après avant sans sous
+the and for with from that this are was were have has will about into over after
+luxembourg luxemburg letzebuerg ministre minister ministere ministerium gouvernement regierung question questions frage parlementaire chambre deputes'''.split())
+
+
+def worte(t):
+    return [w for w in re.findall(r'[a-z0-9]+', norm(t)) if len(w) > 2 and w not in STOP]
+
+
+def schindeln(t, n=3):
+    w = worte(t)
+    return {' '.join(w[i:i + n]) for i in range(len(w) - n + 1)}
+
+
+def tage(a, b):
+    return (a - b).total_seconds() / 86400
+
+
+# ---------------------------------------------------------------- Anfragen (QP)
+def lade_fragen():
+    f = SITE / 'data/chd/fragen.json'
+    if not f.exists():
+        return [], {}
+    fr = [x for x in json.loads(f.read_text(encoding='utf-8')) if x['datum'] >= '2023-01-01']
+    df = {}
+    for x in fr:
+        x['_w'] = set(worte(x['titel']))
+        for w in x['_w']:
+            df[w] = df.get(w, 0) + 1
+    import math
+    idf = {w: math.log(len(fr) / n) for w, n in df.items()}
+    return fr, idf
+
+
+def passende_fragen(a, fragen, idf):
+    """Anfragen mit deutlich gemeinsamen, seltenen Wörtern im Titel, 10 Tage vor bis 45 Tage nach dem Artikel."""
+    d = datetime.datetime.fromisoformat(a['d']).date()
+    w = set(worte(a['t']))
+    tr = []
+    for x in fragen:
+        dt = (datetime.date.fromisoformat(x['datum']) - d).days
+        if not -10 <= dt <= 45:
+            continue
+        gem = [v for v in w & x['_w'] if len(v) >= 5 and idf.get(v, 0) >= 4.0]
+        sc = sum(idf[v] for v in gem)
+        einzeln = len(gem) == 1 and len(gem[0]) >= 8 and sc >= 6.5 and -3 <= dt <= 21
+        if (len(gem) >= 2 and sc >= 11) or einzeln:
+            tr.append((sc, x, gem))
+    tr.sort(key=lambda z: -z[0])
+    return [{'nr': x['nr'], 't': x['titel'], 'd': x['datum'], 'au': [slug(n) for n in x['autoren']], 'p': x.get('parteien', []),
+             'w': gem[:4]} for sc, x, gem in tr[:3]]
+
+
+# ---------------------------------------------------------------- Regierungs-Communiqués
+def communique_treffer(a, comms):
+    """Anteil der Wortfolgen (3 Wörter) aus Titel + Anriss des Artikels, die wörtlich im Communiqué (Titel + Anriss) stehen."""
+    A = schindeln(a['t'] + ' . ' + a.get('x', ''))
+    if len(A) < 8 or not a['d']:
+        return None
+    best = None
+    for c in comms:
+        dt = tage(a['d'], c['_d'])
+        if not -0.5 <= dt <= 4:
+            continue
+        sc = len(A & c['_s']) / len(A)
+        if sc >= 0.3 and (best is None or sc > best[0]):
+            best = (sc, c)
+    return best
+
+
+def kurzhash(u):
+    return hashlib.sha1(u.encode()).hexdigest()[:10]
 
 
 # ---------------------------------------------------------------- Lauf
 def main():
     Q = json.loads((ROOT / 'src/data/presse_quellen.json').read_text(encoding='utf-8'))
     alt = json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else {'artikel': []}
-    bekannt = {x['u']: x for x in alt['artikel']}
-    gesehen = dict.fromkeys(alt.get('gesehen', []))      # schon geprüfte Links ohne Bezug (Sitemaps/Übersichtsseiten nicht erneut abrufen)
-    basis = set(alt.get('basis', []))          # Quellen, deren Bestand beim ersten Lauf nur gemerkt wurde
+    INTERN = OUT.parent / 'intern.json'
+    it = json.loads(INTERN.read_text(encoding='utf-8')) if INTERN.exists() else {'gesehen': alt.get('gesehen', []), 'basis': alt.get('basis', [])}
+    bekannt = {x['u']: x for x in alt['artikel'] if not x.get('hand')}
+    gesehen = dict.fromkeys(it.get('gesehen', []))      # schon geprüfte Links ohne Bezug (Sitemaps/Übersichtsseiten nicht erneut abrufen)
+    basis = set(it.get('basis', []))                    # Quellen, deren Bestand beim ersten Lauf nur gemerkt wurde
+    gezaehlt = {k: dict.fromkeys(v) for k, v in it.get('gezaehlt', {}).items()}   # je Medium: alle gelesenen Artikel (Kurz-Hash)
+    comms = [c | {'_d': datum(c['d']), '_s': schindeln(c['t'] + ' . ' + c['x'])} for c in it.get('communiques', [])]
+    ueber = {x['u']: x for x in alt.get('uebernahmen', [])}
     personen, gemeinden = lade_personen(), lade_gemeinden()
-    log(f'{len(bekannt)} Artikel bisher, {len(personen)} Personen, {len(gemeinden)} Gemeindenamen')
+    fragen, idf = lade_fragen()
+    log(f'{len(bekannt)} Artikel bisher, {len(personen)} Personen, {len(gemeinden)} Gemeindenamen, {len(fragen)} Anfragen seit 2023')
+
+    # Regierungs-Communiqués (gouvernement.lu, RSS; nur Titel + Anriss zum Vergleich)
+    for u in Q.get('regierung', {}).get('rss', []):
+        try:
+            for c in rss(u):
+                if c['u'] and not any(x['u'] == c['u'] for x in comms) and c['d']:
+                    comms.append({'t': c['t'], 'x': c['x'][:600], 'u': c['u'], 'd': c['d'].strftime('%Y-%m-%dT%H:%M'),
+                                  '_d': c['d'], '_s': schindeln(c['t'] + ' . ' + c['x'])})
+        except Exception as e:
+            log('Regierung Fehler', u, e)
+    comms = [c for c in comms if c['_d'] >= NOW - datetime.timedelta(days=30)]
+    log(f'{len(comms)} Communiqués (30 Tage)')
+
     neu, status = [], {}
     for q in Q['quellen']:
         pause = q.get('pause', 1)
@@ -327,50 +438,111 @@ def main():
         for a in offen[:q.get('max_seiten', 25)]:
             gesehen[a['u']] = None
         roh = [a for a in roh if a['t'] and a['u'].startswith('http')]
+        roh = list({a['u']: a for a in roh}.values())
         n_rein = 0
+        gz = gezaehlt.setdefault(q['id'], {})
         for a in roh:
+            h = kurzhash(a['u'])
+            erstmals = h not in gz
+            gz[h] = None
+            # Übernahme eines Regierungs-Communiqués? (alle Artikel, nicht nur politische)
+            if TEST and comms:
+                A = schindeln(a['t'] + ' . ' + a.get('x', ''))
+                if len(A) >= 8 and a['d']:
+                    bs = max(((len(A & c['_s']) / len(A), c['t']) for c in comms if -0.5 <= tage(a['d'], c['_d']) <= 4), default=(0, ''))
+                    DEBUG.append((round(bs[0], 2), q['id'], a['t'][:60], bs[1][:60]))
+            if erstmals and comms and not q.get('alle') and a['u'] not in ueber:
+                b = communique_treffer(a, comms)
+                if b:
+                    sc, c = b
+                    ueber[a['u']] = {'q': q['id'], 't': a['t'][:300], 'u': a['u'], 'd': a['d'].strftime('%Y-%m-%dT%H:%M'),
+                                     'ct': c['t'][:300], 'cu': c['u'], 'cd': c['d'], 's': round(sc, 2)}
             rein, p, ab, g = zuordnen(a, personen, gemeinden)
             if a['u'] in bekannt:
                 continue
             if rein or q.get('alle'):
                 d = a['d'] or NOW
-                neu.append({'id': hashlib.sha1(a['u'].encode()).hexdigest()[:12], 'q': q['id'], 't': a['t'][:300], 'u': a['u'],
-                            'd': d.strftime('%Y-%m-%dT%H:%M'), 'l': q.get('sprache', ''), 'p': p, 'a': ab, 'g': g})
-                bekannt[a['u']] = neu[-1]; n_rein += 1
+                x = {'id': kurzhash(a['u'])[:12], 'q': q['id'], 't': a['t'][:300], 'u': a['u'],
+                     'd': d.strftime('%Y-%m-%dT%H:%M'), 'l': q.get('sprache', ''), 'p': p, 'a': ab, 'g': g}
+                if a['_j']:
+                    x['j'] = a['_j']
+                pw = q.get('paywall')
+                if pw == 'ja' and not set(a.get('k', [])) & set(q.get('frei_kategorien', [])):
+                    x['pw'] = True
+                neu.append(x)
+                bekannt[a['u']] = x; n_rein += 1
         status[q['id']] = {'gelesen': len(roh), 'neu': n_rein, 'fehler': fehler[:3]}
         log(f'{q["id"]:12} gelesen {len(roh):4}  neu {n_rein:3}' + (f'  FEHLER {fehler[:2]}' if fehler else ''))
         if TEST:
-            for a in roh[:4]:
+            for a in roh[:3]:
                 log('     ', a['d'].strftime('%F %H:%M') if a['d'] else '-', a['t'][:90])
 
-    # von Hand gepflegte Einträge (z. B. Wort-Gruppe): nur Titel, Datum, Link
+    # von Hand gepflegte Einträge (z. B. Wort-Gruppe): nur Titel, Datum, Link; 'zuordnung' ergänzt automatisch erfasste Artikel
     mf = ROOT / 'src/data/presse_manuell.json'
-    if mf.exists():
-        for m in json.loads(mf.read_text(encoding='utf-8')).get('artikel', []):
-            a = {'t': m['titel'], 'u': m['url'], 'x': ''}
-            _, p, ab, g = zuordnen(a, personen, gemeinden)
-            bekannt[m['url']] = {'id': hashlib.sha1(m['url'].encode()).hexdigest()[:12], 'q': m['quelle'], 't': m['titel'], 'u': m['url'],
-                                 'd': m['datum'] + ('' if 'T' in m['datum'] else 'T00:00'), 'l': m.get('sprache', ''),
-                                 'p': sorted(set(p) | set(m.get('parteien', []))), 'a': sorted(set(ab) | set(m.get('abgeordnete', []))),
-                                 'g': sorted(set(g) | set(m.get('gemeinden', []))), 'hand': True}
+    hand = json.loads(mf.read_text(encoding='utf-8')) if mf.exists() else {}
+    for m in hand.get('artikel', []):
+        a = {'t': m['titel'], 'u': m['url'], 'x': ''}
+        _, p, ab, g = zuordnen(a, personen, gemeinden)
+        bekannt[m['url']] = {'id': kurzhash(m['url'])[:12], 'q': m['quelle'], 't': m['titel'], 'u': m['url'],
+                             'd': m['datum'] + ('' if 'T' in m['datum'] else 'T00:00'), 'l': m.get('sprache', ''),
+                             'p': sorted(set(p) | set(m.get('parteien', []))), 'a': sorted(set(ab) | set(m.get('abgeordnete', []))),
+                             'g': sorted(set(g) | set(m.get('gemeinden', []))), 'hand': True}
+    for z in hand.get('zuordnung', []):
+        x = bekannt.get(z['url'])
+        if x:
+            for k, f in (('p', 'parteien'), ('a', 'abgeordnete'), ('g', 'gemeinden')):
+                x[k] = sorted(set(x[k]) | set(z.get(f, [])))
+            x['zh'] = True       # Zuordnung von Hand ergänzt
+
+    # passende Anfragen für Artikel der letzten 60 Tage (Anfragen kommen oft erst nach dem Artikel)
+    if fragen:
+        grenze = (NOW - datetime.timedelta(days=60)).strftime('%Y-%m-%d')
+        for x in bekannt.values():
+            if x['d'] >= grenze and x['q'] != 'chd':
+                fq = passende_fragen(x, fragen, idf)
+                if fq:
+                    x['qp'] = fq
+                    x['pq'] = sorted({pp for f in fq for pp in f['p']} - set(x['p']))
+                else:
+                    x.pop('qp', None); x.pop('pq', None)
+
     art = sorted(bekannt.values(), key=lambda x: x['d'], reverse=True)
-    quellen = [{k: q[k] for k in ('id', 'name', 'sprache') if k in q} | ({'eigen': True} if q.get('eigen') else {}) for q in Q['quellen']]
+    ohne = ('id', 'name', 'sprache', 'parteinah', 'paywall')
+    quellen = [{k: q[k] for k in ohne if k in q} | ({'eigen': True} if q.get('eigen') else {}) for q in Q['quellen']]
     quellen += [{'id': q['id'], 'name': q['name'], 'url': q['url'], 'ohne_automatik': True} for q in Q['ohne_automatik']]
     gn = json.loads((ROOT / 'src/data/gemeinden_namen.json').read_text(encoding='utf-8'))['gemeinden']
     namen = {slug(n[0]): [n[0], n[1] if len(n) > 1 else n[0]] for n in gn}
     benutzt = {s for x in art for s in x['g']}
     for u in bekannt:
         gesehen.pop(u, None)
-    res = {'stand': NOW.strftime('%Y-%m-%dT%H:%M'), 'quellen': quellen, 'status': status, 'basis': sorted(basis), 'gesehen': list(gesehen)[-6000:],
-           'gemeinden': {k: v for k, v in namen.items() if k in benutzt}, 'artikel': art}
+    ue = sorted(ueber.values(), key=lambda x: x['d'], reverse=True)
+    res = {'stand': NOW.strftime('%Y-%m-%dT%H:%M'), 'quellen': quellen, 'status': status,
+           'gemeinden': {k: v for k, v in namen.items() if k in benutzt},
+           'gelesen': {k: len(v) for k, v in gezaehlt.items()}, 'gelesen_seit': it.get('gelesen_seit', NOW.strftime('%Y-%m-%d')),
+           'fragen_stand': max((f['datum'] for f in fragen), default=''),
+           'uebernahmen': ue, 'artikel': art}
+    intern = {'gesehen': list(gesehen)[-6000:], 'basis': sorted(basis), 'gelesen_seit': res['gelesen_seit'],
+              'gezaehlt': {k: list(v)[-30000:] for k, v in gezaehlt.items()},
+              'communiques': [{k: c[k] for k in ('t', 'x', 'u', 'd')} for c in comms]}
     if TEST:
-        log(f'TEST: {len(neu)} neu, {len(art)} gesamt')
-        for x in neu[:40]:
-            log('  ', x['q'], x['d'], x['t'][:80], x['p'], x['a'], x['g'])
-    if OUT.exists() and not TEST and alt['artikel'] == art and alt.get('gesehen', []) == list(gesehen)[-6000:] and set(alt.get('basis', [])) == basis:
-        log('keine neuen Artikel, Datei unverändert'); return
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(res, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+        log(f'TEST: {len(neu)} neu, {len(art)} gesamt, {len(ue)} Übernahmen')
+        for x in neu[:60]:
+            log('  ', x['q'], x['d'], x['t'][:80], x['p'], x['a'], x['g'], x.get('j', ''), 'PW' if x.get('pw') else '')
+        for x in sorted(DEBUG, reverse=True)[:25]:
+            log('  SC', x)
+        for x in ue[:30]:
+            log('  ÜB', x['s'], x['q'], x['t'][:70], '<=', x['ct'][:70])
+        for x in art:
+            if x.get('qp'):
+                log('  QP', x['t'][:60], [(f['nr'], f['t'][:50], f['w']) for f in x['qp']])
+    alt_ohne = {k: v for k, v in alt.items() if k not in ('stand', 'status')}
+    neu_ohne = {k: v for k, v in res.items() if k not in ('stand', 'status')}
+    if OUT.exists() and not TEST and alt_ohne == neu_ohne:
+        log('keine neuen Artikel, Datei unverändert')
+    else:
+        OUT.parent.mkdir(parents=True, exist_ok=True)
+        OUT.write_text(json.dumps(res, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    INTERN.write_text(json.dumps(intern, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     log(f'{len(neu)} neue Artikel, {len(art)} gesamt -> {OUT}')
 
 
