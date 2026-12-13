@@ -1,0 +1,21 @@
+name: probe-cro
+# Temporär: Comptes rendus für den Stëmmcheck-Fragenpool holen. Läuft nur auf diesem Probe-Branch.
+on:
+  push:
+    branches: ['claude/stemmcheck-probe-*']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - run: python3 pipeline/probe_cro.py probe/cro || echo "::warning::Probe unvollständig"
+      - name: Commit
+        run: |
+          git config user.name "parteicheck-bot"; git config user.email "actions@users.noreply.github.com"
+          git add probe/cro; git diff --cached --quiet && exit 0
+          git commit -m "probe: Comptes rendus [skip ci]"; git push origin HEAD:${GITHUB_REF_NAME} || echo "::warning::push fehlgeschlagen"
