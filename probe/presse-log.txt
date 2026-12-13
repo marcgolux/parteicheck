@@ -1,125 +1,99 @@
-skip
-https://www.chd.lu/fr/breves 200 62905 1.158100
-<!DOCTYPE html> <html lang="fr" dir="ltr" prefix="og: https://ogp.me/ns#" data-hostname="unknown">   <head>     <meta charset="utf-8" /> <link rel="canonical" href="https://www.chd.lu/fr/breves" /> <meta name="robots" content="index, follow" /> <link rel="apple-touch-icon" sizes="120x120" href="/themes/custom/chd/assets/icons/favicon-120.png" /> <link rel="apple-touch-icon" sizes="152x152" href="/themes/custom/chd/assets/icons/favicon-152.png" /> <link rel="apple-touch-icon" sizes="180x180" href="/themes/custom/chd/assets/icons/favicon-180.png" /> <meta name="Generator" content="Drupal 10 (https://www.drupal.org)" /> <meta name="MobileOptimized" content="width" /> <meta name="HandheldFriendly" content="true" /> <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <link rel="icon" href="/themes/custom/chd/favicon.ico" type="image/vnd.microsoft.icon" />      <title>Brèves | Chambre des Députés du Grand-Duché de Luxembourg</title>     <link rel="stylesheet" media="all" href="/sites/default/files/css/css_e4ns9orB7Lvxja_wdt5ltjcc7C0Su0QgmWm7S5ndsY0.css?delta=0&amp;language=fr&amp;theme=chd&amp;include=eJwdx1EOgCAIANALWRzJqRCygXygNW9f6-dtr3UEVq9Fj5hbZXBqHXPzcQlDQZOR5Vuk2DHJoJagdAs9Ab-nOS6lF_ReG_A" /> <link rel="stylesheet" media="all" href="/sites/default/files/css/css_Ye22Mnto4xOG3DASc5VG_YbkMRLdx9FI6eZMuQ5IrUU.css?delta=1&amp;language=fr&amp;theme=chd&amp;include=eJwdx1EOgCAIANALWRzJqRCygXygNW9f6-dtr3UEVq9Fj5hbZXBqHXPzcQlDQZOR5Vuk2DHJoJagdAs9Ab-nOS6lF_ReG_
-
-<a href="/fr/25-ans-retransmission-en-direct-television" class="chd-teaserActu pl-16 pl-lg-24 py-12 border-left hover-border-left  -horizontal   ">
-<a href="/fr/COSAC-Dublin-decembre2026" class="chd-teaserActu pl-16 pl-lg-24 py-12 border-left hover-border-left  -horizontal   ">
-<a href="/fr/Debatt_COP30" class="chd-teaserActu pl-16 pl-lg-24 py-12 border-left hover-border-left  -horizontal   ">
-<a href="/fr/Figure-Demokratie" class="chd-teaserActu pl-16 pl-lg-24 py-12 border-left hover-border-left  -horizontal   -dossier">
-<a href="/fr/Journee-du-Benelux-2026" class="chd-teaserActu pl-16 pl-lg-24 py-12 border-left hover-border-left  -horizontal   ">
-<a href="/fr/VideosExplicatives" class="nav-link-card collapsed" >
-<a href="/fr/abonnements" class="d-block mb-8">Gérer mes abonnements
-<a href="/fr/actualites" class="language-link dropdown-item active is-active" data-drupal-link-system-path="node/555" aria-current="page">Français
-<a href="/fr/agenda" class="nav-link-card collapsed" >
-<a href="/fr/articles" class="nav-link-card collapsed" >
-<a href="/fr/assister-une-seance-publique">
-<a href="/fr/budget2027-avis-chambres-professionnelles" class="chd-teaserActu pl-16 pl-lg-24 py-12 border-left hover-border-left  -horizontal   ">
-<a href="/fr/bureau">
-<a href="/fr/chamber_aktuell" class="nav-link-card collapsed" >
-<a href="/fr/chamberblietchen" class="nav-link-card collapsed" >
-<a href="/fr/commission-finances-rapport-budget-2027" class="chd-teaserActu pl-16 pl-lg-24 py-12 border-left hover-border-left  -horizontal   ">
-<a href="/fr/commissions" class="nav-link-card collapsed" >
-<a href="/fr/conference">
-<a href="/fr/contact" class="d-block mb-8">Contact
-<a href="/fr/declaration-daccessibilite" class="d-block mb-8">Accessibilité
-<a href="/fr/delegations" class="nav-link-card collapsed" >
-<a href="/fr/deputies" class="nav-link-card collapsed" >
-<a href="/fr/dossier-reforme-loi-electorale" class="chd-teaserActu pl-16 pl-lg-24 py-12 border-left hover-border-left  -horizontal   -dossier">
-<a href="/fr/dossier-thematique-budget-2026" class="chd-teaserActu pl-16 pl-lg-24 py-12 border-left hover-border-left  -horizontal   -dossier">
-<a href="/fr/dossier-thematique-budget-2027" class="chd-teaserActu pl-16 pl-lg-24 py-12 border-left hover-border-left  -horizontal   -dossier">
-<a href="/fr/dossier-thematique-caritas" class="chd-teaserActu pl-16 pl-lg-24 py-12 border-left hover-border-left  -horizontal   -dossier">
-<a href="/fr/dossier-thematique-reforme-pensions" class="chd-teaserActu pl-16 pl-lg-24 py-12 border-left hover-border-left  -horizontal   -dossier">
-<a href="/fr/dossiers-thematiques" class="nav-link-card collapsed" >
-<a href="/fr/espace-presse" class="d-block mb-8">Espace presse
-<a href="/fr/financement-des-partis-politiques" class="d-block mb-8">Financement des partis politiques
-<a href="/fr/glossaire" class="d-block mb-8">Glossaire
-<a href="/fr/guide-pratique-de-legistique" class="d-block mb-8">Guide de légistique
-<a href="/fr/histoire-parlementaire">
-<a href="/fr/interview-pr%C3%A9sident-nouvel-an-2026" class="chd-teaserActu pl-16 pl-lg-24 py-12 border-left hover-border-left  -horizontal   ">
-<a href="/fr/junior" class="nav-link-card collapsed" >
-<a href="/fr/la-fonction-de-depute">
-<a href="/fr/la-procedure-legislative">
-<a href="/fr/la-recherche-en-etudes-parlementaires">
-<a href="/fr/la-semaine-du-14-decembre-2026" class="chd-teaserActu pl-16 pl-lg-24 py-12 border-left hover-border-left  -horizontal   ">
-<a href="/fr/laction-europeenne-de-la-chambre">
-<a href="/fr/langage_facile" class="chd-link small d-none d-lg-flex" title="Langage facile">Langage facile
-<a href="/fr/langage_facile" class="chd-link small" title="Langage facile">Langage facile
-<a href="/fr/les-contacts-avec-les-autres-parlements-de-lunion-europeenne">
-<a href="/fr/les-debats-en-seance-publique">
-<a href="/fr/les-grands-debats-en-assemblee-pleniere">
-<a href="/fr/les-sessions-parlementaires-en-chiffres" class="d-block mb-8">Statistiques
-<a href="/fr/lhistoire-des-elections">
-<a href="/fr/lhistoire-du-parlement">
-<a href="/fr/lhotel-de-la-chambre">
-<a href="/fr/linformation-europeenne-sur-internet">
-<a href="/fr/lue-dans-le-travail-des-commissions-parlementaires">
-<a href="/fr/message-president-soutien-ukraine-4-ans-guerre-2026" class="chd-teaserActu pl-16 pl-lg-24 py-12 border-left hover-border-left  -horizontal   ">
-<a href="/fr/missions-et-fonctionnement-de-la-chambre">
-<a href="/fr/node/2577" class="d-block mb-8">Rapports sur la responsabilité soci(ét)ale des entreprises
-<a href="/fr/node/3143">
-<a href="/fr/node/3327" class="chd-teaserActu pl-16 pl-lg-24 py-12 border-left hover-border-left  -horizontal   ">
-<a href="/fr/node/502">
-<a href="/fr/notice-legale" class="d-block mb-8">Notice légale
-<a href="/fr/offres_emploi" class="d-block mb-8">Les offres d&#039;emploi
-<a href="/fr/offres_emploi">
-<a href="/fr/open-data" class="d-block mb-8">Open Data
-<a href="/fr/podcast" class="d-block mb-8">Podcast
-<a href="/fr/principaux-organes-de-la-chambre">
-<a href="/fr/prolongation-resilienzpak-tripartite-climat-11decembre2026" class="chd-teaserActu pl-16 pl-lg-24 py-12 border-left hover-border-left  -horizontal   ">
-<a href="/fr/protection-des-donnees" class="d-block mb-8">Protection des données
-<a href="/fr/que-fait-ladministration-parlementaire">
-<a href="/fr/registre-de-transparence" class="d-block mb-8">Registre de transparence
-<a href="/fr/reglement-de-la-chambre">
-<a href="/fr/reserver-une-visite-guidee">
-<a href="/fr/room" class="nav-link-card collapsed" >
-<a href="/fr/seance-publique-10-decembre-2026-benevolat-sante-affective-sexuelle" class="chd-teaserActu pl-16 pl-lg-24 py-12 border-left hover-border-left  -horizontal   ">
-<a href="/fr/search" class="chd-roundedImgCard d-flex flex-md-column justify-content-md-center align-items-center -isIconCard">
-<a href="/fr/searchactivities" class="chd-roundedImgCard d-flex flex-md-column justify-content-md-center align-items-center -isIconCard">
-<a href="/fr/searchagenda" class="chd-roundedImgCard d-flex flex-md-column justify-content-md-center align-items-center -isIconCard">
-<a href="/fr/searchagenda" class="nav-link-card collapsed" >
-<a href="/fr/searchfolders" class="chd-roundedImgCard d-flex flex-md-column justify-content-md-center align-items-center -isIconCard">
-<a href="/fr/searchfolders" class="nav-link-card collapsed" >
-<a href="/fr/searchinterventions" class="chd-roundedImgCard d-flex flex-md-column justify-content-md-center align-items-center -isIconCard">
-<a href="/fr/searchinterventions" class="nav-link-card collapsed" >
-<a href="/fr/sitemap" class="d-block mb-8">Plan du site
-<a href="/fr/stress-test-des-institutions-democratiques">
-class="nav-item-card position-static px-0"
-class="nav-link-card collapsed"
-class="nav-item-card position-static px-0"
-class="nav-link-card collapsed"
-class="nav-item-card position-static px-0"
-class="nav-link-card collapsed"
-class="nav-item-card position-static px-0"
-class="nav-link-card collapsed"
-class="nav-item-card position-static px-0"
-class="nav-link-card collapsed"
-class="nav-item-card position-static px-0"
-class="nav-link-card collapsed"
-class="nav-item-card position-static px-0"
-class="nav-link-card collapsed"
-class="nav-item-card position-static px-0"
-class="nav-link-card collapsed"
-class="nav-item-card position-static px-0"
-class="nav-link-card collapsed"
-class="nav-item-card position-static px-0"
-class="nav-link-card collapsed"
-class="nav-item-card position-static px-0"
-class="nav-link-card collapsed"
-class="nav-item-card position-static px-0"
-class="nav-link-card collapsed"
-class="nav-item-card position-static px-0"
-class="nav-link-card collapsed"
-class="nav-item-card position-static px-0"
-class="nav-link-card collapsed"
-class="nav-item-card position-static px-0"
-class="nav-link-card collapsed"
-class="nav-item-card position-static px-0"
-class="nav-link-card collapsed"
-class="nav-item-card position-static px-0"
-class="nav-link-card collapsed"
-class="nav-item-card position-static px-0"
-class="nav-link-card collapsed"
-class="nav-item-card position-static px-0"
-class="nav-link-card collapsed"
-class="nav-item-card position-static px-0"
-class="nav-link-card collapsed"
+0 Artikel bisher, 223 Personen, 233 Gemeindenamen
+news24       gelesen    0  neu   0  FEHLER ['https://news24.lu/feed/: <urlopen error timed out>']
+journal24    gelesen   25  neu   5
+      2026-12-11 07:25 À Beaufort, six infractions relevées lors du contrôle de 35 chasseurs
+      2026-12-11 05:10 Un jet privé dans GTA VI
+      2026-12-11 05:00 Trois missions corrigées dans GTA VI
+      2026-12-10 22:45 Une quatrième prison au Luxembourg ?
+jornal24     gelesen    0  neu   0  FEHLER ['https://jornal24.lu/feed/: <urlopen error timed out>', 'https://jornal24.lu/sitemap.xml: <urlopen error timed out>']
+chd          gelesen   12  neu  12
+      - Des questions sur l'impact climatique de la prolongation du « Resilienzpak »
+      - Le rapport sur le budget 2027 adopté en commission parlementaire
+      - La semaine du 14 décembre 2026 à la Chambre
+      - Séance publique (jeudi 14h) : Une heure d'actualité sur le bénévolat et un débat sur la sa
+rtl          gelesen   46  neu   2
+      2026-12-13 08:00 D'Aktualitéit "kanna"-liicht erkläert: An de Kannaniuuss dës Woch: RSV-Impfung hëlleft Pup
+      2026-12-13 07:30 Prähabilitatioun: Duerch geziilt Preparatioun besser Recuperatioun no enger Operatioun
+      2026-12-13 06:07 4 Blesséierter: Bei engem Accident zu Stroossen goufen 3 Persoune verwonnt, eng zu Keel
+      2026-12-12 21:42 Vermësstemeldung: Gesicht gëtt no der 50 Joer aler Elisabeth Costinha Neova
+rtl-today    gelesen   20  neu   1
+      2026-12-13 09:48 Buckle up: Ettelbruck deploys Luxembourg's first radar-controlled speed bump
+      2026-12-13 10:41 Guichet.lu in real life: Citizen help desk moves from Luxembourg City centre to Gare
+      2026-12-13 08:50 Missing person notice: Police seek whereabouts of 50-year-old Elisabeth Costinha Neova
+      2026-12-13 11:23 'Feathery Delivery': Luxembourg BTS students earn nomination in Arte animation contest
+tageblatt    gelesen   50  neu   4
+      2026-12-13 11:25 Machtwechsel in Israel löst Zusammenstöße bei Protesten aus
+      2026-12-13 11:20 Von riesigen Dinos und winzigen Schneeflocken
+      2026-12-13 11:18 De la blogosphère au marché de la musique: le nouveau disque de Danz CM
+      2026-12-13 10:49 Zwei Luxemburger erleben ein historisches Double und einen Heiratsantrag
+   entdeckt: 2 ['https://partner-feeds.lessentiel.lu/rss/lessentiel-fr', 'https://partner-feeds.lessentiel.lu/rss/lessentiel-fr/luxembourg']
+lessentiel   gelesen  100  neu   6
+      2026-12-13 11:53 Au Luxembourg: L'idée de journées sans voiture en centre-ville très appréciée
+      2026-12-13 10:00 Tendance au Luxembourg: Ces peluches «toutes douces», objets collectors pour la Gen Z
+      2026-12-13 09:00 Journée de la raclette: Cette mauvaise habitude quand vous dégustez votre raclette
+      2026-12-13 08:00 Immobilier au Luxembourg: «Ne pas utiliser l’IA pour gommer les défauts d’un bien»
+reporter     gelesen   10  neu   1
+      2026-12-11 04:01 Gëtt d’Pressehëllef hirem Zil gerecht?
+      2026-12-10 04:01 Klimastrategie mit blinden Flecken
+      2026-12-09 04:01 Wenn der Anwalt in die Konkurskasse greift
+      2026-12-08 04:01 Les mailles se resserrent contre les drones
+land         gelesen   20  neu   2
+      2026-12-11 15:50 Et si vous offriez le Land ?
+      2026-12-10 17:52 Se satisfaire de peu
+      2026-12-10 17:50 À la rencontre des absents
+      2026-12-10 17:48 « Un dialogue, ce n’est pas un monologue, d’accord ? »
+journal      gelesen    0  neu   0
+100komma7    gelesen    8  neu   2
+      2026-12-12 11:37 Russland an Ukrain beschléissen anscheinend temporär Wafferou fir Enn vum Joer
+      2026-12-12 10:46 Groussbritannie sprécht Visa-Verbuet fir ganz Eritrea aus
+      2026-12-12 10:20 Bionext vs Chamber: Labo kritt an éischter Instanz virum Verwaltungsgeriicht Onrecht
+      2026-12-12 09:34 Doudeger a méi wéi 600 Blesséierter bei Explosioun a Sprengstofffabrick a Serbien
+woxx         gelesen   20  neu   2
+      2026-12-11 16:04 Am Bistro mat der woxx #409 – Kahlschlag am Naturschutzgesetz?
+      2026-12-11 09:42 Nous avons besoin de votre support
+      2026-12-11 09:32 Wir brauchen Ihre Unterstützung
+      2026-12-11 05:51 Télétravail frontalier : le blocage persiste
+luxtoday     gelesen   10  neu   0
+      2026-12-11 12:05 It will become easier to buy a property to let on a mortgage
+      2026-12-10 14:55 France and Luxembourg have failed to reach an agreement on the number of days of remote wo
+      2026-12-10 15:10 Infants in Luxembourg are now being hospitalised less frequently with bronchiolitis
+      2026-12-09 13:05 In the elections for the staff delegation at Dussmann, the LCGB trade union retained its m
+TEST: 37 neu, 37 gesamt
+   journal24 2026-12-10T22:45 Une quatrième prison au Luxembourg ? ['piraten'] ['marc-goergen'] []
+   journal24 2026-12-10T20:56 Les Piraten Norden portent leur proposition de deuxième maison médicale en commi ['piraten'] [] []
+   journal24 2026-12-08T05:01 Cours « Vivre ensemble » : le luxembourgeois n’est pas obligatoire pour les form ['dp'] ['claude-meisch'] []
+   journal24 2026-12-08T03:06 Visage couvert au volant : le conducteur doit garder une visibilité suffisante ['piraten'] ['marc-goergen'] []
+   journal24 2026-12-07T23:58 Affaire de corruption à Esch ['piraten'] ['marc-goergen'] ['esch-sur-alzette']
+   chd 2026-12-13T11:55 Des questions sur l'impact climatique de la prolongation du « Resilienzpak » [] [] []
+   chd 2026-12-13T11:55 Le rapport sur le budget 2027 adopté en commission parlementaire ['adr', 'dp', 'greng', 'lsap'] ['carole-hartmann'] []
+   chd 2026-12-13T11:55 La semaine du 14 décembre 2026 à la Chambre [] [] []
+   chd 2026-12-13T11:55 Séance publique (jeudi 14h) : Une heure d'actualité sur le bénévolat et un débat [] [] []
+   chd 2026-12-13T11:55 Construire une Europe plus forte sans renoncer à ses valeurs ['dp', 'lsap'] ['franz-fayot', 'gusty-graas'] []
+   chd 2026-12-13T11:55 Budget 2027 : les avis des chambres professionnelles [] [] []
+   chd 2026-12-13T11:55 25 ans de retransmission en direct à la télé ['csv'] ['claude-wiseler', 'jean-spautz'] []
+   chd 2026-12-13T11:55 La Chambre des Députés célèbre la Journée du Benelux [] [] []
+   chd 2026-12-13T11:55 Quatre ans de guerre en Ukraine ['csv'] ['claude-wiseler'] []
+   chd 2026-12-13T11:55 Interview de Nouvel An 2026 avec Claude Wiseler ['csv'] ['claude-wiseler'] []
+   chd 2026-12-13T11:55 Le «Zuch vun der Demokratie» est passé à la Chambre [] [] []
+   chd 2026-12-13T11:55 COP30 - Extraiten aus der Debatt an der Chamber vum 29 Oktober 2025 [] [] []
+   rtl 2026-12-12T09:38 Budgetsdebatt: Klengen Eclat am Stater Gemengerot ['adr'] ['tom-weidig'] []
+   rtl 2026-12-11T16:23 Prezisioun vum Léon Gloden: 15 Leit aus der Maghreb-Regioun goufen expulséiert w ['csv'] ['leon-gloden'] []
+   rtl-today 2026-12-12T14:56 Luxembourg City Council: ADR councillor threatens walkout over language dispute ['adr'] ['tom-weidig'] ['luxembourg']
+   tageblatt 2026-12-12T14:38 „Brauchen eine Brandmauer zu extremistischen Ideen“ ['csv'] ['luc-frieden'] []
+   tageblatt 2026-12-11T19:47 „Budget der verpassten Chancen“: Opposition vermisst eine Vision für Esch [] [] ['esch-sur-alzette']
+   tageblatt 2026-12-11T19:25 „Sie haben keinen Mut, neue Wege zu gehen“: Was die Opposition zum Haushaltsplan ['csv', 'dp'] [] []
+   tageblatt 2026-12-11T16:35 Polizei setzte wegen Terrorwarnung in Trier Scharfschützen in Esch ein ['csv'] ['leon-gloden'] ['esch-sur-alzette']
+   lessentiel 2026-12-11T11:50 Fraude à l'immigration: Contrôle des comptes: la ville d'Esch revient sur ses pr [] [] ['esch-sur-alzette']
+   lessentiel 2026-12-10T20:09 Marché de Noël: «On veut réchauffer les cœurs» ['dp'] ['lydie-polfer'] []
+   lessentiel 2026-12-10T17:27 Au Luxembourg: POST demande des infos par e-mail, un député s'alarme ['lsap'] ['claude-haagen'] []
+   lessentiel 2026-12-09T14:12 Politique au Luxembourg: Fernand Kartheiser retourne à Moscou pour assurer «le d ['adr'] ['fernand-kartheiser'] []
+   lessentiel 2026-12-08T18:38 Bus RGTR: Quelles lignes scolaires accusent le plus de retard? ['dp'] ['claude-meisch'] []
+   lessentiel 2026-12-08T16:08 Politique au Luxembourg: Luc Frieden mal placé dans les sondages d'opinion ['csv'] ['luc-frieden'] []
+   reporter 2026-12-01T04:01 Ministerin korrigiert Fehler der Vorgänger ['csv'] ['martine-hansen'] []
+   land 2026-12-10T17:25 Une autre attitude ['lenk'] [] ['esch-sur-alzette']
+   land 2026-12-10T17:25 Eine andere Haltung ['lenk'] [] ['esch-sur-alzette']
+   100komma7 2026-12-12T08:05 Gemeng Esch lancéiert am Kader vun der Immigratiounsaffär en internen Audit ['csv'] [] ['esch-sur-alzette']
+   100komma7 2026-12-11T17:40 Stater Oppositiounsparteie stousse sech besonnesch beim Logement um Budget ['csv', 'dp'] [] ['luxembourg']
+   woxx 2026-12-11T05:51 Télétravail frontalier : le blocage persiste ['dp'] ['xavier-bettel'] []
+   woxx 2026-12-10T15:26 Reform des Naturschutzgesetzes: Flickwerk ['csv', 'dp'] ['luc-frieden', 'serge-wilmes'] []
+37 neue Artikel, 37 gesamt -> site/data/presse/artikel.json
