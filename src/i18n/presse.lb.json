@@ -55,5 +55,12 @@
  "pr_ub_match": "{s} % vun de Wuertfollegen gläichlautend mam Communiqué",
  "pr_ub_none": "Bis elo keng Iwwereneestëmmung fonnt.",
  "pr_ub_meth_h": "Method",
- "pr_ub_meth": "All nei geliesen Artikel (Titel an Ufank-Text aus dem ëffentleche Feed) gëtt mat de Communiquéë vu gouvernement.lu vun de véier Deeg virdrun verglach. Gezielt gëtt, wéi en Undeel vun de Folleg vun dräi Wierder och wuertwiertlech am Communiqué (Titel an Ufank) steet; vun 30 % u gëllt en Artikel als gréisstendeels gläichlautend. Dat ass en Hiweis, keen Urteel: Iwwersetzungen, kuerz Meldungen an Zitater kënnen d’Wäerter verzerren, an den Artikeltext selwer gëtt net verglach."
+ "pr_ub_meth": "All nei geliesen Artikel (Titel an Ufank-Text aus dem ëffentleche Feed) gëtt mat de Communiquéë vu gouvernement.lu vun de véier Deeg virdrun verglach. Gezielt gëtt, wéi en Undeel vun de Folleg vun dräi Wierder och wuertwiertlech am Communiqué (Titel an Ufank) steet; vun 30 % u gëllt en Artikel als gréisstendeels gläichlautend. Dat ass en Hiweis, keen Urteel: Iwwersetzungen, kuerz Meldungen an Zitater kënnen d’Wäerter verzerren, an den Artikeltext selwer gëtt net verglach.",
+ "pr_f_zeit": "Zäitraum",
+ "pr_zeit_lauf": "Lafend (neisten Artikelen)",
+ "pr_zeit_info": "Regierung: {r}, Premier {pm}, {v} bis {b}.",
+ "pr_zeit_heute": "haut",
+ "pr_zeit_med": "Archiv vun: {m}. Medien ouni oppe liesbaart Archiv feelen fir dësen Zäitraum, d’Zuelen sinn dofir net mat „Lafend“ vergläichbar.",
+ "pr_zeit_leer": "D’Archiv fir dësen Zäitraum gëtt grad opgebaut.",
+ "pr_zeit_reg": "Regierung"
 }

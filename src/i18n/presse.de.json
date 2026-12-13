@@ -55,5 +55,12 @@
  "pr_ub_match": "{s} % der Wortfolgen gleichlautend mit dem Communiqué",
  "pr_ub_none": "Bisher keine Übereinstimmung gefunden.",
  "pr_ub_meth_h": "Methode",
- "pr_ub_meth": "Jeder neu gelesene Artikel (Titel und Anrisstext aus dem öffentlichen Feed) wird mit den Communiqués von gouvernement.lu der vorangehenden vier Tage verglichen. Gezählt wird, welcher Anteil der Folgen aus drei Wörtern wörtlich auch im Communiqué (Titel und Anriss) steht; ab 30 % gilt ein Artikel als weitgehend gleichlautend. Das ist ein Hinweis, kein Urteil: Übersetzungen, kurze Meldungen und Zitate können die Werte verzerren, und der Artikeltext selbst wird nicht verglichen."
+ "pr_ub_meth": "Jeder neu gelesene Artikel (Titel und Anrisstext aus dem öffentlichen Feed) wird mit den Communiqués von gouvernement.lu der vorangehenden vier Tage verglichen. Gezählt wird, welcher Anteil der Folgen aus drei Wörtern wörtlich auch im Communiqué (Titel und Anriss) steht; ab 30 % gilt ein Artikel als weitgehend gleichlautend. Das ist ein Hinweis, kein Urteil: Übersetzungen, kurze Meldungen und Zitate können die Werte verzerren, und der Artikeltext selbst wird nicht verglichen.",
+ "pr_f_zeit": "Zeitraum",
+ "pr_zeit_lauf": "Laufend (neueste Artikel)",
+ "pr_zeit_info": "Regierung: {r}, Premier {pm}, {v} bis {b}.",
+ "pr_zeit_heute": "heute",
+ "pr_zeit_med": "Archiv aus: {m}. Medien ohne offen lesbares Archiv fehlen für diesen Zeitraum, die Zahlen sind deshalb nicht mit „Laufend“ vergleichbar.",
+ "pr_zeit_leer": "Das Archiv für diesen Zeitraum wird gerade aufgebaut.",
+ "pr_zeit_reg": "Regierung"
 }

@@ -1,5 +1,5 @@
 {
- "hinweis": "Quellen der Presserevue. Nur Titel, Datum und Link werden übernommen, kein Text. Mediahuis-Titel (Wort, Luxembourg Times, Virgule, Contacto) sind ausgenommen: deren robots.txt widerspricht jeder automatischen Datensammlung (Art. 4 DSM-Richtlinie); Einträge nur von Hand in presse_manuell.json. parteinah: Medium steht einer Partei nahe (zählt nicht in den Statistiken je Partei).",
+ "hinweis": "Quellen der Presserevue. Nur Titel, Datum und Link werden übernommen, kein Text. Mediahuis-Titel (Wort, Luxembourg Times, Virgule, Contacto) sind ausgenommen: deren robots.txt widerspricht jeder automatischen Datensammlung (Art. 4 DSM-Richtlinie); Einträge nur von Hand in presse_manuell.json. parteinah: Medium steht einer Partei nahe (zählt nicht in den Statistiken je Partei). archiv: öffentliche Sitemaps für den rückwirkenden Aufbau (pipeline/presse_archiv.py), Pause = max(pause, archiv.pause) ≥ Crawl-delay.",
  "quellen": [
   {
    "id": "news24",
@@ -53,7 +53,14 @@
    "rss": [
     "https://www.rtl.lu/rss/national",
     "https://www.rtl.lu/rss/headlines"
-   ]
+   ],
+   "archiv": {
+    "index": [
+     "https://www.rtl.lu/sitemap.xml"
+    ],
+    "muster": "sitemap-\\d{6}\\.xml",
+    "pause": 2
+   }
   },
   {
    "id": "rtl-today",
@@ -61,7 +68,14 @@
    "sprache": "en",
    "rss": [
     "https://today.rtl.lu/rss/headlines"
-   ]
+   ],
+   "archiv": {
+    "index": [
+     "https://today.rtl.lu/sitemap.xml"
+    ],
+    "muster": "sitemap-\\d{6}\\.xml",
+    "pause": 2
+   }
   },
   {
    "id": "tageblatt",
@@ -70,13 +84,21 @@
    "rss": [
     "https://www.tageblatt.lu/news.rss"
    ],
-   "pause": 2
+   "pause": 2,
+   "archiv_hinweis": "Kein Archiv-Import: robots.txt untersagt automatisierten Zugriff ohne ausdrückliche Erlaubnis (syndication@tageblatt.lu)."
   },
   {
    "id": "lessentiel",
    "name": "L'essentiel (FR)",
    "sprache": "fr",
-   "rss_seite": "https://www.lessentiel.lu/fr/flux-rss"
+   "rss_seite": "https://www.lessentiel.lu/fr/flux-rss",
+   "archiv": {
+    "index": [
+     "https://www.lessentiel.lu/sitemaps/fr/articles.xml"
+    ],
+    "muster": "/articles-\\d{4}|/\\d{4}-\\d\\d-\\d\\d\\.xml",
+    "pause": 1
+   }
   },
   {
    "id": "lessentiel-de",
@@ -85,7 +107,14 @@
    "rss": [
     "https://partner-feeds.lessentiel.lu/rss/lessentiel-de/luxemburg",
     "https://partner-feeds.lessentiel.lu/rss/lessentiel-de"
-   ]
+   ],
+   "archiv": {
+    "index": [
+     "https://www.lessentiel.lu/sitemaps/de/articles.xml"
+    ],
+    "muster": "/articles-\\d{4}|/\\d{4}-\\d\\d-\\d\\d\\.xml",
+    "pause": 1
+   }
   },
   {
    "id": "reporter",
@@ -111,7 +140,14 @@
     "Frei zugänglich",
     "Libre accès",
     "Free access"
-   ]
+   ],
+   "archiv": {
+    "index": [
+     "https://land.lu/sitemap_index.xml"
+    ],
+    "muster": "/post-sitemap\\d*\\.xml",
+    "titel_weg": "\\s+-\\s+Land$"
+   }
   },
   {
    "id": "journal",
@@ -119,7 +155,15 @@
    "sprache": "de",
    "sitemap": [
     "https://journal.lu/sitemap.xml"
-   ]
+   ],
+   "archiv": {
+    "index": [
+     "https://journal.lu/sitemap.xml"
+    ],
+    "muster": "page=\\d+",
+    "nur": "journal\\.lu/(?!en/)",
+    "pause": 2
+   }
   },
   {
    "id": "100komma7",
@@ -129,7 +173,12 @@
     "https://www.100komma7.lu/sitemap.news.xml"
    ],
    "pause": 20,
-   "max_seiten": 8
+   "max_seiten": 8,
+   "archiv": {
+    "index": [
+     "https://www.100komma7.lu/sitemap.news.xml"
+    ]
+   }
   },
   {
    "id": "woxx",
@@ -137,7 +186,14 @@
    "sprache": "de",
    "rss": [
     "https://www.woxx.lu/feed/"
-   ]
+   ],
+   "archiv": {
+    "index": [
+     "https://www.woxx.lu/wp-sitemap.xml"
+    ],
+    "muster": "posts-post-\\d+\\.xml",
+    "pause": 2
+   }
   },
   {
    "id": "luxtoday",
@@ -145,7 +201,14 @@
    "sprache": "en",
    "rss": [
     "https://luxtoday.lu/feed.xml"
-   ]
+   ],
+   "archiv": {
+    "index": [
+     "https://luxtoday.lu/sitemaps/news/sitemap.xml"
+    ],
+    "nur": "luxtoday\\.lu/en/",
+    "pause": 2
+   }
   }
  ],
  "ohne_automatik": [

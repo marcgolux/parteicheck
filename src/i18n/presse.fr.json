@@ -55,5 +55,12 @@
  "pr_ub_match": "{s} % des suites de mots identiques au communiqué",
  "pr_ub_none": "Aucune correspondance trouvée pour l’instant.",
  "pr_ub_meth_h": "Méthode",
- "pr_ub_meth": "Chaque nouvel article lu (titre et chapeau du flux public) est comparé aux communiqués de gouvernement.lu des quatre jours précédents. On mesure la part des suites de trois mots qui figurent mot pour mot dans le communiqué (titre et chapeau) ; à partir de 30 %, l’article est considéré comme largement identique. C’est un indice, pas un jugement : traductions, brèves et citations peuvent fausser les valeurs, et le texte même de l’article n’est pas comparé."
+ "pr_ub_meth": "Chaque nouvel article lu (titre et chapeau du flux public) est comparé aux communiqués de gouvernement.lu des quatre jours précédents. On mesure la part des suites de trois mots qui figurent mot pour mot dans le communiqué (titre et chapeau) ; à partir de 30 %, l’article est considéré comme largement identique. C’est un indice, pas un jugement : traductions, brèves et citations peuvent fausser les valeurs, et le texte même de l’article n’est pas comparé.",
+ "pr_f_zeit": "Période",
+ "pr_zeit_lauf": "En cours (articles récents)",
+ "pr_zeit_info": "Gouvernement : {r}, Premier ministre {pm}, du {v} au {b}.",
+ "pr_zeit_heute": "aujourd’hui",
+ "pr_zeit_med": "Archives de : {m}. Les médias sans archives librement lisibles manquent pour cette période ; les chiffres ne sont donc pas comparables avec « En cours ».",
+ "pr_zeit_leer": "Les archives de cette période sont en cours de constitution.",
+ "pr_zeit_reg": "Gouvernement"
 }
