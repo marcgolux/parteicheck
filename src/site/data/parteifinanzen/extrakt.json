@@ -249,6 +249,50 @@
   "zusammenfassung_fr": "Le rapport spécial sur la sensibilité « Piraten » pour 2018-2023 relève d'importantes lacunes en matière de comptabilité, de pièces justificatives et de contrôle interne ; 67.635,64 euros d'écritures supérieures à 250 euros restent sans justificatifs. La Cour constate des violations de l'article 19, paragraphe 5, du règlement de la Chambre par des déplacements relevant du parti ou de la sphère privée, des prêts au parti et à un député ainsi que des dépenses privées. De manière générale, elle déplore l'absence de cadre légal et de contrôle du financement de l'ensemble des groupes et sensibilités.",
   "zusammenfassung_lb": "De Spezialrapport iwwer d'Sensibilitéit „Piraten“ fir 2018–2023 stellt grouss Mängel bei der Comptabilitéit, de Beleeger an der interner Kontroll fest; 67.635,64 Euro u Buchunge vun iwwer 250 Euro bleiwen ouni Beleeg. De Rechnungshaff gesäit Verstéiss géint den Artikel 19 Paragraf 5 vum Chamberreglement duerch Reesen am Interessi vun der Partei oder privat, Prêten un d'Partei an un en Deputéierten a privat Ausgaben. Allgemeng bemängelt en, datt et fir d'Finanzéierung vun alle Fraktiounen a Sensibilitéite kee gesetzleche Kader a keng Kontroll gëtt."
  },
+ "https://www.chd.lu/sites/default/files/2026-01/adr-bilan-2024.pdf": {
+  "_gelesen": "2026-12-13",
+  "_modell": "claude-opus-5-5",
+  "_tokens": [
+   8104,
+   2352
+  ],
+  "ausgaben": {
+   "abschreibungen": 8913.56,
+   "extern": 126995.35,
+   "gesamt": 742259.17,
+   "hilfen": 54162.79,
+   "kommunikation": 355477.22,
+   "personal": 175618.39,
+   "sonstige": 21091.86
+  },
+  "bilanz": {
+   "aktiva": 297088.64,
+   "eigenkapital": -203838.49,
+   "ergebnis": -92651.68,
+   "liquide": 171300.75,
+   "schulden": 500927.13
+  },
+  "einnahmen": {
+   "beitraege": 12659.63,
+   "dotation": 450397.02,
+   "finanz": 2.96,
+   "gesamt": 649669.85,
+   "komponenten": null,
+   "mandatstraeger": 120043.24,
+   "sonstige": 4273.03,
+   "spenden": 24793.97,
+   "wahlkampf": 37500.0
+  },
+  "geschaeftsjahr": 2024,
+  "hinweis": "„Total des charges“ (649.669,85) enthält den Verlust als negative Zeile; Aufwandssumme ohne Ergebnis daher aus den Feldern gebildet (742.259,17; Vorjahr 734.993,40 + 487.877,95 = 1.222.871,35). Widerspruch im Ergebnis: GuV weist -92.589,32 aus, Bilanz -92.651,68 (Differenz 62,36); Bilanzwert übernommen. Zahlungen an Sektionen (Section locale …) unter Hilfen gebucht; Zinsaufwand und Differenz de paiement unter Sonstige. Mandatsträgerabgaben aus Abgeordneten, Gemeinderäten, Staatsrat und Europaparlament zusammengefasst.",
+  "lesbar": true,
+  "partei": "ADR Alternativ Demokratesch Reformpartei",
+  "vorjahr": {
+   "aktiva": 393463.9,
+   "ausgaben_gesamt": 1222871.35,
+   "einnahmen_gesamt": 734993.4
+  }
+ },
  "https://www.chd.lu/sites/default/files/2026-01/cc-rapport-exercice-comptable-2024.pdf": {
   "_gelesen": "2026-12-13",
   "_modell": "claude-opus-5-5",
@@ -789,5 +833,137 @@
   "zusammenfassung_de": "Alle öffentlich finanzierten Parteien hielten 2024 die 80-%-Grenze für die staatliche Dotation ein und reichten die vorgeschriebenen Unterlagen ein. Der Hof stellte eine Spende einer juristischen Person an eine LSAP-Gliederung (2025 zurückerstattet), anonyme Spenden über Spendenboxen bei Déi Lénk sowie bei mehreren Parteien verspätete oder fehlende Ehrenerklärungen zur Europawahl 2024 fest. Daneben bemängelt er Buchführungsfehler bei ADR, Fokus, LSAP und Piratepartei sowie formale Mängel bei Rechenschaftsberichten der Gliederungen und Spendenlisten.",
   "zusammenfassung_fr": "Tous les partis bénéficiant d'un financement public ont respecté en 2024 le seuil de 80% pour la dotation et déposé les documents requis. La Cour relève un don d'une personne morale à une composante du LSAP (remboursé en 2025), des dons anonymes via des boîtes de dons chez Déi Lénk ainsi que des déclarations sur l'honneur tardives ou manquantes pour les européennes 2024 chez plusieurs partis. Elle signale aussi des erreurs comptables chez l'ADR, Fokus, le LSAP et le Piratepartei, ainsi que des lacunes formelles dans les comptes rendus des composantes et les relevés des dons.",
   "zusammenfassung_lb": "All ëffentlech finanzéiert Parteien hunn 2024 d'80-%-Grenz fir d'Dotatioun agehalen an déi néideg Dokumenter deposéiert. De Haff stellt en Don vun enger juristescher Persoun un eng LSAP-Sektioun (2025 zeréckbezuelt), anonym Spenden iwwer Spendeboîten bei Déi Lénk an zu spéit oder feelend Éierenerklärunge fir d'Europawalen 2024 bei e puer Parteie fest. Donieft kritiséiert hie Feeler an der Comptabilitéit bei ADR, Fokus, LSAP a Piratepartei, souwéi formell Mängel bei de Rechenschaftsberichter vun de Sektiounen an de Spendelëschten."
+ },
+ "https://www.chd.lu/sites/default/files/2026-01/csv-bilan.pdf": {
+  "_gelesen": "2026-12-13",
+  "_modell": "claude-opus-5-5",
+  "_tokens": [
+   6530,
+   1761
+  ],
+  "ausgaben": {
+   "abschreibungen": 600000,
+   "extern": 201100.71,
+   "gesamt": 2198310.27,
+   "hilfen": 107879.5,
+   "kommunikation": 774085.9,
+   "personal": 500442.05,
+   "sonstige": 14802.11
+  },
+  "bilanz": {
+   "aktiva": 824124.88,
+   "eigenkapital": 154634.85,
+   "ergebnis": 16007.33,
+   "liquide": 730980.24,
+   "schulden": 69490.03
+  },
+  "einnahmen": {
+   "beitraege": 134180.16,
+   "dotation": 998031.9,
+   "finanz": 10347.9,
+   "gesamt": 2214317.6,
+   "komponenten": 3795,
+   "mandatstraeger": 301277.35,
+   "sonstige": 683976.4,
+   "spenden": 7708.89,
+   "wahlkampf": 75000
+  },
+  "geschaeftsjahr": 2024,
+  "hinweis": "Sonstige Erträge enthalten die Auflösung der Wahlkampfrückstellung (615.000), andere staatliche Zuschüsse (41.714,92), Einnahmen aus Veranstaltungen (27.217,28) und übrige Einnahmen (44,20). Unter Mandatsträger sind die Beiträge gewählter Kandidaten (8.500) enthalten. Wahlkampf umfasst die Beteiligung der Chamber an der Europawahl 2024 (75.000). Kommunikation enthält Kommunikationskosten, Anzeigen sowie die Wahlkampfausgaben 2023 und 2024. Die Abschreibungen bestehen aus der Wahlkampfrückstellung (600.000). Die Aufwandssumme (Dokument: 2.214.317,60 inkl. Gewinn) und die Vorjahressumme der Aufwendungen sind jeweils ohne den Jahresgewinn angegeben.",
+  "lesbar": true,
+  "partei": "CSV",
+  "vorjahr": {
+   "aktiva": 816653.56,
+   "ausgaben_gesamt": 3052088.02,
+   "einnahmen_gesamt": 3061412.16
+  }
+ },
+ "https://www.chd.lu/sites/default/files/2026-01/d-piraten-bilan-2024.pdf": {
+  "_gelesen": "2026-12-13",
+  "_modell": "claude-opus-5-5",
+  "_tokens": [
+   6530,
+   1399
+  ],
+  "ausgaben": {
+   "abschreibungen": 6742.55,
+   "extern": 89796.45,
+   "gesamt": 547969.35,
+   "hilfen": 60333.69,
+   "kommunikation": 127661.91,
+   "personal": 260760.25,
+   "sonstige": 2674.5
+  },
+  "bilanz": {
+   "aktiva": 24930.26,
+   "eigenkapital": -8135,
+   "ergebnis": 63041.28,
+   "liquide": 5026.46,
+   "schulden": 33065.26
+  },
+  "einnahmen": {
+   "beitraege": 1685.41,
+   "dotation": 312298.2,
+   "finanz": 266.85,
+   "gesamt": 611010.63,
+   "komponenten": 0,
+   "mandatstraeger": 23052.56,
+   "sonstige": 100123.73,
+   "spenden": 40072.46,
+   "wahlkampf": 133511.47
+  },
+  "geschaeftsjahr": 2024,
+  "hinweis": "Die Unterpositionen der öffentlichen Finanzierung (312.298,20 + 133.511,47) ergeben 445.809,67 statt der ausgewiesenen 445.809,62 (Differenz 0,05 €); die Gesamtsumme der Erträge stimmt mit der Zwischensumme 445.809,62 überein. Sonstige Einnahmen = Veranstaltungen 4.541,76 + sonstige betriebliche Erträge 74.445,64 + außerordentliche Erträge 21.136,33. Sonstige Ausgaben = Finanzaufwendungen 556,81 + außerordentliche Aufwendungen 2.117,69. Die Bilanzsumme des Vorjahres ist negativ (-10.278,76), weil das Bankguthaben negativ war (-40.999,85). Ob die Konten der Sektionen enthalten sind, ist nicht angegeben.",
+  "lesbar": true,
+  "partei": "Piratepartei",
+  "vorjahr": {
+   "aktiva": -10278.76,
+   "ausgaben_gesamt": 708816.27,
+   "einnahmen_gesamt": 508434.82
+  }
+ },
+ "https://www.chd.lu/sites/default/files/2026-01/dei-greng-bilan-2024.pdf": {
+  "_gelesen": "2026-12-13",
+  "_modell": "claude-opus-5-5",
+  "_tokens": [
+   19122,
+   1378
+  ],
+  "ausgaben": {
+   "abschreibungen": 9680.33,
+   "extern": 72979.01,
+   "gesamt": 736498.21,
+   "hilfen": 10603.68,
+   "kommunikation": 238779.41,
+   "personal": 402604.26,
+   "sonstige": 1851.52
+  },
+  "bilanz": {
+   "aktiva": 79094.88,
+   "eigenkapital": 8073.62,
+   "ergebnis": 50009.71,
+   "liquide": 50645.19,
+   "schulden": 71021.26
+  },
+  "einnahmen": {
+   "beitraege": 60167.23,
+   "dotation": 515898.12,
+   "finanz": null,
+   "gesamt": 786507.92,
+   "komponenten": 3610.86,
+   "mandatstraeger": 111220.45,
+   "sonstige": 2338.0,
+   "spenden": 9421.49,
+   "wahlkampf": 83851.77
+  },
+  "geschaeftsjahr": 2024,
+  "hinweis": "Einnahmen 2024 ohne Ergebnis (Ergebnis-Zeile im Ertrag 0,00). Ausgaben gesamt = Total charges 786.507,92 abzüglich Gewinn 50.009,71. Hilfen = Aides financières an Komponenten (2.463,68) + andere Gruppierungen (8.140,00); Extern = Verbrauch Waren (3.842,44) + sonstige externe Aufwendungen (69.136,57); Sonstige = Finanzaufwand (851,52) + außerordentlicher Aufwand (1.000,00). Schulden = Dettes (70.479,22) + Dettes financières (542,04, interne Überweisungen). Vorjahr 2023: Verlust 922.229,49; Einnahmen-Summe ohne Verlust = 1.255.049,74. Produits-Detailseite als 'provisoire' überschrieben. Konten der Sektionen nicht ausdrücklich enthalten (Zahlungen an/von Sections locales als eigene Positionen ausgewiesen).",
+  "lesbar": true,
+  "partei": "DÉI GRÉNG, a.s.b.l.",
+  "vorjahr": {
+   "aktiva": 112711.06,
+   "ausgaben_gesamt": 2177279.23,
+   "einnahmen_gesamt": 1255049.74
+  }
  }
 }
