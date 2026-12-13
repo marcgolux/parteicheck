@@ -1,0 +1,19 @@
+name: presse-probe
+on:
+  push:
+    branches: [claude/project-thread-4hrjbu]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Newsseiten prüfen
+        continue-on-error: true
+        timeout-minutes: 25
+        run: python3 probe/presse_probe.py probe/presse.json
+      - name: Ergebnis sichern
+        run: |
+          git config user.name "parteicheck-bot"; git config user.email "actions@users.noreply.github.com"
+          git add probe/presse.json && git commit -m "Probe Newsseiten" && git push || true
