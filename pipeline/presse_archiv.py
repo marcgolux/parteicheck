@@ -173,6 +173,12 @@ def main():
     personen, gemeinden = PI.lade_personen(), PI.lade_gemeinden()
     ab = json.loads((PI.SITE / 'data/chd/abgeordnete.json').read_text(encoding='utf-8'))['personen'] if (PI.SITE / 'data/chd/abgeordnete.json').exists() else []
     namen = {w for p in ab for w in re.findall(r'[a-z0-9]+', PI.norm(p.get('nachname') or p['name'].split()[-1])) if len(w) >= 4}
+    mf = PI.ROOT / 'src/data/minister.json'
+    if mf.exists():
+        namen |= {w for m in json.loads(mf.read_text(encoding='utf-8'))['minister'] for w in re.findall(r'[a-z0-9]+', PI.norm(m['name'].split(' ', 1)[1])) if len(w) >= 4}
+    for xs in bestand.values():          # Bestand mit erweiterten Personenlisten (z. B. Minister) ergänzen
+        for x in xs:
+            PI.nachzuordnen(x, personen, gemeinden)
     ms = [Medium(q, zustand, personen, gemeinden, namen, bekannt, seit) for q in Q['quellen'] if q.get('archiv') and (NUR is None or q['id'] == NUR)]
     PI.log(f'Archiv: {len(ms)} Medien, {len(bekannt)} Artikel bisher, {len(namen)} Namen im Vorfilter, Laufzeit {MINUTEN} min')
     for m in ms:

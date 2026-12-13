@@ -245,7 +245,24 @@ def lade_personen():
         # "Vorname Nachname", auch ohne Akzente; Bindestrich/Leerzeichen gleich
         n = re.escape(norm(name)).replace(r'\-', '[- ]').replace(r'\ ', '[- ]')
         out.append((p['id'], p.get('partei'), re.compile(r'\b' + n + r'\b')))
+    # Regierungsmitglieder (src/data/minister.json): voller Name wie oben, zusätzlich „Minister/ministre <Nachname>“,
+    # das aber nur, wenn der Artikel in die Amtszeit fällt (MINISTER, ausgewertet in zuordnen)
+    ids = {x[0] for x in out}
+    MINISTER.clear()
+    mf = ROOT / 'src/data/minister.json'
+    for m in (json.loads(mf.read_text(encoding='utf-8'))['minister'] if mf.exists() else []):
+        n = re.escape(norm(m['name'])).replace(r'\-', '[- ]').replace(r'\ ', '[- ]')
+        if m['slug'] not in ids:
+            out.append((m['slug'], m.get('partei'), re.compile(r'\b' + n + r'\b')))
+        nach = re.escape(norm(m['name'].split(' ', 1)[1])).replace(r'\-', '[- ]').replace(r'\ ', '[- ]')
+        zeiten = [(a['von'], a.get('bis') or '9999') for a in m.get('aemter', [])]
+        MINISTER.append((m['slug'], m.get('partei'), re.compile(TITEL + nach + r'\b'), zeiten))
     return out
+
+
+MINISTER = []
+TITEL = (r'\b(?:(?:vize|vice)[- ]?)?(?:premier ?)?(?:minister(?:in|s)?|ministre|ministesch|ministere?|staatssekretar(?:in)?|'
+         r'secretaire d.etat|premier(?:minister(?:in)?|ministre)?|pm|regierungschef(?:in)?|chef du gouvernement)\s+(?:[a-z-]+ ){0,4}?')
 
 
 def lade_gemeinden():
@@ -280,10 +297,30 @@ def zuordnen(a, personen, gemeinden):
             ab.append(sid)
             if partei:
                 p.add(partei)
+    # Regierungsmitglieder mit Amtsbezeichnung + Nachname, nur innerhalb ihrer Amtszeit
+    d = a.get('d')
+    tag = d.strftime('%Y-%m-%d') if hasattr(d, 'strftime') else None
+    if tag:
+        treffer = [(sid, partei) for sid, partei, r, zeiten in MINISTER
+                   if any(von <= tag <= bis for von, bis in zeiten) and r.search(n)]
+        if len(treffer) == 1 and treffer[0][0] not in ab:      # zwei amtierende Minister gleichen Namens: nicht raten
+            ab.append(treffer[0][0])
+            if treffer[0][1]:
+                p.add(treffer[0][1])
     g = sorted({s for s, r in gemeinden if r.search(n)})
     rein = bool(p or ab or (g and POLITIK.search(roh)))
     a['_j'] = sorted(j)
     return rein, sorted(p), sorted(set(ab)), g
+
+
+def nachzuordnen(x, personen, gemeinden):
+    """Gespeicherten Artikel (nur Titel) erneut zuordnen, z. B. nach Erweiterung der Personenlisten; ergänzt nur."""
+    try:
+        d = datetime.datetime.fromisoformat(x['d']).replace(tzinfo=datetime.timezone.utc)
+    except Exception:
+        d = None
+    _, p, ab, g = zuordnen({'t': x['t'], 'x': '', 'd': d}, personen, gemeinden)
+    x['p'] = sorted(set(x['p']) | set(p)); x['a'] = sorted(set(x['a']) | set(ab)); x['g'] = sorted(set(x['g']) | set(g))
 
 
 # ---------------------------------------------------------------- Textvergleich (Communiqués, Anfragen)
@@ -497,6 +534,10 @@ def main():
                 x[k] = sorted(set(x[k]) | set(z.get(f, [])))
             x['zh'] = True       # Zuordnung von Hand ergänzt
 
+    for x in bekannt.values():
+        if not x.get('hand') and x['q'] != 'chd':
+            nachzuordnen(x, personen, gemeinden)
+
     # passende Anfragen für Artikel der letzten 60 Tage (Anfragen kommen oft erst nach dem Artikel)
     if fragen:
         grenze = (NOW - datetime.timedelta(days=60)).strftime('%Y-%m-%d')
@@ -545,6 +586,10 @@ def main():
     else:
         OUT.parent.mkdir(parents=True, exist_ok=True)
         OUT.write_text(json.dumps(res, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    mf = ROOT / 'src/data/minister.json'
+    if mf.exists():
+        (OUT.parent / 'minister.json').write_text(json.dumps({'minister': json.loads(mf.read_text(encoding='utf-8'))['minister']},
+                                                             ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     INTERN.write_text(json.dumps(intern, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     log(f'{len(neu)} neue Artikel, {len(art)} gesamt -> {OUT}')
 
