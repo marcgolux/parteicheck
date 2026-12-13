@@ -41,7 +41,7 @@
  "pf_pdf": "Original-PDF der Jahresrechnung",
  "pf_none": "Für diese Auswahl liegen keine Zahlen vor.",
  "pf_ts_h": "Entwicklung seit 2008",
- "pf_ts_note": "Senkrechte Linien: Beginn einer Legislatur, oben die Regierungsparteien. Klick auf eine Partei blendet sie ein oder aus.",
+ "pf_ts_note": "Senkrechte Linien: Regierungswechsel, oben die Regierungsparteien. Klick auf eine Partei blendet sie ein oder aus.",
  "pf_party_h": "Eine Partei im Detail",
  "pf_mix_h": "Woher das Geld kommt",
  "pf_table_h": "Alle Zahlen je Jahr",
@@ -52,7 +52,7 @@
  "pf_m_mandatstraeger": "Mandatsträger",
  "pf_m_spenden": "Spenden",
  "pf_m_komponenten": "Sektionen/Gliederungen",
- "pf_m_rest": "Sonstiges",
+ "pf_m_rest": "Sonstiges / nicht aufgeschlüsselt",
  "pf_dotanteil": "Anteil staatliches Geld",
  "pf_pos": "Position",
  "pf_src": "Quelle",
@@ -69,5 +69,7 @@
  "pf_a_mangel": "Mangel",
  "pf_a_empfehlung": "Empfehlung",
  "pf_a_ok": "ohne Beanstandung",
- "pf_foot": "Stand {s}. {n} von {m} Dokumenten ausgewertet. Quelle: Chambre des Députés, Seite Parteienfinanzierung"
+ "pf_foot": "Stand {s}. {n} von {m} Dokumenten ausgewertet. Quelle: Chambre des Députés, Seite Parteienfinanzierung",
+ "pf_out": "ohne Sitz",
+ "pf_hinweis": "Hinweis zur Auswertung (Deutsch)"
 }

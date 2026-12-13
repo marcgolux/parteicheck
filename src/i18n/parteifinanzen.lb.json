@@ -41,7 +41,7 @@
  "pf_pdf": "Originaalt PDF vun der Joresrechnung",
  "pf_none": "Fir dës Auswiel gëtt et keng Zuelen.",
  "pf_ts_h": "Entwécklung zënter 2008",
- "pf_ts_note": "Senkrecht Linnen: Ufank vun enger Legislatur, uewen d’Regierungsparteien. E Klick op eng Partei weist se oder blennt se aus.",
+ "pf_ts_note": "Senkrecht Linnen: Regierungswiessel, uewen d’Regierungsparteien. E Klick op eng Partei weist se oder blennt se aus.",
  "pf_party_h": "Eng Partei am Detail",
  "pf_mix_h": "Vu wou d’Suen hierkommen",
  "pf_table_h": "All Zuelen pro Joer",
@@ -52,7 +52,7 @@
  "pf_m_mandatstraeger": "Mandatairen",
  "pf_m_spenden": "Don",
  "pf_m_komponenten": "Sektiounen",
- "pf_m_rest": "Aneres",
+ "pf_m_rest": "Aneres / net opgeschlësselt",
  "pf_dotanteil": "Undeel staatlech Suen",
  "pf_pos": "Positioun",
  "pf_src": "Quell",
@@ -69,5 +69,7 @@
  "pf_a_mangel": "Mangel",
  "pf_a_empfehlung": "Recommandatioun",
  "pf_a_ok": "ouni Bemierkung",
- "pf_foot": "Stand {s}. {n} vun {m} Dokumenter ausgewäert. Quell: Chambre des Députés, Säit Parteifinanzéierung"
+ "pf_foot": "Stand {s}. {n} vun {m} Dokumenter ausgewäert. Quell: Chambre des Députés, Säit Parteifinanzéierung",
+ "pf_out": "ouni Sëtz",
+ "pf_hinweis": "Hiweis zur Auswäertung (op Däitsch)"
 }

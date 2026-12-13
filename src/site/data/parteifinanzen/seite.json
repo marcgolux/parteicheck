@@ -8805,9 +8805,9 @@
     },
     "einnahmen": {
      "beitraege": null,
-     "dotation": null,
+     "dotation": 243494.87,
      "finanz": null,
-     "gesamt": null,
+     "gesamt": 384103.75,
      "komponenten": null,
      "mandatstraeger": null,
      "sonstige": null,
@@ -8816,7 +8816,7 @@
     },
     "hinweis": "Vorliegend sind nur das Deckblatt und die Passivseite der Bilanz (Seite 2); Aktivseite, Gewinn- und Verlustrechnung und Detailaufstellungen fehlen. Bilanzsumme aus dem Total du passif übernommen. Eigenkapital = Fonds sociaux + Résultats reportés + Résultat de l'exercice; Schulden = Lieferanten-, Staats- und sonstige Verbindlichkeiten (ohne Rückstellungen von 1.800,00).",
     "pruef": [
-     "Folgejahr nennt andere Vorjahreseinnahmen (385,559 €)"
+     "Einnahmen fehlen im veröffentlichten PDF; Summe und Dotation aus dem Bericht der Cour des comptes"
     ],
     "quelle": "https://www.chd.lu/sites/default/files/2024-01/D%C3%A9i%20L%C3%A9nk%20Bilan%202022.pdf"
    },
@@ -9514,9 +9514,9 @@
     },
     "einnahmen": {
      "beitraege": null,
-     "dotation": null,
+     "dotation": 727476.3,
      "finanz": null,
-     "gesamt": null,
+     "gesamt": 1225593.36,
      "komponenten": null,
      "mandatstraeger": null,
      "sonstige": null,
@@ -9524,7 +9524,9 @@
      "wahlkampf": null
     },
     "hinweis": "Dokument enthält nur Bilanz-Aktiva und die Aufwandsseite der GuV; Passiva (Eigenkapital, Schulden) und Ertragsseite fehlen. Ausgaben gesamt = Totaux 1.225.593,36 abzüglich Bénéfice 121.152,48. Kommunikation = Dépenses électorales (Europawahl 357.597,35) + Frais de propagande + Site Internet; Hilfen inkl. Cotisations à d'autres groupements; Sonstige = Charges financières + Charges exceptionnelles (inkl. Reprise 106,22). Vorjahr 2023: Totaux 2.109.941,97 bei Ergebnis 0,00 auf der Aufwandsseite.",
-    "pruef": [],
+    "pruef": [
+     "Einnahmen fehlen im veröffentlichten PDF; Summe und Dotation aus dem Bericht der Cour des comptes"
+    ],
     "quelle": "https://www.chd.lu/sites/default/files/2026-01/lsap-bilan-2024.pdf"
    }
   },
@@ -9777,9 +9779,9 @@
     },
     "einnahmen": {
      "beitraege": null,
-     "dotation": null,
+     "dotation": 192378.76,
      "finanz": null,
-     "gesamt": null,
+     "gesamt": 311281.01,
      "komponenten": null,
      "mandatstraeger": null,
      "sonstige": null,
@@ -9788,7 +9790,7 @@
     },
     "hinweis": "Dokument enthält nur die Bilanz zum 31.12.2019 (mit Vorjahresspalte 2018), keine Gewinn- und Verlustrechnung; Erträge und Aufwendungen daher nicht angegeben. Bankguthaben negativ (-57.444,33 €), Eigenkapital negativ. Schulden enthalten 52.098,94 € Verbindlichkeiten gegenüber Komponenten.",
     "pruef": [
-     "Folgejahr nennt andere Vorjahreseinnahmen (311,281 €)"
+     "Einnahmen fehlen im veröffentlichten PDF; Summe und Dotation aus dem Bericht der Cour des comptes"
     ],
     "quelle": "https://www.chd.lu/sites/default/files/2022-03/Piratepartei%20Comptes%20et%20Bilans%202019.pdf"
    },

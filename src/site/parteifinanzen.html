@@ -128,7 +128,7 @@ const f = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => esc(o[k] ?? ''));
 const url = u => /^https?:\/\/[^\s"'<>]+$/i.test(String(u ?? '').trim()) ? esc(String(u).trim()) : '#';
 const col = c => /^#[0-9a-f]{3,8}$/i.test(String(c ?? '')) ? c : '#999';
 const LANG = document.documentElement.lang;
-const LOC = LANG === 'fr' ? 'fr-FR' : LANG === 'lb' ? 'lb-LU' : 'de-DE';
+const LOC = LANG === 'fr' ? 'fr-FR' : 'de-DE';   // lb-LU formatiert Beträge in manchen Browsern englisch
 const S = /*STAMM*/null;
 const P = {}; S.parteien.forEach(p => P[p.id] = p);
 const ORDER = ['piraten','csv','lsap','dp','greng','adr','lenk','fokus','kpl','pid'];
@@ -155,6 +155,7 @@ function leg(j) {   // Legislatur, in der das Geschäftsjahr liegt (Wahljahr zä
   return S.legislaturen.filter(l => l.von <= j).sort((a, b) => b.von - a.von)[0];
 }
 function regierung(p, j) { const l = leg(j); return l && l.regierung.includes(p); }
+const rolle = (p, j) => regierung(p, j) ? T.pf_gov : leg(j)?.sitze?.[p] ? T.pf_opp : T.pf_out;
 function wert(p, j, gr, bez) {
   const z = D.parteien[p]?.[j]; if (!z) return null;
   const v = GRF[gr](z); if (v == null) return null;
@@ -199,7 +200,7 @@ function vergleich() {
   const max = Math.max(1, ...xs.map(([, v]) => Math.abs(v || 0)));
   vbars.innerHTML = xs.map(([p, v]) => {
     const z = D.parteien[p][j], pr = z.pruef.length ? `<span class="pruef" title="${esc(z.pruef.join(' · '))}"> ⚠</span>` : '';
-    return `<div class="p${p === 'piraten' ? ' pir' : ''}" role="listitem">${esc(pname(p))}<span class="rg">${regierung(p, +j) ? T.pf_gov : T.pf_opp}</span></div>
+    return `<div class="p${p === 'piraten' ? ' pir' : ''}" role="listitem">${esc(pname(p))}<span class="rg">${rolle(p, +j)}</span></div>
 <div class="bar" style="width:${100 * Math.abs(v || 0) / max}%;background:${pcol(p)};${v < 0 ? 'opacity:.5' : ''}" title="${esc(pname(p))}: ${esc(fmt(v, bez))}"></div>
 <div class="v">${esc(fmt(v, bez))}${pr} <a class="src" href="${url(z.quelle)}" target="_blank" rel="noopener" title="${esc(T.pf_pdf)}">PDF</a></div>`; }).join('') || `<p class="leer">${T.pf_none}</p>`;
   vhinw.textContent = bez === 'proz' ? T.pf_b_proz_note : bez === 'sitz' ? T.pf_b_sitz_note : '';
@@ -215,8 +216,11 @@ function verlauf() {
   const x = j => L + (W - L - R) * (js.indexOf(j)) / Math.max(1, js.length - 1), y = v => O + (H - O - U) * (1 - (v - lo) / (hi - lo || 1));
   let s = '';
   // Regierungsperioden als Hintergrund-Beschriftung
-  for (const l of S.legislaturen) { const a = js.filter(j => +j >= l.von && +j < l.bis); if (!a.length) continue;
-    s += `<line x1="${x(a[0]) - 6}" x2="${x(a[0]) - 6}" y1="${O}" y2="${H - U}" stroke="currentColor" stroke-opacity=".15"/><text x="${x(a[0]) - 2}" y="${O + 10}" font-size="10" fill="currentColor" opacity=".55">${esc(l.regierung.map(pname).join('–'))}</text>`; }
+  let vorher = '';
+  for (const l of S.legislaturen) { const a = js.filter(j => +j >= l.von && +j < l.bis), rg = l.regierung.join(); if (!a.length) continue;
+    const neu = rg !== vorher; vorher = rg; if (!neu) continue;   // nur Regierungswechsel markieren
+    if (l.von >= +js[0]) s += `<line x1="${x(a[0]) - 6}" x2="${x(a[0]) - 6}" y1="${O}" y2="${H - U}" stroke="currentColor" stroke-opacity=".15"/>`;
+    s += `<text x="${x(a[0]) - 2}" y="${O + 10}" font-size="10" fill="currentColor" opacity=".55">${esc(l.regierung.map(pname).join('–'))}</text>`; }
   for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4;
     s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".1"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">${esc(bez === 'anteil' ? pct(v) : kurz(v))}</text>`; }
   js.forEach((j, i) => { if (js.length < 12 || i % 2 === 0 || i === js.length - 1) s += `<text x="${x(j)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">${esc(j)}</text>`; });
@@ -256,7 +260,7 @@ function profil(p) {
     ['pf_m_beitraege', z => z.einnahmen.beitraege], ['pf_m_mandatstraeger', z => z.einnahmen.mandatstraeger], ['pf_m_spenden', z => z.einnahmen.spenden],
     ['pf_m_komponenten', z => z.einnahmen.komponenten], ['pf_g_aus', z => z.ausgaben.gesamt], ['pf_g_kom', z => z.ausgaben.kommunikation], ['pf_g_per', z => z.ausgaben.personal],
     ['pf_g_erg', z => z.bilanz.ergebnis], ['pf_g_eig', z => z.bilanz.eigenkapital], ['pf_g_sch', z => z.bilanz.schulden], ['pf_g_liq', z => z.bilanz.liquide], ['pf_dotanteil', z => z.einnahmen.gesamt ? 100 * sum(z.einnahmen.dotation, z.einnahmen.wahlkampf) / z.einnahmen.gesamt : null]];
-  ptab.innerHTML = `<thead><tr><th>${T.pf_pos}</th>${js.map((j, i) => `<th>${esc(j)}${zs[i].pruef.length ? `<span class="pruef" title="${esc(zs[i].pruef.join(' · '))}"> ⚠</span>` : ''}<br><span class="src">${regierung(p, +j) ? T.pf_gov : T.pf_opp}</span></th>`).join('')}</tr></thead><tbody>` +
+  ptab.innerHTML = `<thead><tr><th>${T.pf_pos}</th>${js.map((j, i) => `<th>${esc(j)}${zs[i].pruef.length ? `<span class="pruef" title="${esc(zs[i].pruef.join(' · '))}"> ⚠</span>` : ''}<br><span class="src">${rolle(p, +j)}</span>${zs[i].hinweis ? `<span class="pruef" style="color:var(--mute)" title="${esc(T.pf_hinweis + ': ' + zs[i].hinweis)}"> ℹ</span>` : ''}</th>`).join('')}</tr></thead><tbody>` +
     zeilen.map(([k, fn]) => `<tr><td>${esc(T[k])}</td>${zs.map(z => `<td>${esc(k === 'pf_dotanteil' ? pct(fn(z)) : eur(fn(z)))}</td>`).join('')}</tr>`).join('') +
     `<tr><td>${T.pf_src}</td>${js.map((j, i) => `<td><a href="${url(zs[i].quelle)}" target="_blank" rel="noopener">PDF ↗</a></td>`).join('')}</tr></tbody>`;
   const fs = D.berichte.flatMap(b => b.feststellungen.filter(x => x.partei === p).map(x => [b, x]));

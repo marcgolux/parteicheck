@@ -307,6 +307,11 @@ def seite(docs, extrakt):
         if eg is not None and ag is not None and bz['ergebnis'] is not None and not nah(eg - ag, bz['ergebnis']):
             pruef.append('Ergebnis ≠ Einnahmen − Ausgaben')
         cc = cc_dot.get((p, j))
+        if eg is None and cc and cc['einnahmen_gesamt'] is not None:   # Jahresrechnung ohne Ertragsseite veröffentlicht
+            eg = cc['einnahmen_gesamt']
+            if e['dotation'] is None:
+                e = dict(e, dotation=cc['dotation'])
+            pruef.append('Einnahmen fehlen im veröffentlichten PDF; Summe und Dotation aus dem Bericht der Cour des comptes')
         if cc and cc['dotation'] is not None and e['dotation'] is not None and not nah(cc['dotation'], e['dotation'] + (e['wahlkampf'] or 0)) \
                 and not nah(cc['dotation'], e['dotation']):
             pruef.append('Dotation weicht vom Bericht der Cour des comptes ab')

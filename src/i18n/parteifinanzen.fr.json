@@ -41,7 +41,7 @@
  "pf_pdf": "PDF original des comptes",
  "pf_none": "Pas de chiffres pour cette sélection.",
  "pf_ts_h": "Évolution depuis 2008",
- "pf_ts_note": "Lignes verticales : début d’une législature, en haut les partis au gouvernement. Cliquer sur un parti l’affiche ou le masque.",
+ "pf_ts_note": "Lignes verticales : changement de gouvernement, en haut les partis au gouvernement. Cliquer sur un parti l’affiche ou le masque.",
  "pf_party_h": "Un parti en détail",
  "pf_mix_h": "D’où vient l’argent",
  "pf_table_h": "Tous les chiffres par année",
@@ -52,7 +52,7 @@
  "pf_m_mandatstraeger": "Mandataires",
  "pf_m_spenden": "Dons",
  "pf_m_komponenten": "Sections/composantes",
- "pf_m_rest": "Autres",
+ "pf_m_rest": "Autres / non ventilé",
  "pf_dotanteil": "Part d’argent public",
  "pf_pos": "Poste",
  "pf_src": "Source",
@@ -69,5 +69,7 @@
  "pf_a_mangel": "Lacune",
  "pf_a_empfehlung": "Recommandation",
  "pf_a_ok": "Sans observation",
- "pf_foot": "État au {s}. {n} documents sur {m} analysés. Source : Chambre des Députés, page Financement des partis politiques"
+ "pf_foot": "État au {s}. {n} documents sur {m} analysés. Source : Chambre des Députés, page Financement des partis politiques",
+ "pf_out": "sans siège",
+ "pf_hinweis": "Remarque sur l’analyse (en allemand)"
 }
