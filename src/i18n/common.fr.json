@@ -162,5 +162,7 @@
  "sc_t_no": "Non",
  "ab_link": "Profils de tous les députés →",
  "ab_nav": "Députés",
- "fokus_h": "Revendications actuelles des {p}"
+ "fokus_h": "Revendications actuelles des {p}",
+ "nav_presse": "Revue de presse",
+ "pr_link": "Articles de presse"
 }
