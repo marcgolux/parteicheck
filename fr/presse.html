@@ -56,6 +56,19 @@ h2{font-weight:800;font-size:1.15rem;margin:1.4em 0 .4em;border-bottom:2px solid
 .tg.ab{border-style:dashed}
 .mehr{font:inherit;font-weight:600;padding:9px 18px;border-radius:8px;border:1px solid var(--acc);color:var(--acc);background:var(--card);cursor:pointer;margin:10px 0}
 .src{font-size:.8rem;color:var(--mute)}
+.nah{display:inline-block;font-size:.72rem;padding:0 6px;border-radius:4px;background:var(--pir);border:1px solid var(--acc);color:var(--ink);margin-left:4px}
+.pw{font-size:.85em;margin-right:2px;cursor:help}
+.tg.vq{border-style:dotted;opacity:.85}
+.qp{font-size:.82rem;color:var(--mute);margin-top:5px;border-left:3px solid var(--line);padding-left:8px}
+.qp a{color:var(--mute)}
+.sel label.chk{flex-direction:row;display:flex;gap:6px;align-items:center;font-size:.88rem;color:var(--ink)}
+.chk input{min-width:0;min-height:0;width:18px;height:18px}
+table.ub{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--card)}
+table.ub th,table.ub td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.ub td.n,table.ub th.n{text-align:right;font-variant-numeric:tabular-nums}
+.ubl{font-size:.88rem;margin:6px 0 0;padding:0;list-style:none}
+.ubl li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-bottom:5px}
+.ubl a{color:var(--ink)}
 .src a{color:var(--mute)}
 footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
 </style>
@@ -82,7 +95,7 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 </section>
 
 <details class="regeln"><summary>Comment cette revue est établie</summary><ul>
-<li>Seuls le titre, la date, la source et le lien sont repris des flux RSS ou sitemaps publics des médias, jamais le texte de l’article. Chaque entrée renvoie à l’original.</li><li>Partis, députés (y compris anciens) et communes sont reconnus automatiquement d’après les noms dans le titre et le chapeau. Si un député est cité, l’article compte aussi pour son parti. Des erreurs d’attribution sont possibles.</li><li>Les mêmes règles valent pour tous les partis. Les Pirates figurent en tête des listes, car ce site est une offre de la Sensibilité Politique Piraten.</li><li>Les flux ne livrent que les articles les plus récents. La revue grandit donc à partir de décembre 2026 et ne remonte pas plus loin.</li></ul></details>
+<li>Seuls le titre, la date, la source et le lien sont repris des flux RSS ou sitemaps publics des médias, jamais le texte de l’article. Chaque entrée renvoie à l’original.</li><li>Partis, députés (y compris anciens) et communes sont reconnus automatiquement d’après les noms dans le titre et le chapeau. Si un député est cité, l’article compte aussi pour son parti. Des erreurs d’attribution sont possibles. Les organisations de jeunesse (CSJ, JDL, JSL, déi jonk gréng, adrenalin, déi jonk Lénk, Jonk Piraten…) comptent pour leur parti et sont signalées. Lorsqu’une mention ne figure que dans l’article derrière un paywall, elle peut être ajoutée à la main.</li><li>Les mêmes règles valent pour tous les partis. Les Pirates figurent en tête des listes, car ce site est une offre de la Sensibilité Politique Piraten. Les médias proches d’un parti (p. ex. news24.lu et journal24.lu pour les Pirates) sont signalés et ne comptent pas dans les chiffres par parti.</li><li>Les flux ne livrent que les articles les plus récents. La revue grandit donc à partir de décembre 2026 et ne remonte pas plus loin.</li></ul></details>
 
 <h2>Filtrer</h2>
 <div class="filter" id="fpa" role="group" aria-label="Parti"></div>
@@ -93,13 +106,19 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 <label>Rechercher dans le titre<input id="fsu" type="search" autocomplete="off"></label>
 <button id="freset" type="button">Réinitialiser</button>
 </div>
+<div class="sel"><label class="chk"><input type="checkbox" id="fnah"> Masquer les médias proches d’un parti</label><label class="chk"><input type="checkbox" id="ffrei"> Articles en accès libre uniquement</label></div>
 <div class="stat" id="stat"></div>
 <p class="anz" id="anz">Chargement …</p>
 <div id="liste"></div>
 <button class="mehr" id="mehr" type="button" hidden>Afficher plus</button>
+
+<h2 id="communiques">Communiqués du gouvernement dans les médias</h2>
+<p class="lead">À quelle fréquence les médias reprennent-ils presque mot pour mot un communiqué du gouvernement ? Seuls les titres et chapeaux en libre accès sont comparés.</p>
+<div id="ub"></div>
+<details class="regeln"><summary>Méthode</summary><p>Chaque nouvel article lu (titre et chapeau du flux public) est comparé aux communiqués de gouvernement.lu des quatre jours précédents. On mesure la part des suites de trois mots qui figurent mot pour mot dans le communiqué (titre et chapeau) ; à partir de 30 %, l’article est considéré comme largement identique. C’est un indice, pas un jugement : traductions, brèves et citations peuvent fausser les valeurs, et le texte même de l’article n’est pas comparé.</p></details>
 </main>
 <aside class="pc-ad" aria-label="Publicité" style="max-width:1100px;margin:18px auto;padding:0 max(5vw,16px)"><a href="https://journal24.lu" target="_blank" rel="sponsored noopener" style="display:flex;gap:10px;align-items:center;border:1px solid #ddd5ea;border-radius:6px;padding:10px 14px;text-decoration:none;color:inherit;font:15px/1.4 system-ui,sans-serif"><small style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;opacity:.6">Publicité</small><b style="color:#482a7a">journal24.lu</b><span>L’actualité du Luxembourg, chaque jour.</span></a></aside>
 <footer id="fuss"></footer>
-<script src="presse.js?v=80b5c07e45"></script>
+<script src="presse.js?v=d6e2e44c59"></script>
 </body>
 </html>

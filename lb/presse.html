@@ -56,6 +56,19 @@ h2{font-weight:800;font-size:1.15rem;margin:1.4em 0 .4em;border-bottom:2px solid
 .tg.ab{border-style:dashed}
 .mehr{font:inherit;font-weight:600;padding:9px 18px;border-radius:8px;border:1px solid var(--acc);color:var(--acc);background:var(--card);cursor:pointer;margin:10px 0}
 .src{font-size:.8rem;color:var(--mute)}
+.nah{display:inline-block;font-size:.72rem;padding:0 6px;border-radius:4px;background:var(--pir);border:1px solid var(--acc);color:var(--ink);margin-left:4px}
+.pw{font-size:.85em;margin-right:2px;cursor:help}
+.tg.vq{border-style:dotted;opacity:.85}
+.qp{font-size:.82rem;color:var(--mute);margin-top:5px;border-left:3px solid var(--line);padding-left:8px}
+.qp a{color:var(--mute)}
+.sel label.chk{flex-direction:row;display:flex;gap:6px;align-items:center;font-size:.88rem;color:var(--ink)}
+.chk input{min-width:0;min-height:0;width:18px;height:18px}
+table.ub{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--card)}
+table.ub th,table.ub td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.ub td.n,table.ub th.n{text-align:right;font-variant-numeric:tabular-nums}
+.ubl{font-size:.88rem;margin:6px 0 0;padding:0;list-style:none}
+.ubl li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-bottom:5px}
+.ubl a{color:var(--ink)}
 .src a{color:var(--mute)}
 footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
 </style>
@@ -82,7 +95,7 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 </section>
 
 <details class="regeln"><summary>Wéi d’Presserevue entsteet</summary><ul>
-<li>Iwwerholl ginn nëmmen Titel, Datum, Quell a Link aus den ëffentleche RSS-Feeds resp. Sitemaps vun de Medien, keen Artikeltext. All Entrée féiert op d’Original.</li><li>Parteien, Deputéiert (och fréier) a Gemenge ginn automatesch iwwer Nimm am Titel an am Uschnëttstext erkannt. Gëtt en Deputéierten genannt, zielt den Artikel och fir seng Partei. Feeler sinn net ausgeschloss.</li><li>Fir all Parteie gëllen déiselwecht Reegelen. D’Pirate stinn an den Opzielunge vir, well dëst en Ugebot vun der Sensibilité Politique Piraten ass.</li><li>D’Feeds liwweren nëmmen déi neisten Artikelen. D’Presserevue wiisst dofir vum Dezember 2026 un a geet net méi wäit zeréck.</li></ul></details>
+<li>Iwwerholl ginn nëmmen Titel, Datum, Quell a Link aus den ëffentleche RSS-Feeds resp. Sitemaps vun de Medien, keen Artikeltext. All Entrée féiert op d’Original.</li><li>Parteien, Deputéiert (och fréier) a Gemenge ginn automatesch iwwer Nimm am Titel an am Uschnëttstext erkannt. Gëtt en Deputéierten genannt, zielt den Artikel och fir seng Partei. Feeler sinn net ausgeschloss. Jugendorganisatiounen (z. B. CSJ, JDL, JSL, déi jonk gréng, adrenalin, déi jonk Lénk, Jonk Piraten) zielen fir hir Partei a si markéiert. Wou d’Nennung nëmmen am Artikeltext hannert der Bezuelschranke steet, kann se vun Hand ergänzt ginn.</li><li>Fir all Parteie gëllen déiselwecht Reegelen. D’Pirate stinn an den Opzielunge vir, well dëst en Ugebot vun der Sensibilité Politique Piraten ass. Parteinoe Medien (z. B. news24.lu a journal24.lu bei de Piraten) si markéiert a ziele net bei den Zuele pro Partei.</li><li>D’Feeds liwweren nëmmen déi neisten Artikelen. D’Presserevue wiisst dofir vum Dezember 2026 un a geet net méi wäit zeréck.</li></ul></details>
 
 <h2>Filteren</h2>
 <div class="filter" id="fpa" role="group" aria-label="Partei"></div>
@@ -93,13 +106,19 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 <label>Am Titel sichen<input id="fsu" type="search" autocomplete="off"></label>
 <button id="freset" type="button">Filteren zrécksetzen</button>
 </div>
+<div class="sel"><label class="chk"><input type="checkbox" id="fnah"> Parteinoe Medien ausblenden</label><label class="chk"><input type="checkbox" id="ffrei"> Nëmme fräi liesbar Artikelen</label></div>
 <div class="stat" id="stat"></div>
 <p class="anz" id="anz">Gëtt gelueden …</p>
 <div id="liste"></div>
 <button class="mehr" id="mehr" type="button" hidden>Méi weisen</button>
+
+<h2 id="communiques">Communiquéë vun der Regierung an de Medien</h2>
+<p class="lead">Wéi dacks ginn d’Medien eng Matdeelung vun der Regierung gréisstendeels wuertwiertlech erëm? Verglach ginn nëmme fräi zougänglech Titelen an Ufank-Texter.</p>
+<div id="ub"></div>
+<details class="regeln"><summary>Method</summary><p>All nei geliesen Artikel (Titel an Ufank-Text aus dem ëffentleche Feed) gëtt mat de Communiquéë vu gouvernement.lu vun de véier Deeg virdrun verglach. Gezielt gëtt, wéi en Undeel vun de Folleg vun dräi Wierder och wuertwiertlech am Communiqué (Titel an Ufank) steet; vun 30 % u gëllt en Artikel als gréisstendeels gläichlautend. Dat ass en Hiweis, keen Urteel: Iwwersetzungen, kuerz Meldungen an Zitater kënnen d’Wäerter verzerren, an den Artikeltext selwer gëtt net verglach.</p></details>
 </main>
 <aside class="pc-ad" aria-label="Annonce" style="max-width:1100px;margin:18px auto;padding:0 max(5vw,16px)"><a href="https://news24.lu" target="_blank" rel="sponsored noopener" style="display:flex;gap:10px;align-items:center;border:1px solid #ddd5ea;border-radius:6px;padding:10px 14px;text-decoration:none;color:inherit;font:15px/1.4 system-ui,sans-serif"><small style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;opacity:.6">Annonce</small><b style="color:#482a7a">news24.lu</b><span>Aktualitéit aus Lëtzebuerg, all Dag.</span></a></aside>
 <footer id="fuss"></footer>
-<script src="presse.js?v=622f675530"></script>
+<script src="presse.js?v=b5ae37d9e9"></script>
 </body>
 </html>

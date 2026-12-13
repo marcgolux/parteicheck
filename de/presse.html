@@ -56,6 +56,19 @@ h2{font-weight:800;font-size:1.15rem;margin:1.4em 0 .4em;border-bottom:2px solid
 .tg.ab{border-style:dashed}
 .mehr{font:inherit;font-weight:600;padding:9px 18px;border-radius:8px;border:1px solid var(--acc);color:var(--acc);background:var(--card);cursor:pointer;margin:10px 0}
 .src{font-size:.8rem;color:var(--mute)}
+.nah{display:inline-block;font-size:.72rem;padding:0 6px;border-radius:4px;background:var(--pir);border:1px solid var(--acc);color:var(--ink);margin-left:4px}
+.pw{font-size:.85em;margin-right:2px;cursor:help}
+.tg.vq{border-style:dotted;opacity:.85}
+.qp{font-size:.82rem;color:var(--mute);margin-top:5px;border-left:3px solid var(--line);padding-left:8px}
+.qp a{color:var(--mute)}
+.sel label.chk{flex-direction:row;display:flex;gap:6px;align-items:center;font-size:.88rem;color:var(--ink)}
+.chk input{min-width:0;min-height:0;width:18px;height:18px}
+table.ub{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--card)}
+table.ub th,table.ub td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.ub td.n,table.ub th.n{text-align:right;font-variant-numeric:tabular-nums}
+.ubl{font-size:.88rem;margin:6px 0 0;padding:0;list-style:none}
+.ubl li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-bottom:5px}
+.ubl a{color:var(--ink)}
 .src a{color:var(--mute)}
 footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
 </style>
@@ -82,7 +95,7 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 </section>
 
 <details class="regeln"><summary>So entsteht die Presserevue</summary><ul>
-<li>Übernommen werden nur Titel, Datum, Quelle und Link aus den öffentlichen RSS-Feeds bzw. Sitemaps der Medien, kein Artikeltext. Jeder Eintrag führt zum Original.</li><li>Parteien, Abgeordnete (auch frühere) und Gemeinden werden automatisch über Namen im Titel und Anrisstext erkannt. Wird ein Abgeordneter genannt, zählt der Artikel auch für seine Partei. Fehlzuordnungen sind möglich.</li><li>Für alle Parteien gelten dieselben Regeln. Die Piraten stehen in den Auflistungen vorne, weil dies ein Angebot der Sensibilité Politique Piraten ist.</li><li>Die Feeds liefern nur die neuesten Artikel. Die Presserevue wächst deshalb ab Dezember 2026 und reicht nicht weiter zurück.</li></ul></details>
+<li>Übernommen werden nur Titel, Datum, Quelle und Link aus den öffentlichen RSS-Feeds bzw. Sitemaps der Medien, kein Artikeltext. Jeder Eintrag führt zum Original.</li><li>Parteien, Abgeordnete (auch frühere) und Gemeinden werden automatisch über Namen im Titel und Anrisstext erkannt. Wird ein Abgeordneter genannt, zählt der Artikel auch für seine Partei. Fehlzuordnungen sind möglich. Jugendorganisationen (z. B. CSJ, JDL, JSL, déi jonk gréng, adrenalin, déi jonk Lénk, Jonk Piraten) zählen für ihre Partei und sind gekennzeichnet. Wo die Nennung nur im Artikeltext hinter der Bezahlschranke steht, kann sie von Hand ergänzt werden.</li><li>Für alle Parteien gelten dieselben Regeln. Die Piraten stehen in den Auflistungen vorne, weil dies ein Angebot der Sensibilité Politique Piraten ist. Parteinahe Medien (z. B. news24.lu und journal24.lu bei den Piraten) sind gekennzeichnet und zählen nicht in den Zahlen je Partei.</li><li>Die Feeds liefern nur die neuesten Artikel. Die Presserevue wächst deshalb ab Dezember 2026 und reicht nicht weiter zurück.</li></ul></details>
 
 <h2>Filtern</h2>
 <div class="filter" id="fpa" role="group" aria-label="Partei"></div>
@@ -93,13 +106,19 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 <label>Suche im Titel<input id="fsu" type="search" autocomplete="off"></label>
 <button id="freset" type="button">Filter zurücksetzen</button>
 </div>
+<div class="sel"><label class="chk"><input type="checkbox" id="fnah"> Parteinahe Medien ausblenden</label><label class="chk"><input type="checkbox" id="ffrei"> Nur frei lesbare Artikel</label></div>
 <div class="stat" id="stat"></div>
 <p class="anz" id="anz">Wird geladen …</p>
 <div id="liste"></div>
 <button class="mehr" id="mehr" type="button" hidden>Weitere anzeigen</button>
+
+<h2 id="communiques">Regierungs-Communiqués in den Medien</h2>
+<p class="lead">Wie oft geben Medien eine Mitteilung der Regierung weitgehend wörtlich wieder? Verglichen werden nur frei zugängliche Titel und Anrisstexte.</p>
+<div id="ub"></div>
+<details class="regeln"><summary>Methode</summary><p>Jeder neu gelesene Artikel (Titel und Anrisstext aus dem öffentlichen Feed) wird mit den Communiqués von gouvernement.lu der vorangehenden vier Tage verglichen. Gezählt wird, welcher Anteil der Folgen aus drei Wörtern wörtlich auch im Communiqué (Titel und Anriss) steht; ab 30 % gilt ein Artikel als weitgehend gleichlautend. Das ist ein Hinweis, kein Urteil: Übersetzungen, kurze Meldungen und Zitate können die Werte verzerren, und der Artikeltext selbst wird nicht verglichen.</p></details>
 </main>
 <aside class="pc-ad" aria-label="Anzeige" style="max-width:1100px;margin:18px auto;padding:0 max(5vw,16px)"><a href="https://news24.lu" target="_blank" rel="sponsored noopener" style="display:flex;gap:10px;align-items:center;border:1px solid #ddd5ea;border-radius:6px;padding:10px 14px;text-decoration:none;color:inherit;font:15px/1.4 system-ui,sans-serif"><small style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;opacity:.6">Anzeige</small><b style="color:#482a7a">news24.lu</b><span>Nachrichten aus Luxemburg, jeden Tag.</span></a></aside>
 <footer id="fuss"></footer>
-<script src="presse.js?v=bc72fa598f"></script>
+<script src="presse.js?v=5b13adf9e8"></script>
 </body>
 </html>
