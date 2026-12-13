@@ -1,0 +1,17 @@
+name: archivprobe
+on: push
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, path: site }
+      - uses: actions/checkout@v4
+        with: { ref: claude/presse-tageblatt-1797173525, path: srcrepo }
+      - run: |
+          set +e
+          rm -rf site/data/presse/archiv
+          python3 srcrepo/pipeline/presse_archiv.py site --minuten 3 --nur tageblatt --test || echo "::warning::exit $?"
+          exit 0
