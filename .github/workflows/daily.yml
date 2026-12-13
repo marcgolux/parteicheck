@@ -32,5 +32,5 @@ jobs:
           git add -A
           if git diff --cached --quiet; then echo "keine Änderung"; exit 0; fi
           git commit -m "Tägliche Aktualisierung $(date -u +%F)"
-          # Presserevue (presse.yml) pusht ebenfalls auf main: bei Bedarf neu aufsetzen
-          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done; exit 1
+          # Andere Workflows pushen ebenfalls auf main: neu aufsetzen; bei Konflikten in erzeugten Dateien (meta.json, stand.json) gilt dieser frische Build (-X theirs)
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push && exit 0; git rebase --abort 2>/dev/null; sleep 10; done; exit 1
