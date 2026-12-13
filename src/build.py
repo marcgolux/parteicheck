@@ -39,7 +39,10 @@ def i18n_pages():
     return {p.name for p in site.glob('*.html') if '{{t:' in p.read_text(encoding='utf-8')} if site.exists() else set()
 
 
-PAGES = i18n_pages() | {'index.html'}
+# Seiten, die aus einer anderen Seite entstehen (gleiches Skript, eigene Texte src/i18n/<seite>.<lang>.json):
+# Platzhalter /*RUBRIK*/"…" wird durch den Seitennamen ersetzt.
+ALIAS = {'wirtschaft.html': 'gewerkschaften.html'}
+PAGES = i18n_pages() | {'index.html'} | {a for a, q in ALIAS.items() if (SRC / 'site' / q).exists()}
 
 
 def langswitch(page, lang):
@@ -153,7 +156,10 @@ for lang in LANGS:
     (OUT / lang).mkdir(exist_ok=True)
     (OUT / lang / 'index.html').write_text(render(tpl, 'index.html', lang), encoding='utf-8')
     for page in sorted(PAGES - {'index.html'}):
-        (OUT / lang / page).write_text(render((site / page).read_text(encoding='utf-8').replace('/*STAMM*/null', stamm_js), page, lang), encoding='utf-8')
+        quelle = (site / ALIAS.get(page, page)).read_text(encoding='utf-8')
+        if page in ALIAS:
+            quelle = re.sub(r'/\*RUBRIK\*/"[\w-]+"', '"' + page.rsplit('.', 1)[0] + '"', quelle)
+        (OUT / lang / page).write_text(render(quelle.replace('/*STAMM*/null', stamm_js), page, lang), encoding='utf-8')
 
 # ---------- Statisches
 shutil.copy(SRC / 'logo.png', OUT / 'logo.png')

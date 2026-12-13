@@ -1,10 +1,12 @@
-"""Gewerkschaften und Parteien: python3 pipeline/gewerkschaften_import.py <site-ordner> [--max N]
+"""Organisationen und Parteien: python3 pipeline/gewerkschaften_import.py <site-ordner> [--rubrik gewerkschaften|wirtschaft] [--max N]
 
-Zählt, wie oft Gewerkschaften gemeinsam mit Parteien auftreten, sie treffen, loben oder kritisieren.
-Quellen (src/data/gewerkschaften_quellen.json), für alle Parteien nach denselben Regeln:
-  1. Mitteilungen der Gewerkschaften (WordPress-Schnittstelle oder RSS), in denen eine Partei genannt wird.
-  2. Mitteilungen der Parteien, in denen eine Gewerkschaft genannt wird.
-  3. Transparenzregister der Chamber (PDF): Treffen von Fraktionen mit Gewerkschaften (seit 15.9.2025).
+Zählt, wie oft Gewerkschaften (Rubrik gewerkschaften) bzw. Wirtschaftsverbände und Kammern (Rubrik wirtschaft)
+gemeinsam mit Parteien auftreten, sie treffen, loben oder kritisieren.
+Quellen (src/data/<rubrik>_quellen.json), für alle Parteien nach denselben Regeln:
+  1. Mitteilungen der Organisationen (WordPress-Schnittstelle, RSS oder Sitemap), in denen eine Partei genannt wird.
+  2. Mitteilungen der Parteien, in denen eine dieser Organisationen genannt wird.
+  3. Register (data/register/eintraege.json aus register_import.py): Treffen mit Fraktionen der Chamber
+     und mit Ministern (Partei des Ministers laut src/data/register_quellen.json).
 
 Jede Fundstelle wird einmal von Claude (Haiku) eingestuft: je genannte Partei eine Art
   gemeinsam | treffen | lob | kritik | neutral
@@ -12,15 +14,18 @@ und ein eigener Begründungssatz (de/fr/lb). Gespeichert werden nur Titel, Datum
 kein Text der Quelle. Ohne ANTHROPIC_API_KEY bleiben neue Fundstellen offen und werden beim nächsten Lauf
 eingestuft. robots.txt wird beachtet.
 
-Ausgabe: <site>/data/gewerkschaften/meldungen.json (wächst; eingestufte Fundstellen werden nie neu gelesen)
+Ausgabe: <site>/data/<rubrik>/meldungen.json + seite.json (wächst; eingestufte Fundstellen werden nie neu gelesen)
 """
 import base64, datetime, hashlib, html, json, os, pathlib, re, sys, time, unicodedata
 import urllib.request, urllib.parse, urllib.robotparser
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else ROOT / 'site'
-OUT = SITE / 'data/gewerkschaften/meldungen.json'
-CFG = json.loads((ROOT / 'src/data/gewerkschaften_quellen.json').read_text(encoding='utf-8'))
+RUBRIK = sys.argv[sys.argv.index('--rubrik') + 1] if '--rubrik' in sys.argv else 'gewerkschaften'
+OUT = SITE / f'data/{RUBRIK}/meldungen.json'
+CFG = json.loads((ROOT / f'src/data/{RUBRIK}_quellen.json').read_text(encoding='utf-8'))
+PARTEISEITEN = json.loads((ROOT / 'src/data/gewerkschaften_quellen.json').read_text(encoding='utf-8'))['parteiseiten']
+ORG_WORT = {'gewerkschaften': 'Gewerkschaft', 'wirtschaft': 'Wirtschaftsverband bzw. Kammer'}[RUBRIK]
 UA = 'Mozilla/5.0 (compatible; parteicheck-gewerkschaften/1.0; +https://parteicheck.lu)'
 MODELL = 'claude-haiku-5-5'
 MAX_NEU = int(sys.argv[sys.argv.index('--max') + 1]) if '--max' in sys.argv else 400   # Einstufungen je Lauf
@@ -43,7 +48,7 @@ PARTEIEN = [
     ('konservativ', r'\b[dD][eé]i [kK]onservativ\b|\bDie Konservativen\b|\bles Conservateurs\b'),
 ]
 PARTEIEN_RE = [(p, re.compile(r)) for p, r in PARTEIEN]
-GEW = CFG['gewerkschaften']
+GEW = CFG.get('organisationen') or CFG['gewerkschaften']
 GEW_RE = [(g['id'], re.compile(g['muster'])) for g in GEW]
 LOG = []
 
@@ -233,7 +238,8 @@ def sitemap(q, nach, muster):
     return items
 
 
-SLUG_GEW = re.compile(r'(?i)\b(?:ogbl|lcgb|cgfp|aleba|fncttfel|landesverband|syprolux|gewerkschaft\w*|syndicat\w*|syndikat\w*)\b')
+SLUG_GEW = re.compile(r'(?i)\b(?:ogbl|lcgb|cgfp|aleba|fncttfel|landesverband|syprolux|gewerkschaft\w*|syndicat\w*|syndikat\w*)\b') if RUBRIK == 'gewerkschaften' else \
+    re.compile(r'(?i)\b(?:uel|fedil|abbl|horesca|clc|alfi|chambre (?:de commerce|des metiers|immobiliere)|handelskammer|handwierkerkummer|patronat|entreprises|federation des artisans|bauerenzentral)\b')
 SLUG_PART = re.compile(r'(?i)\b(?:pirat\w*|csv|dp|lsap|adr|greng|gr[eé]ng|lenk|l[eé]nk|kpl|fokus|partis?|fraktioun|fraktion|groupe parlementaire)\b')
 
 
@@ -248,7 +254,7 @@ def lesen(q, nach, art=''):
 # ---------------------------------------------------------------- Einstufung (Claude)
 SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['relevant', 'beziehungen'],
           'properties': {
-              'relevant': {'type': 'boolean', 'description': 'false, wenn keine Beziehung zwischen Gewerkschaft und Partei vorkommt (z. B. Namensgleichheit, reine Aufzählung)'},
+              'relevant': {'type': 'boolean', 'description': 'false, wenn keine Beziehung zwischen Organisation und Partei vorkommt (z. B. Namensgleichheit, reine Aufzählung)'},
               'beziehungen': {'type': 'array', 'items': {
                   'type': 'object', 'additionalProperties': False,
                   'required': ['gewerkschaft', 'partei', 'art', 'grund_de', 'grund_fr', 'grund_lb'],
@@ -261,15 +267,16 @@ SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['relevan
 
 REGELN = """Du stufst eine Veröffentlichung nach festen, für alle Parteien gleichen Regeln ein. Partei-IDs:
 piraten (Piratepartei), csv, dp, lsap, adr, greng (déi gréng), lenk (déi Lénk), kpl, fokus, konservativ (déi Konservativ).
-Gewerkschafts-IDs: {gew}. "Union des syndicats OGBL-LCGB" zählt für ogbl UND lcgb.
+Organisationen ({wort}), IDs: {gew}. "Union des syndicats OGBL-LCGB" zählt für ogbl UND lcgb.
+Im Schema steht das Feld "gewerkschaft" für die Organisation.
 
-Für jedes Paar Gewerkschaft × Partei, das im Text tatsächlich in Beziehung steht, genau eine Art:
-- gemeinsam: gemeinsame Mitteilung, gemeinsame Aktion oder gemeinsame Forderung genau dieser Gewerkschaft und dieser Partei.
+Für jedes Paar Organisation × Partei, das im Text tatsächlich in Beziehung steht, genau eine Art:
+- gemeinsam: gemeinsame Mitteilung, gemeinsame Aktion oder gemeinsame Forderung genau dieser Organisation und dieser Partei.
   NICHT gemeinsam: Wahlforen, Hearings, Rundtischgespräche oder Feiern, zu denen mehrere Parteien eingeladen sind (= treffen),
-  und Bündnisse, in denen viele Organisationen nur mitunterzeichnen, ohne dass die Gewerkschaft mit der Partei auftritt (= neutral).
+  und Bündnisse, in denen viele Organisationen nur mitunterzeichnen, ohne dass die Organisation mit der Partei auftritt (= neutral).
 - treffen: Treffen/Unterredung/Austausch zwischen beiden (ohne klares Lob oder klare Kritik).
-- lob: die Gewerkschaft äußert sich zustimmend zu Position, Vorschlag oder Handeln der Partei.
-- kritik: die Gewerkschaft kritisiert Position, Vorschlag oder Handeln der Partei.
+- lob: die Organisation äußert sich zustimmend zu Position, Vorschlag oder Handeln der Partei.
+- kritik: die Organisation kritisiert Position, Vorschlag oder Handeln der Partei.
 - neutral: Partei nur sachlich erwähnt (z. B. Aufzählung, Wahlprüfsteine aller Parteien ohne Wertung).
 Nur ausdrücklich genannte Parteien (Name oder Kürzel, auch "die LSAP-Fraktion"). Kritik an "der Regierung" oder
 einem Minister zählt NICHT für eine Partei, außer die Partei wird selbst genannt. Sind Lob und Kritik gemischt,
@@ -300,64 +307,16 @@ def einstufen(client, f):
             m = re.search(r'(?i)"datePublished"\s*:\s*"([^"]+)"|property="article:published_time"[^>]+content="([^"]+)"', h)
             f['d'] = datum(next(g for g in m.groups() if g)) if m else ''
     inhalt = (f"Quelle: {f['quelle_name']}\nDatum: {f['d']}\nTitel: {f['t']}\nLink: {f['u']}\n"
-              f"Im Text erkannt – Gewerkschaften: {', '.join(f['g'])}; Parteien: {', '.join(f['p'])}\n\nText:\n{f['x'][:6000]}")
+              f"Im Text erkannt – Organisationen: {', '.join(f['g'])}; Parteien: {', '.join(f['p'])}\n\nText:\n{f['x'][:6000]}")
     r = client.beta.messages.create(
         model=MODELL, max_tokens=3000,
         betas=['server-side-fallback-2026-07-01'], fallbacks='default',
         output_config={'format': {'type': 'json_schema', 'schema': SCHEMA}},
-        system=REGELN.format(gew=gew),
+        system=REGELN.format(gew=gew, wort=ORG_WORT),
         messages=[{'role': 'user', 'content': inhalt}])
     if r.stop_reason != 'end_turn':
         raise RuntimeError(f'stop_reason {r.stop_reason}')
     return json.loads(next(b.text for b in r.content if b.type == 'text')), r.model
-
-
-REG_SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['treffen'], 'properties': {'treffen': {'type': 'array', 'items': {
-    'type': 'object', 'additionalProperties': False,
-    'required': ['datum', 'partei', 'gewerkschaften', 'abgeordnete', 'grund_de', 'grund_fr', 'grund_lb'],
-    'properties': {
-        'datum': {'type': 'string', 'description': 'JJJJ-MM-TT'},
-        'partei': {'type': 'string', 'enum': PARTEI_IDS, 'description': 'Fraktion/Sensibilität des Abschnitts'},
-        'gewerkschaften': {'type': 'array', 'items': {'type': 'string', 'enum': [g['id'] for g in GEW]}},
-        'abgeordnete': {'type': 'array', 'items': {'type': 'string'}},
-        'grund_de': {'type': 'string', 'description': 'Thema des Treffens in eigenen Worten, max. 20 Wörter'},
-        'grund_fr': {'type': 'string'}, 'grund_lb': {'type': 'string'}}}}}}
-
-
-def register_lesen(client, url):
-    pdf, _ = get(url, n=60_000_000, roh=True, timeout=90)
-    gew = ', '.join(f"{g['id']} ({g['name']}; {g['voll']})" for g in GEW)
-    r = client.beta.messages.create(
-        model=MODELL, max_tokens=16000,
-        betas=['server-side-fallback-2026-07-01'], fallbacks='default',
-        output_config={'format': {'type': 'json_schema', 'schema': REG_SCHEMA}},
-        messages=[{'role': 'user', 'content': [
-            {'type': 'document', 'source': {'type': 'base64', 'media_type': 'application/pdf', 'data': base64.b64encode(pdf).decode()}},
-            {'type': 'text', 'text': 'Das ist das Transparenzregister der luxemburgischen Chamber, ein Abschnitt je Fraktion/Sensibilität '
-             '(CSV=csv, DP=dp, LSAP/socialiste=lsap, ADR=adr, déi gréng=greng, Piraten=piraten, déi Lénk=lenk). '
-             f'Gib JEDE Zeile zurück, bei der eine dieser Gewerkschaften unter den Interessenvertretern oder vertretenen Personen steht: {gew}. '
-             '"Union des syndicats OGBL et LCGB" zählt für ogbl und lcgb. Andere Organisationen weglassen. Leere Tabellen: leere Liste.'}]}])
-    if r.stop_reason != 'end_turn':
-        raise RuntimeError(f'stop_reason {r.stop_reason}')
-    return json.loads(next(b.text for b in r.content if b.type == 'text'))['treffen']
-
-
-def register_pdfs():
-    urls = list(CFG['register'].get('pdfs', []))
-    for s in CFG['register']['seiten']:
-        try:
-            h = get(s)
-        except Exception as e:
-            log('  Registerseite', s, repr(e)[:100]); continue
-        for m in re.finditer(r'href="([^"]*registre[^"]*transparence[^"]*\.pdf)"', h, re.I):
-            urls.append(urllib.parse.urljoin(s, html.unescape(m.group(1))))
-    return [u for u in dict.fromkeys(urls) if register_ok(u)]
-
-
-def register_ok(u):
-    """Nur Registerstände (Treffen) ab dem 15.9.2025, keine Merkblätter, Berichte oder die alte Organisationsliste."""
-    m = re.search(r'registre-de-transparence-(\d{1,2})[.-]?(\d{2})[.-]?(\d{4})\.pdf$', u)
-    return bool(m) and (m.group(3), m.group(2), m.group(1).zfill(2)) >= ('2025', '09', '15')
 
 
 # ---------------------------------------------------------------- Hauptlauf
@@ -368,11 +327,8 @@ def main():
     gesehen = set(alt.get('gesehen', []))                        # geprüft, ohne Beziehung
     bis = alt.get('bis', {})                                     # je Quelle: neuestes Datum
     status = {}
-    pdfs_fertig = set(alt.get('register_pdfs', []))
-    for i in [i for i, m in meld.items() if m['typ'] == 'register' and not register_ok(m['u'])]:
-        del meld[i]
     # Regel 'gemeinsam' verschärft (2026-12-13): Einträge mit vielen Parteien neu einstufen
-    for i in [i for i, m in meld.items() if m['typ'] != 'register' and not m.get('v') and len({b['p'] for b in m['b'] if b['a'] == 'gemeinsam'}) >= 3]:
+    for i in [i for i, m in meld.items() if m['typ'] not in ('register', 'minister') and not m.get('v') and len({b['p'] for b in m['b'] if b['a'] == 'gemeinsam'}) >= 3]:
         m = meld.pop(i)
         offen[i] = {'id': i, 'q': m['q'], 'quelle_name': m.get('qn', ''), 'typ': m['typ'], 't': m['t'], 'u': m['u'], 'd': m['d'],
                     'g': m['g'], 'p': sorted({b['p'] for b in m['b']})}
@@ -382,7 +338,7 @@ def main():
                     'g': m['g'], 'p': sorted({b['p'] for b in m['b']})}
 
     def kandidat(qid, qname, art_quelle, it, eigen):
-        if not it['u'] or (not it['d'] and it['x']):
+        if not it['u'] or (not it['d'] and it['x']) or re.search(r'(?i)revue-de-presse|press-review|presseschau|pressespiegel', it['u']):
             return
         i = hid(qid, it['u'])
         if i in meld or i in gesehen or i in offen:
@@ -422,7 +378,7 @@ def main():
                 status[qid] = {'ok': False, 'fehler': repr(e)[:160]}
                 log('  Fehler', repr(e)[:160])
     # 2. Parteien
-    for s in CFG['parteiseiten']:
+    for s in PARTEISEITEN:
         for typ in ('wp', 'rss', 'sitemap'):
             qid = f"partei-{s['partei']}-{typ}"
             log(f"Partei {s['partei']} ({typ})")
@@ -451,30 +407,23 @@ def main():
         log('Kein ANTHROPIC_API_KEY: Einstufung übersprungen')
 
     neu = 0
-    if client:
-        # 3. Register (jede PDF einmal; Register ist fortlaufend, doppelte Zeilen fallen weg)
-        pdfs = register_pdfs()
-        status['register'] = {'ok': True, 'pdfs': len(pdfs)}
-        for u in pdfs:
-            if u in pdfs_fertig or time.time() - START > MAX_SEK:
+    # 3. Register (Chamber + Minister) aus register_import.py: bei jedem Lauf neu zusammenstellen
+    rf = SITE / 'data/register/eintraege.json'
+    if rf.exists():
+        ids = {g['id'] for g in GEW}
+        for i in [i for i, m in meld.items() if m['typ'] in ('register', 'minister')]:
+            del meld[i]
+        for e in json.loads(rf.read_text(encoding='utf-8'))['eintraege']:
+            gs = sorted({o['id'] for o in e['o'] if o['id'] in ids})
+            if not gs or not e['p']:
                 continue
-            try:
-                for t in register_lesen(client, u):
-                    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', t['datum']) or not t['gewerkschaften']:
-                        continue
-                    i = hid('register', t['datum'], t['partei'], ','.join(sorted(t['gewerkschaften'])), t['grund_de'][:40])
-                    key = (t['datum'], t['partei'], tuple(sorted(t['gewerkschaften'])))
-                    if any((m['d'], m['b'][0]['p'], tuple(sorted(m['g']))) == key for m in meld.values() if m['typ'] == 'register'):
-                        continue
-                    meld[i] = {'id': i, 'q': 'chd-register', 'qn': 'Chambre des Députés', 'typ': 'register', 't': '', 'u': u, 'd': t['datum'], 'g': sorted(t['gewerkschaften']),
-                               'abg': t['abgeordnete'][:8],
-                               'b': [{'g': gg, 'p': t['partei'], 'a': 'treffen', 'w_de': t['grund_de'], 'w_fr': t['grund_fr'], 'w_lb': t['grund_lb']}
-                                     for gg in sorted(t['gewerkschaften'])]}
-                pdfs_fertig.add(u); neu += 1
-                log('  Register', u, 'gelesen')
-            except Exception as e:
-                status['register'] = {'ok': False, 'fehler': repr(e)[:160]}
-                log('  Register-Fehler', u, repr(e)[:160])
+            i = hid('reg', e['id'])
+            meld[i] = {'id': i, 'q': 'chd-register' if e['q'] == 'chamber' else 'gouv-register',
+                       'qn': 'Chambre des Députés' if e['q'] == 'chamber' else 'Gouvernement',
+                       'typ': 'register' if e['q'] == 'chamber' else 'minister', 't': '', 'u': e['u'], 'd': e['d'], 'g': gs, 'abg': e['amt'],
+                       'b': [{'g': g, 'p': p, 'a': 'treffen', 'w_de': e['w_de'], 'w_fr': e['w_fr'], 'w_lb': e['w_lb']} for g in gs for p in e['p']]}
+        status['register'] = {'ok': True, 'n': sum(1 for m in meld.values() if m['typ'] in ('register', 'minister'))}
+    if client:
         # 4. Mitteilungen einstufen (neueste zuerst)
         for f in sorted(offen.values(), key=lambda o: o['d'], reverse=True):
             if neu >= MAX_NEU or time.time() - START > MAX_SEK:
@@ -499,16 +448,17 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     out = {'stand': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M'),
            'modell': MODELL,
+           'rubrik': RUBRIK,
            'gewerkschaften': [{k: g[k] for k in ('id', 'name', 'voll', 'url', 'farbe')} for g in GEW],
            'quellen_status': status,
            'meldungen': sorted(meld.values(), key=lambda m: (m['d'], m['id']), reverse=True),
            # offene Fundstellen ohne Quelltext speichern (Datei ist öffentlich); Text wird zur Einstufung neu geholt
            'offen': [{k: v for k, v in o.items() if k != 'x'} for o in sorted(offen.values(), key=lambda o: o['d'], reverse=True)],
-           'gesehen': sorted(gesehen), 'bis': bis, 'register_pdfs': sorted(pdfs_fertig)}
+           'gesehen': sorted(gesehen), 'bis': bis}
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     # Für die Seite ohne Volltexte der offenen Fundstellen
     seite = dict(out, offen=len(offen))
-    for k in ('gesehen', 'bis', 'register_pdfs'):
+    for k in ('gesehen', 'bis'):
         seite.pop(k)
     (OUT.parent / 'seite.json').write_text(json.dumps(seite, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 

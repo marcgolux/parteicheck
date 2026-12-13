@@ -5,7 +5,7 @@
  "gw_h1": "Syndicats et partis : ensemble, rencontrés, salués, critiqués",
  "gw_lead": "Nous analysons les communiqués des syndicats et des partis ainsi que le registre de transparence de la Chambre. Chaque entrée renvoie à la source ; la justification est notre propre résumé.",
  "gw_rules_h": "Comment cette vue est établie",
- "gw_rule_src": "Sources : communiqués publiés sur les sites des syndicats (mentionnant un parti), communiqués des partis (mentionnant un syndicat) et registre de transparence de la Chambre (entrevues de groupes politiques avec des syndicats, depuis le 15 septembre 2025). Les articles de presse ne sont pas analysés.",
+ "gw_rule_src": "Sources : communiqués publiés sur les sites des syndicats (mentionnant un parti), communiqués des partis (mentionnant un syndicat), registre de transparence de la Chambre (entrevues avec des groupes politiques, depuis le 15 septembre 2025) et registre des entrevues des ministres. Les articles de presse ne sont pas analysés.",
  "gw_rule_art": "Chaque relation syndicat → parti reçoit exactement un type : ensemble (communiqué ou action commune), entrevue, éloge, critique ou neutre (simple mention). Éloge et critique décrivent l'attitude du syndicat envers le parti.",
  "gw_rule_ki": "Le classement est fait par un modèle d'IA (Claude Haiku) selon des règles fixes, identiques pour tous les partis ; des erreurs sont possibles. Seuls le titre, la date, le lien et une justification propre en une phrase sont enregistrés.",
  "gw_rule_gov": "Une relation n'est comptée que si le parti est nommé explicitement. Une critique « du gouvernement » ou d'un ministre ne compte pas automatiquement pour son parti.",
@@ -41,5 +41,8 @@
  "gw_foot": "État : {s} · {n} entrées · {o} occurrences en attente de classement.",
  "gw_sources": "Sources",
  "gw_src_parties": "sites des partis",
- "gw_also": "Aussi chez"
+ "gw_also": "Aussi chez",
+ "gw_t_minister": "Entrevue ministérielle",
+ "gw_min_title": "Entrevue de {m} ({p}) avec {g}",
+ "gw_rule_min": "Les entrevues ministérielles proviennent du registre du gouvernement (depuis 2024) et comptent pour le parti du ministre. Seuls les partis au gouvernement y figurent par nature (actuellement CSV et DP)."
 }
