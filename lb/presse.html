@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="lb">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presserevue – Parteicheck</title>
+<meta name="description" content="Presseartikele vu Lëtzebuerger Medien iwwer Parteien, Deputéiert a Gemengen, filtréierbar no Partei, Deputéiertem a Gemeng. Nëmmen Titel a Link op d’Quell.">
+<link href="/fonts/libre-franklin.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4effb,#15101d);--card:light-dark(#fdfbff,#211a2c);--ink:light-dark(#1d1330,#efe9f7);--mute:light-dark(#5b5070,#b3a8c6);--line:light-dark(#ddd2ef,#3a2e4d);--acc:light-dark(#482a7a,#c4a8f0);--pir:light-dark(#efe6fb,#2f2342);--hd:#482a7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif}
+header{background:var(--hd);color:#fff;padding:18px 20px}
+header .in{max-width:1180px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header img{height:44px;width:auto;background:#fff;border-radius:6px;padding:3px}
+header img.pir{height:20px;padding:1px;border-radius:50%;vertical-align:-5px;margin-right:6px}
+header img.chd{height:52px;background:none;padding:0;border-radius:0}
+header a{color:#fff}
+header nav.main{margin-left:auto;display:flex;gap:14px;font-weight:600;flex-wrap:wrap}
+main{max-width:1180px;margin:0 auto;padding:20px}
+h1{font-weight:800;font-size:clamp(1.6rem,3.5vw,2.4rem);line-height:1.15;margin:.2em 0 .3em}
+h2{font-weight:800;font-size:1.15rem;margin:1.4em 0 .4em;border-bottom:2px solid var(--acc);padding-bottom:4px}
+.lead{max-width:780px;color:var(--mute);margin:0 0 14px}
+.hinweis{border:2px solid var(--acc);background:var(--card);border-radius:12px;padding:14px 18px;margin:14px 0 18px;max-width:900px}
+.hinweis h2{border:0;margin:0 0 .3em;padding:0;font-size:1.1rem}
+.hinweis p{margin:.3em 0}
+.hinweis .links a{display:inline-block;margin:4px 10px 0 0;font-weight:600;color:var(--acc)}
+.regeln{font-size:.9rem;color:var(--mute);max-width:900px}
+.regeln ul{margin:.3em 0 0 1.1em;padding:0}
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.filter button{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;min-height:34px}
+.filter button[aria-pressed=true]{background:var(--acc);color:light-dark(#fff,#15101d);border-color:var(--acc)}
+.filter button.pir{font-weight:800;border:2px solid var(--acc)}
+.chip{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.sel{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 6px;align-items:end}
+.sel label{display:flex;flex-direction:column;font-size:.8rem;color:var(--mute);gap:2px}
+.sel select,.sel input{font:inherit;font-size:.92rem;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:200px;min-height:36px}
+.sel button{font:inherit;font-size:.88rem;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;min-height:36px}
+.anz{color:var(--mute);font-size:.9rem;margin:8px 0}
+.stat{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:6px 0 4px}
+.stat button{font:inherit;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 9px;cursor:pointer;color:var(--ink)}
+.stat button.pir{background:var(--pir);border:2px solid var(--acc);font-weight:700}
+.stat b{font-size:1.2rem;display:block}
+.stat i{display:block;height:5px;border-radius:3px;margin-top:3px}
+.tag{font-size:.8rem;color:var(--mute);margin:16px 0 4px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.art{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin:0 0 6px}
+.art.pir{border-left:5px solid var(--acc)}
+.art .kopf{font-size:.8rem;color:var(--mute)}
+.art .kopf .q{font-weight:700;color:var(--ink)}
+.art a.t{display:block;font-weight:700;color:var(--ink);text-decoration:none;margin:1px 0 4px;font-size:1.02rem}
+.art a.t:hover{text-decoration:underline}
+.art a.t::after{content:" ↗";color:var(--mute);font-weight:400}
+.tg{display:inline-block;font:inherit;font-size:.76rem;padding:1px 7px;border-radius:999px;margin:2px 4px 0 0;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tg.pir{font-weight:800;border-color:var(--acc);background:var(--pir)}
+.tg.ab{border-style:dashed}
+.mehr{font:inherit;font-weight:600;padding:9px 18px;border-radius:8px;border:1px solid var(--acc);color:var(--acc);background:var(--card);cursor:pointer;margin:10px 0}
+.src{font-size:.8rem;color:var(--mute)}
+.src a{color:var(--mute)}
+footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
+</style>
+<link rel="alternate" hreflang="lb" href="https://parteicheck.lu/lb/presse.html"><link rel="alternate" hreflang="de" href="https://parteicheck.lu/de/presse.html"><link rel="alternate" hreflang="fr" href="https://parteicheck.lu/fr/presse.html">
+<script src="/assets/site.js?v=a425cf5887" defer></script>
+<link rel="stylesheet" href="/checki.css?v=8c1e047d26"><script src="/checki.js?v=70da7b2ff4" defer></script>
+</head>
+<body>
+<header><div class="in">
+<a href="index.html"><img class="chd" src="../chamber.svg" alt="parteicheck.lu – Chambre des Députés"></a>
+<div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem"><img class="pir" src="../logo.png" alt="Sensibilité Politique Piraten" title="Sensibilité Politique Piraten">Presserevue</div></div>
+<nav class="main"><a href="index.html">Start</a><a href="abgeordnete.html">Deputéiert</a><a href="gemeinden.html">Gemengen</a><a href="presse.html" aria-current="page">Presserevue</a></nav>
+<nav class="langsw" aria-label="Sprooch / Sprache / Langue" style="display:flex;gap:6px;margin-top:10px"><a href="../lb/presse.html" hreflang="lb" lang="lb" title="Lëtzebuergesch" aria-current="true">LB</a><a href="../de/presse.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="../fr/presse.html" hreflang="fr" lang="fr" title="Français">FR</a></nav><style>.langsw a{font:600 13px/1 system-ui,sans-serif;padding:5px 8px;border:1px solid currentColor;border-radius:4px;color:inherit;text-decoration:none;opacity:.75}.langsw a[aria-current]{opacity:1;background:#fff;color:#482a7a}</style>
+</div></header>
+<main>
+<h1>Presserevue: Wat d’Medien iwwer Parteien an Deputéiert schreiwen</h1>
+<p class="lead">Artikele vu Lëtzebuerger Medien, an deenen eng Partei, en Deputéierten oder d’Gemengepolitik vun enger Gemeng virkënnt. Mir weisen nëmmen Titel, Quell an Datum; gelies gëtt beim Medium selwer.</p>
+
+<section class="hinweis" id="mediahuis">
+<h2>Firwat feelen Wort, Luxembourg Times, Virgule a Contacto?</h2>
+<p>De Verlag Mediahuis Luxembourg huet op senge Säiten ausdrécklech erkläert, datt seng Inhalter net automatesch gesammelt däerfe ginn. Dat respektéiere mir, och wann et nëmmen ëm Titelen a Linke geet. Dofir stinn Artikele vun dësen Titelen hei nëmmen eenzel, vun Hand agedroen.</p>
+<p>Dat ass keng Wäertung: Dës Redaktioune berichten ausféierlech iwwer Politik zu Lëtzebuerg. Liest direkt bei hinnen:</p>
+<div class="links" id="mhlinks"></div>
+</section>
+
+<details class="regeln"><summary>Wéi d’Presserevue entsteet</summary><ul>
+<li>Iwwerholl ginn nëmmen Titel, Datum, Quell a Link aus den ëffentleche RSS-Feeds resp. Sitemaps vun de Medien, keen Artikeltext. All Entrée féiert op d’Original.</li><li>Parteien, Deputéiert (och fréier) a Gemenge ginn automatesch iwwer Nimm am Titel an am Uschnëttstext erkannt. Gëtt en Deputéierten genannt, zielt den Artikel och fir seng Partei. Feeler sinn net ausgeschloss.</li><li>Fir all Parteie gëllen déiselwecht Reegelen. D’Pirate stinn an den Opzielunge vir, well dëst en Ugebot vun der Sensibilité Politique Piraten ass.</li><li>D’Feeds liwweren nëmmen déi neisten Artikelen. D’Presserevue wiisst dofir vum Dezember 2026 un a geet net méi wäit zeréck.</li></ul></details>
+
+<h2>Filteren</h2>
+<div class="filter" id="fpa" role="group" aria-label="Partei"></div>
+<div class="sel">
+<label>Deputéiert<select id="fab"></select></label>
+<label>Gemeng<select id="fge"></select></label>
+<label>Medium<select id="fqu"></select></label>
+<label>Am Titel sichen<input id="fsu" type="search" autocomplete="off"></label>
+<button id="freset" type="button">Filteren zrécksetzen</button>
+</div>
+<div class="stat" id="stat"></div>
+<p class="anz" id="anz">Gëtt gelueden …</p>
+<div id="liste"></div>
+<button class="mehr" id="mehr" type="button" hidden>Méi weisen</button>
+</main>
+<aside class="pc-ad" aria-label="Annonce" style="max-width:1100px;margin:18px auto;padding:0 max(5vw,16px)"><a href="https://news24.lu" target="_blank" rel="sponsored noopener" style="display:flex;gap:10px;align-items:center;border:1px solid #ddd5ea;border-radius:6px;padding:10px 14px;text-decoration:none;color:inherit;font:15px/1.4 system-ui,sans-serif"><small style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;opacity:.6">Annonce</small><b style="color:#482a7a">news24.lu</b><span>Aktualitéit aus Lëtzebuerg, all Dag.</span></a></aside>
+<footer id="fuss"></footer>
+<script src="presse.js?v=622f675530"></script>
+</body>
+</html>
