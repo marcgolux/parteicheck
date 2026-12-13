@@ -3,7 +3,7 @@ Nur für den Aufbau des Stëmmcheck-Fragenpools; Branch wird danach gelöscht.""
 import gzip, os, subprocess, sys, time, urllib.request
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
 UA = {'User-Agent': 'Mozilla/5.0 (parteicheck.lu; Stemmcheck-Quellen)'}
-months = [f'{y}-{m:02d}' for y in (2024, 2025, 2026) for m in range(1, 13)]
+months = ['2023-12'] + [f'{y}-{m:02d}' for y in (2024, 2025, 2026) for m in range(1, 13)]
 def try_get(u):
     try:
         with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=20) as r: return r.read()
@@ -14,7 +14,9 @@ for n in range(12, 75):
     if os.path.exists(f'{OUT}/CRO_{n:02d}.txt.gz'): continue
     if time.time() - T0 > 1800: print('Zeitbudget erreicht', file=LOG); break
     got = None
-    for i in range(start_m, min(len(months), start_m + 6)):
+    est = round((n - 1) * 0.55)
+    order = sorted(range(max(0, est - 4), min(len(months), est + 5)), key=lambda i: abs(i - est))
+    for i in order:
         for name in (f'CRO_{n:02d}_2023-2028_Internet.pdf', f'CRO_{n:02d}_2023-2028_internet.pdf', f'CRO_{n}_2023-2028_Internet.pdf'):
             u = f'https://www.chd.lu/sites/default/files/{months[i]}/{name}'
             b = try_get(u)
