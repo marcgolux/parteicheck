@@ -1,0 +1,75 @@
+0 Artikel bisher, 223 Personen, 233 Gemeindenamen
+news24       gelesen    0  neu   0  FEHLER ['https://news24.lu/feed/: <urlopen error timed out>']
+journal24    gelesen    0  neu   0
+jornal24     gelesen    0  neu   0  FEHLER ['https://jornal24.lu/feed/: <urlopen error timed out>', 'https://jornal24.lu/sitemap.xml: <urlopen error timed out>']
+rtl          gelesen   20  neu   0
+      2026-12-13 10:28 A24 Richtung Hamburg: Bus ass op verschneiter Strooss accidentéiert, zwou Persounen ëm d'L
+      2026-12-13 06:45 Mëttlerweil 13 Doudesaffer: Optakt vun 3 Deeg Staatstrauer, Solidaritéit a Bevëlkerung ass
+      2026-12-13 09:00 "Feathery Delivery": Animatiounsfilm vu Lëtzebuerger BTS-Studente bei Arte-Concours nominé
+      2026-12-13 07:00 Sonndesinterview mam "Tam Tam White": "D'Kanneraen déi blénke vu Freed"
+rtl-today    gelesen   20  neu   1
+      2026-12-13 09:48 Buckle up: Ettelbruck deploys Luxembourg's first radar-controlled speed bump
+      2026-12-13 10:41 Guichet.lu in real life: Citizen help desk moves from Luxembourg City centre to Gare
+      2026-12-13 08:50 Missing person notice: Police seek whereabouts of 50-year-old Elisabeth Costinha Neova
+      2026-12-13 11:23 'Feathery Delivery': Luxembourg BTS students earn nomination in Arte animation contest
+tageblatt    gelesen   50  neu   4
+      2026-12-13 11:25 Machtwechsel in Israel löst Zusammenstöße bei Protesten aus
+      2026-12-13 11:20 Von riesigen Dinos und winzigen Schneeflocken
+      2026-12-13 11:18 De la blogosphère au marché de la musique: le nouveau disque de Danz CM
+      2026-12-13 10:49 Zwei Luxemburger erleben ein historisches Double und einen Heiratsantrag
+quotidien    gelesen    0  neu   0  FEHLER ['https://lequotidien.lu/feed/: HTTP Error 404: Not Found']
+   entdeckt: 3 ['https://www.lessentiel.lu/fr/flux-rss#main-content', 'https://partner-feeds.lessentiel.lu/rss/lessentiel-fr', 'https://partner-feeds.lessentiel.lu/rss/lessentiel-fr/luxembourg']
+lessentiel   gelesen  100  neu   7
+      2026-12-13 10:00 Tendance au Luxembourg: Ces peluches «toutes douces», objets collectors pour la Gen Z
+      2026-12-13 09:00 Journée de la raclette: Cette mauvaise habitude quand vous dégustez votre raclette
+      2026-12-13 08:00 Immobilier au Luxembourg: «Ne pas utiliser l’IA pour gommer les défauts d’un bien»
+      2026-12-12 21:55 Luxembourg: Où est cette femme de 50 ans? La police lance un appel à témoins
+reporter     gelesen   10  neu   1
+      2026-12-11 04:01 Gëtt d’Pressehëllef hirem Zil gerecht?
+      2026-12-10 04:01 Klimastrategie mit blinden Flecken
+      2026-12-09 04:01 Wenn der Anwalt in die Konkurskasse greift
+      2026-12-08 04:01 Les mailles se resserrent contre les drones
+land         gelesen   20  neu   2
+      2026-12-11 15:50 Et si vous offriez le Land ?
+      2026-12-10 17:52 Se satisfaire de peu
+      2026-12-10 17:50 À la rencontre des absents
+      2026-12-10 17:48 « Un dialogue, ce n’est pas un monologue, d’accord ? »
+journal      gelesen    0  neu   0
+   Teil-Sitemap Fehler https://www.100komma7.lu/sitemap.news.xml no element found: line 1, column 2999997
+   Teil-Sitemap Fehler https://www.100komma7.lu/sitemap.shows.xml no element found: line 1, column 3000000
+   Teil-Sitemap Fehler https://www.100komma7.lu/sitemap.shows_0.xml unclosed token: line 1, column 2999993
+   Teil-Sitemap Fehler https://www.100komma7.lu/sitemap.shows_1.xml no element found: line 1, column 3000000
+   Teil-Sitemap Fehler https://www.100komma7.lu/sitemap.shows_2.xml no element found: line 1, column 3000000
+   Teil-Sitemap Fehler https://www.100komma7.lu/sitemap.episodes.xml no element found: line 1, column 2999999
+100komma7    gelesen    0  neu   0
+forum        gelesen    0  neu   0  FEHLER ['https://www.forum.lu/feed/: HTTP Error 403: Forbidden']
+woxx         gelesen   20  neu   2
+      2026-12-11 16:04 Am Bistro mat der woxx #409 – Kahlschlag am Naturschutzgesetz?
+      2026-12-11 09:42 Nous avons besoin de votre support
+      2026-12-11 09:32 Wir brauchen Ihre Unterstützung
+      2026-12-11 05:51 Télétravail frontalier : le blocage persiste
+chronicle    gelesen    0  neu   0  FEHLER ['https://www.chronicle.lu/rss: HTTP Error 404: Not Found', 'https://www.chronicle.lu/feed: HTTP Error 404: Not Found']
+luxtoday     gelesen   10  neu   0
+      2026-12-11 12:05 It will become easier to buy a property to let on a mortgage
+      2026-12-10 14:55 France and Luxembourg have failed to reach an agreement on the number of days of remote wo
+      2026-12-10 15:10 Infants in Luxembourg are now being hospitalised less frequently with bronchiolitis
+      2026-12-09 13:05 In the elections for the staff delegation at Dussmann, the LCGB trade union retained its m
+TEST: 17 neu, 17 gesamt
+   rtl-today 2026-12-12T14:56 Luxembourg City Council: ADR councillor threatens walkout over language dispute ['adr'] ['tom-weidig'] ['luxembourg']
+   tageblatt 2026-12-12T14:38 „Brauchen eine Brandmauer zu extremistischen Ideen“ ['csv'] ['luc-frieden'] []
+   tageblatt 2026-12-11T19:47 „Budget der verpassten Chancen“: Opposition vermisst eine Vision für Esch [] [] ['esch-sur-alzette']
+   tageblatt 2026-12-11T19:25 „Sie haben keinen Mut, neue Wege zu gehen“: Was die Opposition zum Haushaltsplan ['csv', 'dp'] [] []
+   tageblatt 2026-12-11T16:35 Polizei setzte wegen Terrorwarnung in Trier Scharfschützen in Esch ein ['csv'] ['leon-gloden'] ['esch-sur-alzette']
+   lessentiel 2026-12-13T09:00 Journée de la raclette: Cette mauvaise habitude quand vous dégustez votre raclet [] [] ['bertrange']
+   lessentiel 2026-12-11T11:50 Fraude à l'immigration: Contrôle des comptes: la ville d'Esch revient sur ses pr [] [] ['esch-sur-alzette']
+   lessentiel 2026-12-10T20:09 Marché de Noël: «On veut réchauffer les cœurs» ['dp'] ['lydie-polfer'] []
+   lessentiel 2026-12-10T17:27 Au Luxembourg: POST demande des infos par e-mail, un député s'alarme ['lsap'] ['claude-haagen'] []
+   lessentiel 2026-12-09T14:12 Politique au Luxembourg: Fernand Kartheiser retourne à Moscou pour assurer «le d ['adr'] ['fernand-kartheiser'] []
+   lessentiel 2026-12-08T18:38 Bus RGTR: Quelles lignes scolaires accusent le plus de retard? ['dp'] ['claude-meisch'] []
+   lessentiel 2026-12-08T16:08 Politique au Luxembourg: Luc Frieden mal placé dans les sondages d'opinion ['csv'] ['luc-frieden'] []
+   reporter 2026-12-01T04:01 Ministerin korrigiert Fehler der Vorgänger ['csv'] ['martine-hansen'] []
+   land 2026-12-10T17:25 Une autre attitude ['lenk'] [] ['esch-sur-alzette']
+   land 2026-12-10T17:25 Eine andere Haltung ['lenk'] [] ['esch-sur-alzette']
+   woxx 2026-12-11T05:51 Télétravail frontalier : le blocage persiste ['dp'] ['xavier-bettel'] []
+   woxx 2026-12-10T15:26 Reform des Naturschutzgesetzes: Flickwerk ['csv', 'dp'] ['luc-frieden', 'serge-wilmes'] []
+17 neue Artikel, 17 gesamt -> site/data/presse/artikel.json
