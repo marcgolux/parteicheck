@@ -40,5 +40,6 @@
  "gw_none": "Keine Einträge für diese Auswahl.",
  "gw_foot": "Stand: {s} · {n} Einträge · {o} Fundstellen warten noch auf die Einstufung.",
  "gw_sources": "Quellen",
- "gw_src_parties": "Seiten der Parteien"
+ "gw_src_parties": "Seiten der Parteien",
+ "gw_also": "Auch bei"
 }

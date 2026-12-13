@@ -264,7 +264,9 @@ piraten (Piratepartei), csv, dp, lsap, adr, greng (déi gréng), lenk (déi Lén
 Gewerkschafts-IDs: {gew}. "Union des syndicats OGBL-LCGB" zählt für ogbl UND lcgb.
 
 Für jedes Paar Gewerkschaft × Partei, das im Text tatsächlich in Beziehung steht, genau eine Art:
-- gemeinsam: gemeinsame Mitteilung, gemeinsame Aktion, Veranstaltung oder Forderung beider.
+- gemeinsam: gemeinsame Mitteilung, gemeinsame Aktion oder gemeinsame Forderung genau dieser Gewerkschaft und dieser Partei.
+  NICHT gemeinsam: Wahlforen, Hearings, Rundtischgespräche oder Feiern, zu denen mehrere Parteien eingeladen sind (= treffen),
+  und Bündnisse, in denen viele Organisationen nur mitunterzeichnen, ohne dass die Gewerkschaft mit der Partei auftritt (= neutral).
 - treffen: Treffen/Unterredung/Austausch zwischen beiden (ohne klares Lob oder klare Kritik).
 - lob: die Gewerkschaft äußert sich zustimmend zu Position, Vorschlag oder Handeln der Partei.
 - kritik: die Gewerkschaft kritisiert Position, Vorschlag oder Handeln der Partei.
@@ -369,6 +371,11 @@ def main():
     pdfs_fertig = set(alt.get('register_pdfs', []))
     for i in [i for i, m in meld.items() if m['typ'] == 'register' and not register_ok(m['u'])]:
         del meld[i]
+    # Regel 'gemeinsam' verschärft (2026-12-13): Einträge mit vielen Parteien neu einstufen
+    for i in [i for i, m in meld.items() if m['typ'] != 'register' and not m.get('v') and len({b['p'] for b in m['b'] if b['a'] == 'gemeinsam'}) >= 3]:
+        m = meld.pop(i)
+        offen[i] = {'id': i, 'q': m['q'], 'quelle_name': m.get('qn', ''), 'typ': m['typ'], 't': m['t'], 'u': m['u'], 'd': m['d'],
+                    'g': m['g'], 'p': sorted({b['p'] for b in m['b']})}
     for i in [i for i, m in meld.items() if m['q'].endswith('-sitemap') and len(m['t']) < 15]:
         m = meld.pop(i)                           # Titel war nur der Seitenname: neu einstufen
         offen[i] = {'id': i, 'q': m['q'], 'quelle_name': m.get('qn', ''), 'typ': m['typ'], 't': '', 'u': m['u'], 'd': m['d'],
@@ -483,7 +490,7 @@ def main():
             bez = [b for b in e['beziehungen'] if b['partei'] in PARTEI_IDS]
             if not e['relevant'] or not bez:
                 gesehen.add(f['id']); continue
-            meld[f['id']] = {'id': f['id'], 'q': f['q'], 'qn': f['quelle_name'], 'typ': f['typ'], 't': f['t'], 'u': f['u'], 'd': f['d'],
+            meld[f['id']] = {'id': f['id'], 'v': 2, 'q': f['q'], 'qn': f['quelle_name'], 'typ': f['typ'], 't': f['t'], 'u': f['u'], 'd': f['d'],
                              'g': sorted({b['gewerkschaft'] for b in bez}),
                              'b': [{'g': b['gewerkschaft'], 'p': b['partei'], 'a': b['art'],
                                     'w_de': b['grund_de'], 'w_fr': b['grund_fr'], 'w_lb': b['grund_lb']} for b in bez]}

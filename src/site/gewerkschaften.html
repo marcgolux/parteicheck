@@ -44,7 +44,7 @@ table.mx{border-collapse:collapse;font-size:.9rem;min-width:640px}
 .mx th.pir,.mx td.pir{background:var(--pir)}
 .mx th.pir{border-top:3px solid var(--acc)}
 .mx th[scope=row]{text-align:left;white-space:nowrap;position:sticky;left:0;z-index:1}
-.mx td button{font:inherit;border:0;background:transparent;color:var(--ink);cursor:pointer;padding:2px;display:flex;gap:4px;justify-content:center;flex-wrap:wrap;width:100%;min-height:30px;align-items:center}
+.mx td button{font:inherit;border:0;background:transparent;color:var(--ink);cursor:pointer;padding:2px;display:flex;gap:4px;justify-content:center;flex-wrap:nowrap;width:100%;min-height:30px;align-items:center}
 .mx td button[aria-pressed=true]{outline:2px solid var(--acc);border-radius:6px}
 .n{display:inline-block;min-width:22px;padding:1px 4px;border-radius:4px;font-size:.8rem;font-weight:700;color:#fff}
 .n0{opacity:.25}
@@ -196,7 +196,7 @@ function zeichnen() {
       return `<td class="${p === 'piraten' ? 'pir' : ''}"><button type="button" data-g="${esc(g)}" data-p="${esc(p)}" aria-pressed="${F.g === g && F.p === p}" aria-label="${esc(G[g].name + ' – ' + pname(p))}">${arten.map(a => zahl(a, c[a] || 0)).join('')}</button></td>`;
     }).join('')}</tr>`).join('') + '</tbody></table>';
   // Zeitverlauf je Jahr, gestapelt nach Art
-  const zj = einmal(zeilen(['j'])), js = jahre(), nj = {};
+  const zj = einmal(zeilen(['j'])).filter(([, b]) => F.a || b.a !== 'neutral'), js = jahre(), nj = {};
   zj.forEach(([m, b]) => { const j = m.d.slice(0, 4); (nj[j] ||= {})[b.a] = (nj[j][b.a] || 0) + 1; });
   const max = Math.max(1, ...js.map(j => Object.values(nj[j] || {}).reduce((s, x) => s + x, 0)));
   const ja = document.getElementById('jahre');
@@ -204,8 +204,14 @@ function zeichnen() {
   ja.innerHTML = js.map(j => { const c = nj[j] || {}, s = Object.values(c).reduce((a, x) => a + x, 0);
     return `<div class="jahr" title="${esc(j + ': ' + ARTEN.filter(a => c[a]).map(a => AN(a) + ' ' + c[a]).join(', '))}"><b>${s || ''}</b><div class="saeule">${ARTEN.map(a => c[a] ? `<i class="a-${a}" style="height:${110 * c[a] / max}px"></i>` : '').join('')}</div><small>${esc(j)}</small></div>`; }).join('') || `<p class="src">${T.gw_none}</p>`;
   // Liste: Meldungen mit mindestens einer passenden Beziehung
-  const zl = zeilen(), ms = [], bz = new Map();
-  zl.forEach(([m, b]) => { if (!bz.has(m)) { bz.set(m, []); ms.push(m); } bz.get(m).push(b); });
+  // Liste: gleiche Meldung in mehreren Sprachen/Quellen (gleiches Datum, gleiche Beziehungen) nur einmal, weitere Links dazu
+  const zl = zeilen(), ms = [], bz = new Map(), grp = new Map(), auch = new Map();
+  zl.forEach(([m, b]) => { if (!bz.has(m)) bz.set(m, []); bz.get(m).push(b); });
+  for (const [m, bs] of bz) {
+    const k = m.d + '|' + bs.map(b => b.g + b.p + b.a).sort().join(',');
+    if (grp.has(k)) { auch.get(grp.get(k)).push(m); continue; }
+    grp.set(k, m); auch.set(m, []); ms.push(m);
+  }
   document.getElementById('anz').textContent = f(T.gw_count, {n: ms.length.toLocaleString(LOC), b: zl.length.toLocaleString(LOC)});
   const w = b => b['w_' + LANG] || b.w_de || '';
   const dfmt = d => new Date(d + 'T12:00:00Z').toLocaleDateString(LOC, {day: 'numeric', month: 'long', year: 'numeric'});
@@ -213,7 +219,7 @@ function zeichnen() {
     const bs = bz.get(m).sort((x, y) => prank(x.p) - prank(y.p));
     const titel = m.typ === 'register' ? f(T.gw_reg_title, {p: pname(m.b[0].p), g: m.g.map(g => G[g]?.name || g).join(', ')}) : m.t;
     return `<article class="art${bs.some(b => b.p === 'piraten') ? ' pir' : ''}"><div class="kopf">${esc(dfmt(m.d))} · <span class="q">${esc(m.qn || m.q)}</span> · ${esc(T['gw_t_' + m.typ] || '')}</div>
-<a class="t" href="${url(m.u)}" target="_blank" rel="noopener">${esc(titel)}</a>${m.abg?.length ? `<div class="src">${esc(m.abg.join(', '))}</div>` : ''}
+<a class="t" href="${url(m.u)}" target="_blank" rel="noopener">${esc(titel)}</a>${auch.get(m).length ? `<div class="src">${esc(T.gw_also)}: ${auch.get(m).map(x => `<a href="${url(x.u)}" target="_blank" rel="noopener">${esc(x.qn || x.q)}</a>`).join(', ')}</div>` : ''}${m.abg?.length ? `<div class="src">${esc(m.abg.join(', '))}</div>` : ''}
 ${bs.map(b => `<div class="bz"><span class="n a-${esc(b.a)}">${esc(AN(b.a))}</span><span class="pp">${esc(G[b.g]?.name || b.g)} → ${esc(pname(b.p))}</span><span class="w">${esc(w(b))}</span></div>`).join('')}</article>`;
   }).join('') || `<p>${T.gw_none}</p>`;
   document.getElementById('mehr').hidden = ms.length <= zeige;

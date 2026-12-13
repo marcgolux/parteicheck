@@ -40,5 +40,6 @@
  "gw_none": "Aucune entrée pour cette sélection.",
  "gw_foot": "État : {s} · {n} entrées · {o} occurrences en attente de classement.",
  "gw_sources": "Sources",
- "gw_src_parties": "sites des partis"
+ "gw_src_parties": "sites des partis",
+ "gw_also": "Aussi chez"
 }
