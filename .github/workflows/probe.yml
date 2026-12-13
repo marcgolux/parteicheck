@@ -7,11 +7,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main, path: site }
-      - uses: actions/checkout@v4
-        with: { ref: claude/presse-tageblatt-1797173525, path: srcrepo }
       - run: |
           set +e
-          rm -rf site/data/presse/archiv
           python3 mh.py || echo "::warning::exit $?"
           exit 0
