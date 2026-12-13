@@ -1,0 +1,30 @@
+name: presse-archiv
+# Presserevue rückwirkend nach Regierungsperioden (pipeline/presse_archiv.py auf Branch src).
+# Liest öffentliche Sitemaps der Medien und nur für Kandidaten den Seitenkopf, mit Crawl-delay; je Lauf begrenzte Zeit,
+# der nächste Lauf macht dort weiter. Schreibt nur data/presse/archiv/. Keine Fehlermails bei Ausfällen einzelner Medien.
+on:
+  schedule:
+    - cron: '53 1-22/3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: presse-archiv
+jobs:
+  archiv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: site }
+      - uses: actions/checkout@v4
+        with: { ref: src, path: srcrepo }
+      - name: Archiv ausbauen
+        run: python3 srcrepo/pipeline/presse_archiv.py site --minuten 14
+      - name: Veröffentlichen
+        working-directory: site
+        run: |
+          git config user.name "parteicheck-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/presse/archiv
+          if git diff --cached --quiet; then echo "keine Änderung"; exit 0; fi
+          git commit -m "Presse-Archiv $(date -u +%F' '%H:%M)"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done; exit 1
