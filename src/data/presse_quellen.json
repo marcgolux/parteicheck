@@ -37,6 +37,7 @@
    "name": "RTL",
    "sprache": "lb",
    "rss": [
+    "https://www.rtl.lu/rss/national",
     "https://www.rtl.lu/rss/headlines"
    ]
   },
@@ -56,12 +57,6 @@
     "https://www.tageblatt.lu/news.rss"
    ],
    "pause": 2
-  },
-  {
-   "id": "quotidien",
-   "name": "Le Quotidien",
-   "sprache": "fr",
-   "rss_seite": "https://lequotidien.lu/"
   },
   {
    "id": "lessentiel",
