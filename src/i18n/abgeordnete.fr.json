@@ -135,5 +135,11 @@
  "ab_wort_list": "Interventions en séance plénière ({n})",
  "ab_wort_note": "Comptées une fois par séance et point de l’ordre du jour. Source : liste des interventions de la Chambre, 2013 à 2024.",
  "ab_ges_list": "Projets et propositions de loi comme auteur ({n})",
- "ab_vote_cb": "Les votes antérieurs à 10/2021 (et ceux des jours sans données ouvertes) ont été extraits automatiquement des comptes rendus imprimés (Chamberblietchen). Quelques noms peuvent manquer ; « ≈ » : date approximative."
+ "ab_vote_cb": "Les votes antérieurs à 10/2021 (et ceux des jours sans données ouvertes) ont été extraits automatiquement des comptes rendus imprimés (Chamberblietchen). Quelques noms peuvent manquer ; « ≈ » : date approximative.",
+ "ab_qp_text": "Texte",
+ "ab_qp_text_none": "Pas de texte intégral dans les données ouvertes.",
+ "ab_qp_frage": "Question",
+ "ab_qp_antwort": "Réponse",
+ "ab_qp_pdf_f": "Question (PDF)",
+ "ab_qp_pdf_a": "Réponse (PDF)"
 }

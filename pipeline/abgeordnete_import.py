@@ -506,6 +506,14 @@ def run(out):
                 reden[k].append((f.stem, x))
 
     log('QP/Motionen/Reden zugeordnet')
+    # Welche schriftlichen Fragen haben einen Volltext (qp_texte.py)? Nur dann zeigt die Seite den Knopf „Text“.
+    qp_volltext = {}
+    for f in (out / 'qp_text').glob('*-*.json'):
+        try:
+            for nr, x in json.load(open(f, encoding='utf-8')).items():
+                qp_volltext[(f.stem.split('-')[0], nr)] = x.get('d', '')
+        except Exception:
+            pass
     # ---------- Profile zusammensetzen
     index = []
     keys = [k for k in R.p if mandate.get(k) or any(k in s for s in stimmen.values()) or praes.get(k)]
@@ -601,7 +609,7 @@ def run(out):
             'regierung': reg, 'organe': sorted(organe.get(k, []), key=lambda x: (x['von'], x['organ']), reverse=True),
             'legislaturen': legs, 'praesenz_jahr': dict(sorted(jahr_praes.items())),
             'abstimmungen': sorted(liste, reverse=True),
-            'fragen': [[q['nr'], q['datum'], q['typ'], q['titel'], q['an'], q['antwort']] for q in qp.get(k, [])],
+            'fragen': [[q['nr'], q['datum'], q['typ'], q['titel'], q['an'], q['antwort'], q.get('leg', '') if q['typ'] == 'schriftlich' and qp_volltext.get((q.get('leg', ''), q['nr'])) == q['datum'] else ''] for q in qp.get(k, [])],
             'motionen': [[m['depot'], m['typ'], m['untertyp'], m['titel'], m['status'], m['autoren']] for m in sorted(mo.get(k, []), key=lambda m: m['depot'], reverse=True)],
             'gesetze': sorted(gesetze.get(k, []), reverse=True),
             'wortmeldungen': sorted(wort.get(k, {}).values(), reverse=True),

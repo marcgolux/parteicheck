@@ -135,5 +135,11 @@
  "ab_wort_list": "Wuertmeldungen am Plenum ({n})",
  "ab_wort_note": "Pro Sëtzung an Dagesuerdnungspunkt eemol gezielt. Quell: Lëscht vun de Wuertmeldunge vun der Chamber, 2013 bis 2024.",
  "ab_ges_list": "Gesetzesprojeten a -propositiounen als Auteur ({n})",
- "ab_vote_cb": "Ofstëmmunge virun 10/2021 (an un Deeg ouni oppen Donnéeën) goufen automatesch aus de gedréckte Sëtzungsberichter (Chamberblietchen) gelies. Eenzel Nimm kënne feelen; „≈“: Datum nëmmen ongeféier bekannt."
+ "ab_vote_cb": "Ofstëmmunge virun 10/2021 (an un Deeg ouni oppen Donnéeën) goufen automatesch aus de gedréckte Sëtzungsberichter (Chamberblietchen) gelies. Eenzel Nimm kënne feelen; „≈“: Datum nëmmen ongeféier bekannt.",
+ "ab_qp_text": "Text",
+ "ab_qp_text_none": "Keen Volltext an den oppenen Donnéeën.",
+ "ab_qp_frage": "Fro",
+ "ab_qp_antwort": "Äntwert",
+ "ab_qp_pdf_f": "Fro als PDF",
+ "ab_qp_pdf_a": "Äntwert als PDF"
 }
