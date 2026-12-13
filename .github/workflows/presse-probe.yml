@@ -21,11 +21,11 @@ jobs:
       - name: Feed-Kandidaten
         continue-on-error: true
         run: |
-          for u in https://www.rtl.lu/rss/national https://www.rtl.lu/rss/politik https://www.rtl.lu/rss/news https://www.rtl.lu/rss/lokales https://www.rtl.lu/rss/international https://www.rtl.lu/rss https://www.rtl.lu/news/national/rss https://lequotidien.lu/feed/ https://www.lequotidien.lu/feed/ https://lequotidien.lu/politique-societe/feed/ https://news24.lu/feed/ https://jornal24.lu/ https://www.journal24.lu/ ; do
-            printf "%s " $u; curl -s -A "Mozilla/5.0 (compatible; parteicheck-presserevue/1.0)" -o /tmp/x -w "%{http_code} %{size_download} %{time_total}\n" -m 25 -L $u; head -c 300 /tmp/x | tr '\n' ' ' | cut -c1-200; echo
+          for u in https://www.chd.lu/robots.txt https://www.chd.lu/fr/rss https://www.chd.lu/de/rss https://www.chd.lu/fr/news https://www.chd.lu/fr/actualites https://www.chd.lu/rss.xml https://news24.lu/feed/ https://news24.lu/ https://jornal24.lu/ https://www.journal24.lu/ ; do
+            printf "%s " $u; curl -s -A "Mozilla/5.0 (compatible; parteicheck-presserevue/1.0)" -o /tmp/x -w "%{http_code} %{size_download} %{time_total}\n" -m 25 -L $u; head -c 1500 /tmp/x | tr '\n' ' ' | cut -c1-1500; echo
           done 2>&1 | tee -a probe/probe/presse-log.txt
-          curl -s -A "Mozilla/5.0" -m 20 https://www.rtl.lu/ | grep -oiE 'href="[^"]*(rss|feed)[^"]*"' | sort -u | head -20 | tee -a probe/probe/presse-log.txt
-          curl -s -A "Mozilla/5.0" -m 20 https://lequotidien.lu/ | grep -oiE 'href="[^"]*(rss|feed)[^"]*"' | sort -u | head -20 | tee -a probe/probe/presse-log.txt
+          curl -s -A "Mozilla/5.0" -m 20 https://www.chd.lu/fr | grep -oiE 'href="[^"]*(rss|feed)[^"]*"' | sort -u | head -20 | tee -a probe/probe/presse-log.txt
+          curl -s -A "Mozilla/5.0" -m 20 https://www.chd.lu/fr | grep -oiE 'href="/fr/[a-z_-]+"' | sort -u | head -20 | tee -a probe/probe/presse-log.txt
       - name: Ergebnis sichern
         working-directory: probe
         run: |
