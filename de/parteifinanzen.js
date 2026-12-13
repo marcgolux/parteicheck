@@ -56,6 +56,8 @@ function start() {
   const js = jahre(), grs = GR.map(([k]) => [k, T['pf_g_' + k]]), bz = BEZ.map(k => [k, T['pf_b_' + k]]);
   opts(vjahr, js.slice().reverse().map(j => [j, j]), js[js.length - 1]);
   opts(vgr, grs, 'ein'); opts(vbez, bz, 'abs'); opts(tgr, grs, 'ein'); opts(tbez, bz, 'abs');
+  // Startwerte erzwingen: Browser stellen beim Neuladen sonst die zuletzt gewählte Auswahl wieder her
+  vjahr.value = js[js.length - 1]; vgr.value = 'ein'; vbez.value = 'abs'; tgr.value = 'ein'; tbez.value = 'abs';
   [vjahr, vgr, vbez].forEach(e => e.onchange = vergleich);
   [tgr, tbez].forEach(e => e.onchange = verlauf);
   AN = new Set(parteien().filter(p => Object.keys(D.parteien[p]).length > 2));
