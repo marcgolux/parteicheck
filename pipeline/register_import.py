@@ -83,7 +83,11 @@ def pdfs(art):
         urls = [u for u in urls if chamber_ok(u)]
         urls = sorted(urls, key=chamber_datum)[-1:]          # Register ist fortlaufend: neuester Stand reicht
     else:
-        urls = [u for u in urls if re.search(r'registre-des-entrevues', u)]
+        # Registerstände der Regierungsmitglieder (nicht der Berater); datierte Stände JJJJMMTT-…: nur der neueste
+        urls = [u for u in urls if re.search(r'registre-des-entrevues-(?:membre|ministre)', u)]
+        dat = [u for u in urls if re.search(r'/(\d{8})-registre', u)]
+        if dat:
+            urls = [max(dat, key=lambda u: re.search(r'/(\d{8})-registre', u).group(1))]
     return urls
 
 
@@ -180,12 +184,12 @@ def main():
             urls = pdfs(art)
         except Exception as e:
             status[art] = {'ok': False, 'fehler': repr(e)[:160]}; continue
-        status[art] = {'ok': True, 'pdfs': urls, 'seiten': 0}
+        status[art] = {'ok': True, 'pdfs': urls, 'seiten': 0, 'fehler': []}
         for u in urls:
             try:
                 ss = seiten(get(u))
             except Exception as e:
-                status[art] = {'ok': False, 'fehler': f'{u}: {e!r}'[:200]}; log('  Fehler', u, repr(e)[:120]); continue
+                status[art]['ok'] = False; status[art]['fehler'].append(f'{u}: {e!r}'[:200]); log('  Fehler', u, repr(e)[:120]); continue
             status[art]['seiten'] += len(ss)
             abschnitt = ''
             for i, s in enumerate(ss):
