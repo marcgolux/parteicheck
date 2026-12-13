@@ -33,6 +33,14 @@
    ],
    "kritik": [
     {
+     "partei": "piraten",
+     "text": "Marc Goergen: Durch den „öffentlichen Nutzen“ können Eigentümer enteignet werden, ohne dass festgeschrieben ist, dass das Land danach im Staatsbesitz bleibt; es kann weiterverkauft werden. Die Public-Private-Partnership (Art. 44) indexiert private Mieten und lässt den Staat 20 Jahre lang Promotoren die Differenz zum Marktpreis zahlen, ohne dass diese Zahlungen auf einen späteren Kaufpreis angerechnet werden; laut Avis der Chambre des salariés nützt das „un nombre très restreint de grands promoteurs“. Die Piraten wollen stattdessen öffentlichen Wohnungsbau zu 10 € pro m², der im Besitz des Staates bleibt. Deshalb Nein zu Art. 44 und Enthaltung beim Gesamtgesetz.",
+     "text_lb": "Marc Goergen: Duerch den „ëffentlechen Notzen“ kënne Leit enteegent ginn, ouni dass festgehale gëtt, dass den Terrain duerno am Patrimoine vum Staat bleift; e kann nees verkaaft ginn. De PPP (Art. 44) indexéiert privat Loyeren a léisst de Staat 20 Joer laang de Promoteuren d’Differenz zum Maartpräis bezuelen, ouni dass dat Geld engem spéideren Akafspräis zegutt kënnt; laut Avis vun der Chambre des salariés profitéiere „un nombre très restreint de grands promoteurs“. D’Piraten wëllen ëffentleche Wunnengsbau zu 10 € de m², deen am Patrimoine vum Staat bleift. Dofir Nee zum Art. 44 an Enthalung beim ganze Gesetz.",
+     "text_fr": "Marc Goergen : l’« utilité publique » permet d’exproprier sans garantir que le terrain reste ensuite dans le patrimoine de l’État ; il peut être revendu. Le PPP (art. 44) indexe des loyers privés et fait payer à l’État pendant 20 ans la différence avec le prix du marché aux promoteurs, sans imputer ces paiements sur un prix d’achat ultérieur ; selon l’avis de la Chambre des salariés, cela profite à « un nombre très restreint de grands promoteurs ». Les Piraten veulent un logement public à 10 € le m² qui reste propriété de l’État. D’où le non à l’art. 44 et l’abstention sur l’ensemble.",
+     "url": "https://www.chd.lu/sites/default/files/2026-10/cro_65_2023-2028.pdf",
+     "quelle": "Compte rendu n° 65, séance du 15.7.2026"
+    },
+    {
      "partei": "lenk",
      "text": "David Wagner: Das neue „freie Kontingent“ von 50 % für große Sozialbauträger benachteiligt die bedürftigsten Mieter.",
      "text_lb": "David Wagner: Dat neit „fräit Kontingent“ vu 50 % fir grouss Sozialbauträger benodeelegt déi bedierftegst Locataires.",
@@ -50,7 +58,6 @@
     }
    ],
    "programm": [],
-   "piraten_offen": true,
    "rede_stichworte": [
     "8535",
     "abordabel",
