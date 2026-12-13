@@ -174,8 +174,8 @@ def sitemap(url, tage, tiefe=0):
 
 def seitenkopf(u):
     """Titel und Beschreibung aus dem <head> einer Artikelseite (nur Meta-Angaben)."""
-    h = get(u, 200_000)
-    h = h[:h.find('</head>')] if '</head>' in h else h
+    voll = get(u, 400_000)
+    h = voll[:voll.find('</head>')] if '</head>' in voll else voll
 
     def meta(*names):
         for n in names:
@@ -185,7 +185,18 @@ def seitenkopf(u):
                 return text(m.group(1))
         return ''
     t = meta('og:title', 'twitter:title') or text((re.search(r'<title>(.*?)</title>', h, re.S) or [None, ''])[1])
-    return t, meta('og:description', 'description'), datum(meta('article:published_time', 'og:updated_time'))
+    d = datum(meta('article:published_time', 'og:updated_time'))
+    if not d and (m := re.search(r'<time[^>]+datetime=["\']([^"\']+)', voll)):
+        d = datum(m.group(1))
+    return re.sub(r'\s*\|\s*Chambre des Députés.*$', '', t), meta('og:description', 'description'), d
+
+
+def teaser(seite, muster):
+    """Artikel-Links von einer Übersichtsseite (z. B. chd.lu/fr/actualites, kein Feed vorhanden)."""
+    h = get(seite)
+    urls = [urllib.parse.urljoin(seite, html.unescape(m.group(1))) for m in re.finditer(r'<a [^>]*href=["\']([^"\']+)["\'][^>]*class=["\']([^"\']*)["\']', h)
+            if re.search(muster, m.group(2)) and '-dossier' not in m.group(2)]
+    return [{'u': u, 'd': None, 't': '', 'x': ''} for u in dict.fromkeys(urls)]
 
 
 # ---------------------------------------------------------------- Zuordnung
@@ -282,6 +293,11 @@ def main():
             except Exception as e:
                 fehler.append(f'{u}: {e}')
             time.sleep(pause)
+        if q.get('teaser_seite'):
+            try:
+                roh += teaser(q['teaser_seite'], q['teaser_muster'])
+            except Exception as e:
+                fehler.append(f'{q["teaser_seite"]}: {e}')
         if not roh:
             for u in q.get('sitemap', []):
                 try:
@@ -289,25 +305,25 @@ def main():
                 except Exception as e:
                     fehler.append(f'{u}: {e}')
                 time.sleep(pause)
-            # Titel fehlen in normalen Sitemaps: Kopf der Artikelseite lesen (nur neue, begrenzt)
-            offen = [a for a in roh if not a['t'] and a['u'] not in bekannt]
-            offen.sort(key=lambda a: a['d'] or NOW, reverse=True)
-            for a in offen[:q.get('max_seiten', 25)]:
-                try:
-                    a['t'], a['x'], d = seitenkopf(a['u'])
-                    a['d'] = d or a['d']
-                    if a['d'] and a['d'] < NOW - datetime.timedelta(days=SITEMAP_TAGE + 4):
-                        a['t'] = ''       # alter Artikel aus einer Sitemap ohne Datum: nicht aufnehmen
-                except Exception as e:
-                    fehler.append(f'{a["u"]}: {e}')
-                time.sleep(pause)
+        # Titel fehlen in normalen Sitemaps: Kopf der Artikelseite lesen (nur neue, begrenzt)
+        offen = [a for a in roh if not a['t'] and a['u'] not in bekannt]
+        offen.sort(key=lambda a: a['d'] or NOW, reverse=True)
+        for a in offen[:q.get('max_seiten', 25)]:
+            try:
+                a['t'], a['x'], d = seitenkopf(a['u'])
+                a['d'] = d or a['d']
+                if a['d'] and a['d'] < NOW - datetime.timedelta(days=SITEMAP_TAGE + 4):
+                    a['t'] = ''       # alter Artikel aus einer Sitemap ohne Datum: nicht aufnehmen
+            except Exception as e:
+                fehler.append(f'{a["u"]}: {e}')
+            time.sleep(pause)
         roh = [a for a in roh if a['t'] and a['u'].startswith('http')]
         n_rein = 0
         for a in roh:
             rein, p, ab, g = zuordnen(a, personen, gemeinden)
             if a['u'] in bekannt:
                 continue
-            if rein:
+            if rein or q.get('alle'):
                 d = a['d'] or NOW
                 neu.append({'id': hashlib.sha1(a['u'].encode()).hexdigest()[:12], 'q': q['id'], 't': a['t'][:300], 'u': a['u'],
                             'd': d.strftime('%Y-%m-%dT%H:%M'), 'l': q.get('sprache', ''), 'p': p, 'a': ab, 'g': g})

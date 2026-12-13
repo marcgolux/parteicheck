@@ -33,6 +33,16 @@
    ]
   },
   {
+   "id": "chd",
+   "name": "Chambre des Députés",
+   "sprache": "fr",
+   "alle": true,
+   "teaser_seite": "https://www.chd.lu/fr/actualites",
+   "teaser_muster": "chd-teaserActu",
+   "pause": 3,
+   "max_seiten": 15
+  },
+  {
    "id": "rtl",
    "name": "RTL",
    "sprache": "lb",
