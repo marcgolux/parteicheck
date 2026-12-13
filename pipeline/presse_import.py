@@ -340,6 +340,8 @@ def main():
         log(f'TEST: {len(neu)} neu, {len(art)} gesamt')
         for x in neu[:40]:
             log('  ', x['q'], x['d'], x['t'][:80], x['p'], x['a'], x['g'])
+    if OUT.exists() and not TEST and [x['u'] for x in alt['artikel']] == [x['u'] for x in art] and alt['artikel'] == art:
+        log('keine neuen Artikel, Datei unverändert'); return
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(res, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     log(f'{len(neu)} neue Artikel, {len(art)} gesamt -> {OUT}')
