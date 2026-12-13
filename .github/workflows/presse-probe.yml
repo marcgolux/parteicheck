@@ -6,8 +6,18 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: live
+      - name: probe
         run: |
-          for u in https://parteicheck.lu/lb/presse.html https://parteicheck.lu/de/presse.js https://parteicheck.lu/data/presse/artikel.json https://parteicheck.lu/presse.html; do printf "%s " $u; curl -s -o /tmp/x -w "%{http_code} %{size_download}\n" -m 20 $u; done
-          curl -s -m 20 https://parteicheck.lu/de/presse.html | grep -o "<h1>[^<]*" 
-          curl -s -m 20 https://parteicheck.lu/data/presse/artikel.json | head -c 300
+          UA="Mozilla/5.0 (compatible; parteicheck-presserevue/1.0; +https://parteicheck.lu)"
+          echo "=== gouvernement robots"; curl -s -m 20 -A "$UA" https://gouvernement.lu/robots.txt | head -40
+          for u in https://gouvernement.lu/fr/actualites/toutes_actualites.html https://gouvernement.lu/fr/actualites.html https://gouvernement.lu/de/actualites/toutes_actualites.html; do echo "=== $u"; curl -s -m 20 -A "$UA" -L $u | grep -oiE '<link[^>]+(rss|atom)[^>]*>|href="[^"]*(rss|feed|\.xml)[^"]*"' | sort -u | head -20; done
+          for u in https://gouvernement.lu/fr/actualites/toutes_actualites.rss https://gouvernement.lu/fr/actualites.rss https://gouvernement.lu/fr/rss.html https://gouvernement.lu/fr/support/rss.html https://gouvernement.lu/fr/actualites/toutes_actualites.xml; do printf "%s " $u; curl -s -m 20 -A "$UA" -o /tmp/x -w "%{http_code} %{content_type}\n" -L $u; grep -c "<item" /tmp/x; head -c 400 /tmp/x | tr '\n' ' '; echo; done
+          echo "=== Feed-Items roh"
+          for u in https://www.tageblatt.lu/news.rss https://land.lu/feed/ https://www.reporter.lu/feed/ https://www.rtl.lu/rss/national https://partner-feeds.lessentiel.lu/rss/lessentiel-fr/luxembourg https://woxx.lu/feed/; do echo "=== $u"; curl -s -m 20 -A "$UA" $u | python3 -c "
+          import sys,re; s=sys.stdin.read(); its=re.findall(r'<item>(.*?)</item>',s,re.S)
+          print(len(its)); [print(re.sub(r'<description>.*?</description>|<content:encoded>.*?</content:encoded>','<desc/>',i,flags=re.S)[:900].replace(chr(10),' ')) for i in its[:2]]
+          import collections; print(collections.Counter(t for i in its for t in re.findall(r'<(\w[\w:]*)',i)))
+          print('cats', collections.Counter(c for i in its for c in re.findall(r'<category[^>]*>(?:<!\[CDATA\[)?([^<\]]*)',i)).most_common(25))
+          "; done
+          echo "=== Jugend"
+          for u in https://www.csj.lu https://jdl.lu https://www.jsl.lu https://jonkgreng.lu https://www.adrenalin.lu https://www.jonklenk.lu https://www.jonk-piraten.lu https://piraten.lu ; do printf "%s " $u; curl -s -m 15 -A "$UA" -o /tmp/x -w "%{http_code} %{url_effective}\n" -L $u; grep -oiE '<link[^>]+(rss|atom)[^>]*>' /tmp/x | head -3; done
