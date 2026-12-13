@@ -54,6 +54,7 @@ h2{font-weight:800;font-size:1.15rem;margin:1.4em 0 .4em;border-bottom:2px solid
 .tg{display:inline-block;font:inherit;font-size:.76rem;padding:1px 7px;border-radius:999px;margin:2px 4px 0 0;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .tg.pir{font-weight:800;border-color:var(--acc);background:var(--pir)}
 .tg.ab{border-style:dashed}
+.tg.mi{border-style:solid;border-color:var(--acc)}
 .mehr{font:inherit;font-weight:600;padding:9px 18px;border-radius:8px;border:1px solid var(--acc);color:var(--acc);background:var(--card);cursor:pointer;margin:10px 0}
 .src{font-size:.8rem;color:var(--mute)}
 .nah{display:inline-block;font-size:.72rem;padding:0 6px;border-radius:4px;background:var(--pir);border:1px solid var(--acc);color:var(--ink);margin-left:4px}
@@ -96,14 +97,14 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 </section>
 
 <details class="regeln"><summary>So entsteht die Presserevue</summary><ul>
-<li>Übernommen werden nur Titel, Datum, Quelle und Link aus den öffentlichen RSS-Feeds bzw. Sitemaps der Medien, kein Artikeltext. Jeder Eintrag führt zum Original.</li><li>Parteien, Abgeordnete (auch frühere) und Gemeinden werden automatisch über Namen im Titel und Anrisstext erkannt. Wird ein Abgeordneter genannt, zählt der Artikel auch für seine Partei. Fehlzuordnungen sind möglich. Jugendorganisationen (z. B. CSJ, JDL, JSL, déi jonk gréng, adrenalin, déi jonk Lénk, Jonk Piraten) zählen für ihre Partei und sind gekennzeichnet. Wo die Nennung nur im Artikeltext hinter der Bezahlschranke steht, kann sie von Hand ergänzt werden.</li><li>Für alle Parteien gelten dieselben Regeln. Die Piraten stehen in den Auflistungen vorne, weil dies ein Angebot der Sensibilité Politique Piraten ist. Parteinahe Medien (z. B. news24.lu und journal24.lu bei den Piraten) sind gekennzeichnet und zählen nicht in den Zahlen je Partei.</li><li>Die Feeds liefern nur die neuesten Artikel. Die Presserevue wächst deshalb ab Dezember 2026 und reicht nicht weiter zurück.</li></ul></details>
+<li>Übernommen werden nur Titel, Datum, Quelle und Link aus den öffentlichen RSS-Feeds bzw. Sitemaps der Medien, kein Artikeltext. Jeder Eintrag führt zum Original.</li><li>Parteien, Abgeordnete (auch frühere) und Gemeinden werden automatisch über Namen im Titel und Anrisstext erkannt. Wird ein Abgeordneter genannt, zählt der Artikel auch für seine Partei. Fehlzuordnungen sind möglich. Jugendorganisationen (z. B. CSJ, JDL, JSL, déi jonk gréng, adrenalin, déi jonk Lénk, Jonk Piraten) zählen für ihre Partei und sind gekennzeichnet. Wo die Nennung nur im Artikeltext hinter der Bezahlschranke steht, kann sie von Hand ergänzt werden. Regierungsmitglieder seit 2004 (Minister, Staatssekretäre) werden mit vollem Namen erkannt oder mit Amtsbezeichnung und Nachname („Ministerin Deprez“), dann aber nur innerhalb ihrer Amtszeit und nur, wenn der Nachname eindeutig ist. Ihr Ressort zum Datum steht im Tooltip (🏛).</li><li>Für alle Parteien gelten dieselben Regeln. Die Piraten stehen in den Auflistungen vorne, weil dies ein Angebot der Sensibilité Politique Piraten ist. Parteinahe Medien (z. B. news24.lu und journal24.lu bei den Piraten) sind gekennzeichnet und zählen nicht in den Zahlen je Partei.</li><li>Die Feeds liefern nur die neuesten Artikel. Die Presserevue wächst deshalb ab Dezember 2026 und reicht nicht weiter zurück.</li></ul></details>
 
 <h2>Filtern</h2>
 <div class="sel"><label>Zeitraum<select id="fze"><option value="">Laufend (neueste Artikel)</option></select></label></div>
 <p class="src" id="zinfo"></p>
 <div class="filter" id="fpa" role="group" aria-label="Partei"></div>
 <div class="sel">
-<label>Abgeordnete<select id="fab"></select></label>
+<label>Abgeordnete und Minister<select id="fab"></select></label>
 <label>Gemeinde<select id="fge"></select></label>
 <label>Medium<select id="fqu"></select></label>
 <label>Suche im Titel<input id="fsu" type="search" autocomplete="off"></label>
@@ -122,6 +123,6 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 </main>
 <aside class="pc-ad" aria-label="Anzeige" style="max-width:1100px;margin:18px auto;padding:0 max(5vw,16px)"><a href="https://news24.lu" target="_blank" rel="sponsored noopener" style="display:flex;gap:10px;align-items:center;border:1px solid #ddd5ea;border-radius:6px;padding:10px 14px;text-decoration:none;color:inherit;font:15px/1.4 system-ui,sans-serif"><small style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;opacity:.6">Anzeige</small><b style="color:#482a7a">news24.lu</b><span>Nachrichten aus Luxemburg, jeden Tag.</span></a></aside>
 <footer id="fuss"></footer>
-<script src="presse.js?v=5c99d2ae55"></script>
+<script src="presse.js?v=2ccfea487c"></script>
 </body>
 </html>
