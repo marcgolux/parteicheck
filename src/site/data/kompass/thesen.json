@@ -68,9 +68,54 @@
     "Bauträger",
     "Promoteur"
    ],
-   "frage": "Soll der Staat soziale Bauträger stärker fördern und bezahlbaren Wohnungsbau zum „öffentlichen Nutzen“ erklären, damit für solche Projekte notfalls Grundstücke enteignet werden können?",
-   "frage_lb": "Soll de Staat sozial Bauträger méi ënnerstëtzen an de bezuelbare Wunnengsbau als „ëffentlechen Notzen“ erklären, fir datt fir esou Projeten am Noutfall Terrainen expropriéiert kënne ginn?",
-   "frage_fr": "L’État doit-il davantage soutenir les promoteurs sociaux et déclarer le logement abordable « d’utilité publique », afin de pouvoir au besoin exproprier des terrains pour ces projets ?"
+   "frage": "Soll bezahlbarer Wohnungsbau als „öffentlicher Nutzen“ gelten, sodass Eigentümer für solche Projekte enteignet werden können, auch ohne Pflicht, dass das Grundstück danach in öffentlicher Hand bleibt?",
+   "frage_lb": "Soll de bezuelbare Wunnengsbau als „ëffentlechen Notzen“ gëllen, sou datt Proprietäre fir esou Projeten enteegent kënne ginn, och ouni Flicht, datt den Terrain duerno an ëffentlecher Hand bleift?",
+   "frage_fr": "Le logement abordable doit-il être déclaré « d’utilité publique », permettant d’exproprier des propriétaires pour ces projets, sans obligation que le terrain reste ensuite en mains publiques ?"
+  },
+  {
+   "id": "wohnen-ppp",
+   "thema": "wohnen",
+   "text": "Art. 44 der Reform des Gesetzes über bezahlbaren Wohnraum (PL 8535): Public-Private-Partnership mit privaten Promotoren.",
+   "text_lb": "Art. 44 vun der Reform vum Gesetz iwwer bezuelbare Wunnraum (PL 8535): Public-Private-Partnership mat private Promoteuren.",
+   "text_fr": "Art. 44 de la réforme de la loi sur le logement abordable (PL 8535) : partenariat public-privé avec des promoteurs privés.",
+   "info": "Getrennte Abstimmung über Art. 44 auf Antrag von Meris Sehovic (déi gréng), 15.7.2026. Angenommen mit 40 zu 20 Stimmen: dafür CSV, DP, ADR; dagegen LSAP, déi gréng, Piraten, déi Lénk. Die Chambre des salariés schrieb in ihrem Avis, das Modell sei auf Wunsch „d’un nombre très restreint de grands promoteurs immobiliers“ entstanden.",
+   "info_lb": "Separat Ofstëmmung iwwer den Art. 44 op Ufro vum Meris Sehovic (déi gréng), 15.7.2026. Ugeholl mat 40 géint 20 Stëmmen: dofir CSV, DP, ADR; dogéint LSAP, déi gréng, Piraten, déi Lénk. D’Chambre des salariés schreift an hirem Avis, de Modell wier op Wonsch „d’un nombre très restreint de grands promoteurs immobiliers“ entstanen.",
+   "info_fr": "Vote séparé sur l’art. 44 à la demande de Meris Sehovic (déi gréng), 15.7.2026. Adopté par 40 voix contre 20 : pour CSV, DP, ADR ; contre LSAP, déi gréng, Piraten, déi Lénk. Selon l’avis de la Chambre des salariés, ce modèle répond à la demande « d’un nombre très restreint de grands promoteurs immobiliers ».",
+   "abstimmungen": [
+    {
+     "datum": "2026-07-15",
+     "code": "PL 8535 - Logements abordables - Vote séparé (article 44)",
+     "richtung": 1
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Compte rendu n° 65, Sitzung vom 15.7.2026",
+     "url": "https://www.chd.lu/sites/default/files/2026-10/cro_65_2023-2028.pdf"
+    },
+    {
+     "titel": "Dossier 8535, Resumé (chd.lu)",
+     "url": "https://wdocs-pub.chd.lu/docs/Dossiers_parlementaires/8535/20260708_Resume.pdf"
+    },
+    {
+     "titel": "Kommissionsbericht 8535 (S. 13–14: utilité publique, Enteignung)",
+     "url": "https://wdocs-pub.chd.lu/docs/Dossiers_parlementaires/8535/20260710_RapportCommission.pdf"
+    }
+   ],
+   "kritik": [
+    {
+     "partei": "piraten",
+     "text": "Marc Goergen: Durch den „öffentlichen Nutzen“ können Eigentümer enteignet werden, ohne dass festgeschrieben ist, dass das Land danach im Staatsbesitz bleibt; es kann weiterverkauft werden. Die Public-Private-Partnership (Art. 44) indexiert private Mieten und lässt den Staat 20 Jahre lang Promotoren die Differenz zum Marktpreis zahlen, ohne dass diese Zahlungen auf einen späteren Kaufpreis angerechnet werden; laut Avis der Chambre des salariés nützt das „un nombre très restreint de grands promoteurs“. Die Piraten wollen stattdessen öffentlichen Wohnungsbau zu 10 € pro m², der im Besitz des Staates bleibt. Deshalb Nein zu Art. 44 und Enthaltung beim Gesamtgesetz.",
+     "text_lb": "Marc Goergen: Duerch den „ëffentlechen Notzen“ kënne Leit enteegent ginn, ouni dass festgehale gëtt, dass den Terrain duerno am Patrimoine vum Staat bleift; e kann nees verkaaft ginn. De PPP (Art. 44) indexéiert privat Loyeren a léisst de Staat 20 Joer laang de Promoteuren d’Differenz zum Maartpräis bezuelen, ouni dass dat Geld engem spéideren Akafspräis zegutt kënnt; laut Avis vun der Chambre des salariés profitéiere „un nombre très restreint de grands promoteurs“. D’Piraten wëllen ëffentleche Wunnengsbau zu 10 € de m², deen am Patrimoine vum Staat bleift. Dofir Nee zum Art. 44 an Enthalung beim ganze Gesetz.",
+     "text_fr": "Marc Goergen : l’« utilité publique » permet d’exproprier sans garantir que le terrain reste ensuite dans le patrimoine de l’État ; il peut être revendu. Le PPP (art. 44) indexe des loyers privés et fait payer à l’État pendant 20 ans la différence avec le prix du marché aux promoteurs, sans imputer ces paiements sur un prix d’achat ultérieur ; selon l’avis de la Chambre des salariés, cela profite à « un nombre très restreint de grands promoteurs ». Les Piraten veulent un logement public à 10 € le m² qui reste propriété de l’État. D’où le non à l’art. 44 et l’abstention sur l’ensemble.",
+     "url": "https://www.chd.lu/sites/default/files/2026-10/cro_65_2023-2028.pdf",
+     "quelle": "Compte rendu n° 65, séance du 15.7.2026"
+    }
+   ],
+   "programm": [],
+   "frage": "Soll der Staat private Promotoren 20 Jahre lang dafür bezahlen, dass sie Wohnungen günstiger vermieten (Differenz zum Marktpreis, Mieten indexiert), ohne dass diese Zahlungen auf einen späteren Kauf der Wohnung angerechnet werden?",
+   "frage_lb": "Soll de Staat privat Promoteuren 20 Joer laang dofir bezuelen, datt si Wunnenge méi bëlleg verlounen (Differenz zum Maartpräis, Loyeren indexéiert), ouni datt dës Bezuelungen op e spéideren Akaf vun der Wunneng ugerechent ginn?",
+   "frage_fr": "L’État doit-il payer pendant 20 ans des promoteurs privés pour louer des logements moins cher (différence avec le prix du marché, loyers indexés), sans que ces paiements soient imputés sur un achat ultérieur du logement ?"
   },
   {
    "id": "wohnen-steuern",
