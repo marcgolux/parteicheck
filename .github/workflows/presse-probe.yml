@@ -1,0 +1,15 @@
+name: presse-probe
+on:
+  push:
+    branches: [claude/presse-probe-1797164531]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: L'essentiel Feeds
+        run: |
+          for u in https://www.lessentiel.lu/fr/flux-rss https://www.lessentiel.lu/de/flux-rss https://www.lessentiel.lu/de/rss https://www.lessentiel.lu/en/flux-rss https://partner-feeds.lessentiel.lu/rss/lessentiel-de https://partner-feeds.lessentiel.lu/rss/lessentiel-de/luxemburg https://partner-feeds.lessentiel.lu/rss/lessentiel-en https://partner-feeds.lessentiel.lu/rss/lessentiel-en/luxembourg https://www.lessentiel.lu/de https://www.lessentiel.lu/en https://lessentiel.radio/ ; do
+            printf "%s " $u; curl -s -A "Mozilla/5.0 (compatible; parteicheck-presserevue/1.0)" -o /tmp/x -w "%{http_code} %{size_download} %{url_effective}\n" -m 20 -L $u || true
+            grep -oiE 'href="[^"]*(rss|feed)[^"]*"' /tmp/x | sort -u | head -30 || true
+            grep -c "<item" /tmp/x || true
+          done
