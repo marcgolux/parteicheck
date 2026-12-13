@@ -131,6 +131,17 @@ def wp(q, nach):
     eps = q.get('api') or wp_endpunkte(q['base'])
     items = []
     for ep in eps:
+        try:
+            items += wp_ep(ep, nach)
+        except Exception as e:
+            log(f'  {ep}: Fehler', repr(e)[:120])
+        log(f'  {ep}: {len(items)} Beiträge bisher')
+    return items
+
+
+def wp_ep(ep, nach):
+    items = []
+    if True:
         seite = 1
         while True:
             par = {'per_page': 100, 'page': seite, '_fields': 'id,date,link,title,content', 'orderby': 'date', 'order': 'desc'}
@@ -152,7 +163,6 @@ def wp(q, nach):
                 break
             seite += 1
             time.sleep(1)
-        log(f'  {ep}: {len(items)} Beiträge bisher')
     return items
 
 
@@ -193,7 +203,7 @@ def sitemap(q, nach, muster):
         start = re.findall(r'(?im)^sitemap:\s*(\S+)', get(base + '/robots.txt')) + start
     except Exception:
         pass
-    gesehen, offen, items = set(), list(dict.fromkeys(start)), []
+    gesehen, offen, items, n_url, beispiel = set(), list(dict.fromkeys(start)), [], 0, []
     while offen and len(gesehen) < 60:
         u = offen.pop(0)
         if u in gesehen:
@@ -209,14 +219,17 @@ def sitemap(q, nach, muster):
             if not loc:
                 continue
             if '<sitemap>' in x and loc.endswith('.xml') or re.search(r'sitemap[^/]*\.xml', loc):
-                if not re.search(r'(?:page|categor|tag|author|media|image|attachment)', loc):
+                if not re.search(r'(?:categor|tag-|post_tag|author|user|media|image|attachment)', loc):
                     offen.append(loc)
                 continue
+            n_url += 1
+            if len(beispiel) < 3 and n_url % 50 == 1:
+                beispiel.append(loc)
             pfad = urllib.parse.unquote(urllib.parse.urlsplit(loc).path).replace('-', ' ')
             d = datum(lm) or (re.search(r'/(\d{4})/(\d{2})/(\d{2})/', loc) and '-'.join(re.search(r'/(\d{4})/(\d{2})/(\d{2})/', loc).groups())) or ''
             if muster.search(pfad) and (not nach or not d or d >= nach):
                 items.append({'t': '', 'u': loc, 'd': d, 'x': ''})
-    log(f'  Sitemap {base}: {len(gesehen)} Dateien, {len(items)} passende Adressen')
+    log(f'  Sitemap {base}: {len(gesehen)} Dateien ({", ".join(list(gesehen)[:4])}), {n_url} Adressen, {len(items)} passend; Beispiel: {beispiel[:3]}')
     return items
 
 
@@ -278,7 +291,8 @@ def einstufen(client, f):
         h = get(f['u'])
         f['x'] = seitentext(h)
         if not f.get('t'):
-            m = re.search(r'(?is)<meta[^>]+property="og:title"[^>]+content="([^"]+)"', h) or re.search(r'(?is)<title>(.*?)</title>', h)
+            m = (re.search(r'(?is)<h1\b[^>]*>(.*?)</h1>', h) or re.search(r'(?is)<meta[^>]+property="og:title"[^>]+content="([^"]+)"', h)
+                 or re.search(r'(?is)<title>(.*?)</title>', h))
             f['t'] = text(m.group(1))[:300] if m else f['u']
         if not f.get('d'):
             m = re.search(r'(?i)"datePublished"\s*:\s*"([^"]+)"|property="article:published_time"[^>]+content="([^"]+)"', h)
@@ -355,6 +369,10 @@ def main():
     pdfs_fertig = set(alt.get('register_pdfs', []))
     for i in [i for i, m in meld.items() if m['typ'] == 'register' and not register_ok(m['u'])]:
         del meld[i]
+    for i in [i for i, m in meld.items() if m['q'].endswith('-sitemap') and len(m['t']) < 15]:
+        m = meld.pop(i)                           # Titel war nur der Seitenname: neu einstufen
+        offen[i] = {'id': i, 'q': m['q'], 'quelle_name': m.get('qn', ''), 'typ': m['typ'], 't': '', 'u': m['u'], 'd': m['d'],
+                    'g': m['g'], 'p': sorted({b['p'] for b in m['b']})}
 
     def kandidat(qid, qname, art_quelle, it, eigen):
         if not it['u'] or (not it['d'] and it['x']):
