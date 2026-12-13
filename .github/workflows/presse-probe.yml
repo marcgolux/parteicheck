@@ -17,15 +17,15 @@ jobs:
       - name: Presse-Import testen
         continue-on-error: true
         timeout-minutes: 15
-        run: python3 srcrepo/pipeline/presse_import.py site --test | tee probe/probe/presse-log.txt
+        run: echo skip | tee probe/probe/presse-log.txt
       - name: Feed-Kandidaten
         continue-on-error: true
         run: |
-          for u in https://www.chd.lu/robots.txt https://www.chd.lu/fr/rss https://www.chd.lu/de/rss https://www.chd.lu/fr/news https://www.chd.lu/fr/actualites https://www.chd.lu/rss.xml https://news24.lu/feed/ https://news24.lu/ https://jornal24.lu/ https://www.journal24.lu/ ; do
+          for u in https://www.chd.lu/fr/breves ; do
             printf "%s " $u; curl -s -A "Mozilla/5.0 (compatible; parteicheck-presserevue/1.0)" -o /tmp/x -w "%{http_code} %{size_download} %{time_total}\n" -m 25 -L $u; head -c 1500 /tmp/x | tr '\n' ' ' | cut -c1-1500; echo
           done 2>&1 | tee -a probe/probe/presse-log.txt
-          curl -s -A "Mozilla/5.0" -m 20 https://www.chd.lu/fr | grep -oiE 'href="[^"]*(rss|feed)[^"]*"' | sort -u | head -20 | tee -a probe/probe/presse-log.txt
-          curl -s -A "Mozilla/5.0" -m 20 https://www.chd.lu/fr | grep -oiE 'href="/fr/[a-z_-]+"' | sort -u | head -20 | tee -a probe/probe/presse-log.txt
+          curl -s -A "Mozilla/5.0" -m 20 https://www.chd.lu/fr/actualites | grep -oiE '<a [^>]*href="/fr/[^"]+"[^>]*>[^<]{0,120}' | sort | uniq | head -150 | tee -a probe/probe/presse-log.txt
+          curl -s -A "Mozilla/5.0" -m 20 https://www.chd.lu/fr/actualites | grep -oiE '(datetime="[^"]+"|[0-9]{2}/[0-9]{2}/[0-9]{4}|class="[^"]*(teaser|card|news|date)[^"]*")' | head -40 | tee -a probe/probe/presse-log.txt
       - name: Ergebnis sichern
         working-directory: probe
         run: |
