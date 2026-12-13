@@ -94,6 +94,12 @@ try:
     aktivitaet_import.run(OUT)
 except Exception as e:
     print('Aktivität/QP-Import fehlgeschlagen:', repr(e))
+# --- Volltexte schriftlicher Fragen und Antworten (2013–heute), nur bei neuer Quelldatei
+try:
+    import qp_texte
+    qp_texte.run(OUT)
+except Exception as e:
+    print('QP-Volltexte fehlgeschlagen:', repr(e))
 # --- Profile aller Abgeordneten (nach QP/Motionen, weil es deren Dateien liest; Fehler stoppen den Import nicht)
 try:
     import abgeordnete_import

@@ -82,6 +82,9 @@ ul.fin li{display:flex;justify-content:space-between;gap:10px;align-items:center
 .btn{display:inline-block;font:inherit;font-weight:600;padding:8px 14px;border-radius:8px;border:1px solid var(--acc);color:var(--acc);text-decoration:none;background:var(--card);cursor:pointer}
 footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
 @media print{header nav,.tools,.leg-tabs{display:none}}
+.qptext{white-space:pre-line;margin:.4rem 0 .6rem;padding:.6rem .8rem;border-left:3px solid var(--line);font-size:.92rem}
+.qptext p{margin:.2rem 0 .6rem}
+button.mini{font:inherit;font-size:.85rem;padding:2px 8px;min-height:28px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
 </style>
 </head>
 <body>
@@ -330,7 +333,7 @@ function legView(p, l, box) {
         .map(([v, k]) => h('div', {class: 'kpi'}, h('div', {class: 'v'}, v), h('div', {class: 'l'}, k)))),
     charts,
     vs.length ? stimmTabelle(vs) : null,
-    qs.length ? h('details', {class: 'panel'}, h('summary', {}, tx('ab_qp_list', {n: qs.length})), h('ul', {class: 'plain'}, qs.slice(0, 300).map(q => h('li', {}, h('span', {class: 'note'}, dt(q[1]) + ' · QP ' + q[0] + ' · ' + tx('qt_' + q[2])), h('br'), h('b', {}, q[3]), q[4].length ? h('span', {class: 'note'}, ' · ' + tx('to') + ' ' + q[4].join(', ')) : null, h('span', {class: 'note'}, ' · ' + (q[5] ? tx('answered', {d: dt(q[5])}) : tx('no_answer')))))),
+    qs.length ? h('details', {class: 'panel'}, h('summary', {}, tx('ab_qp_list', {n: qs.length})), h('ul', {class: 'plain'}, qs.slice(0, 300).map(q => h('li', {}, h('span', {class: 'note'}, dt(q[1]) + ' · QP ' + q[0] + ' · ' + tx('qt_' + q[2])), h('br'), h('b', {}, q[3]), q[4].length ? h('span', {class: 'note'}, ' · ' + tx('to') + ' ' + q[4].join(', ')) : null, h('span', {class: 'note'}, ' · ' + (q[5] ? tx('answered', {d: dt(q[5])}) : tx('no_answer'))), qpKnopf(q)))),
       qs.length > 300 ? h('p', {class: 'note'}, tx('ab_more', {n: qs.length - 300})) : null) : null,
     ms.length ? h('details', {class: 'panel'}, h('summary', {}, tx('ab_mot_list', {n: ms.length})), h('ul', {class: 'plain'}, ms.map(m => h('li', {}, h('span', {class: 'note'}, dt(m[0]) + ' · ' + m[2] + ' · ' + m[4]), h('br'), h('b', {}, m[3]), m[5].includes(',') ? h('span', {class: 'note'}, ' · ' + m[5]) : null)))) : null,
     rs.length ? h('details', {class: 'panel'}, h('summary', {}, tx('ab_reden_list', {n: rs.length})), h('ul', {class: 'plain'}, rs.slice(0, 120).map(r => h('li', {}, h('span', {class: 'note'}, dt(r[0]) + ' · ' + themaName(r[1]) + ' · '), safeUrl(r[3]) ? h('a', {href: r[3], rel: 'noopener'}, tx('ab_pdf')) : null, h('br'), '„' + r[2] + '“')))) : null,
@@ -340,6 +343,30 @@ function legView(p, l, box) {
 }
 const legOf = d => { let c = null; for (const [k, v] of Object.entries(WAHL)) if (d >= v) c = k; return c; };
 const themaName = id => { const t = (S.themen || []).find(t => t.id === id); return t ? (t['name_' + LANG] || t.name || id) : id; };
+
+/* Volltext einer schriftlichen Frage (Open Data 2013–heute), blockweise nachgeladen */
+const QPT = new Map();
+function qpKnopf(q) {
+  if (q[2] !== 'schriftlich' || !['16', '17', '18', '19'].includes(String(q[6] || '')) || !/^\d+$/.test(q[0])) return null;
+  const box = h('div', {class: 'qptext', hidden: ''});
+  const btn = h('button', {type: 'button', class: 'mini', 'aria-expanded': 'false'}, tx('ab_qp_text'));
+  btn.addEventListener('click', () => {
+    const auf = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(auf)); box.hidden = !auf;
+    if (!auf || box.childNodes.length) return;
+    const key = q[6] + '-' + Math.floor(+q[0] / 100);
+    if (!QPT.has(key)) QPT.set(key, J('../data/chd/qp_text/' + key + '.json').catch(() => ({})));
+    QPT.get(key).then(b => {
+      const t = b[q[0]];
+      if (!t) { setKids(box, h('p', {class: 'note'}, tx('ab_qp_text_none'))); return; }
+      setKids(box,
+        h('b', {}, tx('ab_qp_frage')), h('p', {}, t.f || '–'),
+        t.a ? h('b', {}, tx('ab_qp_antwort') + (t.af ? ' (' + t.af + ')' : '')) : null, t.a ? h('p', {}, t.a) : h('p', {class: 'note'}, tx('no_answer')),
+        h('p', {class: 'note'}, safeUrl(t.pq) ? h('a', {href: t.pq, rel: 'noopener'}, tx('ab_qp_pdf_f')) : null, safeUrl(t.pq) && safeUrl(t.pa) ? ' · ' : '', safeUrl(t.pa) ? h('a', {href: t.pa, rel: 'noopener'}, tx('ab_qp_pdf_a')) : null));
+    });
+  });
+  return h('span', {}, ' ', btn, box);
+}
 
 function stimmTabelle(vs) {
   const wrap = h('div', {class: 'panel'});
