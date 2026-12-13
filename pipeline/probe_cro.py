@@ -14,10 +14,10 @@ for n in range(12, 75):
     if os.path.exists(f'{OUT}/CRO_{n:02d}.txt.gz'): continue
     if time.time() - T0 > 1800: print('Zeitbudget erreicht', file=LOG); break
     got = None
-    est = round((n - 1) * 0.55)
+    est = round((n - 1) * 0.55) if n < 23 else 14 + round((n - 23) * 0.47)
     order = sorted(range(max(0, est - 4), min(len(months), est + 5)), key=lambda i: abs(i - est))
     for i in order:
-        for name in (f'CRO_{n:02d}_2023-2028_Internet.pdf', f'CRO_{n:02d}_2023-2028_internet.pdf', f'CRO_{n}_2023-2028_Internet.pdf'):
+        for name in ((f'cro_{n:02d}_2023-2028.pdf',) if n >= 23 else ()) + (f'CRO_{n:02d}_2023-2028_Internet.pdf', f'CRO_{n:02d}_2023-2028_internet.pdf', f'CRO_{n}_2023-2028_Internet.pdf', f'cro_{n:02d}_2023-2028.pdf'):
             u = f'https://www.chd.lu/sites/default/files/{months[i]}/{name}'
             b = try_get(u)
             if b and b[:4] == b'%PDF': got = (u, b, i); break
