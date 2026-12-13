@@ -1,0 +1,796 @@
+{
+ "berichte": [
+  {
+   "art": "jahresbericht",
+   "feststellungen": [
+    {
+     "art": "empfehlung",
+     "partei": "alle",
+     "partei_name": "Alle Parteien",
+     "seite": 10,
+     "text_de": "Zahlungen von Mitgliedern über den Mindestbeitrag hinaus sind nach Auffassung des Hofes Spenden und als solche zu behandeln.",
+     "text_fr": "Selon la Cour, les versements des membres dépassant la cotisation minimale constituent des dons et doivent être traités comme tels.",
+     "text_lb": "No Meenung vum Haff sinn Bezuelunge vu Memberen iwwert de Mindestbäitrag eraus Spenden a mussen als esou behandelt ginn."
+    },
+    {
+     "art": "mangel",
+     "partei": "alle",
+     "partei_name": "Alle Parteien",
+     "seite": 10,
+     "text_de": "Bei den Rechenschaftsberichten der Parteigliederungen bestehen bereits früher festgestellte Unregelmäßigkeiten fort (fehlende oder unsignierte Berichte, nicht genutzte Vorlagen, falsche Salden). Der Hof empfiehlt eine Vorabkontrolle durch die Zentralstruktur.",
+     "text_fr": "Des irrégularités déjà relevées persistent dans les comptes rendus des composantes (comptes rendus manquants ou non signés, modèle non utilisé, soldes erronés). La Cour recommande un contrôle préalable par la structure centrale.",
+     "text_lb": "Bei de Rechenschaftsberichter vun de Parteisektiounen bestinn ënnerschiddlech schonn eemol festgestallt Onregelméissegkeeten weider (feelend oder net ënnerschriwwe Berichter, Modell net benotzt, falsch Salden). De Haff recommandéiert eng Kontroll am Viraus duerch d'Zentralstruktur."
+    },
+    {
+     "art": "mangel",
+     "partei": "alle",
+     "partei_name": "Alle Parteien",
+     "seite": 11,
+     "text_de": "Spendenlisten enthielten teils keine ausreichenden Angaben zur Identifizierung der Spender; bei den Listen der Spenden über 250 Euro fehlten Spender oder Beträge waren unrichtig. Die Parteien wurden aufgefordert, die Listen zu berichtigen.",
+     "text_fr": "Certains relevés ne contenaient pas les informations nécessaires à l'identification des donateurs; les relevés des dons supérieurs à 250 euros omettaient des donateurs ou comportaient des montants inexacts. Les partis ont été invités à les mettre à jour.",
+     "text_lb": "Verschidde Spendelëschten hate net genuch Informatiounen fir d'Spender z'identifizéieren; op de Lëschte vun de Spenden iwwer 250 Euro feelten Spender oder d'Beträg waren net korrekt. D'Parteie goufen opgefuerdert, se ze korrigéieren."
+    },
+    {
+     "art": "empfehlung",
+     "partei": "alle",
+     "partei_name": "Alle Parteien",
+     "seite": 13,
+     "text_de": "Parteien erhielten Rabatte von 5 % bis 30 % sowie kostenlose Überlassungen von Sälen und Material. Der Hof empfiehlt, Vorzugstarife nur anzunehmen, wenn sie einer üblichen Geschäftspraxis entsprechen und keine einmalige Geste gegenüber der Partei sind.",
+     "text_fr": "Les partis ont bénéficié de remises de 5% à 30% et de mises à disposition gratuites de salles et de matériel. La Cour recommande de n'accepter un tarif préférentiel que s'il résulte d'une pratique commerciale courante et non d'un geste ponctuel envers le parti.",
+     "text_lb": "D'Parteien hu Remisen tëscht 5 % an 30 % an och Säll a Material gratis zur Verfügung gestallt kritt. De Haff recommandéiert, Virzugstariffer nëmmen unzehuelen, wann se enger üblecher Geschäftspraxis entspriechen an net eng eemoleg Geste vis-à-vis vun der Partei sinn."
+    },
+    {
+     "art": "ok",
+     "partei": "alle",
+     "partei_name": "Alle Parteien",
+     "seite": 14,
+     "text_de": "Die Dotation überstieg bei keiner Partei 80 % der Gesamteinnahmen der Zentralstruktur; gewohnheitsmäßige Handelsgeschäfte wurden nicht festgestellt.",
+     "text_fr": "La dotation n'a dépassé 80% des recettes globales de la structure centrale pour aucun parti; aucun acte de commerce à titre habituel n'a été constaté.",
+     "text_lb": "Bei kenger Partei war d'Dotatioun méi wéi 80 % vun de Gesamtrecetten vun der Zentralstruktur; et goufen och keng gewinnheetsméisseg Handelsakte festgestallt."
+    },
+    {
+     "art": "ok",
+     "partei": "alle",
+     "partei_name": "Alle Parteien",
+     "seite": 15,
+     "text_de": "Alle öffentlich finanzierten Parteien haben Statuten, Vorstandslisten, Spenderlisten sowie Konten und Bilanzen beim Premierminister hinterlegt.",
+     "text_fr": "Tous les partis bénéficiant d'un financement public ont déposé statuts, liste des dirigeants, relevé des dons ainsi que comptes et bilans auprès du Premier ministre.",
+     "text_lb": "All ëffentlech finanzéiert Parteien hunn hir Statuten, d'Lëscht vun de Responsabelen, d'Spendelëscht an hir Konten a Bilanen beim Premierminister deposéiert."
+    },
+    {
+     "art": "mangel",
+     "partei": "alle",
+     "partei_name": "Alle Parteien",
+     "seite": 17,
+     "text_de": "Bei der Prüfung der Vollständigkeit der Listen der Spenden über 250 Euro wurden Unregelmäßigkeiten festgestellt; die betroffenen Parteien haben berichtigte Listen erneut eingereicht.",
+     "text_fr": "Lors du contrôle de l'exhaustivité des relevés des dons supérieurs à 250 euros, des irrégularités ont été constatées; les partis concernés ont redéposé des relevés rectifiés.",
+     "text_lb": "Bei der Kontroll vun der Vollstännegkeet vun de Lëschte vun de Spenden iwwer 250 Euro goufen Onregelméissegkeete festgestallt; déi betraffe Parteien hu korrigéiert Lëschten nach eng Kéier agereecht."
+    },
+    {
+     "art": "ok",
+     "partei": "alle",
+     "partei_name": "Alle Parteien",
+     "seite": 20,
+     "text_de": "Zu den Zahlungen der Mandatsträger (Artikel 10) hat der Hof keine besonderen Bemerkungen.",
+     "text_fr": "Le contrôle relatif aux versements des mandataires (article 10) ne donne pas lieu à des observations particulières.",
+     "text_lb": "Zu de Bezuelunge vun de Mandatsträger (Artikel 10) huet de Haff keng speziell Bemierkungen."
+    },
+    {
+     "art": "mangel",
+     "partei": "alle",
+     "partei_name": "Mehrere Parteien",
+     "seite": 21,
+     "text_de": "Bei mehreren Parteien wurden Rechnungen 2024 verbucht, die dem Vor- oder Folgejahr zuzuordnen waren; dies wurde bereits für 2022 und 2023 festgestellt.",
+     "text_fr": "Pour plusieurs partis, des factures ont été comptabilisées en 2024 alors qu'elles relevaient de l'exercice précédent ou ultérieur; le même constat avait été fait pour 2022 et 2023.",
+     "text_lb": "Bei e puer Parteie goufen 2024 Rechnunge verbucht, déi zum Joer virdrun oder duerno gehéiert hätten; dat gouf schonn fir 2022 an 2023 festgestallt."
+    },
+    {
+     "art": "verstoss",
+     "partei": "lsap",
+     "partei_name": "LSAP",
+     "seite": 15,
+     "text_de": "Eine Gliederung der LSAP hat eine Spende einer juristischen Person angenommen. Laut Partei wurde der Betrag 2025 zurückerstattet.",
+     "text_fr": "Une composante du LSAP a recueilli un don d'une personne morale. Le parti a confirmé que le montant a été remboursé en 2025.",
+     "text_lb": "Eng Sektioun vun der LSAP huet en Don vun enger juristescher Persoun ugeholl. D'Partei huet confirméiert, datt de Montant 2025 zeréckbezuelt gouf."
+    },
+    {
+     "art": "verstoss",
+     "partei": "lenk",
+     "partei_name": "Déi Lénk",
+     "seite": 16,
+     "text_de": "Déi Lénk hat bei Veranstaltungen freiwillige Beiträge über Spendenboxen und Payconiq gesammelt. Der Hof wertet diese als Spenden; Bargeld in Spendenboxen erlaubt keine Identifizierung der Spender, obwohl anonyme Spenden verboten sind.",
+     "text_fr": "Déi Lénk a recueilli des contributions volontaires lors d'évènements via des boîtes de dons et Payconiq. La Cour les considère comme des dons; les espèces dans les boîtes ne permettent pas d'identifier les donateurs alors que les dons anonymes sont interdits.",
+     "text_lb": "Déi Lénk huet bei Evenementer fräiwëlleg Bäiträg iwwer Spendeboîten a Payconiq gesammelt. De Haff gesäit dat als Spenden; Boergeld an de Boîten erlaabt keng Identifikatioun vun de Spender, obwuel anonym Spenden verbuede sinn."
+    },
+    {
+     "art": "ok",
+     "partei": "andere",
+     "partei_name": "Mir d'Vollek",
+     "seite": 17,
+     "text_de": "Mir d'Vollek hat bestätigt, 2024 keine Spenden über 250 Euro erhalten zu haben.",
+     "text_fr": "Mir d'Vollek a confirmé ne pas avoir recueilli de dons supérieurs à 250 euros en 2024.",
+     "text_lb": "Mir d'Vollek huet confirméiert, 2024 keng Spenden iwwer 250 Euro kritt ze hunn."
+    },
+    {
+     "art": "mangel",
+     "partei": "andere",
+     "partei_name": "d'Bréck, Déi Konservativ, Volt, Zesummen",
+     "seite": 17,
+     "text_de": "Diese Parteien haben bis zur Abfassung des Berichts keine Angaben zu Spenden über 250 Euro im Jahr 2024 gemacht.",
+     "text_fr": "Ces partis n'ont pas fourni, au moment de la rédaction du rapport, d'indications relatives aux dons supérieurs à 250 euros en 2024.",
+     "text_lb": "Dës Parteien hu bis zum Schreiwe vum Rapport keng Informatiounen iwwer Spenden iwwer 250 Euro am Joer 2024 geliwwert."
+    },
+    {
+     "art": "mangel",
+     "partei": "kpl",
+     "partei_name": "Kommunistesch Partei vu Lëtzebuerg",
+     "seite": 17,
+     "text_de": "Die KPL hat bis zur Abfassung des Berichts keine Angaben zu Spenden über 250 Euro im Jahr 2024 gemacht.",
+     "text_fr": "Le KPL n'a pas fourni, au moment de la rédaction du rapport, d'indications relatives aux dons supérieurs à 250 euros en 2024.",
+     "text_lb": "D'KPL huet bis zum Schreiwe vum Rapport keng Informatiounen iwwer Spenden iwwer 250 Euro am Joer 2024 geliwwert."
+    },
+    {
+     "art": "verstoss",
+     "partei": "adr",
+     "partei_name": "ADR",
+     "seite": 18,
+     "text_de": "Alle sechs Kandidaten der Europawahl 2024 haben die Ehrenerklärung unterschrieben, die gesetzliche Frist nach Artikel 9 Absatz 4 wurde jedoch nicht eingehalten.",
+     "text_fr": "Les six candidats aux européennes 2024 ont signé la déclaration sur l'honneur, mais le délai de l'article 9, alinéa 4 n'a pas été respecté.",
+     "text_lb": "All sechs Kandidate vun den Europawalen 2024 hunn d'Éierenerklärung ënnerschriwwen, mee d'Frist vum Artikel 9 Alinéa 4 gouf net agehalen."
+    },
+    {
+     "art": "ok",
+     "partei": "csv",
+     "partei_name": "CSV",
+     "seite": 18,
+     "text_de": "Alle sechs Kandidaten der Europawahl 2024 haben die Ehrenerklärung fristgerecht unterschrieben.",
+     "text_fr": "Les six candidats aux européennes 2024 ont signé la déclaration sur l'honneur dans le délai.",
+     "text_lb": "All sechs Kandidate vun den Europawalen 2024 hunn d'Éierenerklärung fristgerecht ënnerschriwwen."
+    },
+    {
+     "art": "verstoss",
+     "partei": "greng",
+     "partei_name": "Déi Gréng",
+     "seite": 18,
+     "text_de": "Alle sechs Ehrenerklärungen zur Europawahl 2024 sind unterschrieben und datiert, die Frist nach Artikel 9 Absatz 4 wurde jedoch nicht eingehalten.",
+     "text_fr": "Les six déclarations sur l'honneur pour les européennes 2024 sont signées et datées, mais le délai de l'article 9, alinéa 4 n'a pas été respecté.",
+     "text_lb": "All sechs Éierenerklärunge fir d'Europawalen 2024 sinn ënnerschriwwen an datéiert, mee d'Frist vum Artikel 9 Alinéa 4 gouf net agehalen."
+    },
+    {
+     "art": "ok",
+     "partei": "lenk",
+     "partei_name": "Déi Lénk",
+     "seite": 18,
+     "text_de": "Alle Ehrenerklärungen der Kandidaten zur Europawahl 2024 wurden fristgerecht unterschrieben.",
+     "text_fr": "Toutes les déclarations sur l'honneur des candidats aux européennes 2024 ont été signées dans le délai.",
+     "text_lb": "All Éierenerklärunge vun de Kandidate fir d'Europawalen 2024 goufen fristgerecht ënnerschriwwen."
+    },
+    {
+     "art": "ok",
+     "partei": "dp",
+     "partei_name": "DP",
+     "seite": 18,
+     "text_de": "Alle Ehrenerklärungen der Kandidaten zur Europawahl 2024 wurden fristgerecht unterschrieben.",
+     "text_fr": "Toutes les déclarations sur l'honneur des candidats aux européennes 2024 ont été signées dans le délai.",
+     "text_lb": "All Éierenerklärunge vun de Kandidate fir d'Europawalen 2024 goufen fristgerecht ënnerschriwwen."
+    },
+    {
+     "art": "verstoss",
+     "partei": "fokus",
+     "partei_name": "Fokus",
+     "seite": 18,
+     "text_de": "Alle Ehrenerklärungen zur Europawahl 2024 sind unterschrieben, die Frist nach Artikel 9 Absatz 4 wurde jedoch nicht eingehalten.",
+     "text_fr": "Toutes les déclarations sur l'honneur pour les européennes 2024 sont signées, mais le délai de l'article 9, alinéa 4 n'a pas été respecté.",
+     "text_lb": "All Éierenerklärunge fir d'Europawalen 2024 sinn ënnerschriwwen, mee d'Frist vum Artikel 9 Alinéa 4 gouf net agehalen."
+    },
+    {
+     "art": "ok",
+     "partei": "lsap",
+     "partei_name": "LSAP",
+     "seite": 19,
+     "text_de": "Alle sechs Kandidaten der Europawahl 2024 haben die Ehrenerklärung fristgerecht unterschrieben.",
+     "text_fr": "Les six candidats aux européennes 2024 ont signé la déclaration sur l'honneur dans le délai.",
+     "text_lb": "All sechs Kandidate vun den Europawalen 2024 hunn d'Éierenerklärung fristgerecht ënnerschriwwen."
+    },
+    {
+     "art": "verstoss",
+     "partei": "piraten",
+     "partei_name": "Piratepartei Lëtzebuerg",
+     "seite": 19,
+     "text_de": "Nur drei der sechs Kandidaten der Europawahl 2024 haben eine Ehrenerklärung unterschrieben; diese sind undatiert, die Frist gilt daher als nicht eingehalten.",
+     "text_fr": "Seuls trois des six candidats aux européennes 2024 ont signé la déclaration sur l'honneur; celles-ci ne sont pas datées et le délai n'a donc pas été respecté.",
+     "text_lb": "Nëmmen dräi vun de sechs Kandidate vun den Europawalen 2024 hunn eng Éierenerklärung ënnerschriwwen; si sinn net datéiert, dofir gouf d'Frist net agehalen."
+    },
+    {
+     "art": "verstoss",
+     "partei": "andere",
+     "partei_name": "Mir d'Vollek",
+     "seite": 19,
+     "text_de": "Die Ehrenerklärungen der sechs Kandidaten zur Europawahl 2024 sind unterschrieben, die Frist nach Artikel 9 Absatz 4 wurde jedoch nicht eingehalten.",
+     "text_fr": "Les déclarations sur l'honneur des six candidats aux européennes 2024 sont signées, mais le délai de l'article 9, alinéa 4 n'a pas été respecté.",
+     "text_lb": "D'Éierenerklärunge vun de sechs Kandidate fir d'Europawalen 2024 sinn ënnerschriwwen, mee d'Frist vum Artikel 9 Alinéa 4 gouf net agehalen."
+    },
+    {
+     "art": "verstoss",
+     "partei": "andere",
+     "partei_name": "Zesummen – d'Bréck",
+     "seite": 19,
+     "text_de": "Nur für zwei der sechs Kandidaten der Europawahl 2024 wurden Ehrenerklärungen übermittelt; die Frist nach Artikel 9 Absatz 4 wurde nicht eingehalten.",
+     "text_fr": "Seules les déclarations sur l'honneur de deux des six candidats aux européennes 2024 ont été transmises; le délai de l'article 9, alinéa 4 n'a pas été respecté.",
+     "text_lb": "Nëmme fir zwee vun de sechs Kandidate vun den Europawalen 2024 goufen Éierenerklärungen iwwermëttelt; d'Frist vum Artikel 9 Alinéa 4 gouf net agehalen."
+    },
+    {
+     "art": "verstoss",
+     "partei": "andere",
+     "partei_name": "Volt",
+     "seite": 19,
+     "text_de": "Volt hat die unterschriebenen Ehrenerklärungen der sechs Kandidaten zur Europawahl 2024 erst am 14. Dezember 2025 übermittelt; die Frist wurde nicht eingehalten.",
+     "text_fr": "Volt a transmis le 14 décembre 2025 les déclarations sur l'honneur signées des six candidats aux européennes 2024; le délai n'a pas été respecté.",
+     "text_lb": "Volt huet déi ënnerschriwwen Éierenerklärunge vun de sechs Kandidate fir d'Europawalen 2024 eréischt de 14. Dezember 2025 iwwermëttelt; d'Frist gouf net agehalen."
+    },
+    {
+     "art": "verstoss",
+     "partei": "andere",
+     "partei_name": "Déi Konservativ",
+     "seite": 19,
+     "text_de": "Déi Konservativ hat bis zur Abfassung des Berichts keine Ehrenerklärungen ihrer Kandidaten zur Europawahl 2024 übermittelt.",
+     "text_fr": "Déi Konservativ n'a pas transmis, au moment de la rédaction du rapport, les déclarations sur l'honneur de ses candidats aux européennes 2024.",
+     "text_lb": "Déi Konservativ huet bis zum Schreiwe vum Rapport keng Éierenerklärunge vun hire Kandidate fir d'Europawalen 2024 iwwermëttelt."
+    },
+    {
+     "art": "verstoss",
+     "partei": "kpl",
+     "partei_name": "Kommunistesch Partei vu Lëtzebuerg",
+     "seite": 19,
+     "text_de": "Die KPL hat bis zur Abfassung des Berichts keine Ehrenerklärungen ihrer Kandidaten zur Europawahl 2024 übermittelt.",
+     "text_fr": "Le KPL n'a pas transmis, au moment de la rédaction du rapport, les déclarations sur l'honneur de ses candidats aux européennes 2024.",
+     "text_lb": "D'KPL huet bis zum Schreiwe vum Rapport keng Éierenerklärunge vun hire Kandidate fir d'Europawalen 2024 iwwermëttelt."
+    },
+    {
+     "art": "ok",
+     "partei": "adr",
+     "partei_name": "ADR",
+     "seite": 22,
+     "text_de": "Die im Bericht 2023 verlangte Regularisierung wurde in den Konten 2024 vorgenommen.",
+     "text_fr": "La régularisation demandée dans le rapport 2023 a été effectuée dans les comptes 2024.",
+     "text_lb": "D'Regulariséierung, déi am Rapport 2023 gefrot gouf, gouf an de Konte 2024 gemaach."
+    },
+    {
+     "art": "mangel",
+     "partei": "adr",
+     "partei_name": "ADR",
+     "seite": 22,
+     "text_de": "Einige Vorgänge wurden nach dem Zahlungsprinzip (cash basis) statt periodengerecht (accrual basis) verbucht, wie es die großherzogliche Verordnung vom 23. November 2010 vorschreibt.",
+     "text_fr": "Certaines opérations ont été comptabilisées selon la méthode des paiements (cash basis) et non des droits constatés (accrual basis) exigée par le règlement grand-ducal du 23 novembre 2010.",
+     "text_lb": "Verschidden Operatioune goufen no der Bezuelmethod (cash basis) verbucht amplaz no de festgestallte Rechter (accrual basis), wéi de groussherzogleche Règlement vum 23. November 2010 et virschreift."
+    },
+    {
+     "art": "mangel",
+     "partei": "adr",
+     "partei_name": "ADR",
+     "seite": 22,
+     "text_de": "Bei Veranstaltungskosten wich der im Hauptbuch verbuchte Betrag vom Rechnungsbetrag ab; der Hof empfiehlt einen Abgleich mit den Belegen.",
+     "text_fr": "Pour des frais de manifestations, le montant comptabilisé au grand livre diffère de celui de la facture; la Cour recommande de vérifier la concordance avec les pièces justificatives.",
+     "text_lb": "Bei Käschte fir Manifestatiounen war de Montant am Grand livre anescht wéi op der Rechnung; de Haff recommandéiert, d'Iwwereneestëmmung mat de Beleeër ze kontrolléieren."
+    },
+    {
+     "art": "mangel",
+     "partei": "adr",
+     "partei_name": "ADR",
+     "seite": 22,
+     "text_de": "Für eine verbuchte Ausgabe (Miete eines Feldes als Parkplatz bei einer Veranstaltung) fehlt die Rechnung.",
+     "text_fr": "Pour une dépense comptabilisée (location d'un champ utilisé comme parking lors d'une manifestation), la facture fait défaut.",
+     "text_lb": "Fir eng verbucht Ausgab (Locatioun vun engem Feld als Parking bei enger Manifestatioun) feelt d'Rechnung."
+    },
+    {
+     "art": "ok",
+     "partei": "csv",
+     "partei_name": "CSV",
+     "seite": 22,
+     "text_de": "Die Prüfung der Konten der Zentralstruktur ergab keine besonderen Bemerkungen.",
+     "text_fr": "Le contrôle des comptes de la structure centrale ne donne pas lieu à des observations particulières.",
+     "text_lb": "D'Kontroll vun de Konte vun der Zentralstruktur huet zu kenge spezielle Bemierkunge gefouert."
+    },
+    {
+     "art": "ok",
+     "partei": "greng",
+     "partei_name": "Déi Gréng",
+     "seite": 22,
+     "text_de": "Die Prüfung der Konten der Zentralstruktur ergab keine besonderen Bemerkungen.",
+     "text_fr": "Le contrôle des comptes de la structure centrale ne donne pas lieu à des observations particulières.",
+     "text_lb": "D'Kontroll vun de Konte vun der Zentralstruktur huet zu kenge spezielle Bemierkunge gefouert."
+    },
+    {
+     "art": "ok",
+     "partei": "lenk",
+     "partei_name": "Déi Lénk",
+     "seite": 22,
+     "text_de": "Die Prüfung der Konten der Zentralstruktur ergab keine besonderen Bemerkungen.",
+     "text_fr": "Le contrôle des comptes de la structure centrale ne donne pas lieu à des observations particulières.",
+     "text_lb": "D'Kontroll vun de Konte vun der Zentralstruktur huet zu kenge spezielle Bemierkunge gefouert."
+    },
+    {
+     "art": "ok",
+     "partei": "dp",
+     "partei_name": "DP",
+     "seite": 22,
+     "text_de": "Die Prüfung der Konten der Zentralstruktur ergab keine besonderen Bemerkungen.",
+     "text_fr": "Le contrôle des comptes de la structure centrale ne donne pas lieu à des observations particulières.",
+     "text_lb": "D'Kontroll vun de Konte vun der Zentralstruktur huet zu kenge spezielle Bemierkunge gefouert."
+    },
+    {
+     "art": "ok",
+     "partei": "fokus",
+     "partei_name": "Fokus",
+     "seite": 23,
+     "text_de": "Die 2023 beanstandete periodenfremde Verbuchung von Spenden und Beiträgen wurde behoben; die 2024 erhaltenen Beträge wurden im Jahr 2024 verbucht.",
+     "text_fr": "Le problème relevé en 2023 concernant l'imputation des dons et cotisations a été corrigé; les montants reçus en 2024 ont été comptabilisés en 2024.",
+     "text_lb": "De Problem vun 2023 mat der Verbuchung vu Spenden a Bäiträg gouf behuewen; d'Montanten, déi 2024 erakomm sinn, goufen 2024 verbucht."
+    },
+    {
+     "art": "mangel",
+     "partei": "fokus",
+     "partei_name": "Fokus",
+     "seite": 23,
+     "text_de": "Fokus hat Einnahmen und Ausgaben überwiegend nach dem Zahlungsprinzip verbucht und kein Hauptbuch, sondern nur eine Aufstellung der Zahlungsflüsse vorgelegt; vorgeschrieben ist eine doppelte Buchführung nach dem accrual-Prinzip.",
+     "text_fr": "Fokus a comptabilisé principalement selon la méthode des paiements et n'a pas fourni de grand livre, seulement un relevé des flux financiers; une comptabilité en partie double selon les droits constatés est requise.",
+     "text_lb": "Fokus huet haaptsächlech no der Bezuelmethod verbucht a kee Grand livre, mee just eng Lëscht vun de Geldflëss virgeluecht; virgeschriwwen ass eng duebel Comptabilitéit no de festgestallte Rechter."
+    },
+    {
+     "art": "mangel",
+     "partei": "fokus",
+     "partei_name": "Fokus",
+     "seite": 23,
+     "text_de": "Bei mehreren Ausgaben entspricht die Lieferadresse auf der Rechnung nicht der Adresse der Partei.",
+     "text_fr": "Pour un certain nombre de dépenses, l'adresse de livraison sur les factures ne correspond pas à l'adresse du parti.",
+     "text_lb": "Bei e puer Ausgabe entsprécht d'Liwweradress op der Rechnung net der Adress vun der Partei."
+    },
+    {
+     "art": "mangel",
+     "partei": "fokus",
+     "partei_name": "Fokus",
+     "seite": 23,
+     "text_de": "Für drei Reise- und Fahrtkosten fehlen die Rechnungen; ersatzweise wurden interne Belege erstellt. Die Partei hat nach eigenen Angaben Kontrollen eingeführt.",
+     "text_fr": "Pour trois dépenses de voyages et déplacements, les factures font défaut; des pièces justificatives internes ont été établies. Le parti indique avoir mis en place des contrôles.",
+     "text_lb": "Fir dräi Rees- a Fuerkäschte feelen d'Rechnungen; amplaz goufen intern Beleeër gemaach. D'Partei seet, si hätt Kontrollen agefouert."
+    },
+    {
+     "art": "mangel",
+     "partei": "lsap",
+     "partei_name": "LSAP",
+     "seite": 23,
+     "text_de": "Die Wertberichtigung einer Finanzbeteiligung wurde auf Basis des Brutto- statt des Nettowerts berechnet und ist daher zu hoch; die Partei wird dies 2025 korrigieren.",
+     "text_fr": "La correction de valeur d'une participation financière a été calculée sur la valeur brute et non nette et est donc trop élevée; le parti procédera à une régularisation en 2025.",
+     "text_lb": "D'Wäertkorrektur vun enger finanzieller Bedeelegung gouf um Brutto- amplaz um Nettowäert berechent an ass dofir ze héich; d'Partei korrigéiert dat 2025."
+    },
+    {
+     "art": "ok",
+     "partei": "piraten",
+     "partei_name": "Piratepartei Lëtzebuerg",
+     "seite": 24,
+     "text_de": "Die im Bericht 2023 beanstandete Verbuchung eines einer Mandatsträgerin überlassenen Leasingfahrzeugs wurde regularisiert.",
+     "text_fr": "La régularisation comptable relative à la voiture de leasing mise à disposition d'une mandataire, relevée dans le rapport 2023, a été faite.",
+     "text_lb": "D'Verbuchung vum Leasingauto fir eng Mandatärin, déi am Rapport 2023 kritiséiert gouf, gouf reguléiert."
+    },
+    {
+     "art": "mangel",
+     "partei": "piraten",
+     "partei_name": "Piratepartei Lëtzebuerg",
+     "seite": 24,
+     "text_de": "Für drei verbuchte Ausgaben fehlen die Rechnungen; von zwei angeforderten Kopien wurde bis zur Abfassung des Berichts nur eine übermittelt.",
+     "text_fr": "Pour trois dépenses comptabilisées, les factures font défaut; sur deux copies demandées, une seule a été transmise au moment de la rédaction du rapport.",
+     "text_lb": "Fir dräi verbucht Ausgabe feelen d'Rechnungen; vun zwou ugefrote Kopien gouf bis zum Schreiwe vum Rapport just eng iwwermëttelt."
+    },
+    {
+     "art": "mangel",
+     "partei": "piraten",
+     "partei_name": "Piratepartei Lëtzebuerg",
+     "seite": 24,
+     "text_de": "Für Ausgaben für Werbeanzeigen wurde nur eine Aufstellung, nicht die Rechnungen übermittelt; die Kosten waren zunächst von der Sensibilité politique bezahlt und später der Partei weiterberechnet worden.",
+     "text_fr": "Pour des annonces publicitaires, seul un relevé a été transmis, sans les factures; les montants avaient été payés par la Sensibilité politique puis refacturés au parti.",
+     "text_lb": "Fir Reklammsannoncen gouf just eng Lëscht an net d'Rechnungen iwwermëttelt; d'Käschte waren éischt vun der Sensibilité politique bezuelt an dono der Partei weiderverrechent ginn."
+    },
+    {
+     "art": "mangel",
+     "partei": "piraten",
+     "partei_name": "Piratepartei Lëtzebuerg",
+     "seite": 24,
+     "text_de": "Einem Mandatsträger wurde eine Rechnung doppelt erstattet; die Partei will dies 2025 als Forderung korrigieren.",
+     "text_fr": "Une facture a été remboursée deux fois à un mandataire; le parti rectifiera l'écriture sous forme de créance en 2025.",
+     "text_lb": "Engem Mandatär gouf eng Rechnung duebel rembourséiert; d'Partei wëll dat 2025 als Fuerderung korrigéieren."
+    },
+    {
+     "art": "mangel",
+     "partei": "adr",
+     "partei_name": "ADR",
+     "seite": 25,
+     "text_de": "Alle 16 Gliederungen mit Kasse legten einen Rechenschaftsbericht vor; in einem Fall fehlen die Unterschriften der Kassenprüfer, in zwei Fällen Daten der Validierung oder Prüfung.",
+     "text_fr": "Les 16 composantes disposant d'une caisse ont présenté un compte rendu; dans un cas les signatures des réviseurs de caisse font défaut, dans deux cas la date de validation ou de contrôle.",
+     "text_lb": "All 16 Sektioune mat Keess hunn e Rechenschaftsbericht virgeluecht; an engem Fall feelen d'Ënnerschrëfte vun de Keesserevisoren, an zwee Fäll den Datum vun der Validatioun oder Kontroll."
+    },
+    {
+     "art": "mangel",
+     "partei": "csv",
+     "partei_name": "CSV",
+     "seite": 25,
+     "text_de": "Drei von 89 aktiven Gliederungen legten keinen Rechenschaftsbericht vor; zwei nutzten die Vorlage nicht, in acht Fällen fehlen Unterschriften und in vier Fällen der Nachweis der Validierung durch die Generalversammlung.",
+     "text_fr": "Trois des 89 composantes actives n'ont pas présenté de compte rendu; deux n'ont pas utilisé le modèle, dans huit cas des signatures et dans quatre cas la preuve de validation par l'assemblée générale font défaut.",
+     "text_lb": "Dräi vun 89 aktive Sektiounen hu keen Rechenschaftsbericht virgeluecht; zwou hunn de Modell net benotzt, an aacht Fäll feelen Ënnerschrëften an a véier Fäll de Beweis vun der Validatioun duerch d'Generalversammlung."
+    },
+    {
+     "art": "mangel",
+     "partei": "greng",
+     "partei_name": "Déi Gréng",
+     "seite": 25,
+     "text_de": "Alle 41 Gliederungen legten Rechenschaftsberichte nach Vorlage vor; bei drei fehlt das Protokoll der Generalversammlung.",
+     "text_fr": "Les 41 composantes ont présenté des comptes rendus selon le modèle; pour trois d'entre elles, le procès-verbal de l'assemblée générale fait défaut.",
+     "text_lb": "All 41 Sektiounen hu Rechenschaftsberichter nom Modell virgeluecht; bei dräi feelt de Protokoll vun der Generalversammlung."
+    },
+    {
+     "art": "ok",
+     "partei": "lenk",
+     "partei_name": "Déi Lénk",
+     "seite": 25,
+     "text_de": "Alle acht aktiven Gliederungen legten Rechenschaftsberichte nach Vorlage samt Bestätigung der Generalversammlung vor.",
+     "text_fr": "Les huit composantes actives ont présenté des comptes rendus selon le modèle avec le rapport de validation de l'assemblée générale.",
+     "text_lb": "All aacht aktiv Sektiounen hu Rechenschaftsberichter nom Modell mat der Validatioun vun der Generalversammlung virgeluecht."
+    },
+    {
+     "art": "mangel",
+     "partei": "dp",
+     "partei_name": "DP",
+     "seite": 26,
+     "text_de": "Alle 64 aktiven Gliederungen legten Rechenschaftsberichte vor; eine nutzte die Vorlage nicht, in einem Fall fehlt die Unterschrift des Präsidenten.",
+     "text_fr": "Les 64 composantes actives ont présenté des comptes rendus; une n'a pas utilisé le modèle et dans un cas la signature du président fait défaut.",
+     "text_lb": "All 64 aktiv Sektiounen hu Rechenschaftsberichter virgeluecht; eng huet de Modell net benotzt, an an engem Fall feelt d'Ënnerschrëft vum President."
+    },
+    {
+     "art": "ok",
+     "partei": "fokus",
+     "partei_name": "Fokus",
+     "seite": 26,
+     "text_de": "Die sieben Gliederungen legten keine Rechenschaftsberichte vor, da sie laut Partei keine eigenen Bankkonten haben und alle Vorgänge in den Konten der Zentralstruktur verbucht werden.",
+     "text_fr": "Les sept composantes n'ont pas présenté de compte rendu, car selon le parti elles ne disposent pas de comptes bancaires propres et toutes les transactions sont enregistrées dans les comptes de la structure centrale.",
+     "text_lb": "Déi siwe Sektiounen hu keng Rechenschaftsberichter virgeluecht, well se laut der Partei keng eege Bankkonten hunn an all Transaktiounen an de Konte vun der Zentralstruktur verbucht ginn."
+    },
+    {
+     "art": "mangel",
+     "partei": "lsap",
+     "partei_name": "LSAP",
+     "seite": 26,
+     "text_de": "Drei von 68 Gliederungen (eine Fusion, zwei Auflösungen 2024) legten keinen Bericht vor; drei nutzten die Vorlage nicht. In sechs Fällen fehlen Unterschriften von Kassenprüfern, in drei Fällen die Validierung durch die Generalversammlung.",
+     "text_fr": "Trois des 68 composantes (une fusion, deux dissolutions en 2024) n'ont pas présenté de compte rendu; trois n'ont pas utilisé le modèle. Dans six cas des signatures de réviseurs de caisse et dans trois cas la validation par l'assemblée générale font défaut.",
+     "text_lb": "Dräi vun 68 Sektiounen (eng Fusioun, zwou Opléisungen 2024) hu kee Bericht virgeluecht; dräi hunn de Modell net benotzt. A sechs Fäll feelen Ënnerschrëfte vu Keesserevisoren, an an dräi Fäll d'Validatioun duerch d'Generalversammlung."
+    },
+    {
+     "art": "ok",
+     "partei": "piraten",
+     "partei_name": "Piratepartei Lëtzebuerg",
+     "seite": 26,
+     "text_de": "Die vier Bezirke legten Rechenschaftsberichte nach Vorlage vor; die zehn Sektionen haben laut Partei keine eigenen Konten und keine Finanzbewegungen.",
+     "text_fr": "Les quatre circonscriptions ont présenté un compte rendu selon le modèle; selon le parti, les dix sections n'ont ni comptes bancaires propres ni mouvements financiers.",
+     "text_lb": "Déi véier Bezierker hu Rechenschaftsberichter nom Modell virgeluecht; déi zéng Sektiounen hu laut der Partei keng eege Konten a keng Geldbeweegungen."
+    }
+   ],
+   "jahr": 2024,
+   "tabelle": [
+    {
+     "anteil_prozent": 69.33,
+     "dotation": 450397.02,
+     "einnahmen_gesamt": 649669.85,
+     "partei": "adr",
+     "partei_name": "ADR"
+    },
+    {
+     "anteil_prozent": 45.07,
+     "dotation": 998031.9,
+     "einnahmen_gesamt": 2214317.6,
+     "partei": "csv",
+     "partei_name": "CSV"
+    },
+    {
+     "anteil_prozent": 65.59,
+     "dotation": 515898.12,
+     "einnahmen_gesamt": 786507.92,
+     "partei": "greng",
+     "partei_name": "DÉI GRÉNG"
+    },
+    {
+     "anteil_prozent": 51.69,
+     "dotation": 234499.62,
+     "einnahmen_gesamt": 453634.46,
+     "partei": "lenk",
+     "partei_name": "DÉI LÉNK"
+    },
+    {
+     "anteil_prozent": 65.93,
+     "dotation": 775102.09,
+     "einnahmen_gesamt": 1175710.08,
+     "partei": "dp",
+     "partei_name": "DP"
+    },
+    {
+     "anteil_prozent": 70.98,
+     "dotation": 173934.84,
+     "einnahmen_gesamt": 245055.24,
+     "partei": "fokus",
+     "partei_name": "FOKUS"
+    },
+    {
+     "anteil_prozent": 59.36,
+     "dotation": 727476.3,
+     "einnahmen_gesamt": 1225593.36,
+     "partei": "lsap",
+     "partei_name": "LSAP"
+    },
+    {
+     "anteil_prozent": 51.11,
+     "dotation": 312298.2,
+     "einnahmen_gesamt": 611010.63,
+     "partei": "piraten",
+     "partei_name": "PIRATEPARTEI"
+    }
+   ],
+   "titel": null,
+   "url": "https://www.chd.lu/sites/default/files/2026-01/cc-rapport-exercice-comptable-2024.pdf",
+   "zusammenfassung": {
+    "de": "Alle öffentlich finanzierten Parteien hielten 2024 die 80-%-Grenze für die staatliche Dotation ein und reichten die vorgeschriebenen Unterlagen ein. Der Hof stellte eine Spende einer juristischen Person an eine LSAP-Gliederung (2025 zurückerstattet), anonyme Spenden über Spendenboxen bei Déi Lénk sowie bei mehreren Parteien verspätete oder fehlende Ehrenerklärungen zur Europawahl 2024 fest. Daneben bemängelt er Buchführungsfehler bei ADR, Fokus, LSAP und Piratepartei sowie formale Mängel bei Rechenschaftsberichten der Gliederungen und Spendenlisten.",
+    "fr": "Tous les partis bénéficiant d'un financement public ont respecté en 2024 le seuil de 80% pour la dotation et déposé les documents requis. La Cour relève un don d'une personne morale à une composante du LSAP (remboursé en 2025), des dons anonymes via des boîtes de dons chez Déi Lénk ainsi que des déclarations sur l'honneur tardives ou manquantes pour les européennes 2024 chez plusieurs partis. Elle signale aussi des erreurs comptables chez l'ADR, Fokus, le LSAP et le Piratepartei, ainsi que des lacunes formelles dans les comptes rendus des composantes et les relevés des dons.",
+    "lb": "All ëffentlech finanzéiert Parteien hunn 2024 d'80-%-Grenz fir d'Dotatioun agehalen an déi néideg Dokumenter deposéiert. De Haff stellt en Don vun enger juristescher Persoun un eng LSAP-Sektioun (2025 zeréckbezuelt), anonym Spenden iwwer Spendeboîten bei Déi Lénk an zu spéit oder feelend Éierenerklärunge fir d'Europawalen 2024 bei e puer Parteie fest. Donieft kritiséiert hie Feeler an der Comptabilitéit bei ADR, Fokus, LSAP a Piratepartei, souwéi formell Mängel bei de Rechenschaftsberichter vun de Sektiounen an de Spendelëschten."
+   }
+  },
+  {
+   "art": "sonderbericht",
+   "feststellungen": [
+    {
+     "art": "empfehlung",
+     "partei": "alle",
+     "partei_name": "Groupes et sensibilités politiques",
+     "seite": 21,
+     "text_de": "Für die Zuteilung, Verwendung und Kontrolle der Hilfen an Fraktionen und Sensibilitäten gibt es weitgehend keine Regeln, und die Kammer kontrolliert ihre Verwendung nicht. Der Hof empfiehlt einen gesetzlichen oder reglementarischen Rahmen für ihre Finanzierung.",
+     "text_fr": "Il n'existe pour l'essentiel pas de règles sur l'attribution, l'emploi et le contrôle des aides aux groupes et sensibilités, et la Chambre n'en contrôle pas l'utilisation. La Cour recommande un cadre législatif ou réglementaire pour leur financement.",
+     "text_lb": "Et gëtt gréisstendeels keng Reegele fir d'Zouweisung, d'Benotzung an d'Kontroll vun den Hëllefen u Fraktiounen a Sensibilitéiten, an d'Chamber kontrolléiert hir Benotzung net. De Rechnungshaff recommandéiert e gesetzlechen oder reglementaresche Kader fir hir Finanzéierung."
+    },
+    {
+     "art": "empfehlung",
+     "partei": "alle",
+     "partei_name": "Groupes et sensibilités politiques",
+     "seite": 23,
+     "text_de": "Rechtsstatus und Aufgaben der Fraktionen und Sensibilitäten sind nicht festgelegt. Der Hof empfiehlt, beides gesetzlich oder reglementarisch zu präzisieren.",
+     "text_fr": "Le statut juridique et les missions des groupes et sensibilités ne sont pas précisés. La Cour recommande de les préciser par voie législative ou réglementaire.",
+     "text_lb": "De juristesche Statut an d'Missioune vun de Fraktiounen a Sensibilitéite sinn net festgeluecht. De Rechnungshaff recommandéiert, béides gesetzlech oder reglementaresch ze präziséieren."
+    },
+    {
+     "art": "empfehlung",
+     "partei": "alle",
+     "partei_name": "Groupes et sensibilités politiques",
+     "seite": 31,
+     "text_de": "Der Hof empfiehlt ausführliche Leitlinien für die Öffentlichkeitsarbeit der Fraktionen und Sensibilitäten, insbesondere zur Abgrenzung von Parteiwerbung, in Wahlkampfzeiten und in sozialen Netzwerken.",
+     "text_fr": "La Cour recommande des lignes directrices circonstanciées pour les relations publiques des groupes et sensibilités, notamment pour la distinction avec la communication des partis, en période électorale et sur les réseaux sociaux.",
+     "text_lb": "De Rechnungshaff recommandéiert detailléiert Leitlinne fir d'Ëffentlechkeetsaarbecht vun de Fraktiounen a Sensibilitéiten, besonnesch fir d'Ofgrenzung vu Parteireklamm, a Walzäiten an an de soziale Netzwierker."
+    },
+    {
+     "art": "empfehlung",
+     "partei": "alle",
+     "partei_name": "Groupes et sensibilités politiques",
+     "seite": 33,
+     "text_de": "Fraktionen und Sensibilitäten sind weder zur Buchführung noch zu einem jährlichen Finanzbericht an die Kammer verpflichtet. Der Hof empfiehlt einen einheitlichen Kontenplan, jährliche Rechenschaftsberichte und deren Veröffentlichung, auch für fraktionslose Abgeordnete.",
+     "text_fr": "Les groupes et sensibilités ne sont tenus ni de tenir une comptabilité ni de transmettre un compte rendu annuel à la Chambre. La Cour recommande un plan comptable uniformisé, des comptes rendus annuels et leur publication, également pour les députés non-inscrits.",
+     "text_lb": "Fraktiounen a Sensibilitéite sinn net verflicht, eng Comptabilitéit ze féieren oder der Chamber e jäerleche Finanzrapport ze schécken. De Rechnungshaff recommandéiert en eenheetleche Konteplang, jäerlech Rechenschaftsberichter an hir Publikatioun, och fir net-ageschriwwen Deputéierten."
+    },
+    {
+     "art": "empfehlung",
+     "partei": "alle",
+     "partei_name": "Groupes et sensibilités politiques",
+     "seite": 34,
+     "text_de": "Der Hof empfiehlt eine Obergrenze für finanzielle Rücklagen der Fraktionen und Sensibilitäten.",
+     "text_fr": "La Cour recommande de prévoir un seuil maximum pour les réserves financières des groupes et sensibilités.",
+     "text_lb": "De Rechnungshaff recommandéiert eng Plafongsgrenz fir d'finanziell Reserve vun de Fraktiounen a Sensibilitéiten."
+    },
+    {
+     "art": "empfehlung",
+     "partei": "alle",
+     "partei_name": "Groupes et sensibilités politiques",
+     "seite": 35,
+     "text_de": "Es gibt keine Kontrolle, dass Fraktionsmittel nicht für bereits durch die Repräsentationsentschädigung der Abgeordneten gedeckte Ausgaben verwendet werden. Der Hof empfiehlt, dieses Verbot ausdrücklich zu regeln.",
+     "text_fr": "Il n'existe pas de contrôle garantissant que les aides ne couvrent pas des dépenses déjà couvertes par les frais de représentation des députés. La Cour recommande de formaliser cette interdiction.",
+     "text_lb": "Et gëtt keng Kontroll, datt d'Hëllefen net fir Ausgaben benotzt ginn, déi schonn duerch d'Representatiounskäschte vun den Deputéierte gedeckt sinn. De Rechnungshaff recommandéiert, dëst Verbuet formell ze reegelen."
+    },
+    {
+     "art": "empfehlung",
+     "partei": "alle",
+     "partei_name": "Groupes et sensibilités politiques",
+     "seite": 36,
+     "text_de": "Fraktionen und Sensibilitäten unterliegen nicht dem Vergaberecht. Der Hof empfiehlt Verfahren zur Ausschreibung größerer Anschaffungen.",
+     "text_fr": "Les groupes et sensibilités ne sont pas soumis à la loi sur les marchés publics. La Cour recommande des procédures de mise en concurrence pour les achats d'une certaine envergure.",
+     "text_lb": "Fraktiounen a Sensibilitéite falen net ënnert d'Gesetz iwwer ëffentlech Marchéen. De Rechnungshaff recommandéiert Prozedure fir d'Mise en concurrence bei méi groussen Akeef."
+    },
+    {
+     "art": "empfehlung",
+     "partei": "alle",
+     "partei_name": "Groupes et sensibilités politiques",
+     "seite": 37,
+     "text_de": "Der Hof empfiehlt eine externe Kontrolle nach dem Vorbild des Europäischen Parlaments sowie eine Regelung, die der Kammer die Rückforderung zweckwidrig verwendeter Mittel erlaubt.",
+     "text_fr": "La Cour recommande un contrôle externe sur le modèle du Parlement européen ainsi qu'une disposition habilitant la Chambre à recouvrer les deniers publics indûment dépensés.",
+     "text_lb": "De Rechnungshaff recommandéiert eng extern Kontroll nom Beispill vum Europaparlament an eng Bestëmmung, déi der Chamber erlaabt, onberechtegt ausgi Suen zeréckzefuerderen."
+    },
+    {
+     "art": "mangel",
+     "partei": "piraten",
+     "partei_name": "Sensibilité politique « Piraten »",
+     "seite": 40,
+     "text_de": "In der Stichprobe von 632.910 Euro fehlten Belege für 118.848,60 Euro (18,78 %); nach einer Nachfrist blieben Buchungen über 250 Euro in Höhe von 67.635,64 Euro unbelegt. Für diese Ausgaben kann der Hof die Förderfähigkeit nicht beurteilen.",
+     "text_fr": "Dans l'échantillon de 632.910 euros, des pièces justificatives faisaient défaut pour 118.848,60 euros (18,78 %) ; après un délai supplémentaire, 67.635,64 euros d'écritures supérieures à 250 euros restaient sans pièces. La Cour ne peut se prononcer sur l'éligibilité de ces dépenses.",
+     "text_lb": "An der Stéchprouf vu 632.910 Euro hunn d'Belege fir 118.848,60 Euro (18,78 %) gefeelt; no enger zousätzlecher Frist waren 67.635,64 Euro u Buchunge vun iwwer 250 Euro nach ëmmer ouni Beleeg. De Rechnungshaff kann d'Fërderfäegkeet vun dësen Ausgaben net beuerteelen."
+    },
+    {
+     "art": "mangel",
+     "partei": "piraten",
+     "partei_name": "Sensibilité politique « Piraten »",
+     "seite": 41,
+     "text_de": "Bis Ende 2023 bestand nur eine Kassenbuchführung ohne Abschlüsse; Buchhaltung und Jahresabschlüsse wurden erst nach Ankündigung der Prüfung im August 2024 rückwirkend erstellt. Zudem wurden Rechnungen dem falschen Geschäftsjahr zugeordnet und IT-Anschaffungen als Aufwand statt als Anlagevermögen gebucht.",
+     "text_fr": "Jusqu'à fin 2023, seule une comptabilité de caisse sans clôture existait ; la comptabilité et les comptes annuels ont été établis rétroactivement après l'annonce du contrôle en août 2024. Des factures ont en outre été imputées au mauvais exercice et des acquisitions informatiques comptabilisées en charges au lieu d'immobilisations.",
+     "text_lb": "Bis Enn 2023 gouf et just eng Keesecomptabilitéit ouni Ofschloss; d'Comptabilitéit an d'Joresofschlëss goufen eréischt no der Ukënnegung vun der Kontroll am August 2024 réckwierkend opgestallt. Doriwwer eraus goufe Rechnungen am falsche Joer gebucht an IT-Akeef als Charge amplaz als Immobilisatioun verbucht."
+    },
+    {
+     "art": "mangel",
+     "partei": "piraten",
+     "partei_name": "Sensibilité politique « Piraten »",
+     "seite": 41,
+     "text_de": "Sensibilität und Partei nutzten dieselbe Lizenz einer Buchhaltungssoftware; zwei an die Partei adressierte Rechnungen über zusammen 2.017,25 Euro wurden in der Buchhaltung der Sensibilität erfasst. Laut Stellungnahme wurde inzwischen eine eigene Lizenz angeschafft.",
+     "text_fr": "La sensibilité et le parti utilisaient la même licence de logiciel comptable ; deux factures adressées au parti, d'un montant cumulé de 2.017,25 euros, ont été enregistrées dans la comptabilité de la sensibilité. Selon sa prise de position, une licence propre a depuis été acquise.",
+     "text_lb": "Sensibilitéit a Partei hunn déiselwecht Lizenz vun enger Comptabilitéitssoftware benotzt; zwou Rechnungen un d'Partei vun zesummen 2.017,25 Euro goufen an der Comptabilitéit vun der Sensibilitéit erfaasst. Laut hirer Stellungnam gouf zënterhier eng eege Lizenz ugeschaaft."
+    },
+    {
+     "art": "mangel",
+     "partei": "piraten",
+     "partei_name": "Sensibilité politique « Piraten »",
+     "seite": 42,
+     "text_de": "Alle Buchungen erfolgten über ein einziges Benutzerkonto, sodass nicht nachvollziehbar ist, wer Einträge erfasst oder geändert hat. Belege wiesen zudem Lücken bei Ausgabenbeschreibung, Mehrwertsteuerangaben und Adressierung auf.",
+     "text_fr": "Toutes les écritures ont été saisies via un compte d'utilisateur unique, ce qui empêche d'identifier les auteurs des saisies ou modifications. Les pièces justificatives présentaient en outre des lacunes quant à la description de la dépense, aux données TVA et à l'adressage.",
+     "text_lb": "All Buchunge goufen iwwer een eenzege Benotzerkont gemaach, sou datt net nozevollzéien ass, wien d'Entréeën erfaasst oder geännert huet. D'Beleeger haten och Lücken bei der Beschreiwung vun der Ausgab, bei den TVA-Donnéeën an bei der Adress."
+    },
+    {
+     "art": "mangel",
+     "partei": "piraten",
+     "partei_name": "Sensibilité politique « Piraten »",
+     "seite": 44,
+     "text_de": "Es gab kein formelles Verfahren zur Rechnungskontrolle und keine Mehrfachfreigabe im Online-Banking; informelle Kontrollen wurden 2021 aufgegeben, und bei den meisten Rechnungen 2018–2021 fehlt der Freigabestempel. Der Hof empfiehlt formelle Verfahren, Funktionstrennung und mehrstufige Freigaben.",
+     "text_fr": "Il n'existait aucune procédure formelle de contrôle des factures ni de validation multiple dans le web-banking ; les procédures informelles ont été abandonnées en 2021 et le tampon de validation fait défaut pour la majorité des factures 2018-2021. La Cour recommande des procédures formelles, une séparation des fonctions et une validation à plusieurs niveaux.",
+     "text_lb": "Et gouf keng formell Prozedur fir d'Kontroll vu Rechnungen a keng Méifachvalidéierung am Web-Banking; informell Kontrolle goufen 2021 opginn, a bei de meeschte Rechnungen 2018–2021 feelt de Validéierungsstempel. De Rechnungshaff recommandéiert formell Prozeduren, eng Trennung vun de Funktiounen a Validéierungen op méi Niveauen."
+    },
+    {
+     "art": "mangel",
+     "partei": "piraten",
+     "partei_name": "Sensibilité politique « Piraten »",
+     "seite": 45,
+     "text_de": "Von 2019 bis 2023 erbrachten vier Dienstleister mit direkter Verbindung zu zwei Abgeordneten Leistungen über insgesamt 34.606,85 Euro, ohne Wettbewerb und ohne Vergleichsangebote. Der Hof empfiehlt ein Auswahlverfahren zur Vermeidung von Interessenkonflikten.",
+     "text_fr": "Entre 2019 et 2023, quatre prestataires ayant un lien direct avec deux députés ont fourni des services pour 34.606,85 euros, sans mise en concurrence ni offres comparatives. La Cour recommande une procédure de sélection des fournisseurs pour prévenir les conflits d'intérêts.",
+     "text_lb": "Tëscht 2019 an 2023 hu véier Prestatairen mat enger direkter Verbindung zu zwee Deputéierte Servicer fir 34.606,85 Euro geliwwert, ouni Konkurrenz an ouni Vergläichsofferen. De Rechnungshaff recommandéiert eng Auswielprozedur fir Interessekonflikter ze vermeiden."
+    },
+    {
+     "art": "mangel",
+     "partei": "piraten",
+     "partei_name": "Sensibilité politique « Piraten »",
+     "seite": 47,
+     "text_de": "Einem Abgeordneten wurden 2019–2023 vorgestreckte Ausgaben von 140.860,81 Euro ohne Erstattungsformular und ohne Freigabe durch einen anderen Abgeordneten erstattet; in einem Drittel der Fälle sind die Belege unvollständig oder fehlen. Die Ausgaben wurden mit einer privaten Kreditkarte bezahlt, was der Hof künftig ausschließen will.",
+     "text_fr": "Entre 2019 et 2023, un député s'est vu rembourser 140.860,81 euros de dépenses avancées sans formulaire ni approbation par un autre député ; dans un tiers des cas, les pièces sont incomplètes ou manquantes. Ces dépenses ont été réglées par carte de crédit privée, pratique que la Cour recommande de proscrire.",
+     "text_lb": "Engem Deputéierte goufen 2019–2023 virgestreckt Ausgabe vun 140.860,81 Euro ouni Formulaire an ouni Accord vun engem aneren Deputéierte rembourséiert; an engem Drëttel vun de Fäll sinn d'Beleeger onvollstänneg oder feelen. D'Ausgabe goufe mat enger privater Kreditkaart bezuelt, wat de Rechnungshaff an Zukunft ausschléisse wëll."
+    },
+    {
+     "art": "mangel",
+     "partei": "piraten",
+     "partei_name": "Sensibilité politique « Piraten »",
+     "seite": 48,
+     "text_de": "Von angeforderten Werbeanzeigen im Wert von 110.070,15 Euro wurden nur solche für 40.596,34 Euro (36,88 %) vorgelegt, sodass der Hof den Bezug zur parlamentarischen Arbeit nicht prüfen kann. Er empfiehlt ein eigenes Logo der Sensibilität und eine Vereinbarung mit der Partei über gemeinsame Kommunikation.",
+     "text_fr": "Sur les annonces publicitaires demandées pour 110.070,15 euros, seules celles correspondant à 40.596,34 euros (36,88 %) ont été transmises, de sorte que la Cour ne peut vérifier leur lien avec l'activité parlementaire. Elle recommande un logo propre à la sensibilité et une convention avec le parti pour les communications conjointes.",
+     "text_lb": "Vun de gefrote Reklammen am Wäert vun 110.070,15 Euro goufen nëmmen där fir 40.596,34 Euro (36,88 %) virgeluecht, sou datt de Rechnungshaff de Bezuch zur parlamentarescher Aarbecht net iwwerpréiwe kann. E recommandéiert en eegene Logo vun der Sensibilitéit an eng Konventioun mat der Partei iwwer gemeinsam Kommunikatioun."
+    },
+    {
+     "art": "mangel",
+     "partei": "piraten",
+     "partei_name": "Sensibilité politique « Piraten »",
+     "seite": 50,
+     "text_de": "Auslandsreisen waren unzureichend dokumentiert: Außer Tickets und Hotelrechnungen lagen keine Programme oder Einladungen vor, etwa für eine Reise nach Portugal im Juli 2022 (1.092,25 Euro). Der Hof empfiehlt ein Verfahren mit Vorabgenehmigung, Erstattungsregeln und Nachweisen des parlamentarischen Bezugs.",
+     "text_fr": "Les déplacements à l'étranger étaient insuffisamment documentés : hormis billets et factures d'hôtel, aucun agenda ni invitation n'était présenté, par exemple pour un déplacement au Portugal en juillet 2022 (1.092,25 euros). La Cour recommande une procédure avec validation préalable, règles de remboursement et justificatifs du lien parlementaire.",
+     "text_lb": "Auslandsreesen ware net genuch dokumentéiert: Ausser Ticketen an Hotelsrechnunge gouf et keng Programmer oder Invitatiounen, zum Beispill fir eng Rees a Portugal am Juli 2022 (1.092,25 Euro). De Rechnungshaff recommandéiert eng Prozedur mat Virofgenehmegung, Remboursementsreegelen a Beweiser vum parlamentaresche Bezuch."
+    },
+    {
+     "art": "verstoss",
+     "partei": "piraten",
+     "partei_name": "Sensibilité politique « Piraten »",
+     "seite": 51,
+     "text_de": "Die aus dem Funktionskredit bezahlten Unterkunftskosten von 1.849,25 Euro für eine USA-Reise im August 2022 (Teilnahme an der „Luxembourg Week“ in Wisconsin) stehen laut Hof nicht im Zusammenhang mit der parlamentarischen Arbeit und gehen nicht zu Lasten der Sensibilität.",
+     "text_fr": "Les frais d'hébergement de 1.849,25 euros financés par le crédit de fonctionnement pour un déplacement aux États-Unis en août 2022 (« Luxembourg Week » au Wisconsin) ne peuvent, selon la Cour, être associés aux activités parlementaires et n'incombent pas à la sensibilité.",
+     "text_lb": "D'Logementskäschte vun 1.849,25 Euro, déi aus dem Fonctiounskredit fir eng Rees an d'USA am August 2022 („Luxembourg Week“ zu Wisconsin) bezuelt goufen, hunn dem Rechnungshaff no näischt mat der parlamentarescher Aarbecht ze dinn a falen net zu Laaschte vun der Sensibilitéit."
+    },
+    {
+     "art": "verstoss",
+     "partei": "piraten",
+     "partei_name": "Sensibilité politique « Piraten »",
+     "seite": 51,
+     "text_de": "Für eine USA-Reise im August 2023 (5.643,06 Euro) konnte kein Programm vorgelegt werden; die Kosten der Teilnahme am „Luxembourg Fest“ betreffen laut Hof keine parlamentarische Tätigkeit im Sinne von Artikel 19 Absatz 5 der Geschäftsordnung.",
+     "text_fr": "Pour un déplacement aux États-Unis en août 2023 (5.643,06 euros), aucun programme n'a pu être fourni ; selon la Cour, les dépenses liées au « Luxembourg Fest » n'ont pas trait aux activités parlementaires au sens de l'article 19, paragraphe 5, du règlement de la Chambre.",
+     "text_lb": "Fir eng Rees an d'USA am August 2023 (5.643,06 Euro) konnt kee Programm virgeluecht ginn; d'Käschte fir d'Participatioun um „Luxembourg Fest“ hunn dem Rechnungshaff no näischt mat parlamentarescher Aktivitéit am Sënn vum Artikel 19 Paragraf 5 vum Chamberreglement ze dinn."
+    },
+    {
+     "art": "verstoss",
+     "partei": "piraten",
+     "partei_name": "Sensibilité politique « Piraten »",
+     "seite": 53,
+     "text_de": "Die Brasilienreise im März/April 2023 (9.445,79 Euro) eines Abgeordneten mit einer Begleitperson, die weder Abgeordnete noch Mitarbeiterin der Sensibilität war, betraf eine Wahlveranstaltung der Parteien und hätte von der Partei getragen werden müssen; die Finanzierung verstößt gegen Artikel 19 Absatz 5.",
+     "text_fr": "Le déplacement au Brésil en mars/avril 2023 (9.445,79 euros) d'un député accompagné d'une personne n'étant ni député ni collaborateur de la sensibilité relevait d'une présentation électorale des partis et aurait dû être financé par le parti ; son financement contrevient à l'article 19, paragraphe 5.",
+     "text_lb": "D'Rees a Brasilien am Mäerz/Abrëll 2023 (9.445,79 Euro) vun engem Deputéierte mat enger Begleetpersoun, déi weder Deputéiert nach Mataarbechter vun der Sensibilitéit war, betrëfft eng Walpresentatioun vun de Parteien a misst vun der Partei bezuelt ginn; d'Finanzéierung verstéisst géint den Artikel 19 Paragraf 5."
+    },
+    {
+     "art": "verstoss",
+     "partei": "piraten",
+     "partei_name": "Sensibilité politique « Piraten »",
+     "seite": 53,
+     "text_de": "Die Kosten von 1.057,83 Euro für eine Reise nach Deutschland im Juni 2023 zu einem Parteikongress der Piratenpartei betreffen laut Hof den Bereich der Partei; ihre Übernahme durch die Sensibilität verstößt gegen Artikel 19 Absatz 5.",
+     "text_fr": "Les frais de 1.057,83 euros d'un déplacement en Allemagne en juin 2023 à un congrès du Parti Pirate relèvent selon la Cour du champ du parti ; leur prise en charge par la sensibilité est contraire à l'article 19, paragraphe 5.",
+     "text_lb": "D'Käschte vun 1.057,83 Euro fir eng Rees an Däitschland am Juni 2023 op e Kongress vun der Piratepartei gehéieren dem Rechnungshaff no an de Beräich vun der Partei; datt d'Sensibilitéit se iwwerholl huet, verstéisst géint den Artikel 19 Paragraf 5."
+    },
+    {
+     "art": "mangel",
+     "partei": "piraten",
+     "partei_name": "Sensibilité politique « Piraten »",
+     "seite": 54,
+     "text_de": "Kosten einer Konferenzreise nach New York im November 2023 wurden nicht im Geschäftsjahr 2023 erfasst; das Flugticket eines nicht teilnehmenden Abgeordneten wurde im April 2024 privat genutzt und 3.500 Euro an den vorfinanzierenden Abgeordneten zurückgezahlt. Ein Verfahren für Stornierungen fehlte.",
+     "text_fr": "Les frais d'un déplacement à une conférence à New York en novembre 2023 n'ont pas été comptabilisés en 2023 ; le billet d'un député n'ayant pas participé a été utilisé à titre privé en avril 2024 et 3.500 euros ont été remboursés au député ayant préfinancé. Aucune procédure d'annulation n'existait.",
+     "text_lb": "D'Käschte vun enger Konferenzrees op New York am November 2023 goufen net am Joer 2023 verbucht; de Fligerticket vun engem Deputéierten, deen net deelgeholl huet, gouf am Abrëll 2024 privat benotzt, an 3.500 Euro goufen dem Deputéierten, deen et virfinanzéiert hat, zeréckbezuelt. Eng Prozedur fir Annulatioune gouf et net."
+    },
+    {
+     "art": "mangel",
+     "partei": "piraten",
+     "partei_name": "Sensibilité politique « Piraten »",
+     "seite": 55,
+     "text_de": "Bewirtungs- und Repräsentationskosten von insgesamt 43.468,20 Euro sind meist nur durch Rechnungen ohne Angaben zu Teilnehmern und Anlass belegt, sodass der Hof ihre Förderfähigkeit nicht beurteilen kann. Er empfiehlt Mindestangaben für jede Bewirtung.",
+     "text_fr": "Les frais de représentation et de restauration, d'un total de 43.468,20 euros, ne sont généralement justifiés que par des factures sans indication des participants ni de la finalité, de sorte que la Cour ne peut se prononcer sur leur éligibilité. Elle recommande des renseignements minimaux pour chaque repas.",
+     "text_lb": "D'Representatiouns- a Restauratiounskäschte vun am Ganzen 43.468,20 Euro sinn meeschtens just duerch Rechnungen ouni Ugaben zu de Participanten an zum Zweck beluecht, sou datt de Rechnungshaff hir Fërderfäegkeet net beuerteele kann. E recommandéiert Mindestugaben fir all Iessen."
+    },
+    {
+     "art": "verstoss",
+     "partei": "piraten",
+     "partei_name": "Sensibilité politique « Piraten »",
+     "seite": 57,
+     "text_de": "Die Sensibilität gewährte der Partei 2019 ein zinsloses Darlehen von 9.000 Euro (2020 zurückgezahlt) und einen Gehaltsvorschuss von 3.426,33 Euro ohne Vertrag. Laut Hof ist die Darlehensvergabe keine Aufgabe einer Sensibilität und eine nicht konforme Verwendung öffentlicher Mittel.",
+     "text_fr": "En 2019, la sensibilité a accordé au parti un prêt sans intérêts de 9.000 euros (remboursé en 2020) et une avance sur salaire de 3.426,33 euros sans contrat. Selon la Cour, l'octroi de prêts ne relève pas des missions d'une sensibilité et constitue un emploi non conforme des fonds publics.",
+     "text_lb": "2019 huet d'Sensibilitéit der Partei en zinslosen Prêt vun 9.000 Euro (2020 zeréckbezuelt) an eng Pai-Avance vun 3.426,33 Euro ouni Kontrakt ginn. Dem Rechnungshaff no gehéiert d'Vergi vu Prêten net zu de Missioune vun enger Sensibilitéit an ass eng net-konform Benotzung vun ëffentleche Suen."
+    },
+    {
+     "art": "verstoss",
+     "partei": "piraten",
+     "partei_name": "Sensibilité politique « Piraten »",
+     "seite": 57,
+     "text_de": "2021 gewährte die Sensibilität einem ihrer Abgeordneten ohne Vertrag 32.747,40 Euro zur Begleichung von Steuerschulden; Ende 2023 waren noch 31.085,47 Euro offen, die 2024 zurückgezahlt wurden. Der Hof wertet dies als nicht konforme Verwendung öffentlicher Mittel.",
+     "text_fr": "En 2021, la sensibilité a octroyé sans contrat 32.747,40 euros à l'un de ses députés pour régler des dettes fiscales ; fin 2023, un solde de 31.085,47 euros restait dû, remboursé en 2024. La Cour y voit un emploi non conforme des fonds publics.",
+     "text_lb": "2021 huet d'Sensibilitéit engem vun hiren Deputéierten ouni Kontrakt 32.747,40 Euro ginn, fir Steierscholden ze bezuelen; Enn 2023 waren nach 31.085,47 Euro op, déi 2024 zeréckbezuelt goufen. De Rechnungshaff gesäit dat als net-konform Benotzung vun ëffentleche Suen."
+    },
+    {
+     "art": "verstoss",
+     "partei": "piraten",
+     "partei_name": "Sensibilité politique « Piraten »",
+     "seite": 58,
+     "text_de": "Nach Aussage eines Abgeordneten übernahm die Sensibilität 2022 und 2023 private Ausgaben von Abgeordneten über 4.091,10 Euro, u. a. für Elektronik, Schnellrestaurants, Friseur und Kleidung. Laut Stellungnahme wurden Friseur- und Kleidungskosten inzwischen zurückerstattet.",
+     "text_fr": "Selon un député, la sensibilité a pris en charge en 2022 et 2023 des dépenses privées de députés pour 4.091,10 euros, notamment électronique, restauration rapide, coiffeur et habillement. Selon la prise de position, les frais de coiffure et de vêtement ont depuis été remboursés.",
+     "text_lb": "Laut engem Deputéierten huet d'Sensibilitéit 2022 an 2023 privat Ausgabe vun Deputéierte fir 4.091,10 Euro iwwerholl, ënner anerem fir Elektronik, Fastfood, Coiffeur a Kleeder. Laut der Stellungnam goufen d'Käschte fir Coiffeur a Kleeder zënterhier zeréckbezuelt."
+    }
+   ],
+   "jahr": 2023,
+   "tabelle": [],
+   "titel": "Rapport spécial: Sensibilité politique Piraten (2026)",
+   "url": "https://cour-des-comptes.public.lu/dam-assets/fr/rapports/rapports-speciaux/2026/rs-sensibilit-politique-piraten-vf.pdf",
+   "zusammenfassung": {
+    "de": "Der Sonderbericht zur Sensibilität „Piraten“ für 2018–2023 stellt erhebliche Mängel bei Buchführung, Belegen und interner Kontrolle fest; 67.635,64 Euro an Buchungen über 250 Euro blieben unbelegt. Der Hof sieht Verstöße gegen Artikel 19 Absatz 5 der Geschäftsordnung durch partei- oder privat bezogene Reisen, Darlehen an Partei und einen Abgeordneten sowie private Ausgaben. Allgemein bemängelt er das Fehlen eines Rechtsrahmens und einer Kontrolle für die Finanzierung aller Fraktionen und Sensibilitäten.",
+    "fr": "Le rapport spécial sur la sensibilité « Piraten » pour 2018-2023 relève d'importantes lacunes en matière de comptabilité, de pièces justificatives et de contrôle interne ; 67.635,64 euros d'écritures supérieures à 250 euros restent sans justificatifs. La Cour constate des violations de l'article 19, paragraphe 5, du règlement de la Chambre par des déplacements relevant du parti ou de la sphère privée, des prêts au parti et à un député ainsi que des dépenses privées. De manière générale, elle déplore l'absence de cadre légal et de contrôle du financement de l'ensemble des groupes et sensibilités.",
+    "lb": "De Spezialrapport iwwer d'Sensibilitéit „Piraten“ fir 2018–2023 stellt grouss Mängel bei der Comptabilitéit, de Beleeger an der interner Kontroll fest; 67.635,64 Euro u Buchunge vun iwwer 250 Euro bleiwen ouni Beleeg. De Rechnungshaff gesäit Verstéiss géint den Artikel 19 Paragraf 5 vum Chamberreglement duerch Reesen am Interessi vun der Partei oder privat, Prêten un d'Partei an un en Deputéierten a privat Ausgaben. Allgemeng bemängelt en, datt et fir d'Finanzéierung vun alle Fraktiounen a Sensibilitéite kee gesetzleche Kader a keng Kontroll gëtt."
+   }
+  }
+ ],
+ "dokumente": 134,
+ "gelesen": 2,
+ "parteien": {},
+ "quelle_seite": "https://www.chd.lu/de/parteienfinanzierung",
+ "stand": "2026-12-13"
+}
