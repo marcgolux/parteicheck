@@ -166,14 +166,14 @@ const dfmt = s => s ? new Date(s + 'T12:00').toLocaleDateString(LOC, {day: 'nume
 function zeitraeume() {
   const el = document.getElementById('fze');
   PER().slice().sort((a, b) => b.von.localeCompare(a.von)).forEach(p =>
-    el.add(new Option(`${p.von.slice(0, 4)}–${p.bis ? p.bis.slice(0, 4) : ''} · ${p.premier} (${p.regierung.map(pname).join('-')})`, p.id)));
+    el.add(new Option(`${p.von.slice(0, 4)}–${p.bis ? p.bis.slice(0, 4) : T.pr_zeit_heute} · ${p.premier} (${p.regierung.map(pname).join('-')})`, p.id)));
   el.onchange = e => { F.z = e.target.value; F.a = ''; F.g = ''; inHash(); zeitLaden().then(() => { aufbauen(); zeichnen(); }); };
 }
 function zeitLaden() {
   const p = per(F.z), info = document.getElementById('zinfo');
   if (!p) { F.z = ''; A = D.artikel; info.textContent = ''; return Promise.resolve(); }
   document.getElementById('anz').textContent = T.loading;
-  const hol = AC[p.id] ? Promise.resolve(AC[p.id]) : fetch('../data/presse/archiv/' + encodeURIComponent(p.id) + '.json').then(r => r.ok ? r.json() : {artikel: []}).catch(() => ({artikel: []}));
+  const hol = AC[p.id] || !p.n ? Promise.resolve(AC[p.id] || {artikel: []}) : fetch('../data/presse/archiv/' + encodeURIComponent(p.id) + '.json').then(r => r.ok ? r.json() : {artikel: []}).catch(() => ({artikel: []}));
   return hol.then(a => {
     AC[p.id] = a;
     Object.assign(D.gemeinden ||= {}, a.gemeinden || {});

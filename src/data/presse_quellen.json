@@ -145,7 +145,8 @@
     "index": [
      "https://land.lu/sitemap_index.xml"
     ],
-    "muster": "/post-sitemap\\d*\\.xml"
+    "muster": "/post-sitemap\\d*\\.xml",
+    "titel_weg": "\\s+-\\s+Land$"
    }
   },
   {
