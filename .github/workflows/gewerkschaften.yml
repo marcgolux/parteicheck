@@ -1,0 +1,37 @@
+name: gewerkschaften
+# Gewerkschaften & Parteien: Mitteilungen von Gewerkschaften/Parteien + Transparenzregister der Chamber lesen und
+# per Claude (Haiku) einstufen (pipeline/gewerkschaften_import.py auf Branch src). Ausgabe data/gewerkschaften.
+on:
+  schedule:
+    - cron: '53 5 * * *'
+  workflow_dispatch:
+    inputs:
+      src_ref: { description: 'Branch mit der Pipeline', default: 'src' }
+      max: { description: 'höchstens so viele Einstufungen', default: '400' }
+permissions:
+  contents: write
+concurrency: daily
+jobs:
+  gewerkschaften:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: site }
+      - uses: actions/checkout@v4
+        with: { ref: '${{ inputs.src_ref || ''src'' }}', path: srcrepo }
+      - name: Mitteilungen lesen und einstufen
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MAX: ${{ inputs.max || '400' }}
+        run: |
+          pip install --quiet anthropic || echo "::warning::anthropic nicht installiert, Einstufung wird übersprungen"
+          python3 srcrepo/pipeline/gewerkschaften_import.py site --max "$MAX"
+      - name: Veröffentlichen
+        working-directory: site
+        run: |
+          git config user.name "parteicheck-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/gewerkschaften
+          if git diff --cached --quiet; then echo "keine Änderung"; exit 0; fi
+          git commit -m "Gewerkschaften $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done; exit 1
