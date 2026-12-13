@@ -1,0 +1,19 @@
+name: pf-probe
+on:
+  push:
+    branches: [claude/project-thread-a7jsm2]
+    paths: ['probe/pf_probe.sh', '.github/workflows/pf-probe.yml']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe
+        continue-on-error: true
+        run: sudo apt-get install -y -qq poppler-utils >/dev/null; bash probe/pf_probe.sh
+      - name: Ergebnis sichern
+        run: |
+          git config user.name "parteicheck-bot"; git config user.email "actions@users.noreply.github.com"
+          git add probe/out; git commit -qm "Probe-Ergebnis" || exit 0; git push
