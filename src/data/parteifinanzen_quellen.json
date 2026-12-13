@@ -1,0 +1,81 @@
+{
+ "_hinweis": "Zusätzliche Dokumente für die Rubrik Parteifinanzen, die nicht auf chd.lu/de/parteienfinanzierung verlinkt sind. Gleiche Regeln für alle Parteien: jeder Sonderbericht der Cour des comptes zu einer Partei oder Fraktion/Sensibilité gehört hierher.",
+ "dokumente": [
+  {
+   "url": "https://cour-des-comptes.public.lu/dam-assets/fr/rapports/rapports-speciaux/2026/rs-sensibilit-politique-piraten-vf.pdf",
+   "art": "cc",
+   "jahr": 2026,
+   "titel": "Rapport spécial: Sensibilité politique Piraten (2026)"
+  }
+ ],
+ "wahlen": {
+  "_quelle": "elections.public.lu (2009–2023, Stimmenanteil national, ungewichtet); 2004: en.wikipedia.org/wiki/2004_Luxembourg_general_election",
+  "2004": {
+   "csv": 35.81,
+   "lsap": 25.43,
+   "dp": 14.94,
+   "greng": 11.54,
+   "adr": 9.04,
+   "lenk": 2.01,
+   "kpl": 1.15
+  },
+  "2009": {
+   "csv": 38.04,
+   "lsap": 21.56,
+   "dp": 14.98,
+   "greng": 11.71,
+   "adr": 8.13,
+   "lenk": 3.29,
+   "kpl": 1.47
+  },
+  "2013": {
+   "csv": 33.68,
+   "lsap": 20.28,
+   "dp": 18.25,
+   "greng": 10.13,
+   "adr": 6.64,
+   "lenk": 4.94,
+   "piraten": 2.94,
+   "kpl": 1.64,
+   "pid": 1.5
+  },
+  "2018": {
+   "csv": 28.31,
+   "lsap": 17.6,
+   "dp": 16.91,
+   "greng": 15.12,
+   "adr": 8.28,
+   "lenk": 5.48,
+   "piraten": 6.45,
+   "kpl": 1.27
+  },
+  "2023": {
+   "csv": 29.21,
+   "lsap": 18.91,
+   "dp": 18.7,
+   "greng": 8.55,
+   "adr": 9.27,
+   "lenk": 3.93,
+   "piraten": 6.74,
+   "fokus": 2.49,
+   "kpl": 0.64
+  }
+ },
+ "parteien_extra": [
+  {
+   "id": "fokus",
+   "name": "Fokus",
+   "farbe": "#00a19a"
+  },
+  {
+   "id": "kpl",
+   "name": "KPL",
+   "farbe": "#b3001b"
+  },
+  {
+   "id": "pid",
+   "name": "PID",
+   "farbe": "#7a7a7a"
+  }
+ ]
+}

@@ -2,18 +2,26 @@ name: pf-probe
 on:
   push:
     branches: [claude/project-thread-a7jsm2]
-    paths: ['probe/pf_probe.sh', '.github/workflows/pf-probe.yml']
+    paths: ['probe/pf_lauf.txt', '.github/workflows/pf-probe.yml']
 permissions:
   contents: write
+concurrency: pf-probe
 jobs:
   probe:
     runs-on: ubuntu-latest
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
-      - name: Probe
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --quiet anthropic
+      - name: Import
         continue-on-error: true
-        run: sudo apt-get install -y -qq poppler-utils >/dev/null; bash probe/pf_probe.sh
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python pipeline/parteifinanzen_import.py $(cat probe/pf_lauf.txt)
       - name: Ergebnis sichern
         run: |
           git config user.name "parteicheck-bot"; git config user.email "actions@users.noreply.github.com"
-          git add probe/out; git commit -qm "Probe-Ergebnis" || exit 0; git push
+          git add src/site/data/parteifinanzen; git commit -qm "Probe: Parteifinanzen-Extrakt" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
