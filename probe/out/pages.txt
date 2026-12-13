@@ -1,0 +1,4 @@
+fr/financement-partis-politiques 404 https://www.chd.lu/fr/financement-partis-politiques
+en/funding-political-parties 200 https://www.chd.lu/en/funding-political-parties
+de/parteienfinanzierung 200 https://www.chd.lu/de/parteienfinanzierung
+fr/financement-des-partis-politiques 200 https://www.chd.lu/fr/financement-des-partis-politiques

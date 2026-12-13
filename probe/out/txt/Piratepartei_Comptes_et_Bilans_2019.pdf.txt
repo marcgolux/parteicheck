@@ -1,0 +1,37 @@
+  Bilan (Parti politique)
+ à la date du 31/12/2019                               Sociétés ; Piratepartei
+ Compagnies: "Piratepartei"
+
+
+
+                                                                                      à la date du 31/12/2019   à la date du 31/12/2018          %
+
+ACTIF                                                                                            79 927,58 €               80 243,81 €      -0.4%
+B. Actif immobilisé                                                                              22174,69 €                20 500,00 €       8.2%
+   II. Immobilisations corporelles                                                               16174,69 €                15 000,00 €       7.8%
+        3. Autres                                                                                16174,69 €                15 000,00 €       7.8%
+   III. Immobilisations financières                                                               6 000,00 €                5 500,00 €       9.1%
+C. Actif circulant                                                                               57 752,89 €               59 743,81 €      -3.3%
+   II. Créances                                                                                 115197,22 €                61 987,59 €      85.8%
+       3. Créances envers l'État                                                                115197,22 €                61 987,59 €      85.8%
+   IV. Avoirs en banques, avoirs en compte de chèques postaux, chèques et en caisse             -57 444,33 €               -2 243,78 €    2460.2%
+
+
+PASSIF                                                                                           79 927,58 €              80 243,81 €     -0,01%
+A. Fonds propres                                                                                 -52 515,70 €            29 733,50 € -276,6%
+   1. Fonds sociaux                                                                                4190,75 €                4190,75 €      0.0%
+   II. Réserves                                                                                        0,00 €                   0,00 €      n/a
+   III. Résultats reportés                                                                        25 542,75 €             131 675,91 €   -80.6%
+   IV. Résultat de l'exercice                                               I7T                  -82 249,20 f           -106 133,16€   -22,5%
+   V. Fonds dédiés                                                                    ^                0,00 €                   0,00 €      n/a
+D. Dettes                                                                                       132 443,28 €               50 510,31 €  162.2%
+   1. Dettes sur achats et prestations de services                                               79 370,79 €               16 775,84 €     373.1%
+   II. Dettes envers les composantes                                                             52 098,94 €               30 791,26 €       69.2%
+   III. Dettes envers l'État                                                                        973,55 €                2 943,21 €      -66.9%
+   IV. Autres dettes                                                                                  0,00€                     0,00 €          n/a
+
+
+
+
+                                                                    Piratepartei                                                          1 / 1
+
