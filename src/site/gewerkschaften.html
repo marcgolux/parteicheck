@@ -179,13 +179,15 @@ function zeilen(ohne = []) {
   }
   return out;
 }
+const einmal = z => { const s = new Set(); return z.filter(([m, b]) => { const k = [m.d, b.g, b.p, b.a].join('|'); return !s.has(k) && s.add(k); }); };
 const zahl = (a, n) => `<span class="n a-${a}${n ? '' : ' n0'}" title="${esc(AN(a))}">${n.toLocaleString(LOC)}</span>`;
 
 function zeichnen() {
   for (const [id, k] of [['fgw', 'g'], ['fpa', 'p'], ['far', 'a']]) document.querySelectorAll(`#${id} button`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset[k] === F[k])));
   document.getElementById('fja').value = F.j; document.getElementById('fty').value = F.t;
   // Matrix: alle Gewerkschaften × Parteien unter Jahr/Art/Quelle
-  const z = zeilen(['g', 'p']), n = {};
+  // Gleiches Ereignis aus mehreren Quellen (z. B. Mitteilung von OGBL, LCGB und Partei am selben Tag) zählt einmal
+  const z = einmal(zeilen(['g', 'p'])), n = {};
   z.forEach(([, b]) => { const k = b.g + '|' + b.p; (n[k] ||= {})[b.a] = (n[k][b.a] || 0) + 1; });
   const ps = parteien(), arten = F.a ? [F.a] : ARTEN.filter(a => a !== 'neutral');
   document.getElementById('matrix').innerHTML = `<table class="mx"><thead><tr><th></th>${ps.map(p => `<th scope="col" class="${p === 'piraten' ? 'pir' : ''}">${esc(pname(p))}</th>`).join('')}</tr></thead><tbody>` +
@@ -194,7 +196,7 @@ function zeichnen() {
       return `<td class="${p === 'piraten' ? 'pir' : ''}"><button type="button" data-g="${esc(g)}" data-p="${esc(p)}" aria-pressed="${F.g === g && F.p === p}" aria-label="${esc(G[g].name + ' – ' + pname(p))}">${arten.map(a => zahl(a, c[a] || 0)).join('')}</button></td>`;
     }).join('')}</tr>`).join('') + '</tbody></table>';
   // Zeitverlauf je Jahr, gestapelt nach Art
-  const zj = zeilen(['j']), js = jahre(), nj = {};
+  const zj = einmal(zeilen(['j'])), js = jahre(), nj = {};
   zj.forEach(([m, b]) => { const j = m.d.slice(0, 4); (nj[j] ||= {})[b.a] = (nj[j][b.a] || 0) + 1; });
   const max = Math.max(1, ...js.map(j => Object.values(nj[j] || {}).reduce((s, x) => s + x, 0)));
   const ja = document.getElementById('jahre');

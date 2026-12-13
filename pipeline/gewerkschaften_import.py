@@ -122,7 +122,7 @@ def wp_endpunkte(base):
     out = []
     for r in j.get('routes', {}):
         m = re.fullmatch(r'/wp/v2/([a-z0-9_-]+)', r)
-        if m and (m.group(1) == 'posts' or re.search(r'communiq|press|news|actu|aktu|nouvel|comunic', m.group(1))):
+        if m and (m.group(1) == 'posts' or re.search(r'communiq|press|news|actu|aktu|nouvel|comunic|artic|artikel|beitrag|blog|medien|positio|stellung', m.group(1))):
             out.append(base.rstrip('/') + '/wp-json' + r)
     return out
 
@@ -184,8 +184,52 @@ def rss(q, nach):
     return items
 
 
-def lesen(q, nach):
-    return wp(q, nach) if q['typ'] == 'wp' else rss(q, nach)
+def sitemap(q, nach, muster):
+    """Rückfall ohne Schnittstelle/Feed: Sitemap-Adressen, deren Pfad einen gesuchten Namen enthält
+    (z. B. /entrevue-mat-der-aleba/). Titel und Text werden erst zur Einstufung von der Seite geholt."""
+    base = q['base'].rstrip('/')
+    start = [base + '/sitemap.xml', base + '/sitemap_index.xml', base + '/wp-sitemap.xml']
+    try:
+        start = re.findall(r'(?im)^sitemap:\s*(\S+)', get(base + '/robots.txt')) + start
+    except Exception:
+        pass
+    gesehen, offen, items = set(), list(dict.fromkeys(start)), []
+    while offen and len(gesehen) < 60:
+        u = offen.pop(0)
+        if u in gesehen:
+            continue
+        gesehen.add(u)
+        try:
+            x = get(u)
+        except Exception:
+            continue
+        for blk in re.findall(r'(?s)<(?:url|sitemap)>(.*?)</(?:url|sitemap)>', x):
+            loc = html.unescape((re.search(r'<loc>\s*([^<]+?)\s*</loc>', blk) or [None, ''])[1])
+            lm = (re.search(r'<lastmod>([^<]+)</lastmod>', blk) or [None, ''])[1]
+            if not loc:
+                continue
+            if '<sitemap>' in x and loc.endswith('.xml') or re.search(r'sitemap[^/]*\.xml', loc):
+                if not re.search(r'(?:page|categor|tag|author|media|image|attachment)', loc):
+                    offen.append(loc)
+                continue
+            pfad = urllib.parse.unquote(urllib.parse.urlsplit(loc).path).replace('-', ' ')
+            d = datum(lm) or (re.search(r'/(\d{4})/(\d{2})/(\d{2})/', loc) and '-'.join(re.search(r'/(\d{4})/(\d{2})/(\d{2})/', loc).groups())) or ''
+            if muster.search(pfad) and (not nach or not d or d >= nach):
+                items.append({'t': '', 'u': loc, 'd': d, 'x': ''})
+    log(f'  Sitemap {base}: {len(gesehen)} Dateien, {len(items)} passende Adressen')
+    return items
+
+
+SLUG_GEW = re.compile(r'(?i)\b(?:ogbl|lcgb|cgfp|aleba|fncttfel|landesverband|syprolux|gewerkschaft\w*|syndicat\w*|syndikat\w*)\b')
+SLUG_PART = re.compile(r'(?i)\b(?:pirat\w*|csv|dp|lsap|adr|greng|gr[eé]ng|lenk|l[eé]nk|kpl|fokus|partis?|fraktioun|fraktion|groupe parlementaire)\b')
+
+
+def lesen(q, nach, art=''):
+    if q['typ'] == 'wp':
+        return wp(q, nach)
+    if q['typ'] == 'rss':
+        return rss(q, nach)
+    return sitemap(q, nach, SLUG_GEW if art == 'partei' else SLUG_PART)
 
 
 # ---------------------------------------------------------------- Einstufung (Claude)
@@ -231,7 +275,14 @@ def einstufen(client, f):
     if f['typ'] == 'register':
         raise ValueError
     if not f.get('x'):
-        f['x'] = seitentext(get(f['u']))
+        h = get(f['u'])
+        f['x'] = seitentext(h)
+        if not f.get('t'):
+            m = re.search(r'(?is)<meta[^>]+property="og:title"[^>]+content="([^"]+)"', h) or re.search(r'(?is)<title>(.*?)</title>', h)
+            f['t'] = text(m.group(1))[:300] if m else f['u']
+        if not f.get('d'):
+            m = re.search(r'(?i)"datePublished"\s*:\s*"([^"]+)"|property="article:published_time"[^>]+content="([^"]+)"', h)
+            f['d'] = datum(next(g for g in m.groups() if g)) if m else ''
     inhalt = (f"Quelle: {f['quelle_name']}\nDatum: {f['d']}\nTitel: {f['t']}\nLink: {f['u']}\n"
               f"Im Text erkannt – Gewerkschaften: {', '.join(f['g'])}; Parteien: {', '.join(f['p'])}\n\nText:\n{f['x'][:6000]}")
     r = client.beta.messages.create(
@@ -284,7 +335,13 @@ def register_pdfs():
             log('  Registerseite', s, repr(e)[:100]); continue
         for m in re.finditer(r'href="([^"]*registre[^"]*transparence[^"]*\.pdf)"', h, re.I):
             urls.append(urllib.parse.urljoin(s, html.unescape(m.group(1))))
-    return list(dict.fromkeys(urls))
+    return [u for u in dict.fromkeys(urls) if register_ok(u)]
+
+
+def register_ok(u):
+    """Nur Registerstände (Treffen) ab dem 15.9.2025, keine Merkblätter, Berichte oder die alte Organisationsliste."""
+    m = re.search(r'registre-de-transparence-(\d{1,2})[.-]?(\d{2})[.-]?(\d{4})\.pdf$', u)
+    return bool(m) and (m.group(3), m.group(2), m.group(1).zfill(2)) >= ('2025', '09', '15')
 
 
 # ---------------------------------------------------------------- Hauptlauf
@@ -296,12 +353,18 @@ def main():
     bis = alt.get('bis', {})                                     # je Quelle: neuestes Datum
     status = {}
     pdfs_fertig = set(alt.get('register_pdfs', []))
+    for i in [i for i, m in meld.items() if m['typ'] == 'register' and not register_ok(m['u'])]:
+        del meld[i]
 
     def kandidat(qid, qname, art_quelle, it, eigen):
-        if not it['u'] or not it['d']:
+        if not it['u'] or (not it['d'] and it['x']):
             return
         i = hid(qid, it['u'])
         if i in meld or i in gesehen or i in offen:
+            return
+        if not it['t'] and not it['x']:          # aus der Sitemap: Pfad passte, Text folgt bei der Einstufung
+            offen[i] = {'id': i, 'q': qid, 'quelle_name': qname, 'typ': art_quelle, 't': '', 'u': it['u'], 'd': it['d'],
+                        'g': [eigen] if art_quelle == 'gewerkschaft' else [], 'p': [eigen] if art_quelle == 'partei' else []}
             return
         roh = it['t'] + ' ' + it['x']
         ps = [p for p, r in PARTEIEN_RE if r.search(roh)]
@@ -318,31 +381,31 @@ def main():
 
     # 1. Gewerkschaften
     for g in GEW:
-        for n, q in enumerate(g['quellen']):
+        for n, q in enumerate(g['quellen'] + [{'typ': 'sitemap', 'base': g['url']}]):
             qid = f"{g['id']}-{q['typ']}"
             log(f"{g['name']} ({q['typ']})")
             try:
-                its = lesen(q, bis.get(qid))
+                its = lesen(q, bis.get(qid), 'gewerkschaft')
                 for it in its:
                     kandidat(qid, g['name'], 'gewerkschaft', it, g['id'])
-                if its:
+                if [it for it in its if it['d']]:
                     bis[qid] = max(it['d'] for it in its if it['d'])
                 status[qid] = {'ok': True, 'n': len(its)}
-                if its and q['typ'] == 'wp':
-                    break                  # RSS nur als Rückfall
+                if its:
+                    break                  # weitere Arten nur als Rückfall
             except Exception as e:
                 status[qid] = {'ok': False, 'fehler': repr(e)[:160]}
                 log('  Fehler', repr(e)[:160])
     # 2. Parteien
     for s in CFG['parteiseiten']:
-        for typ in ('wp', 'rss'):
+        for typ in ('wp', 'rss', 'sitemap'):
             qid = f"partei-{s['partei']}-{typ}"
             log(f"Partei {s['partei']} ({typ})")
             try:
-                its = lesen({'typ': typ, 'base': s['base']}, bis.get(qid))
+                its = lesen({'typ': typ, 'base': s['base']}, bis.get(qid), 'partei')
                 for it in its:
                     kandidat(qid, s['base'].split('//')[1].removeprefix('www.'), 'partei', it, s['partei'])
-                if its:
+                if [it for it in its if it['d']]:
                     bis[qid] = max(it['d'] for it in its if it['d'])
                 status[qid] = {'ok': True, 'n': len(its)}
                 if its:
@@ -397,6 +460,8 @@ def main():
                 log('  Einstufung', f['u'], repr(ex)[:120]); continue
             neu += 1
             del offen[f['id']]
+            if not f.get('d'):
+                gesehen.add(f['id']); continue
             bez = [b for b in e['beziehungen'] if b['partei'] in PARTEI_IDS]
             if not e['relevant'] or not bez:
                 gesehen.add(f['id']); continue

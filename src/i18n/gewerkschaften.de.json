@@ -10,7 +10,7 @@
  "gw_rule_ki": "Die Einstufung macht ein KI-Modell (Claude Haiku) nach festen, für alle Parteien gleichen Regeln; Fehler sind möglich. Gespeichert werden nur Titel, Datum, Link und eine eigene Begründung in einem Satz.",
  "gw_rule_gov": "Gezählt wird nur, wenn die Partei ausdrücklich genannt wird. Kritik an „der Regierung“ oder an einem Minister zählt nicht automatisch für seine Partei.",
  "gw_rule_same": "Für alle Parteien gelten dieselben Regeln. Die Piraten stehen in den Auflistungen vorne, weil dies ein Angebot der Sensibilité Politique Piraten ist.",
- "gw_rule_reg": "Dasselbe Treffen kann zweimal vorkommen: einmal im Register und einmal als Mitteilung. Die Zählung reicht so weit zurück, wie die Seiten der Gewerkschaften und Parteien ihre Mitteilungen anbieten.",
+ "gw_rule_reg": "Gleiche Ereignisse, die mehrere Seiten am selben Tag melden (z. B. OGBL, LCGB und die Partei), zählen in Matrix und Verlauf nur einmal; in der Liste stehen alle Quellen. Die Zählung reicht so weit zurück, wie die Seiten der Gewerkschaften und Parteien ihre Mitteilungen anbieten.",
  "gw_filter_h": "Filtern",
  "gw_union": "Gewerkschaft",
  "gw_kind": "Art",
