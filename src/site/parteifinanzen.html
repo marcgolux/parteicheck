@@ -88,17 +88,17 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 
 <h2 id="vergleich">{{t:pf_cmp_h}}</h2>
 <div class="sel">
-<label>{{t:pf_year}}<select id="vjahr"></select></label>
-<label>{{t:pf_metric}}<select id="vgr"></select></label>
-<label>{{t:pf_rel}}<select id="vbez"></select></label>
+<label>{{t:pf_year}}<select autocomplete="off" id="vjahr"></select></label>
+<label>{{t:pf_metric}}<select autocomplete="off" id="vgr"></select></label>
+<label>{{t:pf_rel}}<select autocomplete="off" id="vbez"></select></label>
 </div>
 <div id="vbars" class="bars" role="list"></div>
 <p class="src" id="vhinw"></p>
 
 <h2 id="verlauf">{{t:pf_ts_h}}</h2>
 <div class="sel">
-<label>{{t:pf_metric}}<select id="tgr"></select></label>
-<label>{{t:pf_rel}}<select id="tbez"></select></label>
+<label>{{t:pf_metric}}<select autocomplete="off" id="tgr"></select></label>
+<label>{{t:pf_rel}}<select autocomplete="off" id="tbez"></select></label>
 </div>
 <div class="legende" id="tleg" role="group" aria-label="{{t:party}}"></div>
 <div class="chart" id="tchart"><svg id="tsvg" viewBox="0 0 900 340" role="img" aria-labelledby="verlauf"></svg><div class="tip" id="ttip"></div></div>
@@ -116,7 +116,7 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 
 <h2 id="cour">{{t:pf_cc_h}}</h2>
 <p class="lead">{{t:pf_cc_lead}}</p>
-<div class="sel"><label>{{t:pf_year}}<select id="cjahr"></select></label></div>
+<div class="sel"><label>{{t:pf_year}}<select autocomplete="off" id="cjahr"></select></label></div>
 <div id="cbericht"></div>
 </main>
 <footer id="fuss"></footer>
@@ -179,6 +179,8 @@ function start() {
   const js = jahre(), grs = GR.map(([k]) => [k, T['pf_g_' + k]]), bz = BEZ.map(k => [k, T['pf_b_' + k]]);
   opts(vjahr, js.slice().reverse().map(j => [j, j]), js[js.length - 1]);
   opts(vgr, grs, 'ein'); opts(vbez, bz, 'abs'); opts(tgr, grs, 'ein'); opts(tbez, bz, 'abs');
+  // Startwerte erzwingen: Browser stellen beim Neuladen sonst die zuletzt gewählte Auswahl wieder her
+  vjahr.value = js[js.length - 1]; vgr.value = 'ein'; vbez.value = 'abs'; tgr.value = 'ein'; tbez.value = 'abs';
   [vjahr, vgr, vbez].forEach(e => e.onchange = vergleich);
   [tgr, tbez].forEach(e => e.onchange = verlauf);
   AN = new Set(parteien().filter(p => Object.keys(D.parteien[p]).length > 2));
