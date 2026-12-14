@@ -1,0 +1,49 @@
+org 627e56d3a9bc6b2dd946a3ea
+liste-des-votes-en-seances-plenieres | Liste des votes en séances plénières
+liste-des-deputes-actifs | Liste des Députés actifs
+liste-organes-commissions-et-delegations | Liste organes, commissions et délégations
+liste-des-questions-parlementaires | Liste des questions parlementaires
+releve-general-des-activites-parlementaires-de-la-legislature-en-cours | Relevé général des activités Parlementaires de la législature en cours 
+chamberblietchen-globalise-par-session-legislative | Chamberblietchen globalisé par session législative
+releve-general-des-activites-parlementaires-depuis-1945 | Relevé général des activités Parlementaires depuis 1945
+detail-des-questions-et-reponses-parlementaires-incluant-le-texte-complet | Détail des questions et réponses parlementaires incluant le texte complet
+synthese-de-letude-polindex-2023 | Synthèse de l'étude Polindex 2023
+elections-legislatives-1994-resultats-officiels | Elections législatives 1994 (résultats officiels)
+elections-legislatives-1999-resultats-officiels | Elections législatives 1999 (résultats officiels)
+etat-des-travaux | Etat des travaux
+liste-des-directives-europeennes-et-transpositions-nationales | Liste des directives européennes et transpositions nationales
+liste-des-projets-et-propositions-de-lois | Liste des projets et propositions de lois
+liste-des-motions-resolutions-interpellations-et-autres | Liste des motions, résolutions, interpellations et autres
+liste-des-reunions-de-commissions | Liste des réunions de commissions
+liste-des-interventions-en-seances-plenieres | Liste des interventions en séances plénières 
+liste-des-presences-en-seances-publiques | Liste des présences en séances publiques
+liste-des-anciens-deputes | Liste des anciens Députés
+liste-des-petitions | Liste des pétitions
+
+== liste-organes-commissions-et-delegations
+zip 2025-03-28T13:55:48.724000+00:00 https://download.data.public.lu/resources/la-liste-differents-organes-commissions-et-delegations-de-la-chambre-des-deputes-du-luxembourg/20250328-135546/104-commission-delegation-organe.zip
+xml 2025-03-28T13:56:00.906000+00:00 https://download.data.public.lu/resources/la-liste-differents-organes-commissions-et-delegations-de-la-chambre-des-deputes-du-luxembourg/20250328-135558/104-commission-delegation-organe.xml
+csv 2026-12-14T04:30:12+00:00 https://download.data.public.lu/resources/liste-organes-commissions-et-delegations/20261214-043011/104-commission-delegation-organe.csv
+xlsx 2025-03-28T13:56:21.634000+00:00 https://download.data.public.lu/resources/la-liste-differents-organes-commissions-et-delegations-de-la-chambre-des-deputes-du-luxembourg/20250328-135619/104-commission-delegation-organe.xlsx
+3656 Zeilen
+grp_id,grp_type_nom,grp_titre,grp_date_debut,grp_date_fin,rol_intitule,rol_volet,pph_nom,pph_prenom,pph_title,rol_date_debut,rol_date_fin,rattachement_abrv,rattachement_type
+"32","Commission r�glementaire","Commission des P�titions","1945-11-16 00:00:00","2023-10-24 00:00:00","Membre","","Angel","Marc","Monsieur","2013-12-05 00:00:00","2018-10-30 00:00:00","LSAP","Groupe politique"
+"32","Commission r�glementaire","Commission des P�titions","1945-11-16 00:00:00","2023-10-24 00:00:00","Membre","","Arendt","Guy","Monsieur","2013-12-05 00:00:00","2015-12-17 00:00:00","DP","Groupe politique"
+"32","Commission r�glementaire","Commission des P�titions","1945-11-16 00:00:00","2023-10-24 00:00:00","Pr�sident","","Arendt","Nancy","Madame","2018-12-06 00:00:00","2023-10-24 00:00:00","CSV","Groupe politique"
+"496","D�l�gation internationale","Commission 4 du Conseil Parlementaire Interr�gional (C4 CPI)",null,null,"Secr�taire","","Scheeck","Laurent","Monsieur","2018-04-20 00:00:00","2020-02-05 00:00:00",null,"Aucun"
+"496","D�l�gation internationale","Commission 4 du Conseil Parlementaire Interr�gional (C4 CPI)",null,null,"Membre suppl�ant","","Weiler","Charles","Monsieur","2024-01-16 00:00:00",null,"CSV","Groupe politique"
+"496","D�l�gation internationale","Commission 4 du Conseil Parlementaire Interr�gional (C4 CPI)",null,null,"Membre effectif","","Welfring","Jo�lle","Madame","2024-01-16 00:00:00",null,"d�i gr�ng","Sensibilit� politique"
+
+== liste-des-reunions-de-commissions
+zip 2024-07-15T14:35:45.675000+00:00 https://download.data.public.lu/resources/la-liste-des-reunions-de-commissions/20240715-143539/110-reunion-commission.zip
+xml 2024-07-15T14:36:10.390000+00:00 https://download.data.public.lu/resources/la-liste-des-reunions-de-commissions/20240715-143608/110-reunion-commission.xml
+xlsx 2024-07-15T14:36:20.176000+00:00 https://download.data.public.lu/resources/la-liste-des-reunions-de-commissions/20240715-143618/110-reunion-commission.xlsx
+csv 2024-07-15T14:36:28.819000+00:00 https://download.data.public.lu/resources/la-liste-des-reunions-de-commissions/20240715-143627/110-reunion-commission.csv
+3593 Zeilen
+MEETING_DATE,MEETING_NAME,MEETING_DESCRIPTION
+"01/07/2019 09:00","Réunion AEECA","Réunion de la Commission des Affaires étrangères et européennes, de la Coopération, de l'Immigration et de l'Asile"
+"01/07/2019 14:00","Réunion CEB","Réunion de la Commission du Contrôle de l'exécution budgétaire"
+"02/07/2019 08:45","Réunion SASP","Réunion de la Commission de la Santé et des Sports"
+"18/07/2024 15:30","Réunion MECOM","Réunion de la Commission des Médias et des Communications"
+"19/07/2024 10:00","Réunion CP","Réunion de la Conférence des Présidents"
+"24/07/2024 15:30","Réunion DEF + AECGR","Réunion de la Commission de la Défense et de la Commission des Affaires étrangères et européennes, de la Coopération, du Commerce extérieur et à la Grande Région"

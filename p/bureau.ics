@@ -1,0 +1,55 @@
+BEGIN:VCALENDAR
+PRODID:-//136//iCal4j 1.0//EN
+VERSION:2.0
+CALSCALE:GREGORIAN
+NAME:Bureau
+X-WR-CALNAME:Bureau
+BEGIN:VTIMEZONE
+TZID:Europe/Luxembourg
+BEGIN:STANDARD
+DTSTART:16010101T030000
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+RRULE:FREQ=YEARLY;INTERVAL=1;BYDAY=-1SU;BYMONTH=10
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:16010101T020000
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+RRULE:FREQ=YEARLY;INTERVAL=1;BYDAY=-1SU;BYMONTH=3
+END:DAYLIGHT
+END:VTIMEZONE
+REFRESH-INTERVAL;VALUE=DURATION:PT4H
+BEGIN:VEVENT
+UID:1016278
+DTSTAMP:20261214T133137
+LOCATION:Maison Printz et Richard - Salle 4 et 5
+DTSTART;TZID=Europe/Luxembourg:20270113T113000
+X-ALT-DESC;FMTTYPE=text/html:<html>\n<body>\n<ol class="subList">\n<li>\nQuestions administratives</li>\n</ol>\n</body>\n</html>
+SUMMARY: - Bureau
+END:VEVENT
+BEGIN:VEVENT
+UID:1016288
+DTSTAMP:20261214T133137
+LOCATION:Maison Printz et Richard - Salle 4 et 5
+DTSTART;TZID=Europe/Luxembourg:20270203T113000
+X-ALT-DESC;FMTTYPE=text/html:<html>\n<body>\n<ol class="subList">\n<li>\nQuestions administratives</li>\n</ol>\n</body>\n</html>
+SUMMARY: - Bureau
+END:VEVENT
+BEGIN:VEVENT
+UID:1016289
+DTSTAMP:20261214T133137
+LOCATION:Maison Printz et Richard - Salle 4 et 5
+DTSTART;TZID=Europe/Luxembourg:20270303T113000
+X-ALT-DESC;FMTTYPE=text/html:<html>\n<body>\n<ol class="subList">\n<li>\nQuestions administratives</li>\n</ol>\n</body>\n</html>
+SUMMARY: - Bureau
+END:VEVENT
+BEGIN:VEVENT
+UID:1016290
+DTSTAMP:20261214T133137
+LOCATION:Maison Printz et Richard - Salle 4 et 5
+DTSTART;TZID=Europe/Luxembourg:20270317T113000
+X-ALT-DESC;FMTTYPE=text/html:<html>\n<body>\n<ol class="subList">\n<li>\nQuestions administratives</li>\n</ol>\n</body>\n</html>
+SUMMARY: - Bureau
+END:VEVENT
+END:VCALENDAR
