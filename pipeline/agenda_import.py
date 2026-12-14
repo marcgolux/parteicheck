@@ -212,6 +212,39 @@ def rueckwirkend(J, out, stand_alt):
     return stand
 
 
+# ---------- Comptes rendus (Chamberblietchen): Plenarsitzungen mit Nummer, Uhrzeit und PDF (erlaubt: /fr/chamberblietchen, /fr/node/<id>)
+CR_MAX = 150                      # neue Hefte je Lauf (Erstbefüllung verteilt sich auf mehrere Läufe)
+
+
+def comptes_rendus(cr):
+    """cr: {'gelesen': [node-ids], 'sitzungen': {datum: [{nr, zeit, pdf, heft}]}} – wird ergänzt."""
+    try:
+        h = get('/fr/chamberblietchen')
+    except Exception as e:
+        print('Chamberblietchen-Liste nicht lesbar:', repr(e)); return cr
+    nodes = list(dict.fromkeys(re.findall(r'href="(?:https://www\.chd\.lu)?/fr/node/(\d+)"', h)))
+    gelesen = set(cr.get('gelesen', [])); S = cr.setdefault('sitzungen', {}); n = 0
+    for nid in nodes:
+        if nid in gelesen or n >= CR_MAX:
+            continue
+        try:
+            x = get(f'/fr/node/{nid}')
+        except Exception as e:
+            print('Heft nicht lesbar:', nid, repr(e)); continue
+        n += 1; gelesen.add(nid)
+        titel = text((re.search(r'<h1[^>]*>(.*?)</h1>', x, re.S) or [None, ''])[1])
+        pdf = re.search(r'href="(/sites/default/files/[^"]+\.pdf)"', x)
+        datum = {nr: f'{y}-{m}-{d}' for nr, d, m, y in re.findall(r'n°\s*(\d+)\s+du\s+(\d\d)/(\d\d)/(\d{4})', x)}
+        zeit = dict(re.findall(r'S[ée]ance publique n°\s*(\d+)</div>\s*<div[^>]*>\s*(\d\d:\d\d)', x))
+        for nr, d in datum.items():
+            L = S.setdefault(d, [])
+            L[:] = [s for s in L if s['nr'] != nr]
+            L.append({'nr': nr, 'zeit': zeit.get(nr, ''), 'pdf': BASE + pdf.group(1) if pdf else '', 'heft': f'{BASE}/fr/node/{nid}', 'titel': titel[:120]})
+    cr['gelesen'] = sorted(gelesen, key=int)
+    print(n, 'neue Chamberblietchen gelesen,', len(S), 'Plenartage mit Compte rendu,', len([x for x in nodes if x not in gelesen]), 'offen')
+    return cr
+
+
 def run(site):
     site = pathlib.Path(site); out = site / 'data/agenda'; out.mkdir(parents=True, exist_ok=True)
     jetzt = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1)))   # Näherung Luxemburg; nur fürs „künftig?“
@@ -281,10 +314,22 @@ def run(site):
             a['weg'] = heute
     # Plenartage aus Abstimmungen (ersetzen frühere Fassung desselben Tages)
     pt = plenartage(site)
-    for tag, ab in pt.items():
+    crp = out / 'comptes_rendus.json'
+    cr = comptes_rendus(json.loads(crp.read_text(encoding='utf-8')) if crp.exists() else {})
+    crp.write_text(json.dumps(cr, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    for tag in sorted(set(pt) | set(cr.get('sitzungen', {}))):
+        if tag < '2002':
+            continue
         d = J.setdefault(tag[:4], jahr_datei(out, tag[:4]))
         d['termine'] = [t for t in d['termine'] if t['id'] != 'pl-' + tag]
-        d['termine'].append({'id': 'pl-' + tag, 'start': tag, 'organe': ['plenum'], 'quelle': 'abstimmungen', 'abst': ab})
+        sz = sorted(cr.get('sitzungen', {}).get(tag, []), key=lambda s: s['zeit'] or '99')
+        ev = {'id': 'pl-' + tag, 'start': tag + (f"T{sz[0]['zeit']}" if sz and sz[0]['zeit'] else ''), 'organe': ['plenum'],
+              'quelle': 'abstimmungen' if tag in pt else 'cr'}
+        if tag in pt:
+            ev['abst'] = pt[tag]
+        if sz:
+            ev['sitzungen'] = sz
+        d['termine'].append(ev)
     alle_org['plenum'] = {'name': 'Séance publique', 'art': 'plenum', 'seite': '', 'piraten': [], 'ics': False}
 
     try:

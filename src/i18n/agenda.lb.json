@@ -58,7 +58,7 @@
  "ag_rule_src": "Quell sinn déi ëffentlech Kalenner-Abonnementer (iCal) vun der Chamber, déi op all Kommissiounssäit vu chd.lu ugebuede ginn, an d'Memberlëschte vun dëse Säiten. Si ginn zweemol am Dag gelies.",
  "ag_rule_robots": "D'Kalennersäite vu chd.lu (/agenda, Sëtzungs- a Sichsäiten) sinn fir automatesch Ofruffer gespaart. Dorun halen mir eis; dofir feelt d'Plenar-Dagesuerdnung am Viraus an et gëtt e Link op chd.lu.",
  "ag_rule_archiv": "D'Chamber-Kalenner enthalen nëmmen kommend Sëtzungen. Parteicheck späichert all Sëtzung, déi eemol ugekënnegt gouf; sou entsteet en Archiv vun Dezember 2026 un. Verschwënnt eng ugekënnegt Sëtzung, bleift se mam Hiweis „ewechgeholl“ stoen.",
- "ag_rule_plenum": "Plenardeeg kommen aus dem oppenen Dateset vun den Ofstëmmungen (Open Data vun der Chamber). Gewise gëtt pro Partei, wéi d'Majoritéit vun hiren Deputéierte gestëmmt huet; „gespléckt“, wann d'Fraktioun ënnerschiddlech gestëmmt huet.",
+ "ag_rule_plenum": "Plenardeeg kommen aus de Comptes rendus (Chamberblietchen, mat Nummer, Auerzäit a PDF) an aus dem oppenen Dateset vun den Ofstëmmungen. Gewise gëtt pro Partei, wéi d’Majoritéit vun hiren Deputéierte gestëmmt huet; „gespléckt“, wann d’Fraktioun ënnerschiddlech gestëmmt huet. E Chamberblietchen erschéngt eréischt e puer Wochen no der Sëtzung.",
  "ag_rule_pir": "Fir all Parteie gëllen déi selwecht Reegelen. Sëtzunge vu Gremien mat Piraten-Deputéierten an Dagesuerdnungen, déi d'Piraten nennen, sinn ervirgehuewen, well dëst en Offer vun der Sensibilité Politique Piraten ass.",
  "ag_foot": "Stand: {s}. {n} Kalenner vun der Chamber gelies. Quell: chd.lu (Kalenner-Abonnementer) an Open Data vun der Chamber; Inhalter vun der Dagesuerdnung am Original (meeschtens op Franséisch).",
  "ag_lbl_kommission": "Kommissioun",
@@ -69,5 +69,6 @@
  "ag_lbl_hearing": "Hearing",
  "ag_od110": "Dagesuerdnung net am Archiv (Open Data vun der Chamber, nëmmen Datum a Gremium).",
  "ag_rule_od": "Méi al Kommissiounssëtzungen (Juli 2019 bis Juli 2024) kommen aus dem oppenen Dateset „Liste des réunions de commissions“, mat Datum, Auerzäit a Gremium, awer ouni Dagesuerdnung. Piraten-Memberen ginn do aus der Zesummesetzung vun de Gremien um Datum vun der Sëtzung ermëttelt (Open Data 104). Fir August 2024 bis November 2026 publizéiert d’Chamber bis elo keng Lëscht.",
- "ag_r_sub": "Ersatzmember"
+ "ag_r_sub": "Ersatzmember",
+ "ag_cr": "Chamberblietchen"
 }
