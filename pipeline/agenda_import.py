@@ -213,7 +213,8 @@ def run(site):
         if a['start'] >= jetzt_s and not a.get('weg'):
             a['weg'] = heute
     # Plenartage aus Abstimmungen (ersetzen frühere Fassung desselben Tages)
-    for tag, ab in plenartage(site).items():
+    pt = plenartage(site)
+    for tag, ab in pt.items():
         d = J.setdefault(tag[:4], jahr_datei(out, tag[:4]))
         d['termine'] = [t for t in d['termine'] if t['id'] != 'pl-' + tag]
         d['termine'].append({'id': 'pl-' + tag, 'start': tag, 'organe': ['plenum'], 'quelle': 'abstimmungen', 'abst': ab,
@@ -231,7 +232,8 @@ def run(site):
         (out / f'{y}.json').write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     idx = {'stand': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
            'jahre': sorted(y for y, d in J.items() if d['termine']), 'wochen': dict(sorted(wochen.items())),
-           'organe': dict(sorted(alle_org.items(), key=lambda x: x[1].get('name', ''))), 'feeds': ok_feeds}
+           'organe': dict(sorted(alle_org.items(), key=lambda x: x[1].get('name', ''))), 'feeds': ok_feeds,
+           'abst_bis': max(pt) if pt else ''}
     idx_p.write_text(json.dumps(idx, ensure_ascii=False, indent=0), encoding='utf-8')
     print(f'{ok_feeds} Kalender gelesen, {len(neu)} kommende Termine, {sum(wochen.values())} Termine im Archiv, '
           f'{sum(1 for o in org.values() if o["piraten"])} Organe mit Piraten')

@@ -41,9 +41,9 @@ jobs:
                       t = g(r[-1]['url']).decode('utf-8-sig', 'replace'); L = t.splitlines()
                       print(len(L), 'Zeilen'); print('\n'.join(L[:4])); print('\n'.join(L[-3:]))
           PY
-      - name: Ergebnis auf probe/agenda
+      - name: Ergebnis auf agenda-probe-out
         run: |
           mkdir out; cp -r site/data/agenda out/ 2>/dev/null || true; cp probe.log out/; cp -r p out/
-          cd out; git init -q; git checkout -q -b probe/agenda; git add -A
+          cd out; git init -q; git checkout -q -b agenda-probe-out; git add -A
           git -c user.name=probe -c user.email=actions@users.noreply.github.com commit -qm probe
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe/agenda
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" agenda-probe-out
