@@ -1,0 +1,28 @@
+name: agenda-probe
+# Vorübergehender Probelauf (wird vor dem Merge entfernt)
+on:
+  push:
+    branches: [claude/project-thread-p7j4zf]
+    paths: [.github/workflows/agenda-probe.yml, pipeline/agenda_import.py]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: srcrepo }
+      - uses: actions/checkout@v4
+        with: { ref: main, path: site, sparse-checkout: "data/chd/abstimmungen.json\ndata/agenda" }
+      - run: python3 srcrepo/pipeline/agenda_import.py site
+      - run: |
+          python3 - <<'PY'
+          import json
+          cr = json.load(open('site/data/agenda/comptes_rendus.json'))
+          S = cr['sitzungen']; ks = sorted(S)
+          print(len(cr['gelesen']), 'Hefte,', len(S), 'Tage', ks[:2], ks[-5:])
+          for k in ks[-4:]: print(k, S[k])
+          d = json.load(open('site/data/agenda/2026.json'))['termine']
+          print([t for t in d if t['id'].startswith('pl-2026-10')][:2])
+          PY
