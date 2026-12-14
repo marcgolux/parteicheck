@@ -48,7 +48,7 @@ def organ_seite(path):
     pir = []
     # Rollenüberschriften (Président, Membres, Observateurs …) und Abgeordneten-Links der Reihe nach
     rolle = ''
-    for m in re.finditer(r'<div[^>]*class="[^"]*(?:title|label|role)[^"]*"[^>]*>([^<]{3,60})</div>|<a[^>]+href="/fr/deputy/(\d+)"[^>]*>(.*?)</a>', h, re.S):
+    for m in re.finditer(r'<div[^>]*class="h6[^"]*"[^>]*>\s*([^<]{3,60}?)\s*</div>|<a[^>]+href="/fr/deputy/(\d+)"[^>]*>(.*?)</a>', h, re.S):
         if m.group(1):
             rolle = text(m.group(1))
             continue
@@ -59,6 +59,7 @@ def organ_seite(path):
             if half and nm[:half].strip() == nm[half:].strip():
                 nm = nm[:half].strip()
             zus = t.split('"Piraten"', 1)[1].strip() if '"Piraten"' in t else ''
+            zus = re.sub(r'^Circonscription\s+\S+\s*', '', zus)
             if not any(p['id'] == m.group(2) for p in pir):
                 pir.append({'id': m.group(2), 'name': nm, 'rolle': rolle, 'zusatz': zus[:120]})
     return name, (ics.group(1) if ics else None), pir
@@ -149,15 +150,77 @@ def plenartage(site):
     return tage
 
 
+# ---------- Rückwirkend: Kommissionssitzungen 07/2019–07/2024 (Open Data 110) mit Piraten-Mitgliedern laut Open Data 104
+API = 'https://data.public.lu/api/1/datasets/{}/'
+
+
+def od_csv(slug):
+    import csv, io
+    d = json.loads(urllib.request.urlopen(urllib.request.Request(API.format(slug), headers=UA), timeout=120).read())
+    r = sorted([x for x in d['resources'] if x['format'] == 'csv'], key=lambda x: x['last_modified'])[-1]
+    b = urllib.request.urlopen(urllib.request.Request(r['url'], headers=UA), timeout=300).read()
+    try:
+        t = b.decode('utf-8-sig')
+    except UnicodeDecodeError:
+        t = b.decode('cp1252')
+    return list(csv.DictReader(io.StringIO(t))), r['last_modified']
+
+
+def od_art(s):
+    s = s.lower()
+    if 'conférence des présidents' in s: return 'konferenz'
+    if re.search(r'\bbureau\b', s): return 'bureau'
+    if 'délégation' in s: return 'delegation'
+    if 'hearing' in s or 'débat public' in s or 'débat d\'orientation' in s: return 'hearing'
+    return 'kommission'
+
+
+def rueckwirkend(J, out, stand_alt):
+    rows, stand = od_csv('liste-des-reunions-de-commissions')
+    if stand == stand_alt:
+        return ''
+    mitgl, _ = od_csv('liste-organes-commissions-et-delegations')
+    pir = collections.defaultdict(list)            # Gremientitel -> [(von, bis, name, rolle, volet)]
+    for m in mitgl:
+        if 'piraten' in (m.get('rattachement_abrv') or '').lower():
+            pir[m['grp_titre'].strip()].append(((m['rol_date_debut'] or '')[:10], (m['rol_date_fin'] or 'null')[:10],
+                                                f"{m['pph_prenom']} {m['pph_nom']}".strip(), m['rol_intitule'] or '', m['rol_volet'] or ''))
+    titel = sorted({m['grp_titre'].strip() for m in mitgl}, key=len, reverse=True)
+    n = 0
+    for r in rows:
+        m = re.match(r'(\d\d)/(\d\d)/(\d{4})\s+(\d\d):(\d\d)', r['MEETING_DATE'] or '')
+        if not m:
+            continue
+        start = f'{m[3]}-{m[2]}-{m[1]}T{m[4]}:{m[5]}'; tag = start[:10]
+        desc = ' '.join((r['MEETING_DESCRIPTION'] or r['MEETING_NAME'] or '').split())
+        rest, gr = desc, []
+        for t in titel:                         # Gremien im Beschreibungstext (längster Titel zuerst)
+            if t and t in rest:
+                gr.append(t); rest = rest.replace(t, ' ')
+        pm = []
+        for g in gr:
+            for von, bis, name, rolle, volet in pir.get(g, []):
+                if von <= tag and (bis in ('null', 'None', '') or bis >= tag) and name not in [p['name'] for p in pm]:
+                    pm.append({'name': name, 'rolle': rolle, 'zusatz': volet})
+        uid = 'od-' + start.replace(':', '').replace('-', '') + '-' + re.sub(r'\W+', '', r['MEETING_NAME'] or '')[:24]
+        ev = {'id': uid, 'start': start, 'organe': [], 'art': od_art(desc), 'titel': re.sub(r'^Réunion (de la |du |des |de l\'|d\')?', '', desc)[:400],
+              'kurz': (r['MEETING_NAME'] or '')[:60], 'quelle': 'od110', **({'pm': pm} if pm else {})}
+        d = J.setdefault(start[:4], jahr_datei(out, start[:4]))
+        d['termine'] = [t for t in d['termine'] if t['id'] != uid]
+        d['termine'].append(ev); n += 1
+    print(n, 'Kommissionssitzungen aus Open Data 110 (Stand', stand + ')')
+    return stand
+
+
 def run(site):
     site = pathlib.Path(site); out = site / 'data/agenda'; out.mkdir(parents=True, exist_ok=True)
     jetzt = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1)))   # Näherung Luxemburg; nur fürs „künftig?“
     heute = jetzt.date().isoformat(); jetzt_s = jetzt.strftime('%Y-%m-%dT%H:%M')
     idx_p = out / 'index.json'
-    idx = json.loads(idx_p.read_text(encoding='utf-8')) if idx_p.exists() else {'organe': {}}
+    idx_alt = json.loads(idx_p.read_text(encoding='utf-8')) if idx_p.exists() else {'organe': {}}
     org = organe()
     # Organe, die verschwunden sind (aufgelöste Kommissionen), für alte Termine behalten
-    alle_org = dict(idx.get('organe', {})); alle_org.update(org)
+    alle_org = dict(idx_alt.get('organe', {})); alle_org.update(org)
 
     neu = {}                         # uid -> Termin
     ok_feeds = 0
@@ -201,6 +264,10 @@ def run(site):
             t['verlegt_von'] = a['start']
         elif a and a.get('verlegt_von'):
             t['verlegt_von'] = a['verlegt_von']
+        pm = [p for o in t['organe'] for p in org.get(o, {}).get('piraten', [])]
+        pm = [{'name': p['name'], 'rolle': p['rolle'], 'zusatz': p['zusatz']} for i, p in enumerate(pm) if p['id'] not in [q['id'] for q in pm[:i]]]
+        if pm:
+            t['pm'] = pm
         if any('Piraten' in x for x in t['punkte'] + [t['titel']]):
             t['pir'] = 1
         if a:
@@ -221,6 +288,15 @@ def run(site):
                              **({'pir': 1} if any(x['p'].get('piraten') for x in ab) else {})})
     alle_org['plenum'] = {'name': 'Séance publique', 'art': 'plenum', 'seite': '', 'piraten': [], 'ics': False}
 
+    try:
+        od = rueckwirkend(J, out, idx_alt.get('od110', ''))
+        if od:
+            idx_od = od
+        else:
+            idx_od = idx_alt.get('od110', '')
+    except Exception as e:
+        print('Open Data 110 nicht verarbeitet:', repr(e)); idx_od = idx_alt.get('od110', '')
+
     wochen = collections.Counter()
     for y, d in sorted(J.items()):
         if not d['termine']:
@@ -232,7 +308,7 @@ def run(site):
         (out / f'{y}.json').write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     idx = {'stand': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
            'jahre': sorted(y for y, d in J.items() if d['termine']), 'wochen': dict(sorted(wochen.items())),
-           'organe': dict(sorted(alle_org.items(), key=lambda x: x[1].get('name', ''))), 'feeds': ok_feeds,
+           'organe': dict(sorted(alle_org.items(), key=lambda x: x[1].get('name', ''))), 'feeds': ok_feeds, 'od110': idx_od,
            'abst_bis': max(pt) if pt else ''}
     idx_p.write_text(json.dumps(idx, ensure_ascii=False, indent=0), encoding='utf-8')
     print(f'{ok_feeds} Kalender gelesen, {len(neu)} kommende Termine, {sum(wochen.values())} Termine im Archiv, '
