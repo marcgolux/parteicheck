@@ -198,14 +198,18 @@ function karte(t) {
   const stark = t.pir || pm.some(p => /^pr[ée]sident/i.test(p.rolle || ''));
   let h = `<article class="ev ${esc(a)}${stark ? ' pir' : pir ? ' pirm' : ''}${t.weg ? ' weg' : ''}">`;
   h += `<div>${zeit ? `<span class="z">${esc(zeit)}</span>` : ''}<span class="art">${esc(T['ag_lbl_' + a] || a)}</span></div>`;
-  if (a === 'plenum' && t.abst) {
-    h += `<span class="t">${esc(T.ag_plenum)}</span><div class="o">${f(T.ag_votes_n, {n: t.abst.length})}</div>`;
-    const vs = t.abst.map(v => {
+  if (a === 'plenum') {
+    const sz = t.sitzungen || [];
+    h += `<span class="t">${esc(T.ag_plenum)}${sz.length ? ' ' + sz.map(x => 'n°' + esc(x.nr) + (x.zeit && sz.length > 1 ? ' (' + esc(x.zeit) + ')' : '')).join(', ') : ''}</span>`;
+    if (t.abst) h += `<div class="o">${f(T.ag_votes_n, {n: t.abst.length})}</div>`;
+    const cr = [...new Map(sz.filter(x => x.pdf).map(x => [x.pdf, x])).values()];
+    if (cr.length) h += `<div class="lk">${cr.map(x => `<a href="${url(x.pdf)}" target="_blank" rel="noopener">📄 ${esc(T.ag_cr)}${x.titel ? ' ' + esc((x.titel.match(/num[ée]ro\s*(\d+)/i) || [])[1] ? 'n°' + x.titel.match(/num[ée]ro\s*(\d+)/i)[1] : '') : ''} (PDF)</a>`).join(' · ')}</div>`;
+    const vs = (t.abst || []).map(v => {
       const ps = Object.keys(v.p).sort((x, y) => prank(x) - prank(y));
       return `<div class="vo"><b>${esc(v.code)}</b>${v.titel ? ' ' + esc(v.titel.length > 140 ? v.titel.slice(0, 140) + ' …' : v.titel) : ''} <span class="e ${v.erg === 'a' ? 'a' : 'r'}">${esc(v.erg === 'a' ? T.ag_adopted : T.ag_rejected)}</span><div class="pv">${ps.map(p => `<span class="${p === 'piraten' ? 'pir' : ''}"><i class="chip" style="background:${col(P[p]?.farbe)}"></i>${esc(pname(p))}: ${esc(VOTE[v.p[p]] || v.p[p])}</span>`).join('')}</div></div>`;
     });
     h += vs.length > 3 ? vs.slice(0, 3).join('') + `<details><summary>${f(T.ag_more_votes, {n: vs.length - 3})}</summary>${vs.slice(3).join('')}</details>` : vs.join('');
-    h += `<div class="lk"><a href="{{link:index.html}}#abstimmungen">${esc(T.ag_to_votes)} →</a> · <a href="${url(CHD + '/agenda?startDate=' + t.start + '&endDate=' + t.start)}" target="_blank" rel="noopener">chd.lu ↗</a></div>`;
+    h += `<div class="lk">${t.abst ? `<a href="{{link:index.html}}#abstimmungen">${esc(T.ag_to_votes)} →</a> · ` : ''}<a href="${url(CHD + '/agenda?startDate=' + t.start.slice(0, 10) + '&endDate=' + t.start.slice(0, 10))}" target="_blank" rel="noopener">chd.lu ↗</a></div>`;
   } else {
     const namen = t.organe.map(o => organ(o)).map(o => o.seite ? `<a href="${url(o.seite)}" target="_blank" rel="noopener">${esc(o.name || T.ag_unknown)}</a>` : esc(o.name || T.ag_unknown));
     h += `<span class="t">${namen.length ? namen.join(' · ') : esc(t.titel || T.ag_unknown)}</span>`;

@@ -58,7 +58,7 @@
  "ag_rule_src": "Sources : les abonnements de calendrier publics (iCal) de la Chambre, proposés sur chaque page de commission de chd.lu, et les listes de membres de ces pages. Ils sont lus deux fois par jour.",
  "ag_rule_robots": "Les pages d'agenda de chd.lu (/agenda, pages de séances et de recherche) sont fermées aux accès automatisés. Nous le respectons ; c'est pourquoi l'ordre du jour de la plénière n'apparaît pas à l'avance et un lien renvoie à chd.lu.",
  "ag_rule_archiv": "Les calendriers de la Chambre ne contiennent que les réunions à venir. Parteicheck enregistre chaque réunion annoncée ; un archive se constitue ainsi depuis décembre 2026. Une réunion annoncée qui disparaît reste affichée avec la mention « retirée ».",
- "ag_rule_plenum": "Les séances plénières proviennent du jeu de données ouvert des votes (Open Data de la Chambre). Pour chaque parti, on indique le vote de la majorité de ses députés ; « partagé » si le groupe a voté différemment.",
+ "ag_rule_plenum": "Les séances plénières proviennent des comptes rendus (Chamberblietchen, avec numéro, heure et PDF) et du jeu de données ouvert des votes. Pour chaque parti, on indique le vote de la majorité de ses députés ; « partagé » si le groupe a voté différemment. Un compte rendu paraît quelques semaines après la séance.",
  "ag_rule_pir": "Les mêmes règles s'appliquent à tous les partis. Les réunions d'organes comptant des députés Piraten et les ordres du jour mentionnant les Piraten sont mis en évidence, car ce site est une offre de la Sensibilité Politique Piraten.",
  "ag_foot": "État : {s}. {n} calendriers de la Chambre lus. Source : chd.lu (abonnements de calendrier) et Open Data de la Chambre ; ordres du jour dans la langue d'origine (surtout en français).",
  "ag_lbl_kommission": "Commission",
@@ -69,5 +69,6 @@
  "ag_lbl_hearing": "Débat public",
  "ag_od110": "Ordre du jour non disponible dans l'archive (Open Data de la Chambre : date et organe uniquement).",
  "ag_rule_od": "Les réunions plus anciennes (juillet 2019 à juillet 2024) proviennent du jeu de données ouvert « Liste des réunions de commissions », avec date, heure et organe, mais sans ordre du jour. Les membres Piraten y sont déterminés d'après la composition des organes à la date de la réunion (Open Data 104). Pour août 2024 à novembre 2026, la Chambre ne publie pas encore de liste.",
- "ag_r_sub": "suppléant"
+ "ag_r_sub": "suppléant",
+ "ag_cr": "Compte rendu"
 }

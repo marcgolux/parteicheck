@@ -58,7 +58,7 @@
  "ag_rule_src": "Quelle sind die öffentlichen Kalender-Abos (iCal) der Chamber, die auf jeder Kommissionsseite von chd.lu angeboten werden, und die Mitgliederlisten dieser Seiten. Sie werden zweimal täglich gelesen.",
  "ag_rule_robots": "Die Kalenderseiten von chd.lu (/agenda, Sitzungs- und Suchseiten) sind für automatische Abrufe gesperrt. Daran halten wir uns; deshalb fehlt die Plenar-Tagesordnung im Voraus und es gibt einen Link zu chd.lu.",
  "ag_rule_archiv": "Die Chamber-Kalender enthalten nur kommende Sitzungen. Parteicheck speichert jede einmal angekündigte Sitzung; so entsteht ein Archiv ab Dezember 2026. Verschwindet eine angekündigte Sitzung, bleibt sie mit dem Hinweis „entfernt“ stehen.",
- "ag_rule_plenum": "Plenartage stammen aus dem offenen Datensatz der Abstimmungen (Open Data der Chamber). Gezeigt wird je Partei, wie die Mehrheit ihrer Abgeordneten gestimmt hat; „gespalten“, wenn die Fraktion unterschiedlich gestimmt hat.",
+ "ag_rule_plenum": "Plenartage stammen aus den Sitzungsberichten (Chamberblietchen, mit Nummer, Uhrzeit und PDF) und aus dem offenen Datensatz der Abstimmungen. Gezeigt wird je Partei, wie die Mehrheit ihrer Abgeordneten gestimmt hat; „gespalten“, wenn die Fraktion unterschiedlich gestimmt hat. Ein Sitzungsbericht erscheint erst einige Wochen nach der Sitzung.",
  "ag_rule_pir": "Für alle Parteien gelten dieselben Regeln. Sitzungen von Gremien mit Piraten-Abgeordneten und Tagesordnungen, die die Piraten nennen, sind hervorgehoben, weil dies ein Angebot der Sensibilité Politique Piraten ist.",
  "ag_foot": "Stand: {s}. {n} Kalender der Chamber gelesen. Quelle: chd.lu (Kalender-Abos) und Open Data der Chamber; Inhalte der Tagesordnung im Original (meist Französisch).",
  "ag_lbl_kommission": "Kommission",
@@ -69,5 +69,6 @@
  "ag_lbl_hearing": "Anhörung",
  "ag_od110": "Tagesordnung im Archiv nicht enthalten (Open Data der Chamber, nur Datum und Gremium).",
  "ag_rule_od": "Ältere Kommissionssitzungen (Juli 2019 bis Juli 2024) stammen aus dem offenen Datensatz „Liste des réunions de commissions“, mit Datum, Uhrzeit und Gremium, aber ohne Tagesordnung. Piraten-Mitglieder werden dort aus der Zusammensetzung der Gremien zum Sitzungsdatum ermittelt (Open Data 104). Für August 2024 bis November 2026 veröffentlicht die Chamber bisher keine Liste.",
- "ag_r_sub": "Ersatzmitglied"
+ "ag_r_sub": "Ersatzmitglied",
+ "ag_cr": "Sitzungsbericht"
 }
