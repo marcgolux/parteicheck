@@ -284,8 +284,7 @@ def run(site):
     for tag, ab in pt.items():
         d = J.setdefault(tag[:4], jahr_datei(out, tag[:4]))
         d['termine'] = [t for t in d['termine'] if t['id'] != 'pl-' + tag]
-        d['termine'].append({'id': 'pl-' + tag, 'start': tag, 'organe': ['plenum'], 'quelle': 'abstimmungen', 'abst': ab,
-                             **({'pir': 1} if any(x['p'].get('piraten') for x in ab) else {})})
+        d['termine'].append({'id': 'pl-' + tag, 'start': tag, 'organe': ['plenum'], 'quelle': 'abstimmungen', 'abst': ab})
     alle_org['plenum'] = {'name': 'Séance publique', 'art': 'plenum', 'seite': '', 'piraten': [], 'ics': False}
 
     try:
