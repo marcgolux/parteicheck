@@ -1,0 +1,49 @@
+name: agenda-probe
+# Vorübergehender Probelauf (wird vor dem Merge entfernt)
+on:
+  push:
+    branches: [claude/project-thread-p7j4zf]
+    paths: [.github/workflows/agenda-probe.yml, pipeline/agenda_import.py]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: srcrepo }
+      - uses: actions/checkout@v4
+        with: { ref: main, path: site, sparse-checkout: data/chd/abstimmungen.json }
+      - name: Import
+        continue-on-error: true
+        run: python3 srcrepo/pipeline/agenda_import.py site 2>&1 | tee probe.log
+      - name: Seiten und Open Data ansehen
+        continue-on-error: true
+        run: |
+          mkdir -p p
+          curl -sA 'parteicheck-agenda' https://www.chd.lu/fr/commission/750 -o p/commission750.html
+          curl -sA 'parteicheck-agenda' https://www.chd.lu/fr/delegations -o p/delegations.html
+          curl -sA 'parteicheck-agenda' https://www.chd.lu/fr/icscalendar/136 -o p/bureau.ics
+          python3 - <<'PY' > p/opendata.txt 2>&1
+          import json, urllib.request, csv, io
+          g = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'parteicheck-import'}), timeout=120).read()
+          d = json.loads(g('https://data.public.lu/api/1/datasets/liste-des-presences-en-seances-publiques/'))
+          org = d['organization']['id']; print('org', org)
+          ds = json.loads(g(f'https://data.public.lu/api/1/datasets/?organization={org}&page_size=100'))['data']
+          for x in ds: print(x['slug'], '|', x['title'])
+          for x in ds:
+              if 'union' in x['title'].lower() or 'commission' in x['title'].lower():
+                  print('\n==', x['slug'])
+                  for r in x['resources']: print(r['format'], r['last_modified'], r['url'])
+                  r = sorted([r for r in x['resources'] if r['format'] == 'csv'], key=lambda r: r['last_modified'])
+                  if r:
+                      t = g(r[-1]['url']).decode('utf-8-sig', 'replace'); L = t.splitlines()
+                      print(len(L), 'Zeilen'); print('\n'.join(L[:4])); print('\n'.join(L[-3:]))
+          PY
+      - name: Ergebnis auf probe/agenda
+        run: |
+          mkdir out; cp -r site/data/agenda out/ 2>/dev/null || true; cp probe.log out/; cp -r p out/
+          cd out; git init -q; git checkout -q -b probe/agenda; git add -A
+          git -c user.name=probe -c user.email=actions@users.noreply.github.com commit -qm probe
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe/agenda
