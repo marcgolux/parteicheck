@@ -159,6 +159,44 @@ class Medium(threading.Thread):
             self.z['fertig'].append(sm)
 
 
+def qp_abgleich(bestand):
+    """Parlamentarische Anfragen zu Archivartikeln (presse_import.passende_fragen, strenger als live: mindestens zwei
+    gemeinsame seltene Wörter, ein einzelnes Wort reicht im Archiv nicht). idf je Legislatur, Presse-Seltenheit über alle Titel."""
+    import bisect, math
+    f = PI.SITE / 'data/chd/fragen.json'
+    if not f.exists():
+        return
+    je = {}
+    for x in json.loads(f.read_text(encoding='utf-8')):
+        if x.get('legislatur'):
+            je.setdefault(x['legislatur'], []).append(x)
+    idx = {}
+    for leg, fr in je.items():
+        df = {}
+        for x in fr:
+            x['_w'] = set(PI.worte(x['titel']))
+            for w in x['_w']:
+                df[w] = df.get(w, 0) + 1
+        fr.sort(key=lambda x: x['datum'])
+        idx[leg] = (fr, [x['datum'] for x in fr], {w: math.log(len(fr) / n) for w, n in df.items()})
+    pidf = PI.presse_idf([x['t'] for xs in bestand.values() for x in xs])
+    n = 0
+    for p, xs in bestand.items():
+        if p not in idx:
+            continue
+        fr, tage, idf = idx[p]
+        for x in xs:
+            d = datetime.date.fromisoformat(x['d'][:10])
+            lo = bisect.bisect_left(tage, (d - datetime.timedelta(days=10)).isoformat())
+            hi = bisect.bisect_right(tage, (d + datetime.timedelta(days=45)).isoformat())
+            fq = PI.passende_fragen(x, fr[lo:hi], idf, pidf, einzelwort=False) if x['q'] != 'chd' else []
+            if fq:
+                x['qp'] = fq; x['pq'] = sorted({pp for q in fq for pp in q['p']} - set(x['p'])); n += 1
+            else:
+                x.pop('qp', None); x.pop('pq', None)
+    PI.log(f'Archiv: {n} Artikel mit passender Anfrage')
+
+
 def main():
     Q = json.loads((PI.ROOT / 'src/data/presse_quellen.json').read_text(encoding='utf-8'))
     stamm = {l['id']: l for l in json.loads((PI.ROOT / 'src/data/stammdaten.json').read_text(encoding='utf-8'))['legislaturen']}
@@ -179,6 +217,7 @@ def main():
     for xs in bestand.values():          # Bestand mit erweiterten Personenlisten (z. B. Minister) ergänzen
         for x in xs:
             PI.nachzuordnen(x, personen, gemeinden)
+    qp_abgleich(bestand)
     ms = [Medium(q, zustand, personen, gemeinden, namen, bekannt, seit) for q in Q['quellen'] if q.get('archiv') and (NUR is None or q['id'] == NUR)]
     PI.log(f'Archiv: {len(ms)} Medien, {len(bekannt)} Artikel bisher, {len(namen)} Namen im Vorfilter, Laufzeit {MINUTEN} min')
     for m in ms:

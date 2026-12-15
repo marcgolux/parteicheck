@@ -359,7 +359,7 @@ def lade_fragen():
     return fr, idf
 
 
-def passende_fragen(a, fragen, idf):
+def passende_fragen(a, fragen, idf, presse_idf=None, einzelwort=True):
     """Anfragen mit deutlich gemeinsamen, seltenen Wörtern im Titel, 10 Tage vor bis 45 Tage nach dem Artikel."""
     d = datetime.datetime.fromisoformat(a['d']).date()
     w = set(worte(a['t']))
@@ -368,14 +368,32 @@ def passende_fragen(a, fragen, idf):
         dt = (datetime.date.fromisoformat(x['datum']) - d).days
         if not -10 <= dt <= 45:
             continue
-        gem = [v for v in w & x['_w'] if len(v) >= 5 and idf.get(v, 0) >= 4.0]
+        gem = [v for v in w & x['_w'] - QP_ALLGEMEIN if len(v) >= 5 and idf.get(v, 0) >= 4.0 and (presse_idf is None or presse_idf.get(v, 99) >= PRESSE_IDF)]
         sc = sum(idf[v] for v in gem)
-        einzeln = len(gem) == 1 and len(gem[0]) >= 8 and sc >= 6.5 and -3 <= dt <= 21
+        einzeln = einzelwort and len(gem) == 1 and len(gem[0]) >= 8 and sc >= 6.5 and -3 <= dt <= 21
+        if presse_idf is not None and gem and max(presse_idf.get(v, 99) for v in gem) < PRESSE_IDF_SELTEN:
+            continue      # mindestens ein gemeinsames Wort muss auch in der Presse selten sein
         if (len(gem) >= 2 and sc >= 11) or einzeln:
             tr.append((sc, x, gem))
     tr.sort(key=lambda z: -z[0])
     return [{'nr': x['nr'], 't': x['titel'], 'd': x['datum'], 'au': [slug(n) for n in x['autoren']], 'p': x.get('parteien', []),
              'w': gem[:4]} for sc, x, gem in tr[:3]]
+
+
+QP_ALLGEMEIN = set('grand duche grande parlement europeen europeenne europeens europaesch europaischen elections election communales communale campagne electorale wahlen gemengewalen gemeindewahlen politique politik national nationale'.split())
+PRESSE_IDF = 4.5          # jedes gemeinsame Wort in höchstens ~1 % der Presse-Titel (sonst zu allgemein: „décision“)
+PRESSE_IDF_SELTEN = 6.0   # und mindestens eines in höchstens ~0,25 % („LuxLeaks“, „Vignette“), nicht nur ein Thema wie „élections communales“
+
+
+def presse_idf(titel):
+    """Seltenheit der Wörter in Presse-Titeln (idf), damit gemeinsame Wörter mit Anfragen nicht bloß Allerweltswörter sind."""
+    import math
+    df = {}
+    for t in titel:
+        for w in set(worte(t)):
+            df[w] = df.get(w, 0) + 1
+    n = max(len(titel), 1)
+    return {w: math.log(n / k) for w, k in df.items()}
 
 
 # ---------------------------------------------------------------- Regierungs-Communiqués
@@ -540,10 +558,14 @@ def main():
 
     # passende Anfragen für Artikel der letzten 60 Tage (Anfragen kommen oft erst nach dem Artikel)
     if fragen:
+        titel = [x['t'] for x in bekannt.values()]
+        for af in sorted((OUT.parent / 'archiv').glob('20*.json')):
+            titel += [x['t'] for x in json.loads(af.read_text(encoding='utf-8'))['artikel']]
+        pidf = presse_idf(titel) if len(titel) >= 1000 else None
         grenze = (NOW - datetime.timedelta(days=60)).strftime('%Y-%m-%d')
         for x in bekannt.values():
             if x['d'] >= grenze and x['q'] != 'chd':
-                fq = passende_fragen(x, fragen, idf)
+                fq = passende_fragen(x, fragen, idf, pidf)
                 if fq:
                     x['qp'] = fq
                     x['pq'] = sorted({pp for f in fq for pp in f['p']} - set(x['p']))
