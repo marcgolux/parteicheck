@@ -1,0 +1,12 @@
+name: archivprobe
+on: push
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 5
+    steps:
+      - run: |
+          set +e
+          curl -sS -o /dev/null -D - -H 'Accept-Encoding: gzip, br' -w 'bytes=%{size_download} time=%{time_total}\n' https://parteicheck.lu/data/presse/archiv/2023-2028.json | grep -iE 'content-(encoding|length|type)|bytes|^HTTP'
+          exit 0
