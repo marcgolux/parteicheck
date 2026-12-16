@@ -86,14 +86,34 @@ def build(src, out, d):
             {'nr': g.get('nr'), 'art': g.get('typ'), 'titel': _clean(g.get('titel')), 'autoren': g.get('autoren'), 'status': g.get('status'),
              'erledigt': g.get('erledigt'), 'url': f"https://www.chd.lu/fr/dossier/{g['nr']}" if g.get('nr') else None})
 
-    # Parlamentarische Fragen (nur Titel, kein Wortlaut)
+    # Parlamentarische Fragen; schriftliche ab 2013 mit Wortlaut von Frage und Antwort (data/chd/qp_text, siehe pipeline/qp_texte.py)
     akt = _load(data / 'chd/aktivitaet.json') or {}
     qurl = ((akt.get('quellen') or {}).get('fragen') or {}).get('url')
+    bloecke = {}
+
+    def volltext(f):
+        if f.get('typ') != 'schriftlich' or not str(f.get('nr', '')).isdigit():
+            return None
+        key = f"{f.get('leg')}-{int(f['nr']) // 100}"
+        if key not in bloecke:
+            bloecke[key] = _load(data / f'chd/qp_text/{key}.json') or {}
+        t = bloecke[key].get(str(f['nr']))
+        return t if t and t.get('d') == f.get('datum') else None
+
+    n_text = 0
     for f in _load(data / 'chd/fragen.json') or []:
-        add('frage', f.get('parteien') or [], f.get('datum'), f"{f.get('titel', '')} {' '.join(f.get('autoren') or [])} {' '.join(f.get('an') or [])} {f.get('typ', '')}",
-            {'partei': f.get('parteien'), 'nr': f.get('nr'), 'art': f.get('typ'), 'titel': _clean(f.get('titel')), 'autoren': f.get('autoren'), 'an': f.get('an'),
-             'beantwortet': f.get('antwort')})
-    info['frage'] = {'quelle': 'Chamber, Liste der parlamentarischen Fragen (data.public.lu), nur Titel, kein Wortlaut', 'url': qurl}
+        t = volltext(f)
+        such = f"{f.get('titel', '')} {' '.join(f.get('autoren') or [])} {' '.join(f.get('an') or [])} {f.get('typ', '')}"
+        doc = {'partei': f.get('parteien'), 'nr': f.get('nr'), 'art': f.get('typ'), 'titel': _clean(f.get('titel')), 'autoren': f.get('autoren'), 'an': f.get('an'),
+               'beantwortet': f.get('antwort')}
+        if t:
+            n_text += 1
+            such += ' ' + (t.get('f') or '')[:900] + ' ' + (t.get('a') or '')[:900]
+            doc.update({'frage': _clean(t.get('f'))[:600], 'antwort': _clean(t.get('a'))[:600], 'antwort_von': t.get('af'),
+                        'url': t.get('pa') or t.get('pq'), 'pdf_frage': t.get('pq')})
+        add('frage', f.get('parteien') or [], f.get('datum'), such, doc)
+    info['frage'] = {'quelle': 'Chamber, Liste der parlamentarischen Fragen (data.public.lu); schriftliche Fragen 2013–2025 mit Auszug aus Frage und Antwort (Volltext im PDF)',
+                     'url': qurl, 'mit_wortlaut': n_text}
     if akt.get('qp_jahr'):
         for p, jahre in akt['qp_jahr'].items():
             add('statistik', p, '', f"parlamentarische fragen anzahl aktivitat question parlementaire {p}",
@@ -125,7 +145,7 @@ def build(src, out, d):
                  'praesenz_sitzungen': pz or None, 'qp': L.get('qp'), 'motionen': L.get('motionen'), 'redeauszuege': L.get('reden'),
                  'regierungsaemter': reg, 'parteiwechsel': wechsel, 'erklaerungen_finanzen': len(a.get('finanzen', {}).get('erklaerungen', [])),
                  'url': f"https://parteicheck.lu/lb/abgeordnete.html#{a['id']}"})
-    info['abgeordneter'] = {'hinweis': 'Einzelstimmen ab 2018, Präsenz 07/2019-03/2025; Regierungsämter und Finanzerklärungen nur für aktuelle Abgeordnete (chd.lu-Profil).'}
+    info['abgeordneter'] = {'hinweis': 'Einzelstimmen ab 10/2002 (bis 2021 aus den Sitzungsberichten gelesen), Präsenz 07/2019-03/2025; Regierungsämter und Finanzerklärungen nur für aktuelle Abgeordnete (chd.lu-Profil).'}
 
     # Gemeinderäte mit Piraten-Vertretung
     for f in sorted((data / 'gemeinden').glob('*.json')) if (data / 'gemeinden').exists() else []:
