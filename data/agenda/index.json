@@ -1,5 +1,5 @@
 {
-"stand": "2026-12-17T06:11:48Z",
+"stand": "2026-12-17T17:07:52Z",
 "jahre": [
 "2002",
 "2003",
@@ -594,20 +594,6 @@
 "2027-W27": 1
 },
 "organe": {
-"133": {
-"name": "",
-"art": "plenum",
-"seite": "",
-"piraten": [],
-"ics": true
-},
-"138": {
-"name": "",
-"art": "hearing",
-"seite": "",
-"piraten": [],
-"ics": true
-},
 "136": {
 "name": "Bureau",
 "art": "bureau",
@@ -620,6 +606,13 @@
 "zusatz": ""
 }
 ],
+"ics": true
+},
+"133": {
+"name": "Chambre des Députés",
+"art": "plenum",
+"seite": "",
+"piraten": [],
 "ics": true
 },
 "606": {
@@ -1200,6 +1193,13 @@
 ],
 "ics": true
 },
+"138": {
+"name": "Hearing Public",
+"art": "hearing",
+"seite": "",
+"piraten": [],
+"ics": true
+},
 "780": {
 "name": "Sous-Commission des Affaires européennes de la Commission des Affaires étrangères et européennes, de la Coopération, du Commerce extérieur et à la Grande Région",
 "art": "kommission",
@@ -1222,7 +1222,7 @@
 "ics": false
 }
 },
-"feeds": 47,
+"feeds": 52,
 "od110": "2024-07-15T14:36:28.819000+00:00",
 "abst_bis": "2026-07-15"
 }
