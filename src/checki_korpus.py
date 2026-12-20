@@ -119,6 +119,21 @@ def build(src, out, d):
             add('statistik', p, '', f"parlamentarische fragen anzahl aktivitat question parlementaire {p}",
                 {'partei': p, 'titel': 'Anzahl parlamentarischer Fragen je Jahr', 'werte': jahre, 'url': qurl})
 
+    # Petitionen an die Chamber (ohne Parteibezug; Ziel/Begründung aus data/chd/petitionen/<nr//100>.json, siehe pipeline/petitionen_import.py)
+    pet = _load(data / 'chd/petitionen.json') or {}
+    ptexte = {}
+    for x in pet.get('petitionen', []):
+        nr, datum, titel, typ, status, so, sp, verein, land, th = (x + [None] * 10)[:10]
+        blk = ptexte.setdefault(nr // 100, _load(data / f'chd/petitionen/{nr // 100}.json') or {})
+        tx = blk.get(str(nr)) or {}
+        add('petition', [], datum, f"{titel} {verein or ''} petition petitioun {' '.join(themen.get(i, {}).get('name', '') for i in th or [])} {(tx.get('z') or '')[:600]}",
+            {'nr': nr, 'titel': _clean(titel)[:400], 'art': typ, 'status': status, 'unterschriften': (so or 0) + (sp or 0) or None, 'verein': verein,
+             'themen': th, 'ziel': _clean(tx.get('z'))[:500], 'url': f'https://www.petitiounen.lu/fr/petition/{nr}'})
+    if pet:
+        info['petition'] = {'quelle': f"Chamber, Liste der Petitionen (data.public.lu, Stand {pet.get('quelle_stand', '')}); neuere nur auf petitiounen.lu",
+                            'hinweis': 'status schwelle_ja = 4.500 Unterschriften erreicht, öffentliche Debatte; umgewandelt = Schwelle verfehlt, als einfache Petition weiterbehandelt',
+                            'seite': '/<sprache>/petitionen.html#<nr>'}
+
     # Reden (Auszüge aus dem Chamberblietchen)
     for f in sorted((data / 'reden').glob('*.json')) if (data / 'reden').exists() else []:
         if f.stem in ('meta', 'personen'):

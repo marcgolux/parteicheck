@@ -100,6 +100,12 @@ try:
     qp_texte.run(OUT)
 except Exception as e:
     print('QP-Volltexte fehlgeschlagen:', repr(e))
+# --- Petitionen seit 2006 (eigene Übersichtsseite), nur bei neuer Quelldatei
+try:
+    import petitionen_import
+    petitionen_import.run(OUT)
+except Exception as e:
+    print('Petitionen fehlgeschlagen:', repr(e))
 # --- Profile aller Abgeordneten (nach QP/Motionen, weil es deren Dateien liest; Fehler stoppen den Import nicht)
 try:
     import abgeordnete_import
