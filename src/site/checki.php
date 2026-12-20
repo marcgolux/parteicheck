@@ -13,7 +13,7 @@ header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex');
 header('X-Content-Type-Options: nosniff');
 
-const CHECKI_TYPEN = ['programm', 'koalition', 'abstimmung', 'motion', 'gesetz', 'frage', 'rede', 'gemeinde', 'statistik', 'budget', 'abgeordneter'];
+const CHECKI_TYPEN = ['programm', 'koalition', 'abstimmung', 'motion', 'gesetz', 'frage', 'rede', 'gemeinde', 'statistik', 'budget', 'abgeordneter', 'petition'];
 const CHECKI_PARTEIEN = ['piraten', 'csv', 'dp', 'lsap', 'adr', 'greng', 'lenk'];
 const CHECKI_LANGS = ['lb', 'de', 'fr'];
 // Gleichwertige Wortanfänge (normalisiert: klein, ohne Akzente). Ein Stichwort, das mit einem davon beginnt, sucht die ganze Gruppe.
@@ -183,7 +183,7 @@ $kontext = '';
 if (preg_match('/#thema-([a-z0-9-]{1,30})$/', $seite, $m) && in_array($m[1], $themenIds, true)) {
     foreach ($stamm['themen'] as $t) if ($t['id'] === $m[1]) $kontext = "Themenseite „{$t['name']}“ (Thema-ID {$t['id']})";
 } elseif (preg_match('#/abgeordnete\.html\#([a-z0-9-]{1,60})$#', $seite, $m)) $kontext = "Profil eines Abgeordneten (ID {$m[1]}, Typ „abgeordneter“)";
-elseif (preg_match('#/(stemmcheck|statistik|gemeinden|abgeordnete)\.html#', $seite, $m)) $kontext = ['stemmcheck' => 'Wahlkompass Stëmmcheck', 'statistik' => 'Statistikseite (STATEC)', 'gemeinden' => 'Gemeindeseite', 'abgeordnete' => 'Übersicht der Abgeordneten'][$m[1]];
+elseif (preg_match('#/(stemmcheck|statistik|gemeinden|abgeordnete|petitionen)\.html#', $seite, $m)) $kontext = ['stemmcheck' => 'Wahlkompass Stëmmcheck', 'statistik' => 'Statistikseite (STATEC)', 'gemeinden' => 'Gemeindeseite', 'abgeordnete' => 'Übersicht der Abgeordneten', 'petitionen' => 'Übersicht der Petitionen (Typ „petition“)'][$m[1]];
 
 // ---------- Zwischenspeicher (nur Fragen ohne Verlauf; gilt bis zum nächsten Datenstand)
 $stand = json_decode((string)@file_get_contents("$KORPUS/stand.json"), true) ?: [];
@@ -244,7 +244,7 @@ $tools = [[
             'typen' => ['type' => 'array', 'items' => ['type' => 'string', 'enum' => CHECKI_TYPEN],
                 'description' => 'programm = Wahlprogramme 2023; koalition = Koalitionsabkommen und Regierungserklärungen 2004–2023; abstimmung = Abstimmungen im Plenum der Chamber mit Stimmen je Partei; '
                     . 'motion = Motionen, Resolutionen, Interpellationen (bis 07/2024); gesetz = Gesetzentwürfe und -vorschläge (bis 07/2024); frage = parlamentarische Fragen (Titel; schriftliche 2013–2025 mit Auszug aus Frage und Antwort); '
-                    . 'rede = Auszüge aus Reden im Plenum (Chamberblietchen, bis ca. 06/2025); gemeinde = Gemeinderatsbeschlüsse und Gemeindewahlen 2023; statistik = STATEC-/Observatoire-Zeitreihen, Anzahl Fragen je Partei; budget = Staatsausgaben, Schulden, Ministerien. Leer = alle.'],
+                    . 'rede = Auszüge aus Reden im Plenum (Chamberblietchen, bis ca. 06/2025); gemeinde = Gemeinderatsbeschlüsse und Gemeindewahlen 2023; statistik = STATEC-/Observatoire-Zeitreihen, Anzahl Fragen je Partei; budget = Staatsausgaben, Schulden, Ministerien; petition = Petitionen an die Chamber 2006–03/2025 (ohne Parteibezug; Status, Unterschriften, Ziel). Leer = alle.'],
             'partei' => ['type' => 'string', 'enum' => CHECKI_PARTEIEN, 'description' => 'Nur Fundstellen dieser Partei'],
             'von_jahr' => ['type' => 'integer'],
             'bis_jahr' => ['type' => 'integer'],
@@ -441,7 +441,7 @@ Parteien (IDs): piraten = Piratepartei, csv = CSV, dp = DP, lsap = LSAP, adr = A
 Legislaturen:
 $leg
 Themen auf der Seite: $themen.
-Links zur Seite: https://parteicheck.lu/<lb|de|fr>/#thema-<thema-id> (Themenseite), /<sprache>/stemmcheck.html (Wahlkompass), /<sprache>/statistik.html, /<sprache>/gemeinden.html, /<sprache>/abgeordnete.html#<id> (Profil eines Abgeordneten, Typ „abgeordneter“: Kennzahlen je Legislatur).
+Links zur Seite: https://parteicheck.lu/<lb|de|fr>/#thema-<thema-id> (Themenseite), /<sprache>/stemmcheck.html (Wahlkompass), /<sprache>/statistik.html, /<sprache>/gemeinden.html, /<sprache>/abgeordnete.html#<id> (Profil eines Abgeordneten, Typ „abgeordneter“: Kennzahlen je Legislatur), /<sprache>/petitionen.html#<nr> (Petition, Typ „petition“).
 Datenbestand (Fundstellen je Typ): $typen. Wahlprogramme bisher nur 2023 und nur ausgewählte Themen; Motionen und Gesetzentwürfe nur bis Juli 2024; Reden bis ca. Juni 2025; Abstimmungen und Fragen aktuell (täglich).
 TXT;
 }

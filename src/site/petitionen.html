@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{t:pe_title}} – Parteicheck</title>
+<meta name="description" content="{{t:pe_meta}}">
+<link href="/fonts/libre-franklin.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4effb,#15101d);--card:light-dark(#fdfbff,#211a2c);--ink:light-dark(#1d1330,#efe9f7);--mute:light-dark(#5b5070,#b3a8c6);--line:light-dark(#ddd2ef,#3a2e4d);--acc:light-dark(#482a7a,#c4a8f0);--pir:light-dark(#efe6fb,#2f2342);--hd:#482a7a;--ok:light-dark(#1d6b35,#8fd6a3);--bad:light-dark(#a1262b,#ff9a9a);--c1:#7a3fc4;--c2:#4f8fd6;--c3:#b9a7d3;--c4:#d98a8a;--c5:#c9c2d4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif}
+header{background:var(--hd);color:#fff;padding:18px 20px}
+header .in{max-width:1180px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header img{height:44px;width:auto;background:#fff;border-radius:6px;padding:3px}
+header img.pir{height:20px;padding:1px;border-radius:50%;vertical-align:-5px;margin-right:6px}
+header img.chd{height:52px;background:none;padding:0;border-radius:0}
+header a{color:#fff}
+header nav.main{margin-left:auto;display:flex;gap:14px;font-weight:600;flex-wrap:wrap}
+main{max-width:1180px;margin:0 auto;padding:20px}
+h1{font-weight:800;font-size:clamp(1.6rem,3.5vw,2.4rem);line-height:1.15;margin:.2em 0 .3em}
+h2{font-weight:800;font-size:1.2rem;margin:1.4em 0 .4em}
+.lead{max-width:860px;color:var(--mute);margin:0 0 14px}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.kachel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.kachel b{display:block;font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--acc)}
+.kachel span{font-size:.85rem;color:var(--mute)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.box svg{width:100%;height:auto;display:block}
+.box svg text{fill:var(--mute);font-size:11px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;color:var(--mute);margin-top:6px}
+.chip{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.themen{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.themen button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 11px;min-height:32px;cursor:pointer}
+.themen button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#1d1330);font-weight:700}
+.themen button small{opacity:.75;margin-left:4px}
+.filter{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0;font-size:.9rem}
+.filter select,.filter input{font:inherit;font-size:.9rem;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:34px}
+.filter input[type=search]{min-width:240px;flex:1}
+.anz{color:var(--mute);font-size:.88rem;margin:6px 0}
+.pet{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c5);border-radius:10px;padding:9px 12px;margin:8px 0;overflow-wrap:anywhere}
+.pet.schwelle_ja{border-left-color:var(--c1)}
+.pet.abgeschlossen,.pet.zulaessig{border-left-color:var(--c2)}
+.pet.unzulaessig{border-left-color:var(--c4)}
+.pet.laeuft{border-left-color:#e5a50b}
+.pet .kopf{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.8rem;color:var(--mute);align-items:center}
+.pet .kopf b{color:var(--ink)}
+.pet .t{font-weight:700;margin:3px 0;white-space:pre-line}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;border-radius:5px;padding:1px 6px;line-height:1.35;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+.badge.schwelle_ja{border-color:var(--c1);color:var(--c1)}
+.badge.unzulaessig{border-color:var(--bad);color:var(--bad)}
+.badge.th{border-color:var(--acc);color:var(--acc);cursor:pointer;font:inherit;font-size:.72rem;font-weight:700}
+.sig{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--mute);margin:4px 0}
+.sig .bar{flex:0 1 260px;height:8px;background:var(--bg);border:1px solid var(--line);border-radius:4px;position:relative;overflow:hidden}
+.sig .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--c1)}
+.sig .bar u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.5}
+.pet details summary{cursor:pointer;color:var(--acc);font-size:.84rem}
+.pet .txt{font-size:.88rem;white-space:pre-line;margin:4px 0}
+.pet .txt h4{margin:6px 0 2px;font-size:.85rem}
+.pet .lk{font-size:.8rem;margin-top:4px}
+.pet .lk a,.hinweis a{color:var(--acc)}
+.mehr{font:inherit;border:1px solid var(--acc);background:var(--card);color:var(--acc);border-radius:8px;padding:8px 16px;cursor:pointer;font-weight:700;margin:8px 0}
+.regeln{font-size:.92rem;color:var(--mute);max-width:900px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:14px 0}
+.regeln summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.regeln ul{margin:.4em 0 .2em 1.1em;padding:0}
+.zwei{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start}
+@media (max-width:860px){.zwei{grid-template-columns:1fr}}
+.top li{margin:4px 0;font-size:.9rem}
+.top li small{color:var(--mute)}
+.top button{font:inherit;background:none;border:0;color:var(--acc);cursor:pointer;padding:0;text-align:left;text-decoration:underline}
+.hinweis{font-size:.85rem;color:var(--mute)}
+footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a href="{{link:index.html}}"><img class="chd" src="../chamber.svg" alt="parteicheck.lu – Chambre des Députés"></a>
+<div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem"><img class="pir" src="../logo.png" alt="Sensibilité Politique Piraten" title="Sensibilité Politique Piraten">{{t:pe_title}}</div></div>
+<nav class="main"><a href="{{link:index.html}}">{{t:pe_nav_start}}</a>{{ifpage:abgeordnete.html}}<a href="{{link:abgeordnete.html}}">{{t:ab_nav}}</a>{{/ifpage}}{{ifpage:agenda.html}}<a href="{{link:agenda.html}}">{{t:nav_agenda}}</a>{{/ifpage}}<a href="{{link:petitionen.html}}" aria-current="page">{{t:nav_petitionen}}</a>{{ifpage:presse.html}}<a href="{{link:presse.html}}">{{t:nav_presse}}</a>{{/ifpage}}</nav>
+{{langswitch}}
+</div></header>
+<main>
+<h1>{{t:pe_h1}}</h1>
+<p class="lead">{{t:pe_lead}}</p>
+<div class="kacheln" id="kacheln" aria-live="polite"><div class="kachel"><span>{{t:loading}}</span></div></div>
+<div class="zwei">
+<section class="box"><h2 style="margin-top:0">{{t:pe_chart_h}}</h2><div id="chart"></div><div class="leg" id="leg"></div></section>
+<section class="box"><h2 style="margin-top:0">{{t:pe_top_h}}</h2><ol class="top" id="top"></ol></section>
+</div>
+<h2>{{t:pe_list_h}}</h2>
+<div class="themen" id="themen" role="group" aria-label="{{t:pe_themes}}"></div>
+<div class="filter">
+<input type="search" id="suche" placeholder="{{t:pe_search}}" aria-label="{{t:pe_search}}" autocomplete="off">
+<label>{{t:pe_status}} <select id="status"></select></label>
+<label>{{t:pe_year}} <select id="jahr"></select></label>
+<label>{{t:pe_sort}} <select id="sort"><option value="d">{{t:pe_sort_date}}</option><option value="s">{{t:pe_sort_sig}}</option></select></label>
+</div>
+<p class="anz" id="anz"></p>
+<div id="liste"></div>
+<button type="button" class="mehr" id="mehr" hidden>{{t:pe_more}}</button>
+<details class="regeln"><summary>{{t:pe_rules_h}}</summary><ul>
+<li>{{t:pe_rule_src}}</li><li>{{t:pe_rule_types}}</li><li>{{t:pe_rule_themes}}</li><li>{{t:pe_rule_privacy}}</li><li>{{t:pe_rule_stand}}</li></ul></details>
+</main>
+<footer id="fuss"></footer>
+<script>
+const T = /*I18N*/null;
+const S = /*STAMM*/null;
+const LANG = document.documentElement.lang;
+/* Sicherheit: kein innerHTML. DOM nur über h()/s(), Fremddaten (Titel, Texte, Vereinsnamen) nur als Textknoten. */
+const tx = (k, o = {}) => String(T[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => o[x] ?? '');
+const safeUrl = u => /^https?:\/\/[^\s"'<>]+$/i.test(String(u ?? '').trim()) ? String(u).trim() : null;
+function setKids(el, ...kids) { el.replaceChildren(...kids.flat(9).filter(c => c != null && c !== false)); }
+function h(tag, a, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(a || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'href') { const u = /^(#|\.\.\/|\/(?!\/))[\w\/.#%-]*$/.test(String(v)) ? v : safeUrl(v); if (u) e.setAttribute('href', u); }
+    else if (k === 'style') e.style.cssText = v;
+    else if (k === 'click') e.addEventListener('click', v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat(9)) if (c != null && c !== false) e.append(c instanceof Node ? c : String(c));
+  return e;
+}
+const NS = 'http://www.w3.org/2000/svg';
+function s(tag, a, ...kids) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(a || {})) if (v != null) e.setAttribute(k, v);
+  for (const c of kids.flat(9)) if (c != null && c !== false) e.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return e;
+}
+const norm = x => String(x || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const NF = new Intl.NumberFormat(LANG === 'fr' ? 'fr-FR' : 'de-DE');
+const dt = d => d ? String(d).slice(0, 10).split('-').reverse().join('.') : '';
+const SCHWELLE = 4500;   // Unterschriften für eine öffentliche Debatte (Règlement de la Chambre, seit 2014)
+const THN = th => th['name_' + LANG] || th.name;
+const TH = {}; (S.themen || []).forEach(t => TH[t.id] = t);
+// Statusgruppen für Diagramm und Farbe
+const GRP = [['schwelle_ja', 'var(--c1)'], ['erledigt', 'var(--c2)'], ['umgewandelt', 'var(--c3)'], ['unzulaessig', 'var(--c4)'], ['sonst', 'var(--c5)']];
+const grp = st => st === 'schwelle_ja' ? 'schwelle_ja' : (st === 'abgeschlossen' || st === 'zulaessig' || st === 'schwelle_nein') ? 'erledigt' : st === 'umgewandelt' ? 'umgewandelt' : st === 'unzulaessig' ? 'unzulaessig' : 'sonst';
+const PURL = nr => LANG === 'lb' ? 'https://www.petitiounen.lu/lb/petitioun/' + nr : 'https://www.petitiounen.lu/' + (LANG === 'fr' ? 'fr' : 'de') + '/petition/' + nr;
+let D = null, ROWS = [], TXT = {}, SHOWN = 50;
+const FIL = {th: '', st: '', y: '', q: '', sort: 'd'};
+const sig = r => r.so + r.sp;
+
+function kacheln() {
+  const pub = ROWS.filter(r => r.typ === 'oeffentlich'), ja = ROWS.filter(r => r.st === 'schwelle_ja');
+  const unz = ROWS.filter(r => r.st === 'unzulaessig').length;
+  const k = (n, t) => h('div', {class: 'kachel'}, h('b', {}, n), h('span', {}, t));
+  setKids(document.getElementById('kacheln'),
+    k(NF.format(ROWS.length), tx('pe_k_all', {v: D.von.slice(0, 4), b: D.bis.slice(0, 4)})),
+    k(NF.format(pub.length), tx('pe_k_pub')),
+    k(NF.format(ja.length), tx('pe_k_debate', {n: NF.format(SCHWELLE)})),
+    k(Math.round(100 * unz / ROWS.length) + ' %', tx('pe_k_inadm')),
+    k(NF.format(pub.reduce((a, r) => a + sig(r), 0)), tx('pe_k_sig')));
+}
+
+function chart() {
+  const by = {};
+  ROWS.forEach(r => { const y = r.d.slice(0, 4); if (!y) return; (by[y] = by[y] || {})[grp(r.st)] = (by[y]?.[grp(r.st)] || 0) + 1; });
+  const ys = Object.keys(by).filter(y => y >= '2014').sort();
+  const max = Math.max(...ys.map(y => Object.values(by[y]).reduce((a, b) => a + b, 0)));
+  const W = 560, H = 230, L = 34, B = 22, bw = (W - L) / ys.length;
+  const g = s('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': tx('pe_chart_h')});
+  const sc = v => (H - B) * v / max;
+  for (let t = 0; t <= max; t += max > 400 ? 100 : 50) g.append(s('line', {x1: L, x2: W, y1: H - B - sc(t), y2: H - B - sc(t), stroke: 'currentColor', 'stroke-opacity': .12}), s('text', {x: L - 4, y: H - B - sc(t) + 4, 'text-anchor': 'end'}, t));
+  ys.forEach((y, i) => {
+    let acc = 0; const x = L + i * bw + 2;
+    const tot = Object.values(by[y]).reduce((a, b) => a + b, 0);
+    const gr = s('g', {}, s('title', {}, `${y}: ${tot} – ` + GRP.filter(([k]) => by[y][k]).map(([k]) => tx('pe_g_' + k) + ' ' + by[y][k]).join(', ')));
+    GRP.forEach(([k, c]) => { const v = by[y][k] || 0; if (!v) return; gr.append(s('rect', {x, width: bw - 4, y: H - B - sc(acc + v), height: sc(v), fill: c})); acc += v; });
+    gr.append(s('text', {x: x + (bw - 4) / 2, y: H - 6, 'text-anchor': 'middle'}, "'" + y.slice(2)));
+    g.append(gr);
+  });
+  setKids(document.getElementById('chart'), g);
+  setKids(document.getElementById('leg'), GRP.map(([k, c]) => h('span', {}, h('i', {class: 'chip', style: 'background:' + c}), tx('pe_g_' + k))), h('span', {}, tx('pe_chart_note', {j: ys[0] || ''})));
+}
+
+function topListe() {
+  const t = ROWS.filter(r => sig(r) > 0).sort((a, b) => sig(b) - sig(a)).slice(0, 10);
+  setKids(document.getElementById('top'), t.map(r => h('li', {}, h('button', {type: 'button', click: () => zeige(r.nr)}, r.titel.split('\n')[0].slice(0, 110)), ' ', h('small', {}, `${NF.format(sig(r))} · ${r.d.slice(0, 4)}`))));
+}
+
+function zeige(nr) {
+  FIL.th = ''; FIL.st = ''; FIL.y = ''; FIL.q = '#' + nr;
+  document.getElementById('suche').value = '#' + nr; document.getElementById('status').value = ''; document.getElementById('jahr').value = '';
+  themen(); liste(true); document.getElementById('liste').scrollIntoView({behavior: 'smooth'});
+}
+
+function themen() {
+  const n = {}; ROWS.forEach(r => r.th.forEach(t => n[t] = (n[t] || 0) + 1));
+  const b = (id, label, c) => h('button', {type: 'button', 'aria-pressed': String(FIL.th === id), click: () => { FIL.th = FIL.th === id && id ? '' : id; themen(); liste(true); }}, label, c != null ? h('small', {}, NF.format(c)) : null);
+  setKids(document.getElementById('themen'), b('', tx('pe_all_themes')), (S.themen || []).filter(t => n[t.id]).map(t => b(t.id, THN(t), n[t.id])), b('-', tx('pe_no_theme'), ROWS.filter(r => !r.th.length).length));
+}
+
+function selects() {
+  const st = document.getElementById('status');
+  setKids(st, h('option', {value: ''}, tx('pe_all')), GRP.map(([k]) => h('option', {value: k}, tx('pe_g_' + k))));
+  const ys = [...new Set(ROWS.map(r => r.d.slice(0, 4)).filter(Boolean))].sort().reverse();
+  setKids(document.getElementById('jahr'), h('option', {value: ''}, tx('pe_all')), ys.map(y => h('option', {value: y}, y)));
+}
+
+function passt(r) {
+  if (FIL.th === '-' ? r.th.length : FIL.th && !r.th.includes(FIL.th)) return false;
+  if (FIL.st && grp(r.st) !== FIL.st) return false;
+  if (FIL.y && !r.d.startsWith(FIL.y)) return false;
+  if (FIL.q) {
+    const q = norm(FIL.q).trim();
+    if (/^#\d+$/.test(q)) return '#' + r.nr === q;
+    if (!q.split(/\s+/).every(w => r.n.includes(w))) return false;
+  }
+  return true;
+}
+
+async function texte(nr) {
+  const b = Math.floor(nr / 100);
+  if (!TXT[b]) TXT[b] = fetch('../data/chd/petitionen/' + b + '.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  return (await TXT[b])[String(nr)];
+}
+
+function karte(r) {
+  const g = grp(r.st), tot = sig(r);
+  const kids = [h('div', {class: 'kopf'}, h('b', {}, 'n° ' + r.nr), dt(r.d), h('span', {class: 'badge ' + (r.st === 'schwelle_ja' ? 'schwelle_ja' : r.st === 'unzulaessig' ? 'unzulaessig' : '')}, tx('pe_st_' + r.st)), h('span', {}, tx(r.typ === 'oeffentlich' ? 'pe_typ_pub' : 'pe_typ_ord')),
+    r.th.filter(t => TH[t]).map(t => h('button', {type: 'button', class: 'badge th', click: () => { FIL.th = t; themen(); liste(true); }}, THN(TH[t])))),
+    h('div', {class: 't'}, r.titel)];
+  if (r.typ === 'oeffentlich' && tot) kids.push(h('div', {class: 'sig'}, h('span', {class: 'bar', title: tx('pe_sig_t', {n: NF.format(SCHWELLE)})}, h('i', {style: `width:${Math.min(100, 100 * tot / (2 * SCHWELLE))}%`}), h('u', {style: 'left:50%'})), tx('pe_sig', {n: NF.format(tot), o: NF.format(r.so), p: NF.format(r.sp)})));
+  if (r.ve) kids.push(h('div', {class: 'kopf'}, tx('pe_assoc', {v: r.ve})));
+  if (D.mit.has(r.nr)) {
+    const box = h('div', {class: 'txt'}, tx('loading'));
+    const det = h('details', {}, h('summary', {}, tx('pe_text')), box);
+    det.addEventListener('toggle', async () => {
+      if (!det.open || det.dataset.ok) return; det.dataset.ok = '1';
+      const t = await texte(r.nr);
+      setKids(box, t ? [t.z ? [h('h4', {}, tx('pe_goal')), t.z] : null, t.b ? [h('h4', {}, tx('pe_reason')), t.b] : null] : tx('pe_text_none'));
+    });
+    kids.push(det);
+  }
+  kids.push(h('div', {class: 'lk'}, h('a', {href: PURL(r.nr), target: '_blank', rel: 'noopener'}, tx('pe_on_site') + ' ↗')));
+  return h('article', {class: 'pet ' + (g === 'erledigt' ? 'abgeschlossen' : r.st)}, kids);
+}
+
+function liste(neu) {
+  if (neu) SHOWN = 50;
+  let rs = ROWS.filter(passt);
+  if (FIL.sort === 's') rs = rs.slice().sort((a, b) => sig(b) - sig(a) || b.d.localeCompare(a.d));
+  setKids(document.getElementById('anz'), tx(rs.length === ROWS.length ? 'pe_count' : 'pe_count_f', {n: NF.format(rs.length), a: NF.format(ROWS.length)}));
+  setKids(document.getElementById('liste'), rs.slice(0, SHOWN).map(karte));
+  const m = document.getElementById('mehr'); m.hidden = rs.length <= SHOWN; m.textContent = tx('pe_more_n', {n: NF.format(Math.min(50, rs.length - SHOWN))});
+}
+
+document.getElementById('mehr').addEventListener('click', () => { SHOWN += 50; liste(false); });
+let sT; document.getElementById('suche').addEventListener('input', e => { clearTimeout(sT); sT = setTimeout(() => { FIL.q = e.target.value.trim(); liste(true); }, 200); });
+document.getElementById('status').addEventListener('change', e => { FIL.st = e.target.value; liste(true); });
+document.getElementById('jahr').addEventListener('change', e => { FIL.y = e.target.value; liste(true); });
+document.getElementById('sort').addEventListener('change', e => { FIL.sort = e.target.value; liste(true); });
+
+function fuss() {
+  setKids(document.getElementById('fuss'), h('p', {}, tx('pe_foot', {s: dt(D.quelle_stand)}), ' ', h('a', {href: 'https://data.public.lu/fr/datasets/liste-des-petitions/', target: '_blank', rel: 'noopener'}, 'data.public.lu ↗')), h('p', {}, h('a', {href: '../' + LANG + '/index.html#impressum'}, tx('nav_impressum'))));
+}
+
+fetch('../data/chd/petitionen.json').then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
+  if (!d) { setKids(document.getElementById('kacheln'), h('div', {class: 'kachel'}, h('span', {}, tx('pe_nodata')))); return; }
+  D = d; D.mit = new Set(d.mit_text || []);
+  ROWS = d.petitionen.map(x => ({nr: x[0], d: x[1] || '', titel: String(x[2] || ''), typ: x[3], st: x[4], so: +x[5] || 0, sp: +x[6] || 0, ve: x[7] || '', la: x[8] || '', th: Array.isArray(x[9]) ? x[9] : []}));
+  ROWS.forEach(r => r.n = norm(r.nr + ' ' + r.titel + ' ' + r.ve));
+  kacheln(); chart(); topListe(); themen(); selects(); fuss();
+  const m = /^#(\d+)$/.exec(location.hash); if (m) zeige(+m[1]); else liste(true);
+});
+</script>
+</body>
+</html>
