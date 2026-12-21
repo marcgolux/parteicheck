@@ -188,6 +188,17 @@ def build(src, out, d):
                 {'titel': r.get('titel'), 'thema': r.get('thema'), 'einheit': r.get('einheit'), 'hinweis': r.get('hinweis'), 'quelle': r.get('quelle'),
                  'werte': r.get('werte'), 'url': r.get('url')})
 
+    # Einwohner je Gemeinde (einwohner.html): RNPP aktuell + STATEC 1. Januar
+    ew = _load(data / 'statec/einwohner.json')
+    if ew:
+        k = ew.get('kantone', {})
+        for g in ew.get('gemeinden', []):
+            add('statistik', '', '', f"{g['fr']} {g['lb']} einwohner habitants awunner population gemeinde commune {k.get(g['kanton'], '')} {g['wb']} statec rnpp",
+                {'titel': f"Einwohner {g['fr']} ({g['lb']})", 'kanton': k.get(g['kanton']), 'wahlbezirk': g['wb'],
+                 'einwohner': g.get('ew'), 'stand': ew.get('stand_rnpp'), 'minderjaehrige': g.get('minder'), 'flaeche_km2': g.get('km2'),
+                 'statec_1_januar': g.get('statec'), 'quelle': 'RNPP (CTIE, data.public.lu) und STATEC LUSTAT DF_X021',
+                 'url': 'https://parteicheck.lu/lb/einwohner.html'})
+
     # Staatsfinanzen
     for name, titel in (('cofog', 'Staatsausgaben nach Aufgabe (COFOG)'), ('schulden', 'Staatsschulden')):
         b = _load(data / f'budget/{name}.json')
