@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="lb">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ëffentlechen Transport – Parteicheck</title>
+<meta name="description" content="Wien kritt wéi vill Staatsgeld fir Bus, Zuch an Tram zu Lëtzebuerg? CFL, Luxtram, AVL, TICE, privat RGTR-Betreiber – Budgetszuele säit 2014 a Fahrplangstatistik pro Linn.">
+<link href="/fonts/libre-franklin.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4effb,#15101d);--card:light-dark(#fdfbff,#211a2c);--ink:light-dark(#1d1330,#efe9f7);--mute:light-dark(#5b5070,#b3a8c6);--line:light-dark(#ddd2ef,#3a2e4d);--acc:light-dark(#482a7a,#c4a8f0);--pir:light-dark(#efe6fb,#2f2342);--hd:#482a7a;--warn:light-dark(#8a5a00,#f2c060)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif}
+header{background:var(--hd);color:#fff;padding:18px 20px}
+header .in{max-width:1180px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header img{height:44px;width:auto;background:#fff;border-radius:6px;padding:3px}
+header img.pir{height:20px;padding:1px;border-radius:50%;vertical-align:-5px;margin-right:6px}
+header img.chd{height:52px;background:none;padding:0;border-radius:0}
+header a{color:#fff}
+header nav.main{margin-left:auto;display:flex;gap:14px;font-weight:600;flex-wrap:wrap}
+main{max-width:1180px;margin:0 auto;padding:20px}
+h1{font-weight:800;font-size:clamp(1.6rem,3.5vw,2.4rem);line-height:1.15;margin:.2em 0 .3em}
+h2{font-weight:800;font-size:1.2rem;margin:1.6em 0 .4em;border-bottom:2px solid var(--acc);padding-bottom:4px}
+.lead{max-width:820px;color:var(--mute);margin:0 0 14px}
+.regeln{font-size:.92rem;color:var(--mute);max-width:900px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.regeln summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.regeln ul{margin:.4em 0 .2em 1.1em;padding:0}
+.sel{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;align-items:end}
+.sel label{display:flex;flex-direction:column;font-size:.8rem;color:var(--mute);gap:2px}
+.sel select,.sel input{font:inherit;font-size:.92rem;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:160px;min-height:36px}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:8px 0}
+.kachel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.kachel b{display:block;font-size:1.35rem;font-variant-numeric:tabular-nums}
+.kachel small{color:var(--mute);display:block}
+.bars{display:grid;grid-template-columns:minmax(150px,260px) 1fr minmax(100px,auto);gap:4px 10px;align-items:center;margin:8px 0}
+.bars .p{font-weight:600;font-size:.92rem}
+.bars .p small{display:block;font-weight:400;color:var(--mute);font-size:.75rem}
+.bars .bar{height:18px;border-radius:0 4px 4px 0;min-width:2px}
+.bars .v{font-variant-numeric:tabular-nums;font-size:.9rem;text-align:right}
+.bars details{grid-column:1/-1;font-size:.82rem;color:var(--mute);margin:-2px 0 6px}
+.bars details summary{cursor:pointer}
+.bars details a,.regeln a{color:var(--acc)}
+.sel input[type=checkbox]{min-width:0;min-height:0;width:18px;height:18px}
+.bars details li{font-variant-numeric:tabular-nums}
+.art{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:0 7px;margin-left:6px;border:1px solid currentColor;color:var(--mute)}
+.art.vote,.art.projet{color:var(--warn)}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;position:relative}
+.chart svg{width:100%;height:auto;display:block}
+.chart .tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:.82rem;box-shadow:0 2px 8px #0003;display:none;min-width:190px;z-index:2}
+.legende{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.legende button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:3px 10px;cursor:pointer}
+.legende button[aria-pressed=false]{opacity:.45}
+.chip{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.filter button{font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 11px;cursor:pointer;min-height:32px}
+.filter button[aria-pressed=true]{background:var(--acc);color:light-dark(#fff,#15101d);border-color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:.86rem;font-variant-numeric:tabular-nums}
+th,td{padding:4px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,td.l,th.l{text-align:left}
+td.l{white-space:normal;min-width:220px}
+thead th{position:sticky;top:0;background:var(--bg);cursor:pointer}
+thead th[aria-sort]::after{content:" ▾";color:var(--acc)}
+.tw{overflow:auto;max-width:100%;max-height:70vh;margin:6px 0;border:1px solid var(--line);border-radius:10px}
+.netz{display:inline-block;font-size:.72rem;font-weight:700;border-radius:4px;padding:0 5px;color:#fff}
+.hinweis{background:var(--card);border:1px dashed var(--acc);border-radius:10px;padding:10px 14px;max-width:900px}
+.src{font-size:.8rem;color:var(--mute)}
+.src a{color:var(--acc)}
+.leer{color:var(--mute);font-style:italic}
+@media(max-width:640px){.bars{grid-template-columns:1fr auto}.bars .p{grid-column:1/-1}}
+footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
+footer a{color:var(--acc)}
+</style>
+<link rel="alternate" hreflang="lb" href="https://parteicheck.lu/lb/transport.html"><link rel="alternate" hreflang="de" href="https://parteicheck.lu/de/transport.html"><link rel="alternate" hreflang="fr" href="https://parteicheck.lu/fr/transport.html">
+<script src="/assets/site.js?v=a425cf5887" defer></script>
+<link rel="stylesheet" href="/checki.css?v=8c1e047d26"><script src="/checki.js?v=70da7b2ff4" defer></script>
+</head>
+<body>
+<header><div class="in">
+<a href="index.html"><img class="chd" src="../chamber.svg" alt="parteicheck.lu – Chambre des Députés"></a>
+<div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem"><img class="pir" src="../logo.png" alt="Sensibilité Politique Piraten" title="Sensibilité Politique Piraten">Ëffentlechen Transport</div></div>
+<nav class="main"><a href="index.html">Start</a><a href="statistik.html">Statistik</a><a href="transport.html" aria-current="page">Ëffentlechen Transport</a></nav>
+<nav class="langsw" aria-label="Sprooch / Sprache / Langue" style="display:flex;gap:6px;margin-top:10px"><a href="../lb/transport.html" hreflang="lb" lang="lb" title="Lëtzebuergesch" aria-current="true">LB</a><a href="../de/transport.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="../fr/transport.html" hreflang="fr" lang="fr" title="Français">FR</a></nav><style>.langsw a{font:600 13px/1 system-ui,sans-serif;padding:5px 8px;border:1px solid currentColor;border-radius:4px;color:inherit;text-decoration:none;opacity:.75}.langsw a[aria-current]{opacity:1;background:#fff;color:#482a7a}</style>
+</div></header>
+<main>
+<h1>Ëffentlechen Transport: wie kritt wat?</h1>
+<p class="lead">De Staat bezillt all Joer wäit iwwer eng Milliard Euro fir Bus, Zuch an Tram. Hei steet, u wien d&#x27;Suen ginn – CFL, Luxtram, Stadbusser vun der Stad Lëtzebuerg, TICE, privat Busentreprisen am RGTR, Schülertransport, Adapto –, wéi sech dat säit 2014 entwéckelt huet a wat de Fahrplang pro Linn bitt.</p>
+<details class="regeln"><summary>Methodik a Quellen</summary><ul>
+<li>Quell vun de Montanten: d&#x27;Budgetsdateie vum Finanzministère op data.public.lu (Budget 2016 bis 2027, CC0). All Datei huet de Budget vum Joer, de gestëmmte Budget vum Joer virdrun an déi ausgefouert Zuelen („Compte provisoire“) vun zwee Joer virdrun.</li><li>Pro Joer gëtt déi bescht Zuel gewisen: ausgefouert, soss gestëmmte Budget, soss Projet. Fir 2022 sinn et keng ausgefouert Zuelen an den Dateien, do steet de gestëmmte Budget.</li><li>All Budgetsartikel vum Mobilitéitsministère gëtt iwwer säi Wuertlaut engem Empfänger zougeuerdnet. Ënner all Balken stinn d&#x27;Artikele mat Nummer an Originaltext.</li><li>Net dran: Personal- a Verwaltungskäschte vum Ministère an der Transportverwaltung, Investitiounen a Stroossen, P&amp;R a Garen ausserhalb vum Eisebunnsfong, souwéi d&#x27;Billjeesrecetten (säit 1.3.2020 ass den ÖT am Land gratis).</li><li>„Eisebunnsfong“ ass d&#x27;Zouféierung un de Fonds du rail, aus deem virun allem Bau an Ënnerhalt vum Schinnennetz (Netzbedreiwer CFL) bezuelt ginn. Wat de Fong an engem Joer tatsächlech ausgëtt, kann dovun ofwäichen.</li><li>Linnen: offiziellen Fahrplang (GTFS) vun der Administration des transports publics op data.public.lu (CC0), all Woch aktualiséiert. Pro Linn gëtt en typeschen Dënschdeg, Samschdeg a Sonndeg ausgewäert (deen heefegste Fahrplangdag an der Gëltegkeetszäit).</li><li>Takt = mëttleren Ofstand vun den Departen an der méi staark bedéngter Richtung (Spëtzt 7–9 Auer, Dag 9–16 Auer, Owend 20–23 Auer), gemooss un der Startarrêt vun all Fahrt; Variante vun enger Linn zielen zesummen. Mat manner wéi zwou Fahrten an der Zäitfënster steet keen Takt.</li><li>Regierungen an zoustänneg Ministere déngen der zäitlecher Aordnung, net als Ursaach. All Parteien no deene selwechte Reegelen; d&#x27;Säit ass en Offer vun der Sensibilité Politique Piraten.</li></ul></details>
+
+<div class="kacheln" id="kacheln"></div>
+
+<h2 id="wer">Wie kritt wéi vill?</h2>
+<div class="sel"><label>Joer<select autocomplete="off" id="jahr"></select></label></div>
+<div class="bars" id="bars"></div>
+<p class="src" id="barsrc"></p>
+
+<h2 id="verlauf">Entwécklung säit 2014</h2>
+<div class="legende" id="leg" role="group"></div>
+<div class="chart" id="chart"><svg id="svg" viewBox="0 0 900 380" role="img" aria-labelledby="verlauf"></svg><div class="tip" id="tip"></div></div>
+<p class="src">Gestapelte Balken a Milliounen Euro; blass Balken = nach keng ausgefouert Zuelen. Klick op e Joer weist d&#x27;Opdeelung uewen. Empfänger an der Legend an- an ausblenden.</p>
+
+<h2 id="rgtr">Privat Busfirmen: wie kritt wat?</h2>
+<div id="rgtrbox"></div>
+
+<h2 id="linien">Linnen: Fahrten, Takt, Betribszäiten</h2>
+<p class="lead" id="linlead"></p>
+<div class="filter" id="netzf" role="group"></div>
+<div class="sel"><label>Sich<input type="search" id="such" autocomplete="off" placeholder="Linn oder Uertschaft"></label>
+<label>Dag<select autocomplete="off" id="tag"><option value="werktag">Wochendag (Dë)</option><option value="samstag">Samschdeg</option><option value="sonntag">Sonndeg</option></select></label></div>
+<div class="tw"><table id="ltab"></table></div>
+<p class="src" id="linsrc"></p>
+
+<h2 id="puenktlichkeit">Pünktlechkeet a Retarden</h2>
+<div class="hinweis">Am Gaang. Echtzäitdate gëtt et nëmmen iwwer d&#x27;Departs-API vu mobiliteit.lu (CC BY 4.0, Schlëssel bei der Administration des transports publics). Soubal den Zougang do ass, ginn d&#x27;Departen un de wichtegste Kniet reegelméisseg ofgefrot an doraus Pünktlechkeet an Ausfäll pro Linn berechent.</div>
+</main>
+<aside class="pc-ad" aria-label="Annonce" style="max-width:1100px;margin:18px auto;padding:0 max(5vw,16px)"><a href="https://news24.lu" target="_blank" rel="sponsored noopener" style="display:flex;gap:10px;align-items:center;border:1px solid #ddd5ea;border-radius:6px;padding:10px 14px;text-decoration:none;color:inherit;font:15px/1.4 system-ui,sans-serif"><small style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;opacity:.6">Annonce</small><b style="color:#482a7a">news24.lu</b><span>Aktualitéit aus Lëtzebuerg, all Dag.</span></a></aside>
+<footer id="fuss"></footer>
+<script src="transport.js?v=275ce66423"></script>
+</body>
+</html>
