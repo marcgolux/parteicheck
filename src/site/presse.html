@@ -71,6 +71,16 @@ table.ub td.n,table.ub th.n{text-align:right;font-variant-numeric:tabular-nums}
 .ubl li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-bottom:5px}
 .ubl a{color:var(--ink)}
 .src a{color:var(--mute)}
+.ph-kopf{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:8px 0}
+.ph-sum{font-size:1.05rem}.ph-sum b{font-size:1.5rem;color:var(--acc)}
+.ph-bars{display:block;width:100%;max-width:900px;height:auto;margin:6px 0 2px}
+.ph-bars rect{cursor:pointer}
+.ph-bars text{font:11px "Libre Franklin",system-ui,sans-serif;fill:var(--mute)}
+table.ub td.ph-reg,table.ub th.ph-reg{font-size:.8rem;color:var(--mute)}
+.ph-up,.ph-dn{color:inherit}
+.ph-sp{vertical-align:middle}
+.ph-hl{background:var(--pir)}
+.ph-info{font-size:.88rem;margin:4px 0 8px;padding:6px 10px;border-left:3px solid var(--acc);background:var(--card);border-radius:4px}
 footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
 </style>
 </head>
@@ -108,6 +118,7 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 </div>
 <div class="sel"><label class="chk"><input type="checkbox" id="fnah"> {{t:pr_f_nah}}</label><label class="chk"><input type="checkbox" id="ffrei"> {{t:pr_f_frei}}</label></div>
 <div class="stat" id="stat"></div>
+<div class="ph-info" id="phinfo" hidden></div>
 <p class="anz" id="anz">{{t:loading}}</p>
 <div id="liste"></div>
 <button class="mehr" id="mehr" type="button" hidden>{{t:pr_more}}</button>
@@ -116,6 +127,15 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 <p class="lead">{{t:pr_ub_lead}}</p>
 <div id="ub"></div>
 <details class="regeln"><summary>{{t:pr_ub_meth_h}}</summary><p>{{t:pr_ub_meth}}</p></details>
+
+<h2 id="pressehilfe">{{t:ph_h}}</h2>
+<p class="lead">{{t:ph_lead}}</p>
+<div class="ph-kopf"><div class="sel" style="margin:0"><label>{{t:ph_jahr}}<select id="phj"></select></label></div><div class="ph-sum" id="phsum"></div></div>
+<svg class="ph-bars" id="phbars" role="img" aria-label="{{t:ph_bars_l}}"></svg>
+<p class="src">{{t:ph_bars_hint}}</p>
+<div style="overflow-x:auto"><table class="ub" id="phtab"></table></div>
+<p class="src" id="phweg"></p>
+<details class="regeln"><summary>{{t:ph_meth_h}}</summary><p>{{t:ph_meth_1}}</p><p>{{t:ph_meth_2}}</p><p id="phquelle"></p></details>
 </main>
 <footer id="fuss"></footer>
 <script>
@@ -134,20 +154,22 @@ const pname = id => P[id]?.name || ({kpl:'KPL',fokus:'FOKUS',konservativ:'Déi K
 const pcol = id => col(P[id]?.farbe || '#888');
 const prank = id => { const i = ORDER.indexOf(id); return i < 0 ? 99 : i; };
 const SEITE = 100, TZ = 'Europe/Luxembourg';
-let D, A = [], AI = null, AC = {}, AB = {}, MI = {}, ABG = new Set(), Q = {}, F = {z: '', p: '', a: '', g: '', q: '', s: '', nah: '', frei: ''}, zeige = SEITE;
+let PH = null, D, A = [], AI = null, AC = {}, AB = {}, MI = {}, ABG = new Set(), Q = {}, F = {z: '', p: '', a: '', g: '', q: '', s: '', nah: '', frei: ''}, zeige = SEITE;
 
 Promise.all([
   fetch('../data/presse/artikel.json').then(r => r.json()),
   fetch('../data/chd/abgeordnete.json').then(r => r.json()).catch(() => ({personen: []})),
   fetch('../data/presse/archiv/index.json').then(r => r.ok ? r.json() : null).catch(() => null),
   fetch('../data/presse/minister.json').then(r => r.ok ? r.json() : {minister: []}).catch(() => ({minister: []})),
-]).then(([d, ab, ai, mi]) => {
+  fetch('../data/pressehilfe/pressehilfe.json').then(r => r.ok ? r.json() : null).catch(() => null),
+]).then(([d, ab, ai, mi, ph]) => {
+  PH = ph;
   D = d; A = D.artikel; AI = ai;
   ab.personen.forEach(p => { AB[p.id] = p; ABG.add(p.id); });
   // Regierungsmitglieder: wer nie Abgeordneter war, kommt als eigene Person dazu
   (mi.minister || []).forEach(m => { MI[m.slug] = m; AB[m.slug] ||= {id: m.slug, name: m.name, partei: m.partei, aktiv: m.aemter.some(x => !x.bis), nachname: m.name.split(' ').slice(1).join(' ')}; });
   D.quellen.forEach(q => Q[q.id] = q);
-  ausHash(); zeitraeume(); uebernahmen(); fuss();
+  ausHash(); zeitraeume(); uebernahmen(); pressehilfe(); fuss();
   zeitLaden().then(() => { aufbauen(); zeichnen(); });
   addEventListener('hashchange', () => { const z = F.z; ausHash(); if (z !== F.z) zeitLaden().then(() => { aufbauen(); zeichnen(); }); else { werteSetzen(); zeichnen(); } });
 }).catch(() => { document.getElementById('anz').textContent = T.load_err; });
@@ -266,6 +288,7 @@ function zeichnen() {
   const max = Math.max(1, ...Object.values(n));
   document.getElementById('stat').innerHTML = ps.map(p => `<button type="button" data-p="${esc(p)}" class="${p === 'piraten' ? 'pir' : ''}" aria-pressed="${F.p === p}" title="${esc(T.pr_stat_t)}">${regierung(p) ? `<span class="rg">${esc(T.pr_zeit_reg)}</span>` : ''}${esc(pname(p))}<b>${(n[p] || 0).toLocaleString(LOC)}</b><i style="width:${100 * (n[p] || 0) / max}%;background:${pcol(p)}"></i></button>`).join('');
   document.getElementById('anz').textContent = f(T.pr_count, {n: xs.length.toLocaleString(LOC)});
+  phInfo();
   let tag = '', h = '';
   for (const a of xs.slice(0, zeige)) {
     const dt = new Date(a.d + 'Z'), d = dt.toLocaleDateString(LOC, {timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
@@ -290,6 +313,69 @@ function uebernahmen() {
     qs.map(k => `<tr><td>${esc(Q[k].name)}${Q[k].parteinah ? ` <span class="nah">${esc(f(T.pr_nah, {p: pname(Q[k].parteinah)}))}</span>` : ''}</td><td class="n">${G[k].toLocaleString(LOC)}</td><td class="n">${(n[k] || 0).toLocaleString(LOC)}</td><td class="n">${pct(n[k] || 0, G[k])}</td></tr>`).join('') + '</tbody></table></div>';
   h += U.length ? `<ul class="ubl">${U.slice(0, 30).map(x => `<li><span class="src">${esc(Q[x.q]?.name || x.q)} · ${esc(new Date(x.d + 'Z').toLocaleDateString(LOC, {timeZone: TZ}))}</span><br><a href="${url(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a><br><span class="src">${esc(f(T.pr_ub_match, {s: Math.round(100 * x.s)}))}: <a href="${url(x.cu)}" target="_blank" rel="noopener">${esc(x.ct)}</a> (${esc(new Date(x.cd + 'Z').toLocaleDateString(LOC, {timeZone: TZ}))})</span></li>`).join('')}</ul>` : `<p>${T.pr_ub_none}</p>`;
   document.getElementById('ub').innerHTML = h;
+}
+// Staatliche Pressehilfe (data/pressehilfe/pressehilfe.json, aus data.public.lu „Aide à la presse“)
+const eur = v => v.toLocaleString(LOC, {style: 'currency', currency: 'EUR', maximumFractionDigits: 0});
+const mio = v => (v / 1e6).toLocaleString(LOC, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' ' + T.ph_mio;
+let phJahr = '';
+function phInfo() {
+  const el = document.getElementById('phinfo');
+  if (PH && phJahr) phZeichnen();   // Markierung des gewählten Mediums in der Tabelle
+  if (!PH || !F.q) { el.hidden = true; return; }
+  const ts = PH.titel.filter(t => t.q === F.q), j = PH.jahre[PH.jahre.length - 1];
+  if (!ts.length) { el.hidden = true; return; }
+  const n = ts.reduce((s, t) => s + (t.werte[j] || 0), 0), ges = ts.reduce((s, t) => s + Object.values(t.werte).reduce((a, b) => a + b, 0), 0);
+  el.innerHTML = f(T.ph_info, {m: Q[F.q]?.name || F.q, j, b: eur(n), g: eur(ges), v: PH.jahre[0], t: ts.map(t => t.name).join(', ')}) + ` <button type="button" class="tg" id="phgo">${esc(T.ph_info_go)} ↓</button>`;
+  el.hidden = false;
+  document.getElementById('phgo').onclick = () => document.getElementById('pressehilfe').scrollIntoView({behavior: 'smooth'});
+}
+function pressehilfe() {
+  if (!PH) { document.getElementById('phsum').textContent = T.load_err; return; }
+  const J = PH.jahre, sel = document.getElementById('phj');
+  phJahr = J[J.length - 1];
+  J.slice().reverse().forEach(j => sel.add(new Option(j, j)));
+  sel.onchange = e => { phJahr = e.target.value; phZeichnen(); };
+  document.getElementById('phbars').onclick = e => { const r = e.target.closest('[data-j]'); if (r) { phJahr = r.dataset.j; sel.value = phJahr; phZeichnen(); } };
+  document.getElementById('phtab').onclick = e => {
+    const b = e.target.closest('button[data-q]'); if (!b) return;
+    setze({q: b.dataset.q}); document.getElementById('fpa').scrollIntoView({behavior: 'smooth', block: 'start'});
+  };
+  const q = PH.quelle || {};
+  document.getElementById('phquelle').innerHTML = `${esc(T.ph_src)}: ${q.seite ? `<a href="${url(q.seite)}" target="_blank" rel="noopener">data.public.lu – Aide à la presse</a> · ` : ''}${q.datei ? `<a href="${url(q.datei)}" target="_blank" rel="noopener">${esc(T.ph_xlsx)}</a> · ` : ''}<a href="${url(q.bilan)}" target="_blank" rel="noopener">${esc(T.ph_bilan)}</a> · <a href="${url(q.protokolle)}" target="_blank" rel="noopener">${esc(T.ph_cr)}</a>. ${esc(f(T.ph_stand, {d: dfmt(PH.stand)}))}${(PH.notizen || []).length ? ' ' + esc(T.ph_notiz) + ': ' + PH.notizen.map(esc).join('; ') : ''}`;
+  phZeichnen();
+}
+function phZeichnen() {
+  const J = PH.jahre, j = phJahr, vj = String(+j - 1), S = PH.summe;
+  const titel = PH.titel.filter(t => t.werte[j]).sort((a, b) => b.werte[j] - a.werte[j]);
+  const d = S[vj] ? (S[j] - S[vj]) / S[vj] : null;
+  const pz = x => { const r = Math.round(1000 * x) / 10; return (r > 0 ? '+' : r < 0 ? '−' : '±') + Math.abs(r).toLocaleString(LOC, {maximumFractionDigits: 1}) + ' %'; };
+  document.getElementById('phsum').innerHTML = f(T.ph_sum, {j, n: titel.length}) + ` <b>${esc(mio(S[j]))}</b>` + (d !== null ? ` <span class="${d >= 0 ? 'ph-up' : 'ph-dn'}">(${esc(pz(d))} ${esc(f(T.ph_vs, {j: vj}))})</span>` : '');
+  // Balken je Jahr; Reform 16.08.2021 markiert
+  const W = 900, H = 180, L = 40, B = 22, O = 20, bw = (W - L) / J.length, mx = Math.max(...J.map(x => S[x])) * 1.04;
+  let g = '';
+  for (let s = 0; s <= mx; s += 2e6) { const y = H - B - (H - B - O) * s / mx; g += `<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L - 4}" y="${y + 4}" text-anchor="end">${s / 1e6}</text>`; }
+  J.forEach((x, i) => {
+    const h = (H - B - O) * S[x] / mx, X = L + i * bw;
+    g += `<g data-j="${esc(x)}"><title>${esc(x)}: ${esc(eur(S[x]))}</title><rect x="${X + 3}" y="${H - B - h}" width="${bw - 6}" height="${h}" rx="2" fill="var(--acc)" opacity="${x === j ? 1 : .45}"/><rect x="${X}" y="0" width="${bw}" height="${H}" fill="transparent"/><text x="${X + bw / 2}" y="${H - 6}" text-anchor="middle"${x === j ? ' style="font-weight:700;fill:var(--ink)"' : ''}>${esc(x)}</text></g>`;
+  });
+  const ir = J.indexOf('2021');
+  if (ir >= 0) { const X = L + (ir + .62) * bw; g += `<line x1="${X}" x2="${X}" y1="4" y2="${H - B}" stroke="var(--ink)" stroke-dasharray="3 3" opacity=".6"/><text x="${X + 3}" y="12" style="fill:var(--ink)">${esc(T.ph_reform)}</text>`; }
+  const sv = document.getElementById('phbars'); sv.setAttribute('viewBox', `0 0 ${W} ${H}`); sv.innerHTML = g + `<text x="${L - 4}" y="10" text-anchor="end">${esc(T.ph_mio)} €</text>`;
+  // Tabelle
+  const spark = t => {
+    const vs = J.map(x => t.werte[x] || 0), m = Math.max(...vs) || 1, w = 96, h = 22;
+    const pts = vs.map((v, i) => `${(i * w / (J.length - 1)).toFixed(1)},${(h - 2 - (h - 4) * v / m).toFixed(1)}`).join(' ');
+    const ix = J.indexOf(j);
+    return `<svg class="ph-sp" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="var(--acc)" stroke-width="1.5"/><circle cx="${(ix * w / (J.length - 1)).toFixed(1)}" cy="${(h - 2 - (h - 4) * vs[ix] / m).toFixed(1)}" r="2.5" fill="var(--acc)"/></svg>`;
+  };
+  const summe = t => J.filter(x => x <= j).reduce((s, x) => s + (t.werte[x] || 0), 0);
+  document.getElementById('phtab').innerHTML = `<thead><tr><th>${esc(T.ph_pub)}</th><th class="ph-reg">${esc(T.ph_regime)}</th><th class="n">${esc(j)}</th><th class="n">${esc(T.ph_anteil)}</th><th class="n">${esc(f(T.ph_vs, {j: vj}))}</th><th>${esc(f(T.ph_verlauf, {v: J[0], b: J[J.length - 1]}))}</th><th class="n">${esc(f(T.ph_summe, {v: J[0], b: j}))}</th><th></th></tr></thead><tbody>` +
+    titel.map(t => {
+      const v = t.werte[j], p = t.werte[vj], dd = p ? (v - p) / p : null;
+      return `<tr class="${F.q && t.q === F.q ? 'ph-hl' : ''}"><td>${esc(t.name)}</td><td class="ph-reg">${esc(T['ph_r_' + t.regime] || t.regime)}</td><td class="n">${esc(eur(v))}</td><td class="n">${esc((100 * v / S[j]).toLocaleString(LOC, {maximumFractionDigits: 1}))} %</td><td class="n">${dd === null ? `<span class="src">${esc(T.ph_neu)}</span>` : `<span class="${dd >= 0 ? 'ph-up' : 'ph-dn'}">${esc(pz(dd))}</span>`}</td><td>${spark(t)}</td><td class="n">${esc(eur(summe(t)))}</td><td>${t.q && Q[t.q] ? `<button type="button" class="tg" data-q="${esc(t.q)}" title="${esc(T.ph_art_t)}">${esc(T.ph_art)}</button>` : ''}</td></tr>`;
+    }).join('') + `</tbody><tfoot><tr><th>${esc(T.ph_total)}</th><th></th><th class="n">${esc(eur(S[j]))}</th><th class="n">100 %</th><th class="n">${d === null ? '' : esc(pz(d))}</th><th></th><th class="n">${esc(eur(J.filter(x => x <= j).reduce((s, x) => s + S[x], 0)))}</th><th></th></tr></tfoot>`;
+  const weg = PH.titel.filter(t => !t.werte[j] && Object.keys(t.werte).some(x => x < j));
+  document.getElementById('phweg').textContent = weg.length ? T.ph_weg.replace('{j}', j) + ' ' + weg.map(t => { const ys = Object.keys(t.werte); return `${t.name} (${ys[0]}–${ys[ys.length - 1]})`; }).join(', ') : '';
 }
 function fuss() {
   const st = D.stand ? new Date(D.stand + 'Z').toLocaleString(LOC, {timeZone: TZ, dateStyle: 'medium', timeStyle: 'short'}) : '–';
