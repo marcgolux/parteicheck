@@ -1,0 +1,33 @@
+name: Pressehilfe (jährlich)
+# Staatliche Pressehilfe je Publikation von data.public.lu (Datensatz „Aide à la presse JJJJ“, erscheint etwa im April);
+# committet auf den Quell-Branch src, der tägliche Lauf baut die Seite.
+on:
+  schedule:
+    - cron: "37 5 15 5,9 *"   # 15. Mai und 15. September
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pressehilfe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: src
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl==3.1.5
+      - name: Import
+        run: python pipeline/pressehilfe_import.py
+      - name: Commit
+        run: |
+          git config user.name "parteicheck-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add src/site/data/pressehilfe
+          # nur das Abrufdatum geändert: nichts committen
+          if git diff --cached --quiet -I '"stand"'; then echo "Keine Änderungen"; exit 0; fi
+          git commit -m "Pressehilfe-Daten aktualisiert ($(date -u +%F))"
+          git push origin HEAD:src
