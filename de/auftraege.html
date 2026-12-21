@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staatsaufträge: Bau &amp; Infrastruktur – Parteicheck</title>
+<meta name="description" content="Welche Baufirmen und Ingenieurbüros bekommen wie viel aus öffentlichen Aufträgen in Luxemburg? Rangliste je Regierung, Auftraggeber und alle Vergaben aus dem EU-Amtsblatt seit 2011.">
+<link href="/fonts/libre-franklin.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4effb,#15101d);--card:light-dark(#fdfbff,#211a2c);--ink:light-dark(#1d1330,#efe9f7);--mute:light-dark(#5b5070,#b3a8c6);--line:light-dark(#ddd2ef,#3a2e4d);--acc:light-dark(#482a7a,#c4a8f0);--pir:light-dark(#efe6fb,#2f2342);--hd:#482a7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif}
+header{background:var(--hd);color:#fff;padding:18px 20px}
+header .in{max-width:1180px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header img{height:44px;width:auto;background:#fff;border-radius:6px;padding:3px}
+header img.pir{height:20px;padding:1px;border-radius:50%;vertical-align:-5px;margin-right:6px}
+header img.chd{height:52px;background:none;padding:0;border-radius:0}
+header a{color:#fff}
+header nav.main{margin-left:auto;display:flex;gap:14px;font-weight:600;flex-wrap:wrap}
+main{max-width:1180px;margin:0 auto;padding:20px}
+h1{font-weight:800;font-size:clamp(1.6rem,3.5vw,2.4rem);line-height:1.15;margin:.2em 0 .3em}
+h2{font-weight:800;font-size:1.15rem;margin:1.4em 0 .4em;border-bottom:2px solid var(--acc);padding-bottom:4px}
+.lead{max-width:780px;color:var(--mute);margin:0 0 14px}
+.hinweis{border:2px solid var(--acc);background:var(--card);border-radius:12px;padding:14px 18px;margin:14px 0 18px;max-width:900px}
+.hinweis h2{border:0;margin:0 0 .3em;padding:0;font-size:1.1rem}
+.hinweis p{margin:.3em 0}
+.hinweis .links a{display:inline-block;margin:4px 10px 0 0;font-weight:600;color:var(--acc)}
+.regeln{font-size:.9rem;color:var(--mute);max-width:900px}
+.regeln ul{margin:.3em 0 0 1.1em;padding:0}
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.filter button{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;min-height:34px}
+.filter button[aria-pressed=true]{background:var(--acc);color:light-dark(#fff,#15101d);border-color:var(--acc)}
+.filter button.pir{font-weight:800;border:2px solid var(--acc)}
+.chip{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.sel{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 6px;align-items:end}
+.sel label{display:flex;flex-direction:column;font-size:.8rem;color:var(--mute);gap:2px}
+.sel select,.sel input{font:inherit;font-size:.92rem;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:200px;min-height:36px}
+.sel button{font:inherit;font-size:.88rem;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;min-height:36px}
+.anz{color:var(--mute);font-size:.9rem;margin:8px 0}
+.tbl{overflow-x:auto;margin:6px 0 4px}
+table.mx{border-collapse:collapse;font-size:.9rem;min-width:640px}
+.mx th,.mx td{border:1px solid var(--line);padding:5px 7px;text-align:center;background:var(--card)}
+.mx th{font-weight:700;font-size:.82rem}
+.mx th.pir,.mx td.pir{background:var(--pir)}
+.mx th.pir{border-top:3px solid var(--acc)}
+.mx th[scope=row]{text-align:left;white-space:nowrap;position:sticky;left:0;z-index:1}
+.mx td button{font:inherit;border:0;background:transparent;color:var(--ink);cursor:pointer;padding:2px;display:flex;gap:4px;justify-content:center;flex-wrap:nowrap;width:100%;min-height:30px;align-items:center}
+.mx td button[aria-pressed=true]{outline:2px solid var(--acc);border-radius:6px}
+.n{display:inline-block;min-width:22px;padding:1px 4px;border-radius:4px;font-size:.8rem;font-weight:700;color:#fff}
+.n0{opacity:.25}
+.a-gemeinsam{background:#6b3fb0}.a-treffen{background:#3f6f8f}.a-lob{background:#1f7a3f}.a-kritik{background:#b3261e}.a-neutral{background:#7a7a7a}
+.leg{display:flex;flex-wrap:wrap;gap:10px;font-size:.84rem;color:var(--mute);margin:4px 0 10px}
+.jahre{display:flex;align-items:flex-end;gap:4px;height:150px;border-bottom:1px solid var(--line);margin:8px 0 2px;overflow-x:auto;padding-top:6px}
+.jahr{display:flex;flex-direction:column;align-items:center;min-width:34px;flex:1;height:100%;justify-content:flex-end}
+.jahr .saeule{display:flex;flex-direction:column-reverse;width:70%;max-width:40px}
+.jahr .saeule i{display:block;width:100%}
+.jahr small{font-size:.72rem;color:var(--mute)}
+.jahr b{font-size:.75rem}
+.tag{font-size:.8rem;color:var(--mute);margin:16px 0 4px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.art{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin:0 0 6px}
+.art.pir{border-left:5px solid var(--acc)}
+.art .kopf{font-size:.8rem;color:var(--mute)}
+.art .kopf .q{font-weight:700;color:var(--ink)}
+.art a.t{display:inline-block;font-weight:700;color:var(--ink);text-decoration:none;margin:1px 0 4px;font-size:1.02rem}
+.art a.t:hover{text-decoration:underline}
+.art a.t::after{content:" ↗";color:var(--mute);font-weight:400}
+.bz{display:flex;gap:8px;align-items:baseline;margin:3px 0;font-size:.92rem}
+.bz .n{flex:none}
+.bz .w{color:var(--ink)}
+.bz .pp{font-weight:700;white-space:nowrap}
+.mehr{font:inherit;font-weight:600;padding:9px 18px;border-radius:8px;border:1px solid var(--acc);color:var(--acc);background:var(--card);cursor:pointer;margin:10px 0}
+.src{font-size:.8rem;color:var(--mute)}
+.src a{color:var(--mute)}
+footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
+.rang td.n2{font-weight:700;text-align:right}
+.rang td.f{text-align:left;white-space:normal;min-width:180px}
+.rang td.f button{font:inherit;font-weight:700;color:var(--acc);background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.rang td.c{min-width:44px}
+.pt{display:inline-block;min-width:22px;padding:1px 5px;border-radius:4px;font-size:.8rem;font-weight:700;color:#fff}
+.org{font-size:.85rem;color:var(--mute)}
+.kz{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.kz div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:150px}
+.kz b{display:block;font-size:1.3rem;font-weight:800}
+.kz small{color:var(--mute);font-size:.8rem}
+.rang td.n2{white-space:nowrap}
+.mx td.r{text-align:right;white-space:nowrap}
+.mx th.reg{font-size:.75rem;max-width:110px;white-space:normal}
+.jahr .saeule i{background:var(--acc)}
+.jahr.r0 .saeule i{background:#8a6cc0}.jahr.r1 .saeule i{background:#5b8fb0}.jahr.r2 .saeule i{background:#3f6f8f}.jahr.r3 .saeule i{background:#482a7a}
+.regband{display:flex;gap:4px;font-size:.75rem;color:var(--mute);margin:2px 0 10px;flex-wrap:wrap}
+.regband span{padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.los{font-size:.88rem;margin:2px 0}
+.los .w{font-weight:700;white-space:nowrap}
+.los .fn{font-weight:600}
+.bm{font-size:.84rem;color:var(--mute);max-width:900px}
+.land{font-size:.72rem;color:var(--mute);margin-left:4px}
+.rang td.f button{display:inline;width:auto;min-height:0}
+.rang td.f{text-align:left}
+</style>
+<link rel="alternate" hreflang="lb" href="https://parteicheck.lu/lb/auftraege.html"><link rel="alternate" hreflang="de" href="https://parteicheck.lu/de/auftraege.html"><link rel="alternate" hreflang="fr" href="https://parteicheck.lu/fr/auftraege.html">
+<script src="/assets/site.js?v=a425cf5887" defer></script>
+<link rel="stylesheet" href="/checki.css?v=8c1e047d26"><script src="/checki.js?v=70da7b2ff4" defer></script>
+</head>
+<body>
+<header><div class="in">
+<a href="index.html"><img class="chd" src="../chamber.svg" alt="parteicheck.lu – Chambre des Députés"></a>
+<div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem"><img class="pir" src="../logo.png" alt="Sensibilité Politique Piraten" title="Sensibilité Politique Piraten">Staatsaufträge: Bau &amp; Infrastruktur</div></div>
+<nav class="main"><a href="index.html">Start</a><a href="statistik.html">Statistik</a><a href="firmen.html">Firmen-Treffen</a><a href="auftraege.html" aria-current="page">Staatsaufträge</a></nav>
+<nav class="langsw" aria-label="Sprooch / Sprache / Langue" style="display:flex;gap:6px;margin-top:10px"><a href="../lb/auftraege.html" hreflang="lb" lang="lb" title="Lëtzebuergesch">LB</a><a href="../de/auftraege.html" hreflang="de" lang="de" title="Deutsch" aria-current="true">DE</a><a href="../fr/auftraege.html" hreflang="fr" lang="fr" title="Français">FR</a></nav><style>.langsw a{font:600 13px/1 system-ui,sans-serif;padding:5px 8px;border:1px solid currentColor;border-radius:4px;color:inherit;text-decoration:none;opacity:.75}.langsw a[aria-current]{opacity:1;background:#fff;color:#482a7a}</style>
+</div></header>
+<main>
+<h1>Staatsaufträge: wer baut für Staat und Gemeinden?</h1>
+<p class="lead">Alle im EU-Amtsblatt veröffentlichten Vergaben luxemburgischer Auftraggeber seit 2011: welche Firma welchen Auftrag zu welchem Preis bekommen hat, getrennt nach Regierung. Standardansicht: Bauarbeiten; umschaltbar auf Planung/Ingenieure oder alle Aufträge.</p>
+<details class="regeln"><summary>So entsteht die Übersicht</summary><ul>
+<li>Quelle: Vergabebekanntmachungen im Supplement S des Amtsblatts der EU (TED). Jede Zeile führt zur Bekanntmachung.</li><li>Im Amtsblatt stehen nur Aufträge ab den EU-Schwellenwerten (Bauaufträge derzeit ca. 5,5 Mio. €, Lieferungen und Dienstleistungen ab ca. 140.000–220.000 €) und freiwillig gemeldete. Kleinere Aufträge fehlen, ebenso Aufträge, deren Vergabe nicht bekannt gemacht wurde. Die Summen sind daher eine Untergrenze.</li><li>Beträge so, wie der Auftraggeber sie gemeldet hat (meist ohne MwSt, vor 2016 teils mit). Bei Rahmenverträgen ist es der Höchstwert; steht derselbe Höchstwert bei mehreren Gewinnern, wird er einmal gezählt und aufgeteilt. Bei Bietergemeinschaften wird der Betrag gleichmäßig auf die Partner verteilt. Lose ohne Betrag zählen mit 0 €. Offensichtliche Tippfehler (Losbetrag über dem 20-Fachen des Gesamtwerts) werden angezeigt, aber nicht gezählt.</li><li>Firmennamen werden ohne Rechtsform (S.A., S.à r.l., GmbH …) zusammengeführt; Schreibvarianten bekannter Firmen sind in einer Liste zusammengefasst. Konzernzugehörigkeit wird noch nicht erfasst.</li><li>Nicht enthalten: Aufträge der EU-Institutionen mit Sitz in Luxemburg (Parlament, Kommission, EIB, Gerichtshof …), da es um luxemburgisches Staats- und Gemeindegeld geht.</li><li>Die Regierung ergibt sich aus dem Veröffentlichungsdatum. Der Auftrag kann schon unter der Vorgängerregierung ausgeschrieben worden sein; die Zuordnung zeigt nur, wann vergeben wurde.</li></ul></details>
+
+<h2>Filtern</h2>
+<div class="filter" id="fbe" role="group" aria-label="Bereich"></div>
+<div class="sel">
+<label>Auftraggeber<select id="fka"></select></label>
+<label>Regierung<select id="fre"></select></label>
+<label>Jahr<select id="fja"></select></label>
+<label>Firma, Auftraggeber oder Projekt suchen<input id="fsu" type="search" autocomplete="off"></label>
+<button id="freset" type="button">Filter zurücksetzen</button>
+</div>
+<div class="kz" id="kz"></div>
+<p class="bm" id="bm"></p>
+
+<h2>Rangliste der Firmen</h2>
+<p class="src">Summe der Auftragswerte je Firma unter den gewählten Filtern, aufgeteilt nach Regierung. Einen Namen anklicken zeigt die Aufträge; der Tooltip zeigt die zusammengeführten Schreibweisen.</p>
+<div class="tbl" id="rang"></div>
+<button class="mehr" id="rmehr" type="button" hidden>Weitere anzeigen</button>
+
+<h2>Wer vergibt?</h2>
+<p class="src">Auftraggeber nach Summe der vergebenen Aufträge; anklicken filtert die Liste.</p>
+<div class="tbl" id="kauf"></div>
+<button class="mehr" id="kmehr" type="button" hidden>Weitere anzeigen</button>
+
+<h2>Verlauf nach Jahr (Mio. €)</h2>
+<div class="regband" id="regband"></div>
+<div class="jahre" id="jahre" role="img"></div>
+
+<h2>Vergaben</h2>
+<p class="anz" id="anz">Wird geladen …</p>
+<div id="liste"></div>
+<button class="mehr" id="mehr" type="button" hidden>Weitere anzeigen</button>
+</main>
+<aside class="pc-ad" aria-label="Anzeige" style="max-width:1100px;margin:18px auto;padding:0 max(5vw,16px)"><a href="https://news24.lu" target="_blank" rel="sponsored noopener" style="display:flex;gap:10px;align-items:center;border:1px solid #ddd5ea;border-radius:6px;padding:10px 14px;text-decoration:none;color:inherit;font:15px/1.4 system-ui,sans-serif"><small style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;opacity:.6">Anzeige</small><b style="color:#482a7a">news24.lu</b><span>Nachrichten aus Luxemburg, jeden Tag.</span></a></aside>
+<footer id="fuss"></footer>
+<script src="auftraege.js?v=43568c750a"></script>
+</body>
+</html>
