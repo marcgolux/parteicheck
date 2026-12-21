@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{t:vg_title}} – Parteicheck</title>
+<meta name="description" content="{{t:vg_meta}}">
+<link href="/fonts/libre-franklin.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4effb,#15101d);--card:light-dark(#fdfbff,#211a2c);--ink:light-dark(#1d1330,#efe9f7);--mute:light-dark(#5b5070,#b3a8c6);--line:light-dark(#ddd2ef,#3a2e4d);--acc:light-dark(#482a7a,#c4a8f0);--pir:light-dark(#efe6fb,#2f2342);--hd:#482a7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif}
+header{background:var(--hd);color:#fff;padding:18px 20px}
+header .in{max-width:1180px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header img{height:44px;width:auto;background:#fff;border-radius:6px;padding:3px}
+header img.pir{height:20px;padding:1px;border-radius:50%;vertical-align:-5px;margin-right:6px}
+header img.chd{height:52px;background:none;padding:0;border-radius:0}
+header a{color:#fff}
+header nav.main{margin-left:auto;display:flex;gap:14px;font-weight:600;flex-wrap:wrap}
+main{max-width:1180px;margin:0 auto;padding:20px}
+h1{font-weight:800;font-size:clamp(1.6rem,3.5vw,2.4rem);line-height:1.15;margin:.2em 0 .3em}
+h2{font-weight:800;font-size:1.15rem;margin:1.4em 0 .4em;border-bottom:2px solid var(--acc);padding-bottom:4px}
+.lead{max-width:780px;color:var(--mute);margin:0 0 14px}
+.hinweis{border:2px solid var(--acc);background:var(--card);border-radius:12px;padding:14px 18px;margin:14px 0 18px;max-width:900px}
+.hinweis h2{border:0;margin:0 0 .3em;padding:0;font-size:1.1rem}
+.hinweis p{margin:.3em 0}
+.hinweis .links a{display:inline-block;margin:4px 10px 0 0;font-weight:600;color:var(--acc)}
+.regeln{font-size:.9rem;color:var(--mute);max-width:900px}
+.regeln ul{margin:.3em 0 0 1.1em;padding:0}
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.filter button{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;min-height:34px}
+.filter button[aria-pressed=true]{background:var(--acc);color:light-dark(#fff,#15101d);border-color:var(--acc)}
+.filter button.pir{font-weight:800;border:2px solid var(--acc)}
+.chip{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.sel{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 6px;align-items:end}
+.sel label{display:flex;flex-direction:column;font-size:.8rem;color:var(--mute);gap:2px}
+.sel select,.sel input{font:inherit;font-size:.92rem;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:200px;min-height:36px}
+.sel button{font:inherit;font-size:.88rem;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;min-height:36px}
+.anz{color:var(--mute);font-size:.9rem;margin:8px 0}
+.tbl{overflow-x:auto;margin:6px 0 4px}
+table.mx{border-collapse:collapse;font-size:.9rem;min-width:640px}
+.mx th,.mx td{border:1px solid var(--line);padding:5px 7px;text-align:center;background:var(--card)}
+.mx th{font-weight:700;font-size:.82rem}
+.mx th.pir,.mx td.pir{background:var(--pir)}
+.mx th.pir{border-top:3px solid var(--acc)}
+.mx th[scope=row]{text-align:left;white-space:nowrap;position:sticky;left:0;z-index:1}
+.mx td button{font:inherit;border:0;background:transparent;color:var(--ink);cursor:pointer;padding:2px;display:flex;gap:4px;justify-content:center;flex-wrap:nowrap;width:100%;min-height:30px;align-items:center}
+.mx td button[aria-pressed=true]{outline:2px solid var(--acc);border-radius:6px}
+.n{display:inline-block;min-width:22px;padding:1px 4px;border-radius:4px;font-size:.8rem;font-weight:700;color:#fff}
+.n0{opacity:.25}
+.a-gemeinsam{background:#6b3fb0}.a-treffen{background:#3f6f8f}.a-lob{background:#1f7a3f}.a-kritik{background:#b3261e}.a-neutral{background:#7a7a7a}
+.leg{display:flex;flex-wrap:wrap;gap:10px;font-size:.84rem;color:var(--mute);margin:4px 0 10px}
+.jahre{display:flex;align-items:flex-end;gap:4px;height:150px;border-bottom:1px solid var(--line);margin:8px 0 2px;overflow-x:auto;padding-top:6px}
+.jahr{display:flex;flex-direction:column;align-items:center;min-width:34px;flex:1;height:100%;justify-content:flex-end}
+.jahr .saeule{display:flex;flex-direction:column-reverse;width:70%;max-width:40px}
+.jahr .saeule i{display:block;width:100%}
+.jahr small{font-size:.72rem;color:var(--mute)}
+.jahr b{font-size:.75rem}
+.tag{font-size:.8rem;color:var(--mute);margin:16px 0 4px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.art{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin:0 0 6px}
+.art.pir{border-left:5px solid var(--acc)}
+.art .kopf{font-size:.8rem;color:var(--mute)}
+.art .kopf .q{font-weight:700;color:var(--ink)}
+.art a.t{display:inline-block;font-weight:700;color:var(--ink);text-decoration:none;margin:1px 0 4px;font-size:1.02rem}
+.art a.t:hover{text-decoration:underline}
+.art a.t::after{content:" ↗";color:var(--mute);font-weight:400}
+.bz{display:flex;gap:8px;align-items:baseline;margin:3px 0;font-size:.92rem}
+.bz .n{flex:none}
+.bz .w{color:var(--ink)}
+.bz .pp{font-weight:700;white-space:nowrap}
+.mehr{font:inherit;font-weight:600;padding:9px 18px;border-radius:8px;border:1px solid var(--acc);color:var(--acc);background:var(--card);cursor:pointer;margin:10px 0}
+.src{font-size:.8rem;color:var(--mute)}
+.src a{color:var(--mute)}
+footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
+.rang td.n2{font-weight:700;text-align:right}
+.rang td.f{text-align:left;white-space:normal;min-width:180px}
+.rang td.f button{font:inherit;font-weight:700;color:var(--acc);background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.rang td.c{min-width:44px}
+.pt{display:inline-block;min-width:22px;padding:1px 5px;border-radius:4px;font-size:.8rem;font-weight:700;color:#fff}
+.org{font-size:.85rem;color:var(--mute)}
+.kz{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.kz div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:150px}
+.kz b{display:block;font-size:1.3rem;font-weight:800}
+.kz small{color:var(--mute);font-size:.8rem}
+.rang td.n2{white-space:nowrap}
+.mx td.r{text-align:right;white-space:nowrap}
+.mx th.reg{font-size:.75rem;max-width:110px;white-space:normal}
+.jahr .saeule i{background:var(--acc)}
+.jahr.r0 .saeule i{background:#8a6cc0}.jahr.r1 .saeule i{background:#5b8fb0}.jahr.r2 .saeule i{background:#3f6f8f}.jahr.r3 .saeule i{background:#482a7a}
+.regband{display:flex;gap:4px;font-size:.75rem;color:var(--mute);margin:2px 0 10px;flex-wrap:wrap}
+.regband span{padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.los{font-size:.88rem;margin:2px 0}
+.los .w{font-weight:700;white-space:nowrap}
+.los .fn{font-weight:600}
+.bm{font-size:.84rem;color:var(--mute);max-width:900px}
+.land{font-size:.72rem;color:var(--mute);margin-left:4px}
+.rang td.f button{display:inline;width:auto;min-height:0}
+.rang td.f{text-align:left}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a href="{{link:index.html}}"><img class="chd" src="../chamber.svg" alt="parteicheck.lu – Chambre des Députés"></a>
+<div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem"><img class="pir" src="../logo.png" alt="Sensibilité Politique Piraten" title="Sensibilité Politique Piraten">{{t:vg_title}}</div></div>
+<nav class="main"><a href="{{link:index.html}}">{{t:gw_nav_start}}</a>{{ifpage:statistik.html}}<a href="{{link:statistik.html}}">{{t:nav_stat}}</a>{{/ifpage}}{{ifpage:firmen.html}}<a href="{{link:firmen.html}}">{{t:nav_firmen}}</a>{{/ifpage}}<a href="{{link:auftraege.html}}" aria-current="page">{{t:nav_auftraege}}</a></nav>
+{{langswitch}}
+</div></header>
+<main>
+<h1>{{t:vg_h1}}</h1>
+<p class="lead">{{t:vg_lead}}</p>
+<details class="regeln"><summary>{{t:gw_rules_h}}</summary><ul>
+<li>{{t:vg_rule_src}}</li><li>{{t:vg_rule_lim}}</li><li>{{t:vg_rule_val}}</li><li>{{t:vg_rule_firm}}</li><li>{{t:vg_rule_eu}}</li><li>{{t:vg_rule_reg}}</li></ul></details>
+
+<h2>{{t:gw_filter_h}}</h2>
+<div class="filter" id="fbe" role="group" aria-label="{{t:vg_f_area}}"></div>
+<div class="sel">
+<label>{{t:vg_f_buyer}}<select id="fka"></select></label>
+<label>{{t:vg_f_gov}}<select id="fre"></select></label>
+<label>{{t:gw_f_year}}<select id="fja"></select></label>
+<label>{{t:vg_f_search}}<input id="fsu" type="search" autocomplete="off"></label>
+<button id="freset" type="button">{{t:gw_reset}}</button>
+</div>
+<div class="kz" id="kz"></div>
+<p class="bm" id="bm"></p>
+
+<h2>{{t:vg_rank_h}}</h2>
+<p class="src">{{t:vg_rank_note}}</p>
+<div class="tbl" id="rang"></div>
+<button class="mehr" id="rmehr" type="button" hidden>{{t:gw_more}}</button>
+
+<h2>{{t:vg_buyers_h}}</h2>
+<p class="src">{{t:vg_buyers_note}}</p>
+<div class="tbl" id="kauf"></div>
+<button class="mehr" id="kmehr" type="button" hidden>{{t:gw_more}}</button>
+
+<h2>{{t:vg_years_h}}</h2>
+<div class="regband" id="regband"></div>
+<div class="jahre" id="jahre" role="img"></div>
+
+<h2>{{t:vg_list_h}}</h2>
+<p class="anz" id="anz">{{t:loading}}</p>
+<div id="liste"></div>
+<button class="mehr" id="mehr" type="button" hidden>{{t:gw_more}}</button>
+</main>
+<footer id="fuss"></footer>
+<script>
+const T = /*I18N*/null;
+/* Sicherheit: Fremddaten (Firmen, Auftraggeber, Titel, Links) nur über esc()/url() ins HTML. */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => esc(o[k] ?? ''));
+const col = c => /^#[0-9a-f]{3,8}$/i.test(String(c ?? '')) ? c : '#999';
+const LANG = document.documentElement.lang;
+const LOC = LANG === 'fr' ? 'fr-FR' : LANG === 'lb' ? 'lb-LU' : 'de-DE';
+const S = /*STAMM*/null;
+const P = {}; S.parteien.forEach(p => P[p.id] = p);
+const pname = id => P[id]?.name || id;
+const pcol = id => col(P[id]?.farbe || '#888');
+const SEITE = 50, RSEITE = 40, KSEITE = 20;
+let D, F = {b: 'bau', k: '', r: '', j: '', s: '', f: '', a: ''}, zeige = SEITE, rzeige = RSEITE, kzeige = KSEITE;
+const norm = s => String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const eur = x => x >= 1e6 ? (x / 1e6).toLocaleString(LOC, {maximumFractionDigits: x >= 1e8 ? 0 : 1}) + ' Mio. €' : Math.round(x).toLocaleString(LOC) + ' €';
+const tedurl = id => 'https://ted.europa.eu/' + (LANG === 'fr' ? 'fr' : 'de') + '/notice/-/detail/' + encodeURIComponent(id);
+const BEREICHE = ['bau', 'planung', 'alle'];
+const KARTEN = ['staat', 'gemeinde', 'etablissement', 'andere'];
+
+fetch('../data/vergaben/vergaben.json').then(r => r.json()).then(d => {
+  D = d;
+  D.e.forEach(e => { e.reg = regierung(e[1]); e.sum = e[6].reduce((a, v) => a + (v[1] || 0), 0); });
+  ausHash(); aufbauen(); zeichnen(); fuss();
+  addEventListener('hashchange', () => { ausHash(); zeichnen(); });
+}).catch(() => { document.getElementById('anz').textContent = T.load_err; });
+
+function regierung(d) { const r = D.regierungen.findIndex(r => d >= r.von && (!r.bis || d < r.bis)); return r; }
+function bauminister(d) { return D.bauminister.find(m => d >= m.von && (!m.bis || d < m.bis)); }
+function ausHash() { const h = new URLSearchParams(location.hash.slice(1)); for (const k in F) F[k] = h.get(k) || (k === 'b' ? 'bau' : ''); zeige = SEITE; rzeige = RSEITE; kzeige = KSEITE; }
+function setze(o) {
+  Object.assign(F, o); zeige = SEITE; rzeige = RSEITE; kzeige = KSEITE;
+  const h = new URLSearchParams(); for (const k in F) if (F[k] && !(k === 'b' && F[k] === 'bau')) h.set(k, F[k]);
+  history.replaceState(null, '', h.toString() ? '#' + h : location.pathname);
+  zeichnen();
+}
+function aufbauen() {
+  document.getElementById('fbe').innerHTML = BEREICHE.map(b => `<button type="button" data-b="${b}" aria-pressed="false">${esc(T['vg_b_' + b])}</button>`).join('');
+  document.getElementById('fbe').onclick = e => { const b = e.target.closest('button'); if (b) setze({b: b.dataset.b}); };
+  document.getElementById('fka').innerHTML = `<option value="">${esc(T.vg_all_buyers)}</option>` + KARTEN.map(k => `<option value="${k}">${esc(T['vg_k_' + k])}</option>`).join('');
+  document.getElementById('fre').innerHTML = `<option value="">${esc(T.vg_all_govs)}</option>` + D.regierungen.map((r, i) => `<option value="${i}">${esc(r.name)} (${esc(r.parteien.map(pname).join(', '))})</option>`).join('');
+  const js = [...new Set(D.e.map(e => e[1].slice(0, 4)))].sort().reverse();
+  document.getElementById('fja').innerHTML = `<option value="">${esc(T.gw_all_years)}</option>` + js.map(j => `<option>${esc(j)}</option>`).join('');
+  document.getElementById('fka').onchange = e => setze({k: e.target.value});
+  document.getElementById('fre').onchange = e => setze({r: e.target.value});
+  document.getElementById('fja').onchange = e => setze({j: e.target.value});
+  let tm; document.getElementById('fsu').oninput = e => { clearTimeout(tm); tm = setTimeout(() => setze({s: e.target.value.trim(), f: '', a: ''}), 200); };
+  document.getElementById('freset').onclick = () => { document.getElementById('fsu').value = ''; setze({b: 'bau', k: '', r: '', j: '', s: '', f: '', a: ''}); };
+  document.getElementById('mehr').onclick = () => { zeige += SEITE; zeichnen(); };
+  document.getElementById('rmehr').onclick = () => { rzeige += RSEITE; zeichnen(); };
+  document.getElementById('kmehr').onclick = () => { kzeige += KSEITE; zeichnen(); };
+  document.getElementById('rang').onclick = e => { const b = e.target.closest('button[data-f]'); if (!b) return; setze({f: F.f === b.dataset.f ? '' : b.dataset.f}); document.getElementById('liste').scrollIntoView({behavior: 'smooth'}); };
+  document.getElementById('kauf').onclick = e => { const b = e.target.closest('button[data-a]'); if (!b) return; setze({a: F.a === b.dataset.a ? '' : b.dataset.a}); document.getElementById('liste').scrollIntoView({behavior: 'smooth'}); };
+}
+function bereich(e) {
+  if (F.b === 'bau') return e[5] === 'w' || e[4].startsWith('45');
+  if (F.b === 'planung') return e[4].startsWith('71');
+  return true;
+}
+function passt(e, ohne = []) {
+  if (!bereich(e)) return false;
+  if (F.k && D.kaeufer[e[2]].a !== F.k) return false;
+  if (F.r !== '' && !ohne.includes('r') && String(e.reg) !== F.r) return false;
+  if (F.j && !ohne.includes('j') && e[1].slice(0, 4) !== F.j) return false;
+  if (F.f && !ohne.includes('f') && !e[6].some(v => v[0].includes(+F.f))) return false;
+  if (F.a && !ohne.includes('a') && String(e[2]) !== F.a) return false;
+  if (F.s) {
+    const w = norm(F.s).split(/\s+/);
+    const t = norm(e[6].flatMap(v => v[0].map(i => D.firmen[i].n)).join(' ') + ' ' + D.kaeufer[e[2]].n + ' ' + e[3]);
+    if (!w.every(x => t.includes(x))) return false;
+  }
+  return true;
+}
+// Anteile: bei Bietergemeinschaften wird der Betrag eines Loses gleichmäßig aufgeteilt.
+function anteile(e, fn) { e[6].forEach(v => { const n = v[0].length || 1; v[0].forEach(i => fn(i, (v[1] || 0) / n, v[1] == null)); }); }
+function zeichnen() {
+  document.querySelectorAll('#fbe button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.b === F.b)));
+  document.getElementById('fka').value = F.k; document.getElementById('fre').value = F.r; document.getElementById('fja').value = F.j;
+  if (document.activeElement?.id !== 'fsu') document.getElementById('fsu').value = F.s;
+  const xs = D.e.filter(e => passt(e));
+  // Kennzahlen
+  const firmenSet = new Set(), lu = {ja: 0, alle: 0}; let summe = 0, ohne = 0;
+  xs.forEach(e => anteile(e, (i, w, leer) => { firmenSet.add(i); summe += w; if (leer) ohne++; const l = D.firmen[i].l; lu.alle += w; if (l === 'LU') lu.ja += w; }));
+  document.getElementById('kz').innerHTML = [
+    [eur(summe), T.vg_kz_sum], [xs.length.toLocaleString(LOC), T.vg_kz_n], [firmenSet.size.toLocaleString(LOC), T.vg_kz_firms],
+    [lu.alle ? Math.round(100 * lu.ja / lu.alle) + ' %' : '–', T.vg_kz_lu]].map(([a, b]) => `<div><b>${esc(a)}</b><small>${esc(b)}</small></div>`).join('');
+  const bm = F.r !== '' ? D.bauminister.filter(m => { const r = D.regierungen[+F.r]; return m.von < (r.bis || '9999') && (!m.bis || m.bis > r.von); }) : D.bauminister.filter(m => !m.bis || m.bis > '2011');
+  document.getElementById('bm').textContent = T.vg_bm + ' ' + bm.map(m => `${m.name} (${pname(m.partei)}, ${m.von.slice(0, 4)}–${m.bis ? m.bis.slice(0, 4) : ''})`).join(' · ');
+  // Rangliste Firmen, Spalten je Regierung
+  const r = {}, regs = D.regierungen.map((_, i) => i);
+  D.e.filter(e => passt(e, ['f', 'r'])).filter(e => F.r === '' || String(e.reg) === F.r).forEach(e => anteile(e, (i, w) => { const x = r[i] ||= {t: 0, n: 0, g: {}}; x.t += w; x.n++; x.g[e.reg] = (x.g[e.reg] || 0) + w; }));
+  const rl = Object.entries(r).sort((a, b) => b[1].t - a[1].t || b[1].n - a[1].n);
+  const tot = rl.reduce((a, [, x]) => a + x.t, 0) || 1;
+  document.getElementById('rang').innerHTML = rl.length ? `<table class="mx rang"><thead><tr><th scope="col">#</th><th scope="col">${esc(T.vg_firm)}</th><th scope="col">${esc(T.vg_sum)}</th><th scope="col">${esc(T.vg_share)}</th><th scope="col">${esc(T.vg_n)}</th>${regs.map(i => `<th scope="col" class="reg">${esc(D.regierungen[i].name)}</th>`).join('')}</tr></thead><tbody>` +
+    rl.slice(0, rzeige).map(([i, x], k) => { const fi = D.firmen[i]; return `<tr><td>${k + 1}</td><td class="f"><button type="button" data-f="${esc(i)}" aria-pressed="${F.f === i}" title="${esc((fi.v || []).join(' · '))}">${esc(fi.n)}</button>${fi.l ? `<span class="land">${esc(fi.l)}</span>` : ''}</td><td class="r n2">${esc(eur(x.t))}</td><td class="r">${(100 * x.t / tot).toLocaleString(LOC, {maximumFractionDigits: 1})} %</td><td class="r">${x.n}</td>${regs.map(g => `<td class="r">${x.g[g] ? esc(eur(x.g[g])) : ''}</td>`).join('')}</tr>`; }).join('') + '</tbody></table>' : `<p>${esc(T.gw_none)}</p>`;
+  document.getElementById('rmehr').hidden = rl.length <= rzeige;
+  // Auftraggeber
+  const k = {};
+  D.e.filter(e => passt(e, ['a'])).forEach(e => { const x = k[e[2]] ||= {t: 0, n: 0}; x.t += e.sum; x.n++; });
+  const kl = Object.entries(k).sort((a, b) => b[1].t - a[1].t || b[1].n - a[1].n);
+  document.getElementById('kauf').innerHTML = kl.length ? `<table class="mx rang"><thead><tr><th scope="col">${esc(T.vg_buyer)}</th><th scope="col">${esc(T.vg_kind)}</th><th scope="col">${esc(T.vg_sum)}</th><th scope="col">${esc(T.vg_n)}</th></tr></thead><tbody>` +
+    kl.slice(0, kzeige).map(([i, x]) => `<tr><td class="f"><button type="button" data-a="${esc(i)}" aria-pressed="${F.a === i}">${esc(D.kaeufer[i].n)}</button></td><td>${esc(T['vg_k_' + D.kaeufer[i].a] || '')}</td><td class="r n2">${esc(eur(x.t))}</td><td class="r">${x.n}</td></tr>`).join('') + '</tbody></table>' : '';
+  document.getElementById('kmehr').hidden = kl.length <= kzeige;
+  // Verlauf je Jahr (Summe), Farbe nach Regierung zu Jahresbeginn
+  const js = [...new Set(D.e.map(e => e[1].slice(0, 4)))].sort(), nj = {};
+  D.e.filter(e => passt(e, ['j'])).forEach(e => { nj[e[1].slice(0, 4)] = (nj[e[1].slice(0, 4)] || 0) + e.sum; });
+  const max = Math.max(1, ...Object.values(nj));
+  document.getElementById('regband').innerHTML = D.regierungen.map((g, i) => `<span class="jahr r${i}" style="display:inline-flex;align-items:center;gap:4px"><i class="chip" style="background:${['#8a6cc0', '#5b8fb0', '#3f6f8f', '#482a7a'][i] || '#999'}"></i>${esc(g.name)}: ${esc(g.parteien.map(pname).join(', '))}</span>`).join('');
+  document.getElementById('jahre').setAttribute('aria-label', T.vg_years_h);
+  document.getElementById('jahre').innerHTML = js.map(j => { const s = nj[j] || 0; return `<div class="jahr r${regierung(j + '-07-01')}" title="${esc(j + ': ' + eur(s))}"><b>${s ? esc((s / 1e6).toLocaleString(LOC, {maximumFractionDigits: 0})) : ''}</b><div class="saeule"><i style="height:${110 * s / max}px"></i></div><small>${esc(j)}</small></div>`; }).join('');
+  // Liste
+  document.getElementById('anz').textContent = f(T.vg_count, {n: xs.length.toLocaleString(LOC)});
+  const dfmt = d => new Date(d + 'T12:00:00Z').toLocaleDateString(LOC, {day: 'numeric', month: 'short', year: 'numeric'});
+  document.getElementById('liste').innerHTML = xs.slice(0, zeige).map(e => {
+    const lose = e[6].map(v => `<div class="los">${v[2] && e[6].length > 1 ? esc(v[2]) + ': ' : ''}<span class="fn">${esc(v[0].map(i => D.firmen[i].n).join(' + '))}</span>${v[1] != null ? ` · <span class="w">${esc(eur(v[1]))}</span>` : ` · <span class="src">${esc(v[3]?.roh ? f(T.vg_suspect, {w: eur(v[3].roh)}) : T.vg_noval)}</span>`}${v[3]?.rahmen ? ` <span class="src">${esc(f(T.vg_frame, {n: v[3].rahmen}))}</span>` : ''}</div>`).join('');
+    return `<article class="art"><div class="kopf">${esc(dfmt(e[1]))} · <span class="q">${esc(D.kaeufer[e[2]].n)}</span>${e.reg >= 0 ? ' · ' + esc(D.regierungen[e.reg].name) : ''}</div>
+<a class="t" href="${tedurl(e[0])}" target="_blank" rel="noopener">${esc(e[3] || e[0])}</a>${lose}</article>`;
+  }).join('') || `<p>${esc(T.gw_none)}</p>`;
+  document.getElementById('mehr').hidden = xs.length <= zeige;
+}
+function fuss() {
+  const st = D.stand ? new Date(D.stand + 'Z').toLocaleString(LOC, {dateStyle: 'medium', timeStyle: 'short'}) : '–';
+  document.getElementById('fuss').innerHTML = `<p>${f(T.vg_foot, {s: st, n: D.e.length.toLocaleString(LOC), a: D.e.length ? D.e[D.e.length - 1][1].slice(0, 4) : ''})}</p><p>${esc(T.gw_sources)}: <a href="https://ted.europa.eu/" target="_blank" rel="noopener">TED – Tenders Electronic Daily (Amtsblatt der EU, Supplement S)</a>, <a href="https://marches.public.lu/" target="_blank" rel="noopener">Portail des marchés publics</a></p><p><a href="../${esc(LANG)}/index.html#impressum">${esc(T.nav_impressum)}</a></p>`;
+}
+</script>
+</body>
+</html>
