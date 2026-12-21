@@ -72,6 +72,16 @@ table.ub td.n,table.ub th.n{text-align:right;font-variant-numeric:tabular-nums}
 .ubl li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-bottom:5px}
 .ubl a{color:var(--ink)}
 .src a{color:var(--mute)}
+.ph-kopf{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:8px 0}
+.ph-sum{font-size:1.05rem}.ph-sum b{font-size:1.5rem;color:var(--acc)}
+.ph-bars{display:block;width:100%;max-width:900px;height:auto;margin:6px 0 2px}
+.ph-bars rect{cursor:pointer}
+.ph-bars text{font:11px "Libre Franklin",system-ui,sans-serif;fill:var(--mute)}
+table.ub td.ph-reg,table.ub th.ph-reg{font-size:.8rem;color:var(--mute)}
+.ph-up,.ph-dn{color:inherit}
+.ph-sp{vertical-align:middle}
+.ph-hl{background:var(--pir)}
+.ph-info{font-size:.88rem;margin:4px 0 8px;padding:6px 10px;border-left:3px solid var(--acc);background:var(--card);border-radius:4px}
 footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
 </style>
 <link rel="alternate" hreflang="lb" href="https://parteicheck.lu/lb/presse.html"><link rel="alternate" hreflang="de" href="https://parteicheck.lu/de/presse.html"><link rel="alternate" hreflang="fr" href="https://parteicheck.lu/fr/presse.html">
@@ -112,6 +122,7 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 </div>
 <div class="sel"><label class="chk"><input type="checkbox" id="fnah"> Masquer les médias proches d’un parti</label><label class="chk"><input type="checkbox" id="ffrei"> Articles en accès libre uniquement</label></div>
 <div class="stat" id="stat"></div>
+<div class="ph-info" id="phinfo" hidden></div>
 <p class="anz" id="anz">Chargement …</p>
 <div id="liste"></div>
 <button class="mehr" id="mehr" type="button" hidden>Afficher plus</button>
@@ -120,9 +131,18 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 <p class="lead">À quelle fréquence les médias reprennent-ils presque mot pour mot un communiqué du gouvernement ? Seuls les titres et chapeaux en libre accès sont comparés.</p>
 <div id="ub"></div>
 <details class="regeln"><summary>Méthode</summary><p>Chaque nouvel article lu (titre et chapeau du flux public) est comparé aux communiqués de gouvernement.lu des quatre jours précédents. On mesure la part des suites de trois mots qui figurent mot pour mot dans le communiqué (titre et chapeau) ; à partir de 30 %, l’article est considéré comme largement identique. C’est un indice, pas un jugement : traductions, brèves et citations peuvent fausser les valeurs, et le texte même de l’article n’est pas comparé.</p></details>
+
+<h2 id="pressehilfe">Aide publique à la presse : combien l&#x27;État verse aux médias</h2>
+<p class="lead">Le Luxembourg soutient chaque année journaux et médias en ligne avec de l&#x27;argent public. Voici les montants versés par publication depuis 2010, tels que publiés par le Service des médias et de la communication sur data.public.lu. C&#x27;est une information, pas un jugement.</p>
+<div class="ph-kopf"><div class="sel" style="margin:0"><label>Année<select id="phj"></select></label></div><div class="ph-sum" id="phsum"></div></div>
+<svg class="ph-bars" id="phbars" role="img" aria-label="Aide à la presse totale par année en millions d&#x27;euros"></svg>
+<p class="src">Cliquez sur une année pour l&#x27;afficher dans le tableau.</p>
+<div style="overflow-x:auto"><table class="ub" id="phtab"></table></div>
+<p class="src" id="phweg"></p>
+<details class="regeln"><summary>Comment fonctionne l&#x27;aide à la presse</summary><p>Jusqu&#x27;au 15 août 2021, l&#x27;ancien régime d&#x27;aide à la presse écrite s&#x27;appliquait ; à partir de 2017 s&#x27;y ajoutait une aide aux médias en ligne de 100 000 € par an au maximum. Depuis la loi du 30 juillet 2021, l&#x27;aide aux médias établis dépend surtout du nombre de journalistes professionnels en CDI (30 000 € par équivalent temps plein plus une part fixe de 200 000 €, « maintien du pluralisme »), imprimé ou en ligne. Les nouveaux titres peuvent recevoir 100 000 € pendant trois ans (« promotion du pluralisme »), les médias citoyens associatifs jusqu&#x27;à 100 000 € (« éducation aux médias »). Les éditeurs qui touchaient davantage sous l&#x27;ancien régime reçoivent la différence pendant cinq ans.</p><p>Pour 2021, le montant est la somme de l&#x27;ancien et du nouveau régime. Les montants sont repris tels quels du fichier de l&#x27;État, sans conversion ni correction de l&#x27;inflation. Le lien avec les médias de la revue de presse (bouton « Articles ») est le nôtre. Une loi de réforme (dossier 8421) a été votée en juillet 2026 ; ses effets n&#x27;apparaîtront que dans les chiffres des années suivantes. Les chiffres sont mis à jour automatiquement une fois par an.</p><p id="phquelle"></p></details>
 </main>
 <aside class="pc-ad" aria-label="Publicité" style="max-width:1100px;margin:18px auto;padding:0 max(5vw,16px)"><a href="https://journal24.lu" target="_blank" rel="sponsored noopener" style="display:flex;gap:10px;align-items:center;border:1px solid #ddd5ea;border-radius:6px;padding:10px 14px;text-decoration:none;color:inherit;font:15px/1.4 system-ui,sans-serif"><small style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;opacity:.6">Publicité</small><b style="color:#482a7a">journal24.lu</b><span>L’actualité du Luxembourg, chaque jour.</span></a></aside>
 <footer id="fuss"></footer>
-<script src="presse.js?v=ab680860f8"></script>
+<script src="presse.js?v=36cb5558b3"></script>
 </body>
 </html>

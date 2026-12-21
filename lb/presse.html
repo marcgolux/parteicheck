@@ -72,6 +72,16 @@ table.ub td.n,table.ub th.n{text-align:right;font-variant-numeric:tabular-nums}
 .ubl li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-bottom:5px}
 .ubl a{color:var(--ink)}
 .src a{color:var(--mute)}
+.ph-kopf{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:8px 0}
+.ph-sum{font-size:1.05rem}.ph-sum b{font-size:1.5rem;color:var(--acc)}
+.ph-bars{display:block;width:100%;max-width:900px;height:auto;margin:6px 0 2px}
+.ph-bars rect{cursor:pointer}
+.ph-bars text{font:11px "Libre Franklin",system-ui,sans-serif;fill:var(--mute)}
+table.ub td.ph-reg,table.ub th.ph-reg{font-size:.8rem;color:var(--mute)}
+.ph-up,.ph-dn{color:inherit}
+.ph-sp{vertical-align:middle}
+.ph-hl{background:var(--pir)}
+.ph-info{font-size:.88rem;margin:4px 0 8px;padding:6px 10px;border-left:3px solid var(--acc);background:var(--card);border-radius:4px}
 footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
 </style>
 <link rel="alternate" hreflang="lb" href="https://parteicheck.lu/lb/presse.html"><link rel="alternate" hreflang="de" href="https://parteicheck.lu/de/presse.html"><link rel="alternate" hreflang="fr" href="https://parteicheck.lu/fr/presse.html">
@@ -112,6 +122,7 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 </div>
 <div class="sel"><label class="chk"><input type="checkbox" id="fnah"> Parteinoe Medien ausblenden</label><label class="chk"><input type="checkbox" id="ffrei"> Nëmme fräi liesbar Artikelen</label></div>
 <div class="stat" id="stat"></div>
+<div class="ph-info" id="phinfo" hidden></div>
 <p class="anz" id="anz">Gëtt gelueden …</p>
 <div id="liste"></div>
 <button class="mehr" id="mehr" type="button" hidden>Méi weisen</button>
@@ -120,9 +131,18 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 <p class="lead">Wéi dacks ginn d’Medien eng Matdeelung vun der Regierung gréisstendeels wuertwiertlech erëm? Verglach ginn nëmme fräi zougänglech Titelen an Ufank-Texter.</p>
 <div id="ub"></div>
 <details class="regeln"><summary>Method</summary><p>All nei geliesen Artikel (Titel an Ufank-Text aus dem ëffentleche Feed) gëtt mat de Communiquéë vu gouvernement.lu vun de véier Deeg virdrun verglach. Gezielt gëtt, wéi en Undeel vun de Folleg vun dräi Wierder och wuertwiertlech am Communiqué (Titel an Ufank) steet; vun 30 % u gëllt en Artikel als gréisstendeels gläichlautend. Dat ass en Hiweis, keen Urteel: Iwwersetzungen, kuerz Meldungen an Zitater kënnen d’Wäerter verzerren, an den Artikeltext selwer gëtt net verglach.</p></details>
+
+<h2 id="pressehilfe">Staatlech Pressehëllef: Wéi vill Suen d&#x27;Medie vum Staat kréien</h2>
+<p class="lead">Lëtzebuerg ënnerstëtzt Zeitungen an Onlinemedien all Joer mat ëffentleche Suen. Hei stinn déi ausbezuelte Montanten pro Publikatioun zënter 2010, esou wéi de Service des médias et de la communication se op data.public.lu publizéiert. Dat ass eng Informatioun, keng Wäertung.</p>
+<div class="ph-kopf"><div class="sel" style="margin:0"><label>Joer<select id="phj"></select></label></div><div class="ph-sum" id="phsum"></div></div>
+<svg class="ph-bars" id="phbars" role="img" aria-label="Pressehëllef insgesamt pro Joer a Millioune Euro"></svg>
+<p class="src">E Joer uklicken, fir et an der Tabell ze weisen.</p>
+<div style="overflow-x:auto"><table class="ub" id="phtab"></table></div>
+<p class="src" id="phweg"></p>
+<details class="regeln"><summary>Wéi d&#x27;Pressehëllef funktionéiert</summary><p>Bis de 15. August 2021 huet dat aalt System vun der Pressehëllef fir gedréckten Zeitunge gegollt; ab 2017 koum eng Hëllef fir Onlinemedie vu bis zu 100.000 € d&#x27;Joer derbäi. Zënter dem Gesetz vum 30. Juli 2021 hänkt d&#x27;Hëllef fir etabléiert Medie virun allem vun der Zuel vun de fest agestallte Beruffsjournalisten of (30.000 € pro Vollzäitplaz plus 200.000 € fixen Deel, „Erhale vum Pluralismus“), egal ob gedréckt oder online. Nei Titele kënnen dräi Joer laang 100.000 € kréien („Förderung vun neien Titelen“), Biergermedie vu Veräiner bis zu 100.000 € („Medieneducatioun“). Wien am ale System méi krut, kritt fënnef Joer laang den Ënnerscheed als Iwwergangshëllef.</p><p>Fir 2021 steet d&#x27;Zomm aus alem an neiem System. D&#x27;Montante stinn esou do, wéi se an der Datei vum Staat stinn, ouni Ëmrechnung oder Inflatiounsbereinegung. D&#x27;Zouuerdnung zu de Medie vun der Presserevue (Knäppchen „Artikelen“) ass eis. E Reformgesetz (Dossier 8421) gouf am Juli 2026 gestëmmt; seng Wierkung gesäit een eréischt a spéideren Zuelen. D&#x27;Zuele ginn eemol am Joer automatesch aktualiséiert.</p><p id="phquelle"></p></details>
 </main>
 <aside class="pc-ad" aria-label="Annonce" style="max-width:1100px;margin:18px auto;padding:0 max(5vw,16px)"><a href="https://news24.lu" target="_blank" rel="sponsored noopener" style="display:flex;gap:10px;align-items:center;border:1px solid #ddd5ea;border-radius:6px;padding:10px 14px;text-decoration:none;color:inherit;font:15px/1.4 system-ui,sans-serif"><small style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;opacity:.6">Annonce</small><b style="color:#482a7a">news24.lu</b><span>Aktualitéit aus Lëtzebuerg, all Dag.</span></a></aside>
 <footer id="fuss"></footer>
-<script src="presse.js?v=eeb2ce8280"></script>
+<script src="presse.js?v=f1764e7368"></script>
 </body>
 </html>

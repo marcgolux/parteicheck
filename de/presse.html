@@ -72,6 +72,16 @@ table.ub td.n,table.ub th.n{text-align:right;font-variant-numeric:tabular-nums}
 .ubl li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-bottom:5px}
 .ubl a{color:var(--ink)}
 .src a{color:var(--mute)}
+.ph-kopf{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:8px 0}
+.ph-sum{font-size:1.05rem}.ph-sum b{font-size:1.5rem;color:var(--acc)}
+.ph-bars{display:block;width:100%;max-width:900px;height:auto;margin:6px 0 2px}
+.ph-bars rect{cursor:pointer}
+.ph-bars text{font:11px "Libre Franklin",system-ui,sans-serif;fill:var(--mute)}
+table.ub td.ph-reg,table.ub th.ph-reg{font-size:.8rem;color:var(--mute)}
+.ph-up,.ph-dn{color:inherit}
+.ph-sp{vertical-align:middle}
+.ph-hl{background:var(--pir)}
+.ph-info{font-size:.88rem;margin:4px 0 8px;padding:6px 10px;border-left:3px solid var(--acc);background:var(--card);border-radius:4px}
 footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
 </style>
 <link rel="alternate" hreflang="lb" href="https://parteicheck.lu/lb/presse.html"><link rel="alternate" hreflang="de" href="https://parteicheck.lu/de/presse.html"><link rel="alternate" hreflang="fr" href="https://parteicheck.lu/fr/presse.html">
@@ -112,6 +122,7 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 </div>
 <div class="sel"><label class="chk"><input type="checkbox" id="fnah"> Parteinahe Medien ausblenden</label><label class="chk"><input type="checkbox" id="ffrei"> Nur frei lesbare Artikel</label></div>
 <div class="stat" id="stat"></div>
+<div class="ph-info" id="phinfo" hidden></div>
 <p class="anz" id="anz">Wird geladen …</p>
 <div id="liste"></div>
 <button class="mehr" id="mehr" type="button" hidden>Weitere anzeigen</button>
@@ -120,9 +131,18 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 <p class="lead">Wie oft geben Medien eine Mitteilung der Regierung weitgehend wörtlich wieder? Verglichen werden nur frei zugängliche Titel und Anrisstexte.</p>
 <div id="ub"></div>
 <details class="regeln"><summary>Methode</summary><p>Jeder neu gelesene Artikel (Titel und Anrisstext aus dem öffentlichen Feed) wird mit den Communiqués von gouvernement.lu der vorangehenden vier Tage verglichen. Gezählt wird, welcher Anteil der Folgen aus drei Wörtern wörtlich auch im Communiqué (Titel und Anriss) steht; ab 30 % gilt ein Artikel als weitgehend gleichlautend. Das ist ein Hinweis, kein Urteil: Übersetzungen, kurze Meldungen und Zitate können die Werte verzerren, und der Artikeltext selbst wird nicht verglichen.</p></details>
+
+<h2 id="pressehilfe">Staatliche Pressehilfe: Wie viel Geld die Medien vom Staat bekommen</h2>
+<p class="lead">Luxemburg unterstützt Zeitungen und Onlinemedien jedes Jahr mit öffentlichem Geld. Hier stehen die ausgezahlten Beträge je Publikation seit 2010, wie sie der Service des médias et de la communication auf data.public.lu veröffentlicht. Das ist eine Information, keine Wertung.</p>
+<div class="ph-kopf"><div class="sel" style="margin:0"><label>Jahr<select id="phj"></select></label></div><div class="ph-sum" id="phsum"></div></div>
+<svg class="ph-bars" id="phbars" role="img" aria-label="Pressehilfe insgesamt je Jahr in Millionen Euro"></svg>
+<p class="src">Ein Jahr anklicken, um es in der Tabelle zu zeigen.</p>
+<div style="overflow-x:auto"><table class="ub" id="phtab"></table></div>
+<p class="src" id="phweg"></p>
+<details class="regeln"><summary>Wie die Pressehilfe funktioniert</summary><p>Bis zum 15. August 2021 galt das alte System der Pressehilfe für gedruckte Zeitungen; ab 2017 kam eine Hilfe für Onlinemedien von bis zu 100.000 € im Jahr dazu. Seit dem Gesetz vom 30. Juli 2021 hängt die Hilfe für etablierte Medien vor allem von der Zahl der fest angestellten Berufsjournalisten ab (30.000 € je Vollzeitstelle plus 200.000 € fester Anteil, „Erhalt des Pluralismus“), egal ob gedruckt oder online. Neue Titel können drei Jahre lang 100.000 € bekommen („Förderung neuer Titel“), Bürgermedien von Vereinen bis zu 100.000 € („Medienbildung“). Wer im alten System mehr bekam, erhält fünf Jahre lang den Unterschied als Übergangshilfe.</p><p>Für 2021 steht die Summe aus altem und neuem System. Gezeigt werden die Beträge so, wie sie in der Datei des Staates stehen, ohne Umrechnung oder Inflationsbereinigung. Die Zuordnung zu den Medien der Presserevue (Knopf „Artikel“) ist unsere. Ein Reformgesetz (Dossier 8421) wurde im Juli 2026 verabschiedet; seine Wirkung zeigt sich erst in späteren Jahreszahlen. Die Zahlen werden einmal im Jahr automatisch aktualisiert.</p><p id="phquelle"></p></details>
 </main>
 <aside class="pc-ad" aria-label="Anzeige" style="max-width:1100px;margin:18px auto;padding:0 max(5vw,16px)"><a href="https://news24.lu" target="_blank" rel="sponsored noopener" style="display:flex;gap:10px;align-items:center;border:1px solid #ddd5ea;border-radius:6px;padding:10px 14px;text-decoration:none;color:inherit;font:15px/1.4 system-ui,sans-serif"><small style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;opacity:.6">Anzeige</small><b style="color:#482a7a">news24.lu</b><span>Nachrichten aus Luxemburg, jeden Tag.</span></a></aside>
 <footer id="fuss"></footer>
-<script src="presse.js?v=39867deaa4"></script>
+<script src="presse.js?v=1cc0066d9b"></script>
 </body>
 </html>
