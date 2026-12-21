@@ -60,6 +60,7 @@ tr.pir td:first-child{font-weight:800}
 .vote .t{font-size:.92rem}
 .vote .lk a{font-size:.8rem;margin-right:8px}
 .role{font-size:.78rem;color:var(--mute)}
+.role a{color:var(--mute)}
 .meter{display:inline-block;width:70px;height:8px;background:var(--line);border-radius:4px;vertical-align:middle;margin-right:5px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--acc)}
 footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
@@ -92,7 +93,7 @@ const f = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => esc(o[k] ?? ''));
 const url = u => /^https?:\/\/[^\s"'<>]+$/i.test(String(u ?? '').trim()) ? esc(String(u).trim()) : '#';
 const col = c => /^#[0-9a-f]{3,8}$/i.test(String(c ?? '')) ? c : '#999';
 const fmtD = d => d.split('-').reverse().join('.');
-let S, W, G, C, ST;
+let S, W, G, C, ST, B;
 const P = {}; // Parteien
 const ORDER = ['piraten','csv','lsap','dp','greng','adr','lenk','kpl','fokus','konservativ'];
 const pname = id => P[id]?.name || ({kpl:'KPL',fokus:'FOKUS',konservativ:'Déi Konservativ'}[id]) || id;
@@ -108,8 +109,9 @@ Promise.all([
   fetch('../data/gemeinden/sanem.json').then(r => r.json()).catch(() => null),
   fetch('../data/gemeinden/kayl.json').then(r => r.json()).catch(() => null),
   fetch('../data/gemeinden/remich.json').then(r => r.json()).catch(() => null),
-]).then(([w, g, st, sa, ka, re_]) => {
-  W = w; G = {petange: g}; ST = st;
+  fetch('../data/gemeinden/budgets.json').then(r => r.json()).catch(() => null),
+]).then(([w, g, st, sa, ka, re_, bu]) => {
+  W = w; G = {petange: g}; ST = st; B = bu;
   if (sa) G.sanem = sa;
   if (ka) G.kayl = ka;
   if (re_) G.remich = re_;
@@ -129,6 +131,7 @@ function start() {
   document.getElementById('gemeinden').innerHTML = gs.filter(g => aktiv.has(g.slug)).map(karte).join('') + mw.map(g => `<div class="card"><h3>${esc(g['name_' + LANG] || g.name)}</h3>
   <div class="sub">${f(T.gm_seats, {n: g.sitze})} · ${T.gm_majority}</div>
   <p class="sub" style="margin-top:8px">${g.piraten && g.piraten.length ? T.gm_pir_members + ': ' + g.piraten.map(esc).join(', ') : T.gm_majority_note}</p>
+  ${B?.gemeinden?.[g.slug]?.art === 'keine' ? `<p class="sub">${T.gm_bud_h}: ${T.gm_bud_none} <span class="src"><a href="${url(B.gemeinden[g.slug].quelle)}">${esc(host(B.gemeinden[g.slug].quelle))}</a></span></p>` : ''}
   <div class="src"><a href="${url(g.url)}">${T.gm_src_result}</a> · ${T.gm_council_soon}</div></div>`).join('');
   document.getElementById('gemeinden').onclick = e => { const a = e.target.closest('a[data-g]'); if (a) { filt.thema = filt.partei = null; detail(a.dataset.g); } };
   detail(aktG);
@@ -150,6 +153,7 @@ function detailOhne(slug) {
   <p class="lead">${f(T.gm_noparty_lead, {n: sitz.length, a: fmtD(sitz[0].datum), b: fmtD(sitz.at(-1).datum), s: punkte.length})}
    <span class="src"><a href="${url(g.quelle)}">${esc(host(g.quelle))}</a></span></p>
   <details class="src" open><summary>${T.gm_assumptions}</summary><ul>${g.annahmen.map(a => '<li>' + esc(a) + '</li>').join('')}</ul></details>
+  ${budgetHtml(slug)}
   <h3>${T.gm_questions_h}</h3>
   ${ids.length ? `<div class="wrap"><table><thead><tr><th>${T.party}</th><th class="n">${T.gm_questions_n}</th><th class="n">${T.gm_questions_s}</th></tr></thead><tbody>
   ${ids.map(id => `<tr class="${id === 'piraten' ? 'pir' : ''}"><td><i class="chip" style="background:${pcol(id)}"></i>${esc(pname(id))}</td><td class="n">${fr[id].n}</td><td class="n">${fr[id].s}</td></tr>`).join('')}
@@ -160,6 +164,47 @@ function detailOhne(slug) {
   ${punkte.map(p => `<tr class="vote"><td class="n">${esc(fmtD(p.s.datum))}</td><td><div class="t">${esc(p.titel)}</div><div class="lk"><a href="${url(p.s.url)}">${T.gm_report}</a></div></td><td>${esc(f(T.gm_counts, p.stimmen))}</td></tr>`).join('') || `<tr><td colspan="3">${T.gm_none}</td></tr>`}
   </tbody></table></div>`;
   tabsBind();
+}
+// --- Gemeindebudget (budgets.json, aus den PDFs der Gemeindeseiten) -----------
+const LOC = LANG === 'fr' ? 'fr-FR' : 'de-DE';
+const mio = x => typeof x === 'number' ? (x / 1e6).toLocaleString(LOC, {minimumFractionDigits: 1, maximumFractionDigits: 1}) : '–';
+function voteHtml(a) {
+  if (!a) return '–';
+  const ps = a.parteien ? sortP(Object.keys(a.parteien)).map(id => `<span class="st ${esc(a.parteien[id])}${id === 'piraten' ? ' pir' : ''}" title="${esc(T['v_' + a.parteien[id]] || a.parteien[id])}">${esc(pname(id))}</span>`).join('') : '';
+  const n = a.stimmen ? esc(f(T.gm_counts, a.stimmen)) : a.einstimmig ? T.gm_bud_unan : '';
+  return `${ps}<div class="role">${n} · <a href="${url(a.url)}">${esc(fmtD(a.datum))}</a></div>`;
+}
+function budgetHtml(slug) {
+  const b = B?.gemeinden?.[slug];
+  if (!b) return '';
+  if (b.art === 'keine') return `<h3>${T.gm_bud_h}</h3><p>${T.gm_bud_none} <span class="src"><a href="${url(b.quelle)}">${esc(host(b.quelle))}</a></span></p>`;
+  if (!b.jahre.length) return '';
+  const zeilen = b.jahre.map(j => {
+    const o = j.ordinaire || {}, e = j.extraordinaire || {};
+    const res = o.einnahmen_gesamt != null ? o.einnahmen_gesamt - o.ausgaben_gesamt : null;
+    const rect = j.art === 'rectifie';
+    return `<tr${rect ? ' style="color:var(--mute)"' : ''}><td>${esc(j.jahr)}<div class="role">${rect ? T.gm_bud_rect : T.gm_bud_initial}${j.ministre_geaendert ? ' · ' + T.gm_bud_min : ''}</div></td>
+     ${j.ohne_zahlen ? `<td colspan="5" class="role">${T.gm_bud_nonum}</td>` : `<td class="n">${mio(o.einnahmen_gesamt)}</td><td class="n">${mio(o.ausgaben_gesamt)}</td><td class="n">${mio(res)}</td><td class="n">${mio(e.ausgaben_gesamt)}</td><td class="n">${mio(j.boni_definitif)}</td>`}
+     <td>${rect ? '' : voteHtml(j.abstimmung)}</td><td>${j.quelle ? `<a class="src" href="${url(j.quelle)}">${T.gm_bud_src}</a>` : ''}</td></tr>`;
+  }).join('');
+  const neu = b.jahre.find(j => j.art === 'initial' && j.ordinaire?.ausgaben);
+  let fn = '';
+  if (neu) {
+    const ids = Object.keys(B.funktionen).filter(k => k !== '0' && ((neu.ordinaire.ausgaben[k] || 0) + (neu.extraordinaire.ausgaben[k] || 0)) > 0);
+    const max = Math.max(...ids.map(k => (neu.ordinaire.ausgaben[k] || 0) + (neu.extraordinaire.ausgaben[k] || 0)));
+    const bar = (v, c) => `<span style="display:inline-block;height:10px;width:${(100 * (v || 0) / max).toFixed(1)}%;background:${c}"></span>`;
+    fn = `<h3>${f(T.gm_bud_func_h, {j: neu.jahr})}</h3>
+    <div class="wrap"><table><thead><tr><th>${T.gm_bud_func}</th><th class="n">${T.gm_bud_ord}</th><th class="n">${T.gm_bud_ext}</th><th style="width:35%"></th></tr></thead><tbody>
+    ${ids.map(k => `<tr><td>${esc(T['gm_bud_f' + k] || B.funktionen[k])}</td><td class="n">${mio(neu.ordinaire.ausgaben[k])}</td><td class="n">${mio(neu.extraordinaire.ausgaben[k])}</td>
+     <td><div style="display:flex;width:100%">${bar(neu.ordinaire.ausgaben[k], 'var(--acc)')}${bar(neu.extraordinaire.ausgaben[k], 'light-dark(#b9a2de,#7a5fa6)')}</div></td></tr>`).join('')}
+    </tbody></table></div>
+    <p class="src"><i class="chip" style="background:var(--acc)"></i>${T.gm_bud_ord} <i class="chip" style="background:light-dark(#b9a2de,#7a5fa6);margin-left:8px"></i>${T.gm_bud_ext}</p>`;
+  }
+  return `<h3>${T.gm_bud_h}</h3>
+  <p class="lead">${b.art === 'eckzahlen' ? T.gm_bud_lead_eck : T.gm_bud_lead} <span class="src"><a href="${url(b.quelle)}">${esc(host(b.quelle))}</a></span></p>
+  <div class="wrap"><table><thead><tr><th>${T.gm_bud_year}</th><th class="n">${T.gm_bud_ord_in}</th><th class="n">${T.gm_bud_ord_out}</th><th class="n">${T.gm_bud_ord_res}</th><th class="n">${T.gm_bud_inv}</th><th class="n">${T.gm_bud_res}</th><th>${T.gm_bud_vote}</th><th></th></tr></thead>
+  <tbody>${zeilen}</tbody></table></div>
+  <p class="src">${T.gm_bud_mio}. ${T.gm_bud_note}</p>${fn}`;
 }
 const sortG = ks => ks.slice().sort((a, b) => (ST?.aktiv || []).indexOf(a) - (ST?.aktiv || []).indexOf(b));
 const sitzePir = g => (g.listen.find(l => l.partei === 'piraten') || {}).sitze || 0;
@@ -234,6 +279,7 @@ function detail(slug) {
   <p class="lead">${f(T.gm_council_lead, {n: sitz.length, a: fmtD(von), b: fmtD(bis), p: punkte.length, s: strittig.length})}
    <span class="src"><a href="${url(g.quelle)}">${esc(host(g.quelle))}</a></span></p>
   ${g.annahmen ? `<details class="src"><summary>${T.gm_assumptions}</summary><ul>${g.annahmen.map(a => '<li>' + esc(a) + '</li>').join('')}</ul></details>` : ''}
+  ${budgetHtml(slug)}
   <h3>${T.gm_comp_h}</h3>
   <div class="wrap"><table><thead><tr><th>${T.party}</th><th>${T.gm_role_com}</th><th>${T.gm_role_nat}</th><th>${T.gm_members}</th></tr></thead><tbody>
   ${parteien.map(id => `<tr class="${id === 'piraten' ? 'pir' : ''}"><td><i class="chip" style="background:${pcol(id)}"></i>${esc(pname(id))}</td><td>${rolle(id)}</td><td>${natRolle(id)}</td>

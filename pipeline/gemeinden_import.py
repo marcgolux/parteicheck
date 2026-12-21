@@ -7,6 +7,7 @@ Schreibt
   wahlen2023.json  – alle Gemeinden mit Verhältniswahl, in denen eine Piraten-Liste antrat (Listen, Sitze, Gewählte)
   petange.json     – Sitzungen des Gemeinderats Pétange seit 2023 mit Beschlüssen, Stimmverhältnis je Partei, Audio, Video
   sanem.json       – Sitzungen des Gemeinderats Sanem seit Juli 2023 (Procès-verbal des votes, PDF; Stimmen je Mitglied)
+  budgets.json     – Gemeindebudgets aus den PDFs der Gemeindeseiten (pipeline/gemeinden_budget.py, --nur=budget)
 
 Quellen: elections.public.lu (Ergebnisse, amtlich, vorläufig); petange.lu (Rubrik "Séances du conseil communal").
 robots.txt beider Seiten erlaubt den Abruf. Abruf höflich: eine Anfrage nach der anderen, Pause dazwischen.
@@ -538,6 +539,15 @@ def main():
             remich_schreiben(stamm, heute)
         except Exception as e:  # noqa: BLE001
             print('Remich nicht aktualisiert, alte Datei bleibt:', e, file=sys.stderr)
+    if NUR in (None, 'budget'):
+        # Budgets nach den Sitzungsdaten, damit die Budget-Abstimmungen zugeordnet werden (Pétange folgt unten,
+        # seine Abstimmungen kommen beim nächsten Lauf aus der dann aktuellen petange.json)
+        try:
+            import gemeinden_budget
+            gemeinden_budget.OUT = OUT
+            gemeinden_budget.main()
+        except Exception as e:  # noqa: BLE001
+            print('Budgets nicht aktualisiert, alte Datei bleibt:', e, file=sys.stderr)
     if NUR not in (None, 'petange'):
         return
     s = petange(stamm['themen'], jahre)
