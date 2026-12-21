@@ -1,0 +1,32 @@
+name: Öffentlicher Transport (wöchentlich)
+# Staatsgelder je Empfänger (Budgetdateien data.public.lu) und Linienstatistik (GTFS) für transport.html.
+# Committet auf den Quell-Branch src; der tägliche Build (daily.yml) veröffentlicht danach auf main.
+on:
+  schedule:
+    - cron: "29 5 * * 4"   # donnerstags 05:29 UTC (GTFS erscheint mittwochs/donnerstags)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  transport:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: src
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl==3.1.5
+      - name: Import
+        run: python pipeline/transport_import.py
+      - name: Commit
+        run: |
+          git config user.name "parteicheck-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add src/site/data/transport
+          if git diff --cached --quiet; then echo "Keine Änderungen"; exit 0; fi
+          git commit -m "Transport-Daten aktualisiert ($(date -u +%F))"
+          git pull --rebase origin src && git push origin HEAD:src
