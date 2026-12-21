@@ -14,6 +14,9 @@ jobs:
         with: { path: site }
       - uses: actions/checkout@v4
         with: { ref: src, path: srcrepo }
+      - name: pdftotext installieren
+        # Comptes rendus (cro_stimmen.py): Abstimmungen nach dem Ende von Open Data 109
+        run: which pdftotext || (sudo apt-get -qq update && sudo apt-get -qq install -y poppler-utils) || echo "::warning::poppler-utils nicht installiert"
       - name: Chamber-Daten importieren
         # data.public.lu zeitweise nicht erreichbar: dann mit den Daten vom Vortag bauen
         continue-on-error: true
