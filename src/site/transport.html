@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{t:tr_title}} – Parteicheck</title>
+<meta name="description" content="{{t:tr_meta}}">
+<link href="/fonts/libre-franklin.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4effb,#15101d);--card:light-dark(#fdfbff,#211a2c);--ink:light-dark(#1d1330,#efe9f7);--mute:light-dark(#5b5070,#b3a8c6);--line:light-dark(#ddd2ef,#3a2e4d);--acc:light-dark(#482a7a,#c4a8f0);--pir:light-dark(#efe6fb,#2f2342);--hd:#482a7a;--warn:light-dark(#8a5a00,#f2c060)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif}
+header{background:var(--hd);color:#fff;padding:18px 20px}
+header .in{max-width:1180px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header img{height:44px;width:auto;background:#fff;border-radius:6px;padding:3px}
+header img.pir{height:20px;padding:1px;border-radius:50%;vertical-align:-5px;margin-right:6px}
+header img.chd{height:52px;background:none;padding:0;border-radius:0}
+header a{color:#fff}
+header nav.main{margin-left:auto;display:flex;gap:14px;font-weight:600;flex-wrap:wrap}
+main{max-width:1180px;margin:0 auto;padding:20px}
+h1{font-weight:800;font-size:clamp(1.6rem,3.5vw,2.4rem);line-height:1.15;margin:.2em 0 .3em}
+h2{font-weight:800;font-size:1.2rem;margin:1.6em 0 .4em;border-bottom:2px solid var(--acc);padding-bottom:4px}
+.lead{max-width:820px;color:var(--mute);margin:0 0 14px}
+.regeln{font-size:.92rem;color:var(--mute);max-width:900px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.regeln summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.regeln ul{margin:.4em 0 .2em 1.1em;padding:0}
+.sel{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;align-items:end}
+.sel label{display:flex;flex-direction:column;font-size:.8rem;color:var(--mute);gap:2px}
+.sel select,.sel input{font:inherit;font-size:.92rem;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:160px;min-height:36px}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:8px 0}
+.kachel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.kachel b{display:block;font-size:1.35rem;font-variant-numeric:tabular-nums}
+.kachel small{color:var(--mute);display:block}
+.bars{display:grid;grid-template-columns:minmax(150px,260px) 1fr minmax(100px,auto);gap:4px 10px;align-items:center;margin:8px 0}
+.bars .p{font-weight:600;font-size:.92rem}
+.bars .p small{display:block;font-weight:400;color:var(--mute);font-size:.75rem}
+.bars .bar{height:18px;border-radius:0 4px 4px 0;min-width:2px}
+.bars .v{font-variant-numeric:tabular-nums;font-size:.9rem;text-align:right}
+.bars details{grid-column:1/-1;font-size:.82rem;color:var(--mute);margin:-2px 0 6px}
+.bars details summary{cursor:pointer}
+.bars details a,.regeln a{color:var(--acc)}
+.sel input[type=checkbox]{min-width:0;min-height:0;width:18px;height:18px}
+.bars details li{font-variant-numeric:tabular-nums}
+.art{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:0 7px;margin-left:6px;border:1px solid currentColor;color:var(--mute)}
+.art.vote,.art.projet{color:var(--warn)}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;position:relative}
+.chart svg{width:100%;height:auto;display:block}
+.chart .tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:.82rem;box-shadow:0 2px 8px #0003;display:none;min-width:190px;z-index:2}
+.legende{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.legende button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:3px 10px;cursor:pointer}
+.legende button[aria-pressed=false]{opacity:.45}
+.chip{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.filter button{font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 11px;cursor:pointer;min-height:32px}
+.filter button[aria-pressed=true]{background:var(--acc);color:light-dark(#fff,#15101d);border-color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:.86rem;font-variant-numeric:tabular-nums}
+th,td{padding:4px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,td.l,th.l{text-align:left}
+td.l{white-space:normal;min-width:220px}
+thead th{position:sticky;top:0;background:var(--bg);cursor:pointer}
+thead th[aria-sort]::after{content:" ▾";color:var(--acc)}
+.tw{overflow:auto;max-width:100%;max-height:70vh;margin:6px 0;border:1px solid var(--line);border-radius:10px}
+.netz{display:inline-block;font-size:.72rem;font-weight:700;border-radius:4px;padding:0 5px;color:#fff}
+.hinweis{background:var(--card);border:1px dashed var(--acc);border-radius:10px;padding:10px 14px;max-width:900px}
+.src{font-size:.8rem;color:var(--mute)}
+.src a{color:var(--acc)}
+.leer{color:var(--mute);font-style:italic}
+@media(max-width:640px){.bars{grid-template-columns:1fr auto}.bars .p{grid-column:1/-1}}
+footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
+footer a{color:var(--acc)}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a href="{{link:index.html}}"><img class="chd" src="../chamber.svg" alt="parteicheck.lu – Chambre des Députés"></a>
+<div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem"><img class="pir" src="../logo.png" alt="Sensibilité Politique Piraten" title="Sensibilité Politique Piraten">{{t:tr_title}}</div></div>
+<nav class="main"><a href="{{link:index.html}}">{{t:tr_nav_start}}</a><a href="{{link:statistik.html}}">{{t:nav_stat}}</a><a href="{{link:transport.html}}" aria-current="page">{{t:nav_transport}}</a></nav>
+{{langswitch}}
+</div></header>
+<main>
+<h1>{{t:tr_h1}}</h1>
+<p class="lead">{{t:tr_lead}}</p>
+<details class="regeln"><summary>{{t:tr_rules_h}}</summary><ul>
+<li>{{t:tr_rule_src}}</li><li>{{t:tr_rule_art}}</li><li>{{t:tr_rule_zuord}}</li><li>{{t:tr_rule_ohne}}</li><li>{{t:tr_rule_rail}}</li><li>{{t:tr_rule_gtfs}}</li><li>{{t:tr_rule_takt}}</li><li>{{t:tr_rule_reg}}</li></ul></details>
+
+<div class="kacheln" id="kacheln"></div>
+
+<h2 id="wer">{{t:tr_who_h}}</h2>
+<div class="sel"><label>{{t:tr_year}}<select autocomplete="off" id="jahr"></select></label></div>
+<div class="bars" id="bars"></div>
+<p class="src" id="barsrc"></p>
+
+<h2 id="verlauf">{{t:tr_ts_h}}</h2>
+<div class="legende" id="leg" role="group"></div>
+<div class="chart" id="chart"><svg id="svg" viewBox="0 0 900 380" role="img" aria-labelledby="verlauf"></svg><div class="tip" id="tip"></div></div>
+<p class="src">{{t:tr_ts_note}}</p>
+
+<h2 id="rgtr">{{t:tr_rgtr_h}}</h2>
+<div id="rgtrbox"></div>
+
+<h2 id="linien">{{t:tr_lines_h}}</h2>
+<p class="lead" id="linlead"></p>
+<div class="filter" id="netzf" role="group"></div>
+<div class="sel"><label>{{t:tr_search}}<input type="search" id="such" autocomplete="off" placeholder="{{t:tr_search_ph}}"></label>
+<label>{{t:tr_day}}<select autocomplete="off" id="tag"><option value="werktag">{{t:tr_d_werktag}}</option><option value="samstag">{{t:tr_d_samstag}}</option><option value="sonntag">{{t:tr_d_sonntag}}</option></select></label></div>
+<div class="tw"><table id="ltab"></table></div>
+<p class="src" id="linsrc"></p>
+
+<h2 id="puenktlichkeit">{{t:tr_delay_h}}</h2>
+<div class="hinweis">{{t:tr_delay_txt}}</div>
+</main>
+<footer id="fuss"></footer>
+<script>
+const T = /*I18N*/null;
+/* Sicherheit: Fremddaten nur über esc()/url()/col() ins HTML. */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fm = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => esc(o[k] ?? ''));
+const url = u => /^https?:\/\/[^\s"'<>]+$/i.test(String(u ?? '').trim()) ? esc(String(u).trim()) : '#';
+const col = c => /^#[0-9a-f]{3,8}$/i.test(String(c ?? '')) ? c : '#999';
+const LANG = document.documentElement.lang;
+const LOC = LANG === 'fr' ? 'fr-FR' : 'de-DE';
+const S = /*STAMM*/null;
+const P = {}; S.parteien.forEach(p => P[p.id] = p);
+const mio = v => v == null || !isFinite(v) ? '–' : (v / 1e6).toLocaleString(LOC, {maximumFractionDigits: v >= 1e8 ? 0 : 1}) + ' Mio. €';
+const zahl = v => v == null ? '–' : Number(v).toLocaleString(LOC);
+
+// Empfänger: Reihenfolge, Farbe
+const EMPF = [
+  ['cfl', '#b4232a'], ['cfl_pension', '#e0848a'], ['fonds_rail', '#6b1a1f'], ['rail_int', '#d9a3a6'],
+  ['rgtr', '#2563a8'], ['schule', '#6fa3dc'], ['spezial', '#2f8f83'], ['grenz', '#9cc7e8'],
+  ['avl', '#d29b00'], ['tice', '#e46d1b'], ['luxtram', '#4d4d4d'], ['luxtram_inv', '#9a9a9a'], ['gemeinden', '#8a7bb0']];
+const ECOL = Object.fromEntries(EMPF);
+const ename = e => T['tr_e_' + e] || e;
+const NETZ = {rgtr: '#2563a8', avl: '#d29b00', tice: '#e46d1b', tram: '#4d4d4d', zug: '#b4232a', cflbus: '#c4555a'};
+const nname = n => T['tr_n_' + n] || n;
+
+let G, L, R, REG, RES;
+const aus = new Set();
+
+Promise.all([
+  fetch('../data/transport/geld.json').then(r => r.json()),
+  fetch('../data/transport/linien.json').then(r => r.json()),
+  fetch('../data/transport/rgtr.json').then(r => r.ok ? r.json() : null).catch(() => null),
+  fetch('../data/statec/reihen.json').then(r => r.json()).catch(() => ({regierungen: []})),
+  fetch('../data/budget/ressorts.json').then(r => r.json()).catch(() => ({regierungen: {}}))
+]).then(([g, l, r, st, rs]) => {
+  G = g; L = l; R = r; REG = st.regierungen || []; RES = rs.regierungen || {};
+  const js = Object.keys(G.jahre).sort();
+  const sel = document.getElementById('jahr');
+  sel.innerHTML = js.slice().reverse().map(j => `<option value="${esc(j)}">${esc(j)} – ${esc(T['tr_art_' + G.jahre[j].art])}</option>`).join('');
+  const lastIst = js.filter(j => G.jahre[j].art === 'ist').pop();
+  sel.value = lastIst;
+  sel.onchange = () => bars(sel.value);
+  kacheln(lastIst); bars(lastIst); legende(); verlauf(); rgtr(); linienInit(); fuss();
+});
+
+const summe = j => Object.values(G.jahre[j].empf).reduce((s, x) => s + x.wert, 0);
+function regierung(j) {
+  const d = `${j}-07-01`;
+  return REG.find(r => r.von <= d && (!r.bis || r.bis > d));
+}
+
+function kacheln(j) {
+  const js = Object.keys(G.jahre).sort().filter(x => G.jahre[x].art === 'ist');
+  const erst = js[0], t = summe(j), t0 = summe(erst);
+  const ops = ['rgtr', 'schule', 'spezial'].reduce((s, e) => s + (G.jahre[j].empf[e]?.wert || 0), 0);
+  document.getElementById('kacheln').innerHTML = [
+    [mio(t), fm(T.tr_k_total, {j})],
+    [mio(G.jahre[j].empf.cfl?.wert + (G.jahre[j].empf.cfl_pension?.wert || 0)), fm(T.tr_k_cfl, {j})],
+    [mio(ops), fm(T.tr_k_privat, {j})],
+    [(t / t0).toLocaleString(LOC, {maximumFractionDigits: 1}) + ' ×', fm(T.tr_k_wachs, {a: erst, b: j})]
+  ].map(([b, s]) => `<div class="kachel"><b>${esc(b)}</b><small>${esc(s)}</small></div>`).join('');
+}
+
+function bars(j) {
+  const Y = G.jahre[j], xs = EMPF.map(([e]) => [e, Y.empf[e]]).filter(([, x]) => x && x.wert > 0).sort((a, b) => b[1].wert - a[1].wert);
+  const max = Math.max(...xs.map(([, x]) => x.wert));
+  const tot = summe(j);
+  document.getElementById('bars').innerHTML = xs.map(([e, x]) => `
+    <div class="p">${esc(ename(e))}<small>${esc(T['tr_ed_' + e] || '')}</small></div>
+    <div><div class="bar" style="width:${(x.wert / max * 100).toFixed(1)}%;background:${col(ECOL[e])}"></div></div>
+    <div class="v">${esc(mio(x.wert))} <small>(${(x.wert / tot * 100).toLocaleString(LOC, {maximumFractionDigits: 1})} %)</small></div>
+    <details><summary>${esc(fm(T.tr_articles, {n: x.artikel.length}))}</summary><ul>${x.artikel.map(a => `<li>${esc(a.nr)} – ${esc(a.text)}: <b>${esc(mio(a.wert))}</b></li>`).join('')}</ul></details>`).join('');
+  const rg = regierung(j), min = rg && (RES[rg.id]?.mobilitaet || []);
+  document.getElementById('barsrc').innerHTML = `<span class="art ${esc(Y.art)}">${esc(T['tr_art_' + Y.art])}</span> ` +
+    esc(fm(T.tr_bar_src, {j, b: Y.budget, s: mio(tot)})) +
+    (rg ? ' ' + esc(fm(T.tr_bar_reg, {r: rg.name, p: rg.parteien.map(p => P[p]?.kurz || P[p]?.name || p).join(', '), m: (min || []).map(([n, p]) => `${n} (${P[p]?.kurz || P[p]?.name || p})`).join(', ') || '–'})) : '');
+}
+
+function legende() {
+  const el = document.getElementById('leg');
+  el.innerHTML = EMPF.map(([e, c]) => `<button type="button" data-e="${esc(e)}" aria-pressed="${!aus.has(e)}"><span class="chip" style="background:${col(c)}"></span>${esc(ename(e))}</button>`).join('');
+  el.querySelectorAll('button').forEach(b => b.onclick = () => { const e = b.dataset.e; aus.has(e) ? aus.delete(e) : aus.add(e); legende(); verlauf(); });
+}
+
+function verlauf() {
+  const js = Object.keys(G.jahre).sort(), W = 900, H = 380, l = 64, r = 10, t = 28, b = 44;
+  const an = EMPF.filter(([e]) => !aus.has(e));
+  const sums = js.map(j => an.reduce((s, [e]) => s + (G.jahre[j].empf[e]?.wert || 0), 0));
+  const max = Math.max(...sums) * 1.05 || 1, bw = (W - l - r) / js.length;
+  const y = v => H - b - v / max * (H - t - b);
+  let s = '';
+  // Regierungsbänder
+  REG.forEach((g, i) => {
+    const a = Math.max(+g.von.slice(0, 4) + (g.von.slice(5) > '06-30' ? 1 : 0), +js[0]);
+    const e = Math.min(g.bis ? +g.bis.slice(0, 4) + (g.bis.slice(5) > '06-30' ? 1 : 0) : +js.at(-1) + 1, +js.at(-1) + 1);
+    if (e <= a) return;
+    const x0 = l + (a - js[0]) * bw, x1 = l + (e - js[0]) * bw;
+    s += `<rect x="${x0}" y="${t - 22}" width="${x1 - x0}" height="${H - b - t + 22}" fill="${i % 2 ? 'currentColor' : 'none'}" opacity=".05"/>`;
+    s += `<text x="${(x0 + x1) / 2}" y="${t - 8}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">${esc(g.name)} (${esc(g.parteien.map(p => P[p]?.kurz || p).join('/'))})</text>`;
+  });
+  for (let k = 0; k <= 4; k++) {
+    const v = max / 1.05 * k / 4, yy = y(v);
+    s += `<line x1="${l}" x2="${W - r}" y1="${yy}" y2="${yy}" stroke="currentColor" opacity=".12"/><text x="${l - 6}" y="${yy + 4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">${esc((v / 1e6).toLocaleString(LOC, {maximumFractionDigits: 0}))}</text>`;
+  }
+  s += `<text x="${l - 6}" y="${t - 2}" text-anchor="end" font-size="10" fill="currentColor" opacity=".7">Mio. €</text>`;
+  js.forEach((j, i) => {
+    let acc = 0; const x = l + i * bw + bw * .12, w = bw * .76, Y = G.jahre[j];
+    an.forEach(([e, c]) => {
+      const v = Y.empf[e]?.wert || 0; if (!v) return;
+      s += `<rect x="${x}" y="${y(acc + v)}" width="${w}" height="${y(acc) - y(acc + v)}" fill="${col(c)}" ${Y.art !== 'ist' ? 'opacity=".55"' : ''}/>`;
+      acc += v;
+    });
+    s += `<rect class="hit" data-j="${esc(j)}" x="${l + i * bw}" y="${t}" width="${bw}" height="${H - t - b}" fill="transparent"/>`;
+    s += `<text x="${x + w / 2}" y="${H - b + 16}" text-anchor="middle" font-size="11" fill="currentColor">${esc(j)}</text>`;
+    if (Y.art !== 'ist') s += `<text x="${x + w / 2}" y="${H - b + 30}" text-anchor="middle" font-size="9" fill="currentColor" opacity=".7">${esc(T['tr_art_s_' + Y.art])}</text>`;
+  });
+  // Gratis-ÖPNV ab 1.3.2020
+  if (js.includes('2020')) {
+    const xg = l + (js.indexOf('2020') + 2 / 12) * bw;
+    s += `<line x1="${xg}" x2="${xg}" y1="${t}" y2="${H - b}" stroke="currentColor" stroke-dasharray="3 3" opacity=".6"/><text x="${xg + 3}" y="${t + 12}" font-size="10" fill="currentColor">${esc(T.tr_gratis)}</text>`;
+  }
+  const svg = document.getElementById('svg'), tip = document.getElementById('tip');
+  svg.innerHTML = s;
+  svg.querySelectorAll('.hit').forEach(h => {
+    h.onmousemove = ev => {
+      const j = h.dataset.j, Y = G.jahre[j], box = document.getElementById('chart').getBoundingClientRect();
+      tip.innerHTML = `<b>${esc(j)}</b> <span class="art ${esc(Y.art)}">${esc(T['tr_art_' + Y.art])}</span><br>` +
+        an.filter(([e]) => Y.empf[e]?.wert).map(([e, c]) => `<span class="chip" style="background:${col(c)}"></span>${esc(ename(e))}: ${esc(mio(Y.empf[e].wert))}`).join('<br>') +
+        `<br><b>${esc(mio(an.reduce((s2, [e]) => s2 + (Y.empf[e]?.wert || 0), 0)))}</b>`;
+      tip.style.display = 'block';
+      const x = ev.clientX - box.left + 14;
+      tip.style.left = Math.min(x, box.width - 230) + 'px'; tip.style.top = Math.max(0, ev.clientY - box.top - 40) + 'px';
+    };
+    h.onmouseleave = () => tip.style.display = 'none';
+    h.onclick = () => { document.getElementById('jahr').value = h.dataset.j; bars(h.dataset.j); };
+  });
+}
+
+let rb = 'rgtr', rj = null, rgrp = true;
+function rgtr() {
+  const el = document.getElementById('rgtrbox');
+  if (!R || !R.reihen) { el.innerHTML = `<div class="hinweis">${esc(T.tr_rgtr_leer)}</div>`; return; }
+  const RH = R.reihen[rb], js = Object.keys(RH.werte).sort();
+  if (!js.includes(rj)) rj = js.at(-1);
+  const W = RH.werte[rj], grp = f => rgrp && R.firmen[f] ? R.firmen[f] : null;
+  const gname = g => R.gruppen[g]?.name || g;
+  const xs = {};
+  Object.entries(W).forEach(([f, v]) => { const g = grp(f), k = g ? 'g:' + g : f; (xs[k] ||= {name: g ? gname(g) : f, g, wert: 0, firmen: []}); xs[k].wert += v; xs[k].firmen.push([f, v]); });
+  const L = R.leistung.werte[rj] || {};
+  const list = Object.values(xs).sort((a, b) => b.wert - a.wert), tot = list.reduce((s2, x) => s2 + x.wert, 0), max = list[0]?.wert || 1;
+  const leist = fs => { if (rb !== 'rgtr') return ''; let n = 0, km = 0, ok = false; fs.forEach(([f]) => { const l = L[f]; if (l) { ok = true; n += l[0] || 0; km += l[1] || 0; } }); return ok ? fm(n ? T.tr_rg_leist : T.tr_rg_leist_km, {n, km: (km / 1e6).toLocaleString(LOC, {maximumFractionDigits: 1})}) : ''; };
+  const q = RH.quellen.find(x => x.jahre.includes(rj));
+  const fn = RH.fussnoten?.[rj];
+  let h = `<div class="sel"><label>${esc(T.tr_rg_bereich)}<select id="rb" autocomplete="off">${['rgtr', 'schule'].map(k => `<option value="${k}"${k === rb ? ' selected' : ''}>${esc(T['tr_rg_b_' + k])}</option>`).join('')}</select></label>
+    <label>${esc(T.tr_year)}<select id="rj" autocomplete="off">${js.slice().reverse().map(j => `<option${j === rj ? ' selected' : ''}>${esc(j)}</option>`).join('')}</select></label>
+    <label style="flex-direction:row;align-items:center;gap:6px;font-size:.9rem;color:var(--ink)"><input type="checkbox" id="rg"${rgrp ? ' checked' : ''}> ${esc(T.tr_rg_grp)}</label></div>`;
+  h += `<p class="lead">${esc(fm(T['tr_rg_lead_' + rb], {j: rj, s: mio(tot), n: Object.keys(W).length}))}</p><div class="bars">` + list.map(x => `
+    <div class="p">${esc(x.name)}<small>${esc(x.g ? x.firmen.map(([f]) => f).join(', ') : '')}${x.g && leist(x.firmen) ? ' · ' : ''}${esc(leist(x.firmen))}</small></div>
+    <div><div class="bar" style="width:${(x.wert / max * 100).toFixed(1)}%;background:${x.g === 'weber' ? '#1f4f8a' : x.g === 'saleslentz' ? '#5b8fd0' : '#2563a8'}"></div></div>
+    <div class="v">${esc(mio(x.wert))} <small>(${(x.wert / tot * 100).toLocaleString(LOC, {maximumFractionDigits: 1})} %)</small></div>
+    ${x.g ? `<details><summary>${esc(T.tr_rgtr_gruppe)}</summary><ul>${x.firmen.sort((a, b) => b[1] - a[1]).map(([f, v]) => `<li>${esc(f)}: ${esc(mio(v))}</li>`).join('')}</ul>${R.gruppen[x.g].belege.map(b => `<a href="${url(b.url)}" target="_blank" rel="noopener">${esc(b.text)} ↗</a>`).join('<br>')}</details>` : ''}`).join('') + '</div>';
+  h += `<p class="src">${fn === 'alt' ? esc(fm(T.tr_rg_fn_alt, {s: mio(RH.alt[rj])})) + ' ' : fn ? esc(T['tr_rg_fn_' + fn]) + ' ' : ''}${q ? `${esc(T.tr_quelle)}: <a href="${url(q.url)}" target="_blank" rel="noopener">${esc(fm(T.tr_rg_qp, {n: q.qp, d: q.datum}))} ↗</a>.` : ''} ${esc(T.tr_rg_grp_note)}</p>`;
+  // Tabelle Firmen × Jahre
+  const firmen = [...new Set(js.flatMap(j => Object.keys(RH.werte[j])))].sort((a, b) => (RH.werte[js.at(-1)][b] || 0) - (RH.werte[js.at(-1)][a] || 0) || a.localeCompare(b));
+  h += `<details class="regeln" style="margin:8px 0"><summary>${esc(T.tr_rg_tab)}</summary><div class="tw" style="max-height:none"><table><thead><tr><th>${esc(T.tr_rg_firma)}</th><th class="l">${esc(T.tr_rg_gruppe)}</th>${js.map(j => `<th>${esc(j)}</th>`).join('')}</tr></thead><tbody>` +
+    firmen.map(f => `<tr><td>${esc(f)}</td><td class="l" style="min-width:0">${esc(R.firmen[f] ? gname(R.firmen[f]) : '')}</td>${js.map(j => `<td>${RH.werte[j][f] ? esc(mio(RH.werte[j][f])) : '–'}</td>`).join('')}</tr>`).join('') +
+    `<tr><td><b>${esc(T.tr_rg_sum)}</b></td><td></td>${js.map(j => `<td><b>${esc(mio(Object.values(RH.werte[j]).reduce((a, b) => a + b, 0)))}</b></td>`).join('')}</tr></tbody></table></div></details>`;
+  // Vergabe RGTR-Netz
+  const V = R.vergabe;
+  if (V && rb === 'rgtr') {
+    const vg = {};
+    V.lose.forEach(l => { const g = rgrp && R.firmen[l.firmen[0]] ? gname(R.firmen[l.firmen[0]]) : l.firmen[0]; (vg[g] ||= {n: 0, w: 0}); vg[g].n++; vg[g].w += l.wert; });
+    const vt = V.lose.reduce((a, l) => a + l.wert, 0);
+    h += `<details class="regeln" style="margin:8px 0"><summary>${esc(fm(T.tr_rg_vergabe, {n: V.lose.length, d: V.datum, s: mio(vt)}))}</summary><p>${Object.entries(vg).sort((a, b) => b[1].w - a[1].w).map(([g, x]) => esc(fm(T.tr_rg_verg_g, {g, n: x.n, s: mio(x.w)}))).join(' · ')}</p>
+      <div class="tw" style="max-height:none"><table><thead><tr><th>${esc(T.tr_rg_los)}</th><th class="l">${esc(T.tr_rg_firma)}</th><th>${esc(T.tr_rg_wert)}</th></tr></thead><tbody>${V.lose.slice().sort((a, b) => b.wert - a.wert).map(l => `<tr><td style="white-space:normal">${esc(l.los)}</td><td class="l">${esc(l.firmen.join(' + '))}</td><td>${esc(mio(l.wert))}</td></tr>`).join('')}</tbody></table></div>
+      <p class="src">${esc(T.tr_rg_verg_note)} <a href="${url(V.url)}" target="_blank" rel="noopener">TED ${esc(V.ted)} ↗</a></p></details>`;
+  }
+  el.innerHTML = h;
+  document.getElementById('rb').onchange = e => { rb = e.target.value; rgtr(); };
+  document.getElementById('rj').onchange = e => { rj = e.target.value; rgtr(); };
+  document.getElementById('rg').onchange = e => { rgrp = e.target.checked; rgtr(); };
+}
+
+let netz = 'alle', sortk = 'fahrten', sortd = -1;
+function linienInit() {
+  const n = {}; L.linien.forEach(x => n[x.netz] = (n[x.netz] || 0) + 1);
+  const f = document.getElementById('netzf');
+  f.innerHTML = [['alle', L.linien.length], ...Object.entries(n)].map(([k, c]) => `<button type="button" data-n="${esc(k)}" aria-pressed="${k === netz}">${esc(k === 'alle' ? T.tr_alle : nname(k))} <small>${c}</small></button>`).join('');
+  f.querySelectorAll('button').forEach(b => b.onclick = () => { netz = b.dataset.n; linienInit(); });
+  document.getElementById('such').oninput = linien;
+  document.getElementById('tag').onchange = linien;
+  const tot = L.linien.reduce((s, x) => s + x.werktag.fahrten, 0);
+  document.getElementById('linlead').textContent = fm(T.tr_lines_lead, {n: zahl(L.linien.length), f: zahl(tot), d: L.referenztage.werktag});
+  document.getElementById('linsrc').innerHTML = `${esc(fm(T.tr_lines_src, {p: L.fahrplan, w: L.referenztage.werktag, sa: L.referenztage.samstag, so: L.referenztage.sonntag}))} <a href="${url(L.quelle)}" target="_blank" rel="noopener">data.public.lu ↗</a>`;
+  linien();
+}
+function linien() {
+  const tag = document.getElementById('tag').value, q = document.getElementById('such').value.trim().toLowerCase();
+  const cols = [['linie', T.tr_c_linie, x => x.linie], ['netz', T.tr_c_netz, x => x.netz], ['strecke', T.tr_c_strecke, x => x.von + ' ' + x.bis],
+    ['fahrten', T.tr_c_fahrten, x => x[tag].fahrten], ['takt_spitze', T.tr_c_spitze, x => x[tag].takt_spitze], ['takt_tag', T.tr_c_tag, x => x[tag].takt_tag],
+    ['takt_abend', T.tr_c_abend, x => x[tag].takt_abend], ['erste', T.tr_c_erste, x => x[tag].erste], ['letzte', T.tr_c_letzte, x => x[tag].letzte], ['min', T.tr_c_min, x => x.min], ['halte', T.tr_c_halte, x => x.halte]];
+  const K = Object.fromEntries(cols.map(c => [c[0], c[2]]));
+  let xs = L.linien.filter(x => (netz === 'alle' || x.netz === netz) && (!q || (x.linie + ' ' + x.von + ' ' + x.bis + ' ' + (x.name || '')).toLowerCase().includes(q)));
+  const nat = v => typeof v === 'string' && /^\d+$/.test(v) ? +v : v;
+  xs.sort((a, b) => { const va = nat(K[sortk](a)), vb = nat(K[sortk](b)); if (va == null) return 1; if (vb == null) return -1; return (va > vb ? 1 : va < vb ? -1 : 0) * sortd; });
+  const tab = document.getElementById('ltab');
+  tab.innerHTML = `<thead><tr>${cols.map(([k, n]) => `<th data-k="${k}" class="${k === 'strecke' ? 'l' : ''}"${k === sortk ? ' aria-sort="' + (sortd > 0 ? 'ascending' : 'descending') + '"' : ''}>${esc(n)}</th>`).join('')}</tr></thead><tbody>` +
+    xs.map(x => { const d = x[tag]; return `<tr><td><b>${esc(x.linie)}</b></td><td><span class="netz" style="background:${col(NETZ[x.netz])}">${esc(nname(x.netz))}</span></td><td class="l">${esc(x.von)} – ${esc(x.bis)}</td><td>${zahl(d.fahrten)}</td><td>${tk(d.takt_spitze)}</td><td>${tk(d.takt_tag)}</td><td>${tk(d.takt_abend)}</td><td>${esc(d.erste || '–')}</td><td>${esc(d.letzte || '–')}</td><td>${zahl(x.min)}</td><td>${zahl(x.halte)}</td></tr>`; }).join('') +
+    (xs.length ? '' : `<tr><td colspan="11" class="leer">${esc(T.tr_none)}</td></tr>`) + '</tbody>';
+  tab.querySelectorAll('th').forEach(th => th.onclick = () => { const k = th.dataset.k; if (k === sortk) sortd = -sortd; else { sortk = k; sortd = ['linie', 'netz', 'strecke', 'erste', 'takt_spitze', 'takt_tag', 'takt_abend'].includes(k) ? 1 : -1; } linien(); });
+}
+const tk = v => v == null ? '–' : esc(v + ' min');
+
+function fuss() {
+  document.getElementById('fuss').innerHTML = `<p>${esc(fm(T.tr_foot, {g: G.stand, l: L.stand}))}</p><p><a href="../${esc(LANG)}/index.html#impressum">${esc(T.nav_impressum)}</a></p>`;
+}
+</script>
+</body>
+</html>
