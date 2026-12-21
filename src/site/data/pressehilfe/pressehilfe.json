@@ -4,7 +4,8 @@
   "seite": "https://data.public.lu/fr/datasets/aide-a-la-presse-2025/",
   "datei": "https://download.data.public.lu/resources/aide-a-la-presse-2025/20260420-134617/aides-a-la-presse-2025-final.xlsx",
   "bilan": "https://data.public.lu/fr/datasets/bilan-de-la-loi-du-30-juillet-2021-relative-a-un-regime-daides-en-faveur-du-journalisme-professionnel/",
-  "protokolle": "https://data.public.lu/fr/datasets/comptes-rendus-des-commissions-promotion-de-la-presse-ecrite-aide-a-la-presse/"
+  "protokolle": "https://data.public.lu/fr/datasets/comptes-rendus-des-commissions-promotion-de-la-presse-ecrite-aide-a-la-presse/",
+  "budget": "https://data.public.lu/fr/datasets/budget-2026/"
  },
  "jahre": [
   "2010",
@@ -545,5 +546,142 @@
  ],
  "notizen": [
   "moien.lu 2019: 100000 (versé en 2020)"
+ ],
+ "rundfunk": [
+  {
+   "id": "rtl",
+   "name": "RTL (CLT-UFA): Service public Radio, Fernsehen, Digital",
+   "artikel": "31.051",
+   "q": [
+    "rtl",
+    "rtl-today"
+   ],
+   "werte": {
+    "2021": [
+     9515492.0,
+     "ist"
+    ],
+    "2022": [
+     9780000.0,
+     "budget"
+    ],
+    "2023": [
+     10957201.0,
+     "ist"
+    ],
+    "2024": [
+     10000000.0,
+     "ist"
+    ],
+    "2025": [
+     15000000.0,
+     "budget"
+    ],
+    "2026": [
+     15000000.0,
+     "budget"
+    ]
+   }
+  },
+  {
+   "id": "bce",
+   "name": "BCE (RTL-Gruppe): Zuschuss Fernsehinfrastruktur",
+   "artikel": "31.052",
+   "q": [
+    "rtl"
+   ],
+   "werte": {
+    "2014": [
+     950000.0,
+     "ist"
+    ],
+    "2015": [
+     950000.0,
+     "ist"
+    ],
+    "2016": [
+     950000.0,
+     "ist"
+    ],
+    "2017": [
+     475000.0,
+     "ist"
+    ],
+    "2018": [
+     700000.0,
+     "ist"
+    ],
+    "2019": [
+     1175000.0,
+     "ist"
+    ],
+    "2020": [
+     700000.0,
+     "ist"
+    ]
+   }
+  },
+  {
+   "id": "100komma7",
+   "name": "Radio 100,7 (Média de service public)",
+   "artikel": "41.014",
+   "q": [
+    "100komma7"
+   ],
+   "werte": {
+    "2014": [
+     4952000.0,
+     "ist"
+    ],
+    "2015": [
+     5492993.0,
+     "ist"
+    ],
+    "2016": [
+     5723700.0,
+     "ist"
+    ],
+    "2017": [
+     5951636.0,
+     "ist"
+    ],
+    "2018": [
+     6090000.0,
+     "ist"
+    ],
+    "2019": [
+     6491912.0,
+     "ist"
+    ],
+    "2020": [
+     6621750.0,
+     "ist"
+    ],
+    "2021": [
+     6923041.0,
+     "ist"
+    ],
+    "2022": [
+     7061502.0,
+     "budget"
+    ],
+    "2023": [
+     7567287.0,
+     "ist"
+    ],
+    "2024": [
+     10647882.0,
+     "ist"
+    ],
+    "2025": [
+     12191860.0,
+     "budget"
+    ],
+    "2026": [
+     12663659.0,
+     "budget"
+    ]
+   }
+  }
  ]
 }

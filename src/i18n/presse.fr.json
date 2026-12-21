@@ -98,5 +98,15 @@
  "ph_bilan": "Bilan de la loi de 2021",
  "ph_cr": "Comptes rendus de la commission",
  "ph_stand": "Consulté le {d}.",
- "ph_notiz": "Remarques de la source"
+ "ph_notiz": "Remarques de la source",
+ "ph_rf_h": "Audiovisuel financé par l'État : RTL et Radio 100,7",
+ "ph_rf_lead": "RTL et Radio 100,7 ne reçoivent pas l'aide à la presse, mais des crédits directs du budget de l'État : RTL (CLT-UFA) pour sa mission de service public en radio, télévision et en ligne, 100,7 en tant que média de service public. Montants en millions d'euros.",
+ "ph_rf_emp": "Bénéficiaire",
+ "ph_rf_art": "Article budgétaire",
+ "ph_rf_budget_t": "Budget voté ; le compte n'est pas encore publié",
+ "ph_rf_note": "En romain : dépenses réalisées (compte provisoire). En italique : budget voté, tant qu'aucun compte n'est publié. La contribution de l'État à RTL existe depuis 2021 ; depuis 2024, la convention avec CLT-UFA la règle jusqu'en 2030, l'État couvrant le déficit du service public après les recettes et contributions propres de RTL. Jusqu'en 2020, seul un subside à la filiale BCE de RTL pour l'infrastructure de télévision existait. Les fichiers budgétaires sur data.public.lu remontent à 2014.",
+ "ph_rf_info": "Fonds publics pour {n} :",
+ "ph_rf_ist": "{b} en {j} (compte)",
+ "ph_rf_bud": "· {b} au budget {j}.",
+ "ph_rf_src": "Budget de l'État (data.public.lu)"
 }
