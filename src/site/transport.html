@@ -38,6 +38,8 @@ h2{font-weight:800;font-size:1.2rem;margin:1.6em 0 .4em;border-bottom:2px solid 
 .bars .v{font-variant-numeric:tabular-nums;font-size:.9rem;text-align:right}
 .bars details{grid-column:1/-1;font-size:.82rem;color:var(--mute);margin:-2px 0 6px}
 .bars details summary{cursor:pointer}
+.bars details a,.regeln a{color:var(--acc)}
+.sel input[type=checkbox]{min-width:0;min-height:0;width:18px;height:18px}
 .bars details li{font-variant-numeric:tabular-nums}
 .art{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:0 7px;margin-left:6px;border:1px solid currentColor;color:var(--mute)}
 .art.vote,.art.projet{color:var(--warn)}
@@ -245,22 +247,49 @@ function verlauf() {
   });
 }
 
+let rb = 'rgtr', rj = null, rgrp = true;
 function rgtr() {
   const el = document.getElementById('rgtrbox');
-  if (!R || !R.betreiber || !R.betreiber.length) { el.innerHTML = `<div class="hinweis">${esc(T.tr_rgtr_leer)}</div>`; return; }
-  // nach Gruppe (gleiche Eigentümer) zusammenfassen
-  const grp = {};
-  R.betreiber.forEach(b => { const g = b.gruppe || b.name; (grp[g] ||= {name: g, wert: 0, linien: 0, lose: 0, firmen: []}); grp[g].wert += b.wert || 0; grp[g].linien += b.linien || 0; grp[g].lose += b.lose || 0; grp[g].firmen.push(b); });
-  const xs = Object.values(grp).sort((a, b) => (b.wert - a.wert) || (b.linien - a.linien) || (b.lose - a.lose));
-  const key = xs.some(x => x.wert) ? 'wert' : xs.some(x => x.linien) ? 'linien' : 'lose';
-  const max = Math.max(...xs.map(x => x[key])) || 1, tot = xs.reduce((s, x) => s + x[key], 0);
-  const fmtv = v => key === 'wert' ? mio(v) : zahl(v) + ' ' + T['tr_rg_' + key];
-  el.innerHTML = `<p class="lead">${esc(fm(T.tr_rgtr_lead, {j: R.jahr || '', q: R.quelle_titel || ''}))}</p><div class="bars">` + xs.map(x => `
-    <div class="p">${esc(x.name)}<small>${esc(x.firmen.length > 1 ? x.firmen.map(f => f.name).join(', ') : (x.firmen[0].hinweis || ''))}</small></div>
-    <div><div class="bar" style="width:${(x[key] / max * 100).toFixed(1)}%;background:#2563a8"></div></div>
-    <div class="v">${esc(fmtv(x[key]))} <small>(${(x[key] / tot * 100).toLocaleString(LOC, {maximumFractionDigits: 1})} %)</small></div>
-    ${x.firmen.some(f => f.gruppe_quelle) ? `<details><summary>${esc(T.tr_rgtr_gruppe)}</summary><ul>${x.firmen.map(f => `<li>${esc(f.name)}${f.gruppe_quelle ? ` – <a href="${url(f.gruppe_quelle)}" target="_blank" rel="noopener">${esc(T.tr_quelle)} ↗</a>` : ''}</li>`).join('')}</ul></details>` : ''}`).join('') +
-    `</div><p class="src">${R.quelle ? `<a href="${url(R.quelle)}" target="_blank" rel="noopener">${esc(R.quelle_titel || T.tr_quelle)} ↗</a>` : ''} ${esc(R.hinweis || '')}</p>`;
+  if (!R || !R.reihen) { el.innerHTML = `<div class="hinweis">${esc(T.tr_rgtr_leer)}</div>`; return; }
+  const RH = R.reihen[rb], js = Object.keys(RH.werte).sort();
+  if (!js.includes(rj)) rj = js.at(-1);
+  const W = RH.werte[rj], grp = f => rgrp && R.firmen[f] ? R.firmen[f] : null;
+  const gname = g => R.gruppen[g]?.name || g;
+  const xs = {};
+  Object.entries(W).forEach(([f, v]) => { const g = grp(f), k = g ? 'g:' + g : f; (xs[k] ||= {name: g ? gname(g) : f, g, wert: 0, firmen: []}); xs[k].wert += v; xs[k].firmen.push([f, v]); });
+  const L = R.leistung.werte[rj] || {};
+  const list = Object.values(xs).sort((a, b) => b.wert - a.wert), tot = list.reduce((s2, x) => s2 + x.wert, 0), max = list[0]?.wert || 1;
+  const leist = fs => { if (rb !== 'rgtr') return ''; let n = 0, km = 0, ok = false; fs.forEach(([f]) => { const l = L[f]; if (l) { ok = true; n += l[0] || 0; km += l[1] || 0; } }); return ok ? fm(n ? T.tr_rg_leist : T.tr_rg_leist_km, {n, km: (km / 1e6).toLocaleString(LOC, {maximumFractionDigits: 1})}) : ''; };
+  const q = RH.quellen.find(x => x.jahre.includes(rj));
+  const fn = RH.fussnoten?.[rj];
+  let h = `<div class="sel"><label>${esc(T.tr_rg_bereich)}<select id="rb" autocomplete="off">${['rgtr', 'schule'].map(k => `<option value="${k}"${k === rb ? ' selected' : ''}>${esc(T['tr_rg_b_' + k])}</option>`).join('')}</select></label>
+    <label>${esc(T.tr_year)}<select id="rj" autocomplete="off">${js.slice().reverse().map(j => `<option${j === rj ? ' selected' : ''}>${esc(j)}</option>`).join('')}</select></label>
+    <label style="flex-direction:row;align-items:center;gap:6px;font-size:.9rem;color:var(--ink)"><input type="checkbox" id="rg"${rgrp ? ' checked' : ''}> ${esc(T.tr_rg_grp)}</label></div>`;
+  h += `<p class="lead">${esc(fm(T['tr_rg_lead_' + rb], {j: rj, s: mio(tot), n: Object.keys(W).length}))}</p><div class="bars">` + list.map(x => `
+    <div class="p">${esc(x.name)}<small>${esc(x.g ? x.firmen.map(([f]) => f).join(', ') : '')}${x.g && leist(x.firmen) ? ' · ' : ''}${esc(leist(x.firmen))}</small></div>
+    <div><div class="bar" style="width:${(x.wert / max * 100).toFixed(1)}%;background:${x.g === 'weber' ? '#1f4f8a' : x.g === 'saleslentz' ? '#5b8fd0' : '#2563a8'}"></div></div>
+    <div class="v">${esc(mio(x.wert))} <small>(${(x.wert / tot * 100).toLocaleString(LOC, {maximumFractionDigits: 1})} %)</small></div>
+    ${x.g ? `<details><summary>${esc(T.tr_rgtr_gruppe)}</summary><ul>${x.firmen.sort((a, b) => b[1] - a[1]).map(([f, v]) => `<li>${esc(f)}: ${esc(mio(v))}</li>`).join('')}</ul>${R.gruppen[x.g].belege.map(b => `<a href="${url(b.url)}" target="_blank" rel="noopener">${esc(b.text)} ↗</a>`).join('<br>')}</details>` : ''}`).join('') + '</div>';
+  h += `<p class="src">${fn === 'alt' ? esc(fm(T.tr_rg_fn_alt, {s: mio(RH.alt[rj])})) + ' ' : fn ? esc(T['tr_rg_fn_' + fn]) + ' ' : ''}${q ? `${esc(T.tr_quelle)}: <a href="${url(q.url)}" target="_blank" rel="noopener">${esc(fm(T.tr_rg_qp, {n: q.qp, d: q.datum}))} ↗</a>.` : ''} ${esc(T.tr_rg_grp_note)}</p>`;
+  // Tabelle Firmen × Jahre
+  const firmen = [...new Set(js.flatMap(j => Object.keys(RH.werte[j])))].sort((a, b) => (RH.werte[js.at(-1)][b] || 0) - (RH.werte[js.at(-1)][a] || 0) || a.localeCompare(b));
+  h += `<details class="regeln" style="margin:8px 0"><summary>${esc(T.tr_rg_tab)}</summary><div class="tw" style="max-height:none"><table><thead><tr><th>${esc(T.tr_rg_firma)}</th><th class="l">${esc(T.tr_rg_gruppe)}</th>${js.map(j => `<th>${esc(j)}</th>`).join('')}</tr></thead><tbody>` +
+    firmen.map(f => `<tr><td>${esc(f)}</td><td class="l" style="min-width:0">${esc(R.firmen[f] ? gname(R.firmen[f]) : '')}</td>${js.map(j => `<td>${RH.werte[j][f] ? esc(mio(RH.werte[j][f])) : '–'}</td>`).join('')}</tr>`).join('') +
+    `<tr><td><b>${esc(T.tr_rg_sum)}</b></td><td></td>${js.map(j => `<td><b>${esc(mio(Object.values(RH.werte[j]).reduce((a, b) => a + b, 0)))}</b></td>`).join('')}</tr></tbody></table></div></details>`;
+  // Vergabe RGTR-Netz
+  const V = R.vergabe;
+  if (V && rb === 'rgtr') {
+    const vg = {};
+    V.lose.forEach(l => { const g = rgrp && R.firmen[l.firmen[0]] ? gname(R.firmen[l.firmen[0]]) : l.firmen[0]; (vg[g] ||= {n: 0, w: 0}); vg[g].n++; vg[g].w += l.wert; });
+    const vt = V.lose.reduce((a, l) => a + l.wert, 0);
+    h += `<details class="regeln" style="margin:8px 0"><summary>${esc(fm(T.tr_rg_vergabe, {n: V.lose.length, d: V.datum, s: mio(vt)}))}</summary><p>${Object.entries(vg).sort((a, b) => b[1].w - a[1].w).map(([g, x]) => esc(fm(T.tr_rg_verg_g, {g, n: x.n, s: mio(x.w)}))).join(' · ')}</p>
+      <div class="tw" style="max-height:none"><table><thead><tr><th>${esc(T.tr_rg_los)}</th><th class="l">${esc(T.tr_rg_firma)}</th><th>${esc(T.tr_rg_wert)}</th></tr></thead><tbody>${V.lose.slice().sort((a, b) => b.wert - a.wert).map(l => `<tr><td style="white-space:normal">${esc(l.los)}</td><td class="l">${esc(l.firmen.join(' + '))}</td><td>${esc(mio(l.wert))}</td></tr>`).join('')}</tbody></table></div>
+      <p class="src">${esc(T.tr_rg_verg_note)} <a href="${url(V.url)}" target="_blank" rel="noopener">TED ${esc(V.ted)} ↗</a></p></details>`;
+  }
+  el.innerHTML = h;
+  document.getElementById('rb').onchange = e => { rb = e.target.value; rgtr(); };
+  document.getElementById('rj').onchange = e => { rj = e.target.value; rgtr(); };
+  document.getElementById('rg').onchange = e => { rgrp = e.target.checked; rgtr(); };
 }
 
 let netz = 'alle', sortk = 'fahrten', sortd = -1;
