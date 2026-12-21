@@ -98,5 +98,15 @@
  "ph_bilan": "Bilan vum Gesetz vun 2021",
  "ph_cr": "Protokoller vun der Pressehëllef-Kommissioun",
  "ph_stand": "Ofgeruff den {d}.",
- "ph_notiz": "Bemierkunge vun der Quell"
+ "ph_notiz": "Bemierkunge vun der Quell",
+ "ph_rf_h": "Ëffentlech finanzéierte Rundfunk: RTL a Radio 100,7",
+ "ph_rf_lead": "RTL a Radio 100,7 kréie keng Pressehëllef, mee Suen direkt aus dem Staatsbudget: RTL (CLT-UFA) fir säin Optrag als Service public am Radio, an der Televisioun an online, 100,7 als ëffentlech-rechtleche Sender. Montanten a Millioune Euro.",
+ "ph_rf_emp": "Empfänger",
+ "ph_rf_art": "Budgetsartikel",
+ "ph_rf_budget_t": "Gestëmmte Budget; d'Ofrechnung läit nach net vir",
+ "ph_rf_note": "Normal geschriwwen: ofgerechent Ausgaben (Compte provisoire). Kursiv: gestëmmte Budget, soulaang keng Ofrechnung publizéiert ass. De Staatsbäitrag u RTL gëtt et zënter 2021; zënter 2024 regelt d'Konventioun mat CLT-UFA en bis 2030, de Staat deckt den Defizit vum Service public no den eegenen Recetten a Bäiträg vu RTL. Bis 2020 gouf et just en Zouschoss un d'RTL-Duechter BCE fir d'Televisiounsinfrastruktur. D'Budgetsdateien op data.public.lu ginn zréck bis 2014.",
+ "ph_rf_info": "Ëffentlech Suen fir {n}:",
+ "ph_rf_ist": "{b} am Joer {j} (ofgerechent)",
+ "ph_rf_bud": "· {b} am Budget {j}.",
+ "ph_rf_src": "Staatsbudget (data.public.lu)"
 }

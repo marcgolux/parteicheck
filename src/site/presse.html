@@ -80,6 +80,8 @@ table.ub td.ph-reg,table.ub th.ph-reg{font-size:.8rem;color:var(--mute)}
 .ph-up,.ph-dn{color:inherit}
 .ph-sp{vertical-align:middle}
 .ph-hl{background:var(--pir)}
+#rftab td.b{font-style:italic;color:var(--mute)}
+#rftab th.sj,#rftab td.sj{background:var(--pir)}
 .ph-info{font-size:.88rem;margin:4px 0 8px;padding:6px 10px;border-left:3px solid var(--acc);background:var(--card);border-radius:4px}
 footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
 </style>
@@ -135,6 +137,12 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 <p class="src">{{t:ph_bars_hint}}</p>
 <div style="overflow-x:auto"><table class="ub" id="phtab"></table></div>
 <p class="src" id="phweg"></p>
+<div id="rf" hidden>
+<h2 id="rundfunk">{{t:ph_rf_h}}</h2>
+<p class="lead">{{t:ph_rf_lead}}</p>
+<div style="overflow-x:auto"><table class="ub" id="rftab"></table></div>
+<p class="src">{{t:ph_rf_note}}</p>
+</div>
 <details class="regeln"><summary>{{t:ph_meth_h}}</summary><p>{{t:ph_meth_1}}</p><p>{{t:ph_meth_2}}</p><p id="phquelle"></p></details>
 </main>
 <footer id="fuss"></footer>
@@ -322,12 +330,31 @@ function phInfo() {
   const el = document.getElementById('phinfo');
   if (PH && phJahr) phZeichnen();   // Markierung des gewählten Mediums in der Tabelle
   if (!PH || !F.q) { el.hidden = true; return; }
-  const ts = PH.titel.filter(t => t.q === F.q), j = PH.jahre[PH.jahre.length - 1];
-  if (!ts.length) { el.hidden = true; return; }
-  const n = ts.reduce((s, t) => s + (t.werte[j] || 0), 0), ges = ts.reduce((s, t) => s + Object.values(t.werte).reduce((a, b) => a + b, 0), 0);
-  el.innerHTML = f(T.ph_info, {m: Q[F.q]?.name || F.q, j, b: eur(n), g: eur(ges), v: PH.jahre[0], t: ts.map(t => t.name).join(', ')}) + ` <button type="button" class="tg" id="phgo">${esc(T.ph_info_go)} ↓</button>`;
+  const ts = PH.titel.filter(t => t.q === F.q), j = PH.jahre[PH.jahre.length - 1], teile = [];
+  if (ts.length) {
+    const n = ts.reduce((s, t) => s + (t.werte[j] || 0), 0), ges = ts.reduce((s, t) => s + Object.values(t.werte).reduce((a, b) => a + b, 0), 0);
+    teile.push(f(T.ph_info, {m: Q[F.q]?.name || F.q, j, b: eur(n), g: eur(ges), v: PH.jahre[0], t: ts.map(t => t.name).join(', ')}));
+  }
+  (PH.rundfunk || []).filter(r => r.q.includes(F.q)).forEach(r => {
+    const js = Object.keys(r.werte), ist = js.filter(x => r.werte[x][1] === 'ist').pop(), bud = js.filter(x => x > (ist || '') && r.werte[x][1] === 'budget').pop();
+    if (!ist && !bud) return;
+    teile.push(f(T.ph_rf_info, {n: r.name}) + (ist ? ' ' + f(T.ph_rf_ist, {j: ist, b: eur(r.werte[ist][0])}) : '') + (bud ? ' ' + f(T.ph_rf_bud, {j: bud, b: eur(r.werte[bud][0])}) : ''));
+  });
+  if (!teile.length) { el.hidden = true; return; }
+  el.innerHTML = teile.join('<br>') + ` <button type="button" class="tg" id="phgo">${esc(T.ph_info_go)} ↓</button>`;
   el.hidden = false;
-  document.getElementById('phgo').onclick = () => document.getElementById('pressehilfe').scrollIntoView({behavior: 'smooth'});
+  document.getElementById('phgo').onclick = () => document.getElementById(ts.length ? 'pressehilfe' : 'rundfunk').scrollIntoView({behavior: 'smooth'});
+}
+function rundfunk() {
+  const R = PH.rundfunk || [];
+  document.getElementById('rf').hidden = !R.length;
+  if (!R.length) return;
+  const J = [...new Set(R.flatMap(r => Object.keys(r.werte)))].sort();
+  const m = v => (v / 1e6).toLocaleString(LOC, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const sum = x => R.reduce((s, r) => s + (r.werte[x]?.[0] || 0), 0);
+  document.getElementById('rftab').innerHTML = `<thead><tr><th>${esc(T.ph_rf_emp)} <span class="src">(${esc(T.ph_mio)} €)</span></th>${J.map(x => `<th class="n${x === phJahr ? ' sj' : ''}">${esc(x)}</th>`).join('')}<th></th></tr></thead><tbody>` +
+    R.map(r => `<tr><td>${esc(r.name)}<br><span class="src">${esc(T.ph_rf_art)} ${esc(r.artikel)}</span></td>${J.map(x => { const w = r.werte[x]; return `<td class="n${w && w[1] === 'budget' ? ' b' : ''}${x === phJahr ? ' sj' : ''}"${w && w[1] === 'budget' ? ` title="${esc(T.ph_rf_budget_t)}"` : ''}>${w ? esc(m(w[0])) : ''}</td>`; }).join('')}<td>${r.q.filter(q => Q[q]).map(q => `<button type="button" class="tg" data-q="${esc(q)}" title="${esc(T.ph_art_t)}">${esc(Q[q].name)}</button>`).join(' ')}</td></tr>`).join('') +
+    `</tbody><tfoot><tr><th>${esc(T.ph_total)}</th>${J.map(x => `<th class="n${x === phJahr ? ' sj' : ''}">${esc(m(sum(x)))}</th>`).join('')}<th></th></tr></tfoot>`;
 }
 function pressehilfe() {
   if (!PH) { document.getElementById('phsum').textContent = T.load_err; return; }
@@ -336,15 +363,16 @@ function pressehilfe() {
   J.slice().reverse().forEach(j => sel.add(new Option(j, j)));
   sel.onchange = e => { phJahr = e.target.value; phZeichnen(); };
   document.getElementById('phbars').onclick = e => { const r = e.target.closest('[data-j]'); if (r) { phJahr = r.dataset.j; sel.value = phJahr; phZeichnen(); } };
-  document.getElementById('phtab').onclick = e => {
+  document.getElementById('phtab').onclick = document.getElementById('rftab').onclick = e => {
     const b = e.target.closest('button[data-q]'); if (!b) return;
     setze({q: b.dataset.q}); document.getElementById('fpa').scrollIntoView({behavior: 'smooth', block: 'start'});
   };
   const q = PH.quelle || {};
-  document.getElementById('phquelle').innerHTML = `${esc(T.ph_src)}: ${q.seite ? `<a href="${url(q.seite)}" target="_blank" rel="noopener">data.public.lu – Aide à la presse</a> · ` : ''}${q.datei ? `<a href="${url(q.datei)}" target="_blank" rel="noopener">${esc(T.ph_xlsx)}</a> · ` : ''}<a href="${url(q.bilan)}" target="_blank" rel="noopener">${esc(T.ph_bilan)}</a> · <a href="${url(q.protokolle)}" target="_blank" rel="noopener">${esc(T.ph_cr)}</a>. ${esc(f(T.ph_stand, {d: dfmt(PH.stand)}))}${(PH.notizen || []).length ? ' ' + esc(T.ph_notiz) + ': ' + PH.notizen.map(esc).join('; ') : ''}`;
+  document.getElementById('phquelle').innerHTML = `${esc(T.ph_src)}: ${q.seite ? `<a href="${url(q.seite)}" target="_blank" rel="noopener">data.public.lu – Aide à la presse</a> · ` : ''}${q.datei ? `<a href="${url(q.datei)}" target="_blank" rel="noopener">${esc(T.ph_xlsx)}</a> · ` : ''}<a href="${url(q.bilan)}" target="_blank" rel="noopener">${esc(T.ph_bilan)}</a> · <a href="${url(q.protokolle)}" target="_blank" rel="noopener">${esc(T.ph_cr)}</a>${q.budget ? ` · <a href="${url(q.budget)}" target="_blank" rel="noopener">${esc(T.ph_rf_src)}</a>` : ''}. ${esc(f(T.ph_stand, {d: dfmt(PH.stand)}))}${(PH.notizen || []).length ? ' ' + esc(T.ph_notiz) + ': ' + PH.notizen.map(esc).join('; ') : ''}`;
   phZeichnen();
 }
 function phZeichnen() {
+  rundfunk();
   const J = PH.jahre, j = phJahr, vj = String(+j - 1), S = PH.summe;
   const titel = PH.titel.filter(t => t.werte[j]).sort((a, b) => b.werte[j] - a.werte[j]);
   const d = S[vj] ? (S[j] - S[vj]) / S[vj] : null;
