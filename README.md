@@ -1,12 +1,3 @@
-# parteicheck.lu – Quellen
+# parteicheck.lu
 
-Branch `src` enthält die Quellen, `main` die gebaute Seite (Plesk deployt `main` nach /httpdocs).
-
-- `src/data/` – manuell gepflegte Daten: Parteien, Legislaturen, Themen, Programmquellen, Positionen (Zitate)
-- `src/template.html` – Seite; `src/build.py <ziel>` baut index.html
-- `pipeline/import_chd.py <ziel>/data/chd` – lädt Chamber-Open-Data (data.public.lu, CC0)
-- `src/site/` – zusätzliche statische Dateien, werden 1:1 nach `main` kopiert
-- `src/site/stemmcheck.html` + `src/site/data/kompass/thesen.json` – Stëmmcheck (Wahlkompass): kuratierte Thesen mit verknüpften Chamber-Abstimmungen (datum+code, optional ergebnis) und Programmpositionen; neue strittige Gesetzesabstimmungen der letzten 12 Monate kommen im Browser automatisch dazu
-
-Täglicher Lauf: `.github/workflows/daily.yml` auf `main`.
-- checki (KI-Chat): `src/site/checki.js|css|php`, `checki-avatar.svg`; `src/checki_korpus.py` baut beim Build den Suchkorpus `data/checki/*.tsv`. API-Schlüssel nur auf dem Server in `private/checki-config.php` (Vorlage `src/checki-config.beispiel.php`). Statistik ohne Wortlaut unter `/intern/`.
+Gebaute Seite. Quellen auf Branch `src`. Jeder Push auf `main` wird von Plesk nach /httpdocs deployt. Täglicher Lauf: `.github/workflows/daily.yml`.

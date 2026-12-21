@@ -1,0 +1,36 @@
+name: daily
+on:
+  schedule:
+    - cron: '47 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: daily
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: site }
+      - uses: actions/checkout@v4
+        with: { ref: src, path: srcrepo }
+      - name: Chamber-Daten importieren
+        # data.public.lu zeitweise nicht erreichbar: dann mit den Daten vom Vortag bauen
+        continue-on-error: true
+        timeout-minutes: 35
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          pip install --quiet anthropic || echo "::warning::anthropic nicht installiert, Finanzerklärungen werden übersprungen"
+          python3 srcrepo/pipeline/import_chd.py site/data/chd
+      - name: Seite bauen
+        run: python3 srcrepo/src/build.py site
+      - name: Veröffentlichen
+        working-directory: site
+        run: |
+          git config user.name "parteicheck-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "keine Änderung"; exit 0; fi
+          git commit -m "Tägliche Aktualisierung $(date -u +%F)"
+          # Andere Workflows pushen ebenfalls auf main: neu aufsetzen; bei Konflikten in erzeugten Dateien (meta.json, stand.json) gilt dieser frische Build (-X theirs)
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push && exit 0; git rebase --abort 2>/dev/null; sleep 10; done; exit 1

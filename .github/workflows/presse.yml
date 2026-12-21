@@ -1,0 +1,29 @@
+name: presse
+# Presserevue: RSS-Feeds/Sitemaps lux. Medien alle 2 Stunden lesen (Feeds enthalten nur die neuesten Artikel).
+# Nur Titel, Datum, Quelle, Link (pipeline/presse_import.py auf Branch src). Keine Fehlermails bei kurzen Ausfällen einzelner Medien.
+on:
+  schedule:
+    - cron: '23 */2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: daily
+jobs:
+  presse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: site }
+      - uses: actions/checkout@v4
+        with: { ref: src, path: srcrepo }
+      - name: Presseartikel einlesen
+        run: python3 srcrepo/pipeline/presse_import.py site
+      - name: Veröffentlichen
+        working-directory: site
+        run: |
+          git config user.name "parteicheck-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/presse
+          if git diff --cached --quiet; then echo "keine Änderung"; exit 0; fi
+          git commit -m "Presserevue $(date -u +%F' '%H:%M)"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done; exit 1

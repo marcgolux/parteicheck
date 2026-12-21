@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="lb">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chamber-Kalenner – Parteicheck</title>
+<meta name="description" content="Wat dës Woch an der Chamber lass ass: Sëtzunge vun de Kommissiounen, vum Bureau, vun der Presidentekonferenz an Plenardeeg mat Ofstëmmungen. Woch fir Woch vir- an zréckbliederen.">
+<link href="/fonts/libre-franklin.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4effb,#15101d);--card:light-dark(#fdfbff,#211a2c);--ink:light-dark(#1d1330,#efe9f7);--mute:light-dark(#5b5070,#b3a8c6);--line:light-dark(#ddd2ef,#3a2e4d);--acc:light-dark(#482a7a,#c4a8f0);--pir:light-dark(#efe6fb,#2f2342);--hd:#482a7a;--today:light-dark(#fff6d6,#3a3120);--ok:light-dark(#1d6b35,#8fd6a3);--bad:light-dark(#a1262b,#ff9a9a)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif}
+header{background:var(--hd);color:#fff;padding:18px 20px}
+header .in{max-width:1280px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header img{height:44px;width:auto;background:#fff;border-radius:6px;padding:3px}
+header img.pir{height:20px;padding:1px;border-radius:50%;vertical-align:-5px;margin-right:6px}
+header img.chd{height:52px;background:none;padding:0;border-radius:0}
+header a{color:#fff}
+header nav.main{margin-left:auto;display:flex;gap:14px;font-weight:600;flex-wrap:wrap}
+main{max-width:1280px;margin:0 auto;padding:20px}
+h1{font-weight:800;font-size:clamp(1.6rem,3.5vw,2.4rem);line-height:1.15;margin:.2em 0 .3em}
+h2{font-weight:800;font-size:1.2rem;margin:1.4em 0 .4em}
+.lead{max-width:860px;color:var(--mute);margin:0 0 14px}
+.regeln{font-size:.92rem;color:var(--mute);max-width:900px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:10px 0}
+.regeln summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.regeln ul{margin:.4em 0 .2em 1.1em;padding:0}
+.oben{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
+@media (max-width:860px){.oben{grid-template-columns:1fr}}
+.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 4px}
+.nav button,.nav input,.mon button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;min-height:36px;cursor:pointer}
+.nav button:hover,.mon button:hover{border-color:var(--acc)}
+.nav .heute{font-weight:700;border-color:var(--acc)}
+.wk{font-weight:800;font-size:1.15rem;margin:6px 0 2px}
+.wk small{display:block;font-weight:400;color:var(--mute);font-size:.85rem}
+.filter{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0;font-size:.9rem}
+.filter label{display:flex;gap:5px;align-items:center;cursor:pointer}
+.filter label.pir{font-weight:800;color:var(--acc)}
+.filter input[type=search]{font:inherit;font-size:.9rem;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:200px}
+.mon{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.mon .kopf{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:6px}
+.mon .kopf button{padding:2px 10px;min-height:30px}
+.mon table{border-collapse:collapse;width:100%;font-size:.85rem;text-align:center;font-variant-numeric:tabular-nums}
+.mon th{color:var(--mute);font-weight:600;font-size:.72rem;padding:2px 0}
+.mon td{padding:1px}
+.mon td button{width:100%;padding:3px 0;min-height:30px;border-radius:6px;border:1px solid transparent;background:none;position:relative}
+.mon td button.aus{opacity:.35}
+.mon td button.sel{background:var(--pir);border-color:var(--acc)}
+.mon td button.hz{font-weight:800;text-decoration:underline}
+.mon td button i{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);display:flex;gap:2px}
+.mon td button i b{width:5px;height:5px;border-radius:50%;background:var(--mute)}
+.mon td button i b.p{background:var(--acc)}
+.mon td button i b.pl{background:#c0392b}
+.woche{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}
+.woche.ohnewe{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1000px){.woche,.woche.ohnewe{grid-template-columns:1fr}}
+.tag{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;min-height:120px}
+.tag.heute{background:var(--today)}
+.tag h3{margin:0 0 6px;font-size:.95rem;display:flex;justify-content:space-between;gap:6px}
+.tag h3 small{color:var(--mute);font-weight:400}
+.tag .leer{color:var(--mute);font-size:.82rem}
+.ev{border:1px solid var(--line);border-left:4px solid var(--mute);border-radius:8px;padding:6px 8px;margin-bottom:7px;font-size:.84rem;background:var(--bg);overflow-wrap:anywhere}
+.ev.kommission{border-left-color:#7a6a96}
+.ev.plenum{border-left-color:#c0392b}
+.ev.bureau,.ev.konferenz{border-left-color:#1d5fb4}
+.ev.delegation{border-left-color:#4f9a1f}
+.ev.hearing{border-left-color:#e5780b}
+.ev.pir{background:var(--pir);border-color:var(--acc);border-left-color:var(--acc)}
+.ev.pirm{border-left-color:var(--acc)}
+.ev.weg{opacity:.6}
+.ev.weg .t{text-decoration:line-through}
+.ev .z{font-weight:800;font-variant-numeric:tabular-nums}
+.ev .art{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin-left:4px}
+.ev .t{font-weight:700;display:block;margin:2px 0}
+.ev .t a{color:inherit}
+.ev .o{color:var(--mute);font-size:.78rem}
+.ev ol{margin:4px 0 2px 1.1em;padding:0}
+.ev li{margin:1px 0}
+.ev details summary{cursor:pointer;color:var(--acc);font-size:.8rem}
+.ev .lk{font-size:.78rem;margin-top:3px}
+.ev .lk a{color:var(--acc)}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;border-radius:5px;padding:1px 6px;line-height:1.35;margin:2px 4px 0 0;border:1px solid var(--acc);color:var(--acc);background:var(--card)}
+.badge.warn{border-color:var(--bad);color:var(--bad)}
+.vo{margin:3px 0;padding:3px 0;border-top:1px dashed var(--line)}
+.vo .e{font-weight:700}
+.vo .e.a{color:var(--ok)}
+.vo .e.r{color:var(--bad)}
+.pv{display:inline-flex;gap:3px;flex-wrap:wrap;margin-top:2px}
+.pv span{font-size:.7rem;border-radius:4px;padding:0 4px;border:1px solid var(--line);white-space:nowrap}
+.pv span.pir{font-weight:800;border:2px solid var(--acc)}
+.chip{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px;vertical-align:0}
+.hinweis{font-size:.85rem;color:var(--mute);margin:8px 0}
+.hinweis a{color:var(--acc)}
+.anz{color:var(--mute);font-size:.88rem;margin:6px 0}
+.src{color:var(--mute);font-size:.85rem}
+.src a{color:var(--mute)}
+footer{max-width:1280px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
+</style>
+<link rel="alternate" hreflang="lb" href="https://parteicheck.lu/lb/agenda.html"><link rel="alternate" hreflang="de" href="https://parteicheck.lu/de/agenda.html"><link rel="alternate" hreflang="fr" href="https://parteicheck.lu/fr/agenda.html">
+<script src="/assets/site.js?v=a425cf5887" defer></script>
+<link rel="stylesheet" href="/checki.css?v=8c1e047d26"><script src="/checki.js?v=70da7b2ff4" defer></script>
+</head>
+<body>
+<header><div class="in">
+<a href="index.html"><img class="chd" src="../chamber.svg" alt="parteicheck.lu – Chambre des Députés"></a>
+<div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem"><img class="pir" src="../logo.png" alt="Sensibilité Politique Piraten" title="Sensibilité Politique Piraten">Chamber-Kalenner</div></div>
+<nav class="main"><a href="index.html">Start</a><a href="abgeordnete.html">Deputéiert</a><a href="agenda.html" aria-current="page">Chamber-Kalenner</a><a href="presse.html">Presserevue</a><a href="gemeinden.html">Gemengen</a></nav>
+<nav class="langsw" aria-label="Sprooch / Sprache / Langue" style="display:flex;gap:6px;margin-top:10px"><a href="../lb/agenda.html" hreflang="lb" lang="lb" title="Lëtzebuergesch" aria-current="true">LB</a><a href="../de/agenda.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="../fr/agenda.html" hreflang="fr" lang="fr" title="Français">FR</a></nav><style>.langsw a{font:600 13px/1 system-ui,sans-serif;padding:5px 8px;border:1px solid currentColor;border-radius:4px;color:inherit;text-decoration:none;opacity:.75}.langsw a[aria-current]{opacity:1;background:#fff;color:#482a7a}</style>
+</div></header>
+<main>
+<h1>Chamber-Kalenner: Wat dës Woch an der Chamber lass ass</h1>
+<p class="lead">All ugekënnegt Sëtzunge vun de Kommissiounen, vum Bureau, vun der Presidentekonferenz, vun den Delegatiounen an ëffentlechen Hearingen mat Dagesuerdnung, dozou d&#x27;Plenardeeg mat den Ofstëmmungen. Bliedert Woch fir Woch oder sprangt iwwer d&#x27;Méintiwwersiicht. Termine mat Piraten-Bedeelegung sinn ervirgehuewen.</p>
+<div class="oben">
+<div>
+<div class="wk" id="wk" aria-live="polite">Gëtt gelueden …</div>
+<div class="nav">
+<button type="button" id="zurueck" aria-label="Woch virdrun">← Woch virdrun</button>
+<button type="button" id="heute" class="heute">Dës Woch</button>
+<button type="button" id="vor" aria-label="Nächst Woch">Nächst Woch →</button>
+<label class="src">Goen op <input type="date" id="datum"></label>
+</div>
+<div class="filter" id="filter" role="group" aria-label="Filter">
+<label><input type="checkbox" data-art="plenum" checked> Plenum</label>
+<label><input type="checkbox" data-art="kommission" checked> Kommissiounen</label>
+<label><input type="checkbox" data-art="bureau" checked> Bureau a Presidentekonferenz</label>
+<label><input type="checkbox" data-art="delegation" checked> Delegatiounen</label>
+<label><input type="checkbox" data-art="hearing" checked> Ëffentlech Hearingen</label>
+<label class="pir"><input type="checkbox" id="nurpir"> Nëmme mat Piraten</label>
+<input type="search" id="suche" placeholder="Sich (Thema, Kommissioun, Gesetz …)" aria-label="Sich (Thema, Kommissioun, Gesetz …)" autocomplete="off">
+</div>
+<p class="anz" id="anz"></p>
+</div>
+<div class="mon" id="mon" aria-label="Méintiwwersiicht"></div>
+</div>
+<p class="hinweis" id="plhinweis"></p>
+<div class="woche" id="woche"></div>
+<details class="regeln"><summary>Esou entsteet de Kalenner</summary><ul>
+<li>Quell sinn déi ëffentlech Kalenner-Abonnementer (iCal) vun der Chamber, déi op all Kommissiounssäit vu chd.lu ugebuede ginn, an d&#x27;Memberlëschte vun dëse Säiten. Si ginn zweemol am Dag gelies.</li><li>D&#x27;Kalennersäite vu chd.lu (/agenda, Sëtzungs- a Sichsäiten) sinn fir automatesch Ofruffer gespaart. Dorun halen mir eis; dofir feelt d&#x27;Plenar-Dagesuerdnung am Viraus an et gëtt e Link op chd.lu.</li><li>D&#x27;Chamber-Kalenner enthalen nëmmen kommend Sëtzungen. Parteicheck späichert all Sëtzung, déi eemol ugekënnegt gouf; sou entsteet en Archiv vun Dezember 2026 un. Verschwënnt eng ugekënnegt Sëtzung, bleift se mam Hiweis „ewechgeholl“ stoen.</li><li>Méi al Kommissiounssëtzungen (Juli 2019 bis Juli 2024) kommen aus dem oppenen Dateset „Liste des réunions de commissions“, mat Datum, Auerzäit a Gremium, awer ouni Dagesuerdnung. Piraten-Memberen ginn do aus der Zesummesetzung vun de Gremien um Datum vun der Sëtzung ermëttelt (Open Data 104). Fir August 2024 bis November 2026 publizéiert d’Chamber bis elo keng Lëscht.</li><li>Plenardeeg kommen aus de Comptes rendus (Chamberblietchen, mat Nummer, Auerzäit a PDF) an aus dem oppenen Dateset vun den Ofstëmmungen. Gewise gëtt pro Partei, wéi d’Majoritéit vun hiren Deputéierte gestëmmt huet; „gespléckt“, wann d’Fraktioun ënnerschiddlech gestëmmt huet. E Chamberblietchen erschéngt eréischt e puer Wochen no der Sëtzung.</li><li>Fir all Parteie gëllen déi selwecht Reegelen. Sëtzunge vu Gremien mat Piraten-Deputéierten an Dagesuerdnungen, déi d&#x27;Piraten nennen, sinn ervirgehuewen, well dëst en Offer vun der Sensibilité Politique Piraten ass.</li></ul></details>
+</main>
+<aside class="pc-ad" aria-label="Annonce" style="max-width:1100px;margin:18px auto;padding:0 max(5vw,16px)"><a href="https://news24.lu" target="_blank" rel="sponsored noopener" style="display:flex;gap:10px;align-items:center;border:1px solid #ddd5ea;border-radius:6px;padding:10px 14px;text-decoration:none;color:inherit;font:15px/1.4 system-ui,sans-serif"><small style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;opacity:.6">Annonce</small><b style="color:#482a7a">news24.lu</b><span>Aktualitéit aus Lëtzebuerg, all Dag.</span></a></aside>
+<footer id="fuss"></footer>
+<script src="agenda.js?v=9db0154fc0"></script>
+</body>
+</html>

@@ -1,0 +1,1227 @@
+{
+"stand": "2026-12-16T06:11:51Z",
+"jahre": [
+"2002",
+"2003",
+"2004",
+"2005",
+"2006",
+"2007",
+"2008",
+"2009",
+"2010",
+"2011",
+"2012",
+"2013",
+"2014",
+"2015",
+"2016",
+"2017",
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024",
+"2025",
+"2026",
+"2027"
+],
+"wochen": {
+"2002-W41": 3,
+"2002-W42": 3,
+"2002-W46": 2,
+"2002-W49": 3,
+"2002-W50": 3,
+"2002-W51": 3,
+"2003-W05": 3,
+"2003-W07": 3,
+"2003-W09": 2,
+"2003-W11": 3,
+"2003-W12": 3,
+"2003-W14": 3,
+"2003-W18": 2,
+"2003-W19": 2,
+"2003-W20": 3,
+"2003-W21": 3,
+"2003-W23": 2,
+"2003-W25": 2,
+"2003-W27": 3,
+"2003-W28": 3,
+"2003-W29": 3,
+"2003-W42": 3,
+"2003-W43": 2,
+"2003-W46": 3,
+"2003-W48": 3,
+"2003-W49": 3,
+"2003-W50": 3,
+"2003-W51": 3,
+"2004-W05": 3,
+"2004-W07": 3,
+"2004-W08": 3,
+"2004-W11": 2,
+"2004-W12": 3,
+"2004-W13": 2,
+"2004-W14": 3,
+"2004-W17": 3,
+"2004-W18": 3,
+"2004-W19": 3,
+"2004-W20": 3,
+"2004-W21": 3,
+"2004-W42": 1,
+"2004-W44": 3,
+"2004-W47": 3,
+"2004-W49": 3,
+"2004-W50": 3,
+"2004-W51": 2,
+"2005-W02": 1,
+"2005-W03": 3,
+"2005-W08": 3,
+"2005-W09": 2,
+"2005-W11": 1,
+"2005-W12": 2,
+"2005-W15": 1,
+"2005-W16": 1,
+"2005-W17": 2,
+"2005-W18": 2,
+"2005-W22": 3,
+"2005-W23": 2,
+"2005-W24": 1,
+"2005-W25": 1,
+"2005-W26": 3,
+"2005-W27": 1,
+"2005-W28": 3,
+"2005-W41": 3,
+"2005-W43": 2,
+"2005-W46": 2,
+"2005-W48": 2,
+"2005-W49": 3,
+"2005-W50": 3,
+"2005-W51": 3,
+"2006-W05": 3,
+"2006-W07": 3,
+"2006-W11": 3,
+"2006-W14": 3,
+"2006-W18": 3,
+"2006-W20": 3,
+"2006-W21": 1,
+"2006-W25": 2,
+"2006-W26": 3,
+"2006-W28": 3,
+"2006-W41": 3,
+"2006-W43": 1,
+"2006-W47": 3,
+"2006-W49": 3,
+"2006-W50": 3,
+"2006-W51": 3,
+"2007-W05": 3,
+"2007-W07": 2,
+"2007-W11": 3,
+"2007-W17": 3,
+"2007-W19": 3,
+"2007-W21": 2,
+"2007-W24": 2,
+"2007-W25": 3,
+"2007-W27": 3,
+"2007-W28": 3,
+"2007-W41": 3,
+"2007-W43": 3,
+"2007-W46": 2,
+"2007-W47": 3,
+"2007-W49": 3,
+"2007-W50": 3,
+"2007-W51": 3,
+"2008-W05": 3,
+"2008-W08": 2,
+"2008-W11": 1,
+"2008-W12": 3,
+"2008-W17": 3,
+"2008-W18": 2,
+"2008-W21": 1,
+"2008-W22": 3,
+"2008-W24": 3,
+"2008-W27": 3,
+"2008-W28": 3,
+"2008-W42": 3,
+"2008-W43": 3,
+"2008-W46": 1,
+"2008-W47": 3,
+"2008-W49": 3,
+"2008-W50": 3,
+"2008-W51": 3,
+"2009-W04": 2,
+"2009-W07": 2,
+"2009-W08": 3,
+"2009-W11": 2,
+"2009-W12": 3,
+"2009-W13": 3,
+"2009-W17": 3,
+"2009-W18": 3,
+"2009-W19": 3,
+"2009-W20": 2,
+"2009-W42": 2,
+"2009-W44": 3,
+"2009-W47": 3,
+"2009-W51": 2,
+"2010-W03": 3,
+"2010-W10": 2,
+"2010-W11": 3,
+"2010-W16": 2,
+"2010-W23": 1,
+"2010-W26": 2,
+"2010-W28": 3,
+"2010-W41": 2,
+"2010-W42": 3,
+"2010-W46": 3,
+"2010-W48": 1,
+"2010-W50": 3,
+"2011-W04": 3,
+"2011-W06": 1,
+"2011-W19": 3,
+"2011-W26": 3,
+"2011-W28": 3,
+"2011-W37": 1,
+"2011-W41": 3,
+"2011-W46": 3,
+"2011-W50": 3,
+"2012-W04": 1,
+"2012-W05": 1,
+"2012-W13": 3,
+"2012-W16": 1,
+"2012-W17": 2,
+"2012-W19": 1,
+"2012-W20": 1,
+"2012-W24": 3,
+"2012-W26": 2,
+"2012-W28": 2,
+"2012-W29": 1,
+"2012-W41": 2,
+"2012-W46": 3,
+"2012-W47": 1,
+"2012-W50": 3,
+"2012-W51": 2,
+"2013-W05": 2,
+"2013-W09": 3,
+"2013-W12": 3,
+"2013-W15": 2,
+"2013-W20": 3,
+"2013-W24": 3,
+"2013-W25": 3,
+"2013-W28": 1,
+"2013-W49": 1,
+"2013-W50": 2,
+"2013-W51": 1,
+"2014-W04": 1,
+"2014-W06": 1,
+"2014-W11": 2,
+"2014-W12": 2,
+"2014-W14": 3,
+"2014-W17": 3,
+"2014-W19": 1,
+"2014-W20": 1,
+"2014-W25": 3,
+"2014-W28": 1,
+"2014-W29": 1,
+"2014-W42": 3,
+"2014-W45": 2,
+"2014-W47": 2,
+"2014-W48": 3,
+"2014-W49": 1,
+"2014-W50": 3,
+"2014-W51": 3,
+"2015-W04": 2,
+"2015-W09": 1,
+"2015-W11": 1,
+"2015-W12": 3,
+"2015-W13": 1,
+"2015-W18": 3,
+"2015-W19": 2,
+"2015-W21": 3,
+"2015-W24": 2,
+"2015-W25": 2,
+"2015-W27": 3,
+"2015-W28": 3,
+"2015-W29": 2,
+"2015-W42": 2,
+"2015-W47": 3,
+"2015-W49": 3,
+"2015-W50": 2,
+"2015-W51": 3,
+"2016-W03": 2,
+"2016-W08": 3,
+"2016-W10": 3,
+"2016-W16": 3,
+"2016-W17": 3,
+"2016-W19": 2,
+"2016-W23": 1,
+"2016-W24": 1,
+"2016-W26": 3,
+"2016-W27": 3,
+"2016-W28": 3,
+"2016-W41": 2,
+"2016-W42": 1,
+"2016-W46": 3,
+"2016-W47": 3,
+"2016-W49": 3,
+"2016-W50": 2,
+"2016-W51": 3,
+"2017-W03": 1,
+"2017-W06": 3,
+"2017-W11": 3,
+"2017-W12": 3,
+"2017-W17": 3,
+"2017-W19": 3,
+"2017-W22": 2,
+"2017-W26": 2,
+"2017-W27": 3,
+"2017-W28": 3,
+"2017-W41": 3,
+"2017-W46": 3,
+"2017-W48": 1,
+"2017-W49": 2,
+"2017-W50": 3,
+"2018-W03": 2,
+"2018-W06": 3,
+"2018-W09": 3,
+"2018-W11": 3,
+"2018-W12": 3,
+"2018-W16": 3,
+"2018-W17": 3,
+"2018-W20": 2,
+"2018-W23": 1,
+"2018-W24": 3,
+"2018-W26": 3,
+"2018-W27": 3,
+"2018-W28": 3,
+"2018-W29": 3,
+"2018-W30": 3,
+"2018-W44": 1,
+"2018-W49": 1,
+"2018-W50": 2,
+"2018-W51": 1,
+"2019-W05": 2,
+"2019-W07": 2,
+"2019-W11": 3,
+"2019-W13": 3,
+"2019-W17": 2,
+"2019-W18": 1,
+"2019-W19": 2,
+"2019-W20": 3,
+"2019-W25": 3,
+"2019-W26": 1,
+"2019-W27": 29,
+"2019-W28": 16,
+"2019-W29": 11,
+"2019-W30": 1,
+"2019-W36": 1,
+"2019-W37": 2,
+"2019-W38": 17,
+"2019-W39": 13,
+"2019-W40": 14,
+"2019-W41": 9,
+"2019-W42": 17,
+"2019-W43": 18,
+"2019-W45": 13,
+"2019-W46": 26,
+"2019-W47": 12,
+"2019-W48": 16,
+"2019-W49": 22,
+"2019-W50": 20,
+"2019-W51": 9,
+"2019-W52": 1,
+"2020-W02": 10,
+"2020-W03": 14,
+"2020-W04": 14,
+"2020-W05": 12,
+"2020-W06": 16,
+"2020-W07": 17,
+"2020-W09": 14,
+"2020-W10": 16,
+"2020-W11": 16,
+"2020-W12": 6,
+"2020-W13": 10,
+"2020-W14": 15,
+"2020-W15": 12,
+"2020-W16": 9,
+"2020-W17": 13,
+"2020-W18": 16,
+"2020-W19": 18,
+"2020-W20": 21,
+"2020-W21": 10,
+"2020-W22": 26,
+"2020-W23": 9,
+"2020-W24": 24,
+"2020-W25": 30,
+"2020-W26": 13,
+"2020-W27": 22,
+"2020-W28": 19,
+"2020-W29": 23,
+"2020-W30": 21,
+"2020-W31": 3,
+"2020-W32": 1,
+"2020-W33": 1,
+"2020-W36": 5,
+"2020-W37": 4,
+"2020-W38": 20,
+"2020-W39": 14,
+"2020-W40": 17,
+"2020-W41": 16,
+"2020-W42": 22,
+"2020-W43": 26,
+"2020-W44": 28,
+"2020-W45": 7,
+"2020-W46": 33,
+"2020-W47": 37,
+"2020-W48": 32,
+"2020-W49": 41,
+"2020-W50": 34,
+"2020-W51": 18,
+"2020-W52": 11,
+"2020-W53": 2,
+"2021-W01": 18,
+"2021-W02": 20,
+"2021-W03": 27,
+"2021-W04": 32,
+"2021-W05": 37,
+"2021-W06": 25,
+"2021-W07": 10,
+"2021-W08": 27,
+"2021-W09": 23,
+"2021-W10": 31,
+"2021-W11": 32,
+"2021-W12": 26,
+"2021-W13": 28,
+"2021-W14": 2,
+"2021-W15": 15,
+"2021-W16": 30,
+"2021-W17": 15,
+"2021-W18": 21,
+"2021-W19": 25,
+"2021-W20": 32,
+"2021-W21": 13,
+"2021-W22": 31,
+"2021-W23": 19,
+"2021-W24": 27,
+"2021-W25": 36,
+"2021-W26": 30,
+"2021-W27": 28,
+"2021-W28": 22,
+"2021-W29": 14,
+"2021-W30": 3,
+"2021-W33": 1,
+"2021-W34": 1,
+"2021-W35": 4,
+"2021-W36": 11,
+"2021-W37": 15,
+"2021-W38": 15,
+"2021-W39": 27,
+"2021-W40": 24,
+"2021-W41": 19,
+"2021-W42": 21,
+"2021-W43": 23,
+"2021-W44": 6,
+"2021-W45": 19,
+"2021-W46": 21,
+"2021-W47": 21,
+"2021-W48": 28,
+"2021-W49": 32,
+"2021-W50": 21,
+"2021-W51": 8,
+"2021-W52": 3,
+"2022-W01": 11,
+"2022-W02": 19,
+"2022-W03": 21,
+"2022-W04": 30,
+"2022-W05": 21,
+"2022-W06": 20,
+"2022-W07": 3,
+"2022-W08": 28,
+"2022-W09": 27,
+"2022-W10": 34,
+"2022-W11": 25,
+"2022-W12": 30,
+"2022-W13": 20,
+"2022-W14": 7,
+"2022-W15": 1,
+"2022-W16": 19,
+"2022-W17": 28,
+"2022-W18": 17,
+"2022-W19": 12,
+"2022-W20": 20,
+"2022-W21": 1,
+"2022-W22": 21,
+"2022-W23": 17,
+"2022-W24": 26,
+"2022-W25": 17,
+"2022-W26": 18,
+"2022-W27": 26,
+"2022-W28": 11,
+"2022-W29": 15,
+"2022-W30": 1,
+"2022-W34": 1,
+"2022-W36": 5,
+"2022-W37": 6,
+"2022-W38": 14,
+"2022-W39": 20,
+"2022-W40": 26,
+"2022-W41": 20,
+"2022-W42": 27,
+"2022-W43": 20,
+"2022-W44": 4,
+"2022-W45": 21,
+"2022-W46": 21,
+"2022-W47": 22,
+"2022-W48": 20,
+"2022-W49": 26,
+"2022-W50": 16,
+"2022-W51": 11,
+"2022-W52": 1,
+"2023-W02": 15,
+"2023-W03": 13,
+"2023-W04": 15,
+"2023-W05": 12,
+"2023-W06": 12,
+"2023-W08": 17,
+"2023-W09": 13,
+"2023-W10": 15,
+"2023-W11": 21,
+"2023-W12": 16,
+"2023-W13": 15,
+"2023-W14": 3,
+"2023-W16": 22,
+"2023-W17": 19,
+"2023-W18": 12,
+"2023-W19": 18,
+"2023-W20": 15,
+"2023-W21": 16,
+"2023-W22": 1,
+"2023-W23": 20,
+"2023-W24": 21,
+"2023-W25": 26,
+"2023-W26": 25,
+"2023-W27": 23,
+"2023-W28": 30,
+"2023-W29": 24,
+"2023-W30": 8,
+"2023-W31": 1,
+"2023-W36": 1,
+"2023-W37": 1,
+"2023-W38": 8,
+"2023-W39": 6,
+"2023-W40": 1,
+"2023-W41": 1,
+"2023-W42": 3,
+"2023-W43": 2,
+"2023-W46": 5,
+"2023-W47": 28,
+"2023-W48": 6,
+"2023-W49": 12,
+"2023-W50": 17,
+"2023-W51": 17,
+"2024-W02": 16,
+"2024-W03": 13,
+"2024-W04": 15,
+"2024-W05": 13,
+"2024-W06": 14,
+"2024-W07": 1,
+"2024-W08": 12,
+"2024-W09": 13,
+"2024-W10": 12,
+"2024-W11": 19,
+"2024-W12": 16,
+"2024-W13": 27,
+"2024-W15": 1,
+"2024-W16": 23,
+"2024-W17": 14,
+"2024-W18": 14,
+"2024-W19": 11,
+"2024-W20": 13,
+"2024-W21": 12,
+"2024-W23": 17,
+"2024-W24": 13,
+"2024-W25": 21,
+"2024-W26": 23,
+"2024-W27": 20,
+"2024-W28": 13,
+"2024-W29": 17,
+"2024-W30": 1,
+"2024-W41": 3,
+"2024-W43": 1,
+"2024-W46": 2,
+"2024-W47": 3,
+"2024-W49": 3,
+"2024-W50": 3,
+"2024-W51": 3,
+"2025-W04": 3,
+"2025-W07": 3,
+"2025-W10": 1,
+"2025-W12": 3,
+"2025-W14": 2,
+"2025-W18": 2,
+"2025-W20": 3,
+"2025-W24": 1,
+"2025-W25": 1,
+"2025-W26": 3,
+"2025-W28": 3,
+"2025-W40": 1,
+"2025-W42": 3,
+"2025-W44": 3,
+"2025-W47": 3,
+"2025-W49": 3,
+"2025-W51": 3,
+"2026-W04": 3,
+"2026-W07": 3,
+"2026-W10": 3,
+"2026-W12": 3,
+"2026-W18": 3,
+"2026-W21": 3,
+"2026-W24": 1,
+"2026-W25": 3,
+"2026-W28": 3,
+"2026-W29": 2,
+"2026-W42": 3,
+"2026-W44": 3,
+"2026-W51": 3,
+"2027-W01": 5,
+"2027-W02": 10,
+"2027-W03": 1,
+"2027-W04": 3,
+"2027-W05": 2,
+"2027-W07": 2,
+"2027-W09": 2,
+"2027-W11": 1
+},
+"organe": {
+"136": {
+"name": "Bureau",
+"art": "bureau",
+"seite": "https://www.chd.lu/fr/bureau",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Membres suppléants permanents",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"133": {
+"name": "Chambre des Députés",
+"art": "plenum",
+"seite": "",
+"piraten": [],
+"ics": true
+},
+"606": {
+"name": "Commission \"Toutes les Commissions Parlementaires\"",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/606",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Membres",
+"zusatz": ""
+},
+{
+"id": "958",
+"name": "Marc Goergen",
+"rolle": "Membres",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"789": {
+"name": "Commission d'examen",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/789",
+"piraten": [],
+"ics": true
+},
+"763": {
+"name": "Commission de Vérification des Pouvoirs",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/763",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Président",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"790": {
+"name": "Commission de contrôle",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/790",
+"piraten": [],
+"ics": true
+},
+"663": {
+"name": "Commission de contrôle parlementaire du Service de renseignement de l'État",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/663",
+"piraten": [],
+"ics": true
+},
+"749": {
+"name": "Commission de l'Agriculture, de l'Alimentation et de la Viticulture",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/749",
+"piraten": [
+{
+"id": "958",
+"name": "Marc Goergen",
+"rolle": "Observateurs délégués",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"754": {
+"name": "Commission de l'Enseignement supérieur, de la Recherche et de la Digitalisation",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/754",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Membres",
+"zusatz": "pour le volet Digitalisation"
+}
+],
+"ics": true
+},
+"755": {
+"name": "Commission de l'Environnement, du Climat et de la Biodiversité",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/755",
+"piraten": [],
+"ics": true
+},
+"764": {
+"name": "Commission de l'Exécution budgétaire",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/764",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Membres",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"745": {
+"name": "Commission de l'Économie, des PME, de l'Énergie, de l'Espace et du Tourisme",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/745",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Membres",
+"zusatz": "pour le volet Espace et pour la proposition de loi n°8008 jusqu'à la fin de la procédure législative de ladite propositi"
+},
+{
+"id": "958",
+"name": "Marc Goergen",
+"rolle": "Observateurs délégués",
+"zusatz": "pour le volet Energie"
+}
+],
+"ics": true
+},
+"753": {
+"name": "Commission de l'Éducation nationale, de l'Enfance et de la Jeunesse",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/753",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Observateurs délégués",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"762": {
+"name": "Commission de la Culture",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/762",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Observateurs délégués",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"752": {
+"name": "Commission de la Défense",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/752",
+"piraten": [
+{
+"id": "958",
+"name": "Marc Goergen",
+"rolle": "Membres",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"756": {
+"name": "Commission de la Famille, des Solidarités, du Vivre ensemble, de l'Accueil, de l'Égalité des genres et de la Diversité",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/756",
+"piraten": [],
+"ics": true
+},
+"761": {
+"name": "Commission de la Fonction publique",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/761",
+"piraten": [
+{
+"id": "958",
+"name": "Marc Goergen",
+"rolle": "Observateurs délégués",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"760": {
+"name": "Commission de la Justice",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/760",
+"piraten": [
+{
+"id": "958",
+"name": "Marc Goergen",
+"rolle": "Membres",
+"zusatz": "pour le volet Pénal"
+},
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Membres",
+"zusatz": "sauf pour le volet Pénal"
+}
+],
+"ics": true
+},
+"751": {
+"name": "Commission de la Mobilité et des Travaux publics",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/751",
+"piraten": [
+{
+"id": "958",
+"name": "Marc Goergen",
+"rolle": "Membres",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"746": {
+"name": "Commission de la Santé et de la Sécurité sociale",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/746",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Membres",
+"zusatz": "pour la proposition de loi n°7966 jusqu'à la fin de la procédure législative de ladite proposition de loi"
+}
+],
+"ics": true
+},
+"744": {
+"name": "Commission des Affaires intérieures",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/744",
+"piraten": [
+{
+"id": "958",
+"name": "Marc Goergen",
+"rolle": "Membres",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"742": {
+"name": "Commission des Affaires étrangères et européennes, de la Coopération, du Commerce extérieur et à la Grande Région",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/742",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Membres",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"740": {
+"name": "Commission des Comptes",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/740",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Observateurs délégués",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"757": {
+"name": "Commission des Finances",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/757",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Membres",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"758": {
+"name": "Commission des Institutions",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/758",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Observateurs délégués",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"759": {
+"name": "Commission des Médias et des Communications",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/759",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Observateurs délégués",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"765": {
+"name": "Commission des Pétitions",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/765",
+"piraten": [
+{
+"id": "958",
+"name": "Marc Goergen",
+"rolle": "Membres",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"748": {
+"name": "Commission des Sports",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/748",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Membres",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"750": {
+"name": "Commission du Logement et de l'Aménagement du territoire",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/750",
+"piraten": [
+{
+"id": "958",
+"name": "Marc Goergen",
+"rolle": "Observateurs délégués",
+"zusatz": "pour le volet \"Logement\""
+}
+],
+"ics": true
+},
+"741": {
+"name": "Commission du Règlement",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/741",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Observateurs délégués",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"747": {
+"name": "Commission du Travail",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/747",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Observateurs délégués",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"784": {
+"name": "Commission spéciale \"Caritas\"",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/784",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Observateurs délégués",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"799": {
+"name": "Commission spéciale \"Tripartite\"",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/799",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Observateurs délégués",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"142": {
+"name": "Conférence des Présidents",
+"art": "konferenz",
+"seite": "https://www.chd.lu/fr/conference",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Observateurs",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"653": {
+"name": "Délégation luxembourgeoise auprès de l'Assemblée Interparlementaire Benelux",
+"art": "delegation",
+"seite": "https://www.chd.lu/fr/delegation/653",
+"piraten": [],
+"ics": true
+},
+"342": {
+"name": "Délégation luxembourgeoise auprès de l'Assemblée parlementaire de l'OTAN",
+"art": "delegation",
+"seite": "https://www.chd.lu/fr/delegation/342",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Suppléants",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"612": {
+"name": "Délégation luxembourgeoise auprès de l'Assemblée parlementaire de l'Union pour la Méditerranée (APUPM)",
+"art": "delegation",
+"seite": "https://www.chd.lu/fr/delegation/612",
+"piraten": [],
+"ics": true
+},
+"195": {
+"name": "Délégation luxembourgeoise auprès de l'Assemblée parlementaire de la Francophonie (APF)",
+"art": "delegation",
+"seite": "https://www.chd.lu/fr/delegation/195",
+"piraten": [],
+"ics": true
+},
+"190": {
+"name": "Délégation luxembourgeoise auprès de l'Assemblée parlementaire du Conseil de l'Europe (CE)",
+"art": "delegation",
+"seite": "https://www.chd.lu/fr/delegation/190",
+"piraten": [],
+"ics": true
+},
+"766": {
+"name": "Délégation luxembourgeoise auprès de l'European Interparliamentary Space Conference (EISC)",
+"art": "delegation",
+"seite": "https://www.chd.lu/fr/delegation/766",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Suppléants",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"246": {
+"name": "Délégation luxembourgeoise auprès de l'Union Interparlementaire (UIP)",
+"art": "delegation",
+"seite": "https://www.chd.lu/fr/delegation/246",
+"piraten": [],
+"ics": true
+},
+"196": {
+"name": "Délégation luxembourgeoise auprès de la COSAC",
+"art": "delegation",
+"seite": "https://www.chd.lu/fr/delegation/196",
+"piraten": [],
+"ics": true
+},
+"824": {
+"name": "Délégation luxembourgeoise auprès de la Conference of the Parties (COP)",
+"art": "delegation",
+"seite": "https://www.chd.lu/fr/delegation/824",
+"piraten": [],
+"ics": true
+},
+"617": {
+"name": "Délégation luxembourgeoise auprès de la Conférence interparlementaire pour la PESC et la PSDC",
+"art": "delegation",
+"seite": "https://www.chd.lu/fr/delegation/617",
+"piraten": [],
+"ics": true
+},
+"664": {
+"name": "Délégation luxembourgeoise auprès de la Conférence interparlementaire sur la stabilité, la coordination économique et la gouvernance au sein de l'Union européenne (SCEG)",
+"art": "delegation",
+"seite": "https://www.chd.lu/fr/delegation/664",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Membres",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"167": {
+"name": "Délégation luxembourgeoise auprès du Conseil Parlementaire Interrégional (CPI)",
+"art": "delegation",
+"seite": "https://www.chd.lu/fr/delegation/167",
+"piraten": [],
+"ics": true
+},
+"665": {
+"name": "Délégation luxembourgeoise du groupe de contrôle parlementaire conjoint d'Europol (Europol \"JPSG\" - joint parliamentary scrutiny group)",
+"art": "delegation",
+"seite": "https://www.chd.lu/fr/delegation/665",
+"piraten": [],
+"ics": true
+},
+"149": {
+"name": "Délégation luxembourgeoise à l'Assemblée parlementaire de l'Organisation pour la Sécurité et la Coopération en Europe (OSCE)",
+"art": "delegation",
+"seite": "https://www.chd.lu/fr/delegation/149",
+"piraten": [],
+"ics": true
+},
+"779": {
+"name": "Groupe de Travail \"Conférence des Présidents des Commissions\"",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/779",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Membres",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"791": {
+"name": "Groupe de travail - Statut du député",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/791",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Membres",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"138": {
+"name": "Hearing Public",
+"art": "hearing",
+"seite": "",
+"piraten": [],
+"ics": true
+},
+"780": {
+"name": "Sous-Commission des Affaires européennes de la Commission des Affaires étrangères et européennes, de la Coopération, du Commerce extérieur et à la Grande Région",
+"art": "kommission",
+"seite": "https://www.chd.lu/fr/commission/780",
+"piraten": [
+{
+"id": "957",
+"name": "Sven Clement",
+"rolle": "Membres",
+"zusatz": ""
+}
+],
+"ics": true
+},
+"plenum": {
+"name": "Séance publique",
+"art": "plenum",
+"seite": "",
+"piraten": [],
+"ics": false
+}
+},
+"feeds": 47,
+"od110": "2024-07-15T14:36:28.819000+00:00",
+"abst_bis": "2026-07-15"
+}

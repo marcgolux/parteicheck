@@ -1,0 +1,37 @@
+name: Parteifinanzen (monatlich)
+# chd.lu-Seite „Parteienfinanzierung“: neue Jahresrechnungen und Berichte der Cour des comptes per Claude-Batch lesen
+# (src/site/data/parteifinanzen, Quell-Branch src). Neue Dokumente kommen meist im Januar/Februar.
+on:
+  schedule:
+    - cron: "41 5 7 * *"        # am 7. jedes Monats
+  workflow_dispatch:
+    inputs:
+      max:
+        description: "höchstens so viele neue PDFs (leer = alle)"
+        required: false
+permissions:
+  contents: write
+concurrency: parteifinanzen
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: src }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --quiet anthropic
+      - name: Import
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MAX: ${{ github.event.inputs.max }}
+        run: python pipeline/parteifinanzen_import.py --warten 300 ${MAX:+--max "$MAX"}
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "parteicheck-bot"; git config user.email "actions@users.noreply.github.com"
+          git add src/site/data/parteifinanzen
+          if git diff --cached --quiet; then echo "Keine Änderungen"; exit 0; fi
+          git commit -m "Parteifinanzen aktualisiert ($(date -u +%F))"
+          for i in 1 2 3; do git pull --rebase -q origin src && git push origin HEAD:src && exit 0; sleep 10; done; exit 1

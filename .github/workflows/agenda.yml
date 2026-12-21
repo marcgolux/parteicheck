@@ -1,0 +1,30 @@
+name: agenda
+# Chamber-Kalender (agenda.html): iCal-Abos der Kommissionen, Bureau, Konferenz, Delegationen von chd.lu lesen
+# und ins Archiv data/agenda/ übernehmen (pipeline/agenda_import.py auf Branch src). Nur von robots.txt erlaubte Pfade.
+# Die Seite liest die JSON-Dateien selbst; kein Neubau nötig.
+on:
+  schedule:
+    - cron: '29 5,16 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: daily
+jobs:
+  agenda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: site }
+      - uses: actions/checkout@v4
+        with: { ref: src, path: srcrepo }
+      - name: Kalender einlesen
+        run: python3 srcrepo/pipeline/agenda_import.py site
+      - name: Veröffentlichen
+        working-directory: site
+        run: |
+          git config user.name "parteicheck-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/agenda
+          if git diff --cached --quiet; then echo "keine Änderung"; exit 0; fi
+          git commit -m "Chamber-Kalender $(date -u +%F' '%H:%M)"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done; exit 1

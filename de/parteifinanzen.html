@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parteifinanzen – Parteicheck</title>
+<meta name="description" content="Einnahmen, Ausgaben, Vermögen und Schulden der luxemburgischen Parteien seit 2008, mit Feststellungen der Cour des comptes – aus den offiziellen Berichten auf chd.lu.">
+<link href="/fonts/libre-franklin.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4effb,#15101d);--card:light-dark(#fdfbff,#211a2c);--ink:light-dark(#1d1330,#efe9f7);--mute:light-dark(#5b5070,#b3a8c6);--line:light-dark(#ddd2ef,#3a2e4d);--acc:light-dark(#482a7a,#c4a8f0);--pir:light-dark(#efe6fb,#2f2342);--hd:#482a7a;--warn:light-dark(#8a5a00,#f2c060);--bad:light-dark(#a1262b,#ff9a9a);--ok:light-dark(#1d6b35,#8fd6a3)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif}
+header{background:var(--hd);color:#fff;padding:18px 20px}
+header .in{max-width:1180px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header img{height:44px;width:auto;background:#fff;border-radius:6px;padding:3px}
+header img.pir{height:20px;padding:1px;border-radius:50%;vertical-align:-5px;margin-right:6px}
+header img.chd{height:52px;background:none;padding:0;border-radius:0}
+header a{color:#fff}
+header nav.main{margin-left:auto;display:flex;gap:14px;font-weight:600;flex-wrap:wrap}
+main{max-width:1180px;margin:0 auto;padding:20px}
+h1{font-weight:800;font-size:clamp(1.6rem,3.5vw,2.4rem);line-height:1.15;margin:.2em 0 .3em}
+h2{font-weight:800;font-size:1.2rem;margin:1.6em 0 .4em;border-bottom:2px solid var(--acc);padding-bottom:4px}
+h3{font-size:1rem;margin:1em 0 .3em}
+.lead{max-width:820px;color:var(--mute);margin:0 0 14px}
+.regeln{font-size:.92rem;color:var(--mute);max-width:900px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.regeln summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.regeln ul{margin:.4em 0 .2em 1.1em;padding:0}
+.sel{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;align-items:end}
+.sel label{display:flex;flex-direction:column;font-size:.8rem;color:var(--mute);gap:2px}
+.sel select{font:inherit;font-size:.92rem;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:180px;min-height:36px}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:8px 0}
+.kachel{font:inherit;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--ink);cursor:pointer}
+.kachel.pir{background:var(--pir);border:2px solid var(--acc)}
+.kachel .n{font-weight:700}
+.kachel b{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.kachel small{color:var(--mute);display:block}
+.bars{display:grid;grid-template-columns:minmax(90px,150px) 1fr minmax(90px,auto);gap:4px 10px;align-items:center;margin:8px 0}
+.bars .p{font-weight:600;font-size:.92rem}
+.bars .p.pir{font-weight:800}
+.bars .bar{height:18px;border-radius:0 4px 4px 0;min-width:2px}
+.bars .v{font-variant-numeric:tabular-nums;font-size:.9rem;text-align:right}
+.bars .rg{font-size:.72rem;color:var(--mute);font-weight:400;display:block}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;position:relative}
+.chart svg{width:100%;height:auto;display:block}
+.chart .tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:.82rem;box-shadow:0 2px 8px #0003;display:none;min-width:150px}
+.legende{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.legende button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:3px 10px;cursor:pointer}
+.legende button[aria-pressed=false]{opacity:.45}
+.legende button.pir{font-weight:800;border:2px solid var(--acc)}
+.chip{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.stack{display:grid;grid-template-columns:48px 1fr minmax(90px,auto);gap:3px 8px;align-items:center;font-size:.88rem}
+.stack .s{display:flex;height:16px;gap:2px}
+.stack .s i{display:block;height:100%}
+.stack .s i:last-child{border-radius:0 4px 4px 0}
+table{border-collapse:collapse;width:100%;font-size:.86rem;font-variant-numeric:tabular-nums}
+th,td{padding:4px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{position:sticky;top:0;background:var(--bg)}
+.tw{overflow-x:auto;max-width:100%;margin:6px 0}
+.pruef{color:var(--warn);cursor:help}
+.fst{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 6px}
+.fst.pir{border-left:5px solid var(--acc)}
+.fst .k{font-size:.78rem;color:var(--mute)}
+.art{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:0 7px;margin-right:6px;border:1px solid currentColor}
+.art.verstoss{color:var(--bad)}.art.mangel{color:var(--warn)}.art.empfehlung{color:var(--mute)}.art.ok{color:var(--ok)}
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.filter button{font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 11px;cursor:pointer;min-height:32px}
+.filter button[aria-pressed=true]{background:var(--acc);color:light-dark(#fff,#15101d);border-color:var(--acc)}
+.filter button.pir{font-weight:800;border:2px solid var(--acc)}
+.src{font-size:.8rem;color:var(--mute)}
+.src a,.fst a{color:var(--acc)}
+.leer{color:var(--mute);font-style:italic}
+footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
+</style>
+<link rel="alternate" hreflang="lb" href="https://parteicheck.lu/lb/parteifinanzen.html"><link rel="alternate" hreflang="de" href="https://parteicheck.lu/de/parteifinanzen.html"><link rel="alternate" hreflang="fr" href="https://parteicheck.lu/fr/parteifinanzen.html">
+<script src="/assets/site.js?v=a425cf5887" defer></script>
+<link rel="stylesheet" href="/checki.css?v=8c1e047d26"><script src="/checki.js?v=70da7b2ff4" defer></script>
+</head>
+<body>
+<header><div class="in">
+<a href="index.html"><img class="chd" src="../chamber.svg" alt="parteicheck.lu – Chambre des Députés"></a>
+<div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem"><img class="pir" src="../logo.png" alt="Sensibilité Politique Piraten" title="Sensibilité Politique Piraten">Parteifinanzen</div></div>
+<nav class="main"><a href="index.html">Start</a><a href="abgeordnete.html">Abgeordnete</a><a href="presse.html">Presserevue</a><a href="parteifinanzen.html" aria-current="page">Parteifinanzen</a></nav>
+<nav class="langsw" aria-label="Sprooch / Sprache / Langue" style="display:flex;gap:6px;margin-top:10px"><a href="../lb/parteifinanzen.html" hreflang="lb" lang="lb" title="Lëtzebuergesch">LB</a><a href="../de/parteifinanzen.html" hreflang="de" lang="de" title="Deutsch" aria-current="true">DE</a><a href="../fr/parteifinanzen.html" hreflang="fr" lang="fr" title="Français">FR</a></nav><style>.langsw a{font:600 13px/1 system-ui,sans-serif;padding:5px 8px;border:1px solid currentColor;border-radius:4px;color:inherit;text-decoration:none;opacity:.75}.langsw a[aria-current]{opacity:1;background:#fff;color:#482a7a}</style>
+</div></header>
+<main>
+<h1>Parteifinanzen</h1>
+<p class="lead">Wie finanzieren sich die Parteien, wofür geben sie Geld aus und was stellt die Cour des comptes fest? Zahlen aus den Jahresrechnungen, die jede staatlich finanzierte Partei bei der Chamber hinterlegen muss, aufbereitet und vergleichbar gemacht. Jeder Wert führt zum Original-PDF.</p>
+<details class="regeln"><summary>Methodik und Regeln</summary><ul>
+<li>Quelle: die auf chd.lu veröffentlichten „Comptes et bilans“ der Parteien (ab Geschäftsjahr 2008) und die Jahresberichte der Cour des comptes zum Parteienfinanzierungsgesetz von 2007.</li><li>Viele Jahresrechnungen sind gescannte Bilder. Die Zahlen wurden von einer KI (Claude, Anthropic) aus den PDFs abgeschrieben und den Rubriken unten zugeordnet. Bis 2012 hatten die Parteien kein einheitliches Schema; dort ist die Zuordnung ungenauer.</li><li>Automatische Prüfung: stimmen die Einzelposten mit der Summe, Einnahmen minus Ausgaben mit dem Ergebnis und die Dotation mit der Tabelle der Cour des comptes überein? Wo nicht, steht ein ⚠ mit dem Grund. Im Zweifel gilt immer das Original-PDF.</li><li>Für alle Parteien gelten dieselben Regeln. Die Piraten stehen in Listen nur deshalb zuerst, weil diese Seite ein Angebot der Sensibilité Politique Piraten ist.</li><li>Gezeigt werden nur die regulären Jahresberichte der Cour des comptes, die alle Parteien gleich betreffen. Sonderberichte zu einzelnen Parteien oder Fraktionen werden nicht aufgenommen – für keine Partei.</li><li>Spenderlisten werden nicht veröffentlicht; hier stehen nur Summen. Namen von Privatpersonen nennen wir nicht.</li><li>„Je Sitz“ und „je Prozentpunkt“ beziehen sich auf das Ergebnis der letzten Chamberwahl vor oder in dem Geschäftsjahr. Regierung/Opposition: Stand der jeweiligen Legislatur.</li><li>Die Zahlen betreffen die Zentralstruktur der Partei, wie sie sie hinterlegt. Sektionen, Jugend- und Frauenorganisationen sind je nach Partei enthalten oder nicht (siehe Hinweise im PDF).</li></ul></details>
+
+<h2 id="vergleich">Parteien im Vergleich</h2>
+<div class="sel">
+<label>Jahr<select autocomplete="off" id="vjahr"></select></label>
+<label>Kennzahl<select autocomplete="off" id="vgr"></select></label>
+<label>Darstellung<select autocomplete="off" id="vbez"></select></label>
+</div>
+<div id="vbars" class="bars" role="list"></div>
+<p class="src" id="vhinw"></p>
+
+<h2 id="verlauf">Entwicklung seit 2008</h2>
+<div class="sel">
+<label>Kennzahl<select autocomplete="off" id="tgr"></select></label>
+<label>Darstellung<select autocomplete="off" id="tbez"></select></label>
+</div>
+<div class="legende" id="tleg" role="group" aria-label="Partei"></div>
+<div class="chart" id="tchart"><svg id="tsvg" viewBox="0 0 900 340" role="img" aria-labelledby="verlauf"></svg><div class="tip" id="ttip"></div></div>
+<p class="src">Senkrechte Linien: Regierungswechsel, oben die Regierungsparteien. Klick auf eine Partei blendet sie ein oder aus.</p>
+
+<h2 id="partei">Eine Partei im Detail</h2>
+<div class="filter" id="ppa" role="group" aria-label="Partei"></div>
+<h3>Woher das Geld kommt</h3>
+<div class="legende" id="mixleg"></div>
+<div class="stack" id="mix"></div>
+<h3>Alle Zahlen je Jahr</h3>
+<div class="tw"><table id="ptab"></table></div>
+<h3>Feststellungen der Cour des comptes zu dieser Partei</h3>
+<div id="pfst"></div>
+
+<h2 id="cour">Was die Cour des comptes feststellt</h2>
+<p class="lead">Die Cour des comptes prüft jedes Jahr, ob die Parteien das Finanzierungsgesetz einhalten. Hier jede Feststellung kurz zusammengefasst, mit Link auf die Seite im Bericht.</p>
+<div class="sel"><label>Jahr<select autocomplete="off" id="cjahr"></select></label></div>
+<div id="cbericht"></div>
+</main>
+<aside class="pc-ad" aria-label="Anzeige" style="max-width:1100px;margin:18px auto;padding:0 max(5vw,16px)"><a href="https://news24.lu" target="_blank" rel="sponsored noopener" style="display:flex;gap:10px;align-items:center;border:1px solid #ddd5ea;border-radius:6px;padding:10px 14px;text-decoration:none;color:inherit;font:15px/1.4 system-ui,sans-serif"><small style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;opacity:.6">Anzeige</small><b style="color:#482a7a">news24.lu</b><span>Nachrichten aus Luxemburg, jeden Tag.</span></a></aside>
+<footer id="fuss"></footer>
+<script src="parteifinanzen.js?v=ddc6be3f83"></script>
+</body>
+</html>

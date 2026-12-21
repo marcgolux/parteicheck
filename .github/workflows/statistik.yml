@@ -1,0 +1,32 @@
+name: STATEC-Statistik (monatlich)
+# Holt STATEC/LUSTAT- und Observatoire-de-l'Habitat-Reihen und committet sie auf den Quell-Branch.
+# Der tägliche Build (daily.yml) veröffentlicht sie danach auf main.
+on:
+  schedule:
+    - cron: "17 5 3 * *"   # am 3. jedes Monats, 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  statec:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: src
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install xlrd==2.0.1
+      - name: Import
+        run: python pipeline/statec_import.py   # Standardpfade: src/data/stammdaten.json, src/site/data/statec, src/statec/rohdaten.json
+      - name: Commit
+        run: |
+          git config user.name "parteicheck-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add src/site/data/statec src/statec
+          if git diff --cached --quiet; then echo "Keine Änderungen"; exit 0; fi
+          git commit -m "STATEC-Daten aktualisiert ($(date -u +%F))"
+          git push origin HEAD:src

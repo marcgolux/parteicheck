@@ -1,0 +1,31 @@
+name: Reden aus dem Chamberblietchen (monatlich)
+# Lädt die Comptes rendus (data.public.lu, CC0), schreibt Redeauszüge je Thema auf den Quell-Branch.
+# Der tägliche Build (daily.yml) veröffentlicht sie danach auf main.
+on:
+  schedule:
+    - cron: "37 5 4 * *"   # am 4. jedes Monats, 05:37 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  reden:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: src
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Import
+        run: python3 pipeline/reden_import.py src/site/data/reden
+      - name: Commit
+        run: |
+          git config user.name "parteicheck-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add src/site/data/reden
+          if git diff --cached --quiet; then echo "Keine Änderungen"; exit 0; fi
+          git commit -m "Reden aktualisiert ($(date -u +%F))"
+          git pull --rebase origin src
+          git push origin HEAD:src

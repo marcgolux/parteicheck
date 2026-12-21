@@ -1,0 +1,31 @@
+name: Staatsbudget (jährlich)
+# Eurostat COFOG + Budget-Datensätze von data.public.lu; committet auf den Quell-Branch src.
+on:
+  schedule:
+    - cron: "23 5 15 1,4,10 *"   # 15. Januar, April, Oktober (Budgetvorlage, Eurostat-Updates)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  budget:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: src
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install xlrd==2.0.1 openpyxl==3.1.5
+      - name: Import
+        run: python pipeline/budget_import.py
+      - name: Commit
+        run: |
+          git config user.name "parteicheck-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add src/site/data/budget src/budget
+          if git diff --cached --quiet; then echo "Keine Änderungen"; exit 0; fi
+          git commit -m "Budget-Daten aktualisiert ($(date -u +%F))"
+          git push origin HEAD:src

@@ -1,0 +1,52 @@
+name: gewerkschaften
+# Interessengruppen & Parteien: Register der Treffen (Chamber + Regierung, pipeline/register_import.py), dann
+# Mitteilungen von Gewerkschaften bzw. Wirtschaftsverbänden und Parteien per Claude (Haiku) einstufen
+# (pipeline/gewerkschaften_import.py --rubrik …, Branch src). Ausgabe data/register, data/gewerkschaften, data/wirtschaft.
+on:
+  schedule:
+    - cron: '53 5 * * *'
+  workflow_dispatch:
+    inputs:
+      src_ref: { description: 'Branch mit der Pipeline', default: 'src' }
+      max: { description: 'höchstens so viele Einstufungen', default: '400' }
+permissions:
+  contents: write
+concurrency: daily
+jobs:
+  gewerkschaften:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: site }
+      - uses: actions/checkout@v4
+        with: { ref: '${{ inputs.src_ref || ''src'' }}', path: srcrepo }
+      - name: Register lesen (Chamber + Regierung)
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MAX: ${{ inputs.max || '400' }}
+        run: |
+          pip install --quiet anthropic || echo "::warning::anthropic nicht installiert, Einstufung wird übersprungen"
+          which pdftotext || (sudo apt-get update -q && sudo apt-get install -y -q poppler-utils)
+          python3 srcrepo/pipeline/register_import.py site --max "$MAX"
+      - name: Gewerkschaften einstufen
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MAX: ${{ inputs.max || '400' }}
+        run: python3 srcrepo/pipeline/gewerkschaften_import.py site --rubrik gewerkschaften --max "$MAX"
+      - name: Wirtschaft einstufen
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MAX: ${{ inputs.max || '400' }}
+        run: python3 srcrepo/pipeline/gewerkschaften_import.py site --rubrik wirtschaft --max "$MAX"
+      - name: Veröffentlichen
+        working-directory: site
+        run: |
+          git config user.name "parteicheck-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/gewerkschaften data/wirtschaft data/register
+          if git diff --cached --quiet; then echo "keine Änderung"; exit 0; fi
+          git commit -m "Gewerkschaften $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done; exit 1
