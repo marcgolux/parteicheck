@@ -8,7 +8,21 @@
   ],
   "pdfs": [
    "https://www.chd.lu/sites/default/files/2025-10/registre-de-transparence-31.10.2025.pdf"
-  ]
+  ],
+  "export": {
+   "_hinweis": "Offizieller Knopf „Télécharger au format PDF“ auf der Registerseite (POST, je Fraktion, aufsteigend sortiert, damit neue Einträge nur die letzten Seiten ändern). Ohne export: neuester PDF-Stand aus pdfs/seiten.",
+   "url": "https://www.chd.lu/fr/registre-transparence/download-pdf",
+   "link": "https://www.chd.lu/fr/registre-de-transparence",
+   "gruppen": {
+    "297": "Groupe politique chrétien-social",
+    "298": "Groupe politique démocratique",
+    "299": "Groupe politique socialiste",
+    "729": "Groupe politique ADR",
+    "728": "Sensibilité politique déi gréng",
+    "710": "Sensibilité politique Piraten",
+    "302": "Sensibilité politique déi Lénk"
+   }
+  }
  },
  "minister": {
   "seiten": [
