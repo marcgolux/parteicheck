@@ -431,7 +431,7 @@ J('../data/chd/aktivitaet.json').then(a => { AKT = a; renderAktiv(a); }).catch((
 /* Load chamber data */
 Promise.all([J('../data/chd/abstimmungen.json'), J('../data/chd/gesetze.json'), J('../data/chd/motionen.json'), J('../data/chd/meta.json')]).then(([v, l, m, meta]) => {
   CHD = {votes: v, lois: l, motions: m, meta};
-  document.getElementById('chdstand').textContent = tx('chdstand', {a: (meta.votes?.stand || '').slice(0, 10), b: (meta.lois?.stand || '').slice(0, 10)});
+  document.getElementById('chdstand').textContent = tx('chdstand', {a: v.reduce((m, x) => x.datum > m ? x.datum : m, ''), b: (meta.lois?.stand || '').slice(0, 10)});
   document.getElementById('lastvotes').innerHTML = voteRows(v.slice(-15).reverse());
   route(); if (!location.hash.startsWith('#thema-')) renderTopic(''); check();
 }).catch(e => { document.getElementById('chdstand').textContent = tx('unavailable'); document.getElementById('lastvotes').innerHTML = `<p class="note">${tx('load_err')}</p>`; });

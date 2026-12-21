@@ -344,6 +344,43 @@ def run(out):
         log(f'Abstimmungsarchiv: {n_arch} Abstimmungen')
     except Exception as e:
         print('Abstimmungsarchiv übersprungen:', repr(e)[:160])
+    # Namentliche Abstimmungen nach dem letzten 109-Tag aus den Comptes rendus (data/chd/cro_stimmen.json, siehe cro_stimmen.py;
+    # 109 endet am 15.07.2026). Kein „abwesend“: die Listen nennen nur Abstimmende.
+    try:
+        import cro_stimmen
+        cs = json.load(open(out / 'cro_stimmen.json', encoding='utf-8'))
+        bis109 = max((d[:10] for d, vn in stimmen if (d, vn) not in archiv_info), default='9999')
+        n_cro = 0; zaehl = collections.Counter()
+        for url, ls in cs.get('hefte', {}).items():
+            for v in ls:
+                dt = v.get('datum') or ''
+                if v.get('pruef', -1) < 0 or dt <= bis109:
+                    continue
+                vn = cro_stimmen.als_abstimmung(v, lambda n: '')['code']
+                zaehl[(dt, vn)] += 1
+                if zaehl[(dt, vn)] > 1:
+                    vn += f' [{zaehl[(dt, vn)]}]'
+                s = {}
+                for r in 'jne':
+                    for n in v[r]:
+                        k = R.find(n) or R.find(n, fuzzy=True)
+                        if k and k not in s:
+                            ms = [m for m in mandate.get(k, []) if m['partei']]
+                            s[k] = (next((m['partei'] for m in ms if (m['von'] or '0') <= dt <= (m['bis'] or '9999')), ms[-1]['partei'] if ms else ''), r)
+                if len(s) < 3 or (dt, vn) in stimmen:
+                    continue
+                stimmen[(dt, vn)] = s
+                archiv_info[(dt, vn)] = [v.get('nr') or '', True, v['pruef']]
+                for k, (p, r) in s.items():
+                    if p:
+                        zugehoerig[k].append((dt, p))
+                n_cro += 1
+        meta['votes_cro'] = {'von': min((d for d, vn in archiv_info if d > bis109), default=''), 'anzahl': n_cro}
+        log(f'Abstimmungen aus Comptes rendus: {n_cro}')
+    except FileNotFoundError:
+        pass
+    except Exception as e:
+        print('CRO-Abstimmungen übersprungen:', repr(e)[:160])
     votes_leg = collections.defaultdict(list)
     for (dt, vn) in sorted(stimmen):
         votes_leg[leg_of(dt[:10])].append((dt, vn))

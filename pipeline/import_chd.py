@@ -80,6 +80,24 @@ for r in mr:
         'titel': ' '.join(r[7].split())[:400], 'autoren': r[8].strip(), 'partei': author_party(r[8], dep[:4]), 'dossier': (r[9] if len(r) > 9 else '').strip()})
 for v in votes:
     l = lois.get(v['dossier']); v['titel'] = l['titel'] if l else ''
+# --- Abstimmungen nach dem letzten 109-Tag aus den Comptes rendus (109 endet am 15.07.2026, siehe cro_stimmen.py)
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+try:
+    import cro_stimmen
+    bis109 = max((v['datum'] for v in votes), default='')
+    if bis109:
+        ab = (datetime.date.fromisoformat(bis109) + datetime.timedelta(days=1)).isoformat()
+        cro = cro_stimmen.run(OUT, ab)
+        for v in cro:
+            l = lois.get(v['dossier'])
+            if l and not v['titel']:
+                v['titel'] = l['titel']
+        votes += cro
+        meta['votes_cro'] = {'von': ab, 'bis': max((v['datum'] for v in cro), default=''), 'anzahl': len(cro),
+                             'quelle': 'https://www.chd.lu/fr/chamberblietchen'}
+        print(len(cro), 'Abstimmungen aus Comptes rendus ab', ab)
+except Exception as e:
+    print('CRO-Abstimmungen fehlgeschlagen:', repr(e))
 json.dump(votes, open(OUT / 'abstimmungen.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump(sorted(lois.values(), key=lambda x: x['depot'], reverse=True), open(OUT / 'gesetze.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump(sorted(motions, key=lambda x: x['depot'], reverse=True), open(OUT / 'motionen.json', 'w'), ensure_ascii=False, separators=(',', ':'))
