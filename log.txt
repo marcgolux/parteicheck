@@ -1,0 +1,52 @@
+petange Budget 2026 de la commune de Pétange -> ['initial:2026', 'rectifie:2025']
+petange Budget 2025 de la commune de Pétange -> ['initial:2025', 'rectifie:2024']
+petange Budget 2024 de la commune de Pétange -> ['initial:2024', 'rectifie:2023']
+petange Budget 2023 de la commune de Pétange -> ['initial:2023', 'rectifie:2022']
+petange Budget_2022 de la commune de Pétange -> ['initial:2022', 'rectifie:2021']
+petange Budget_2021 de la commune de Pétange -> ['initial:2021', 'rectifie:2020']
+petange Budget 2020 de la commune de Pétange -> ['initial:2020', 'rectifie:2019']
+petange Budget 2019 de la commune de Pétange -> ['initial:2019', 'rectifie:2018']
+petange Budget 2018 de la commune de Pétange -> ['initial:2018', 'rectifie:2017']
+petange Budget 2017 de la commune de Pétange -> ['initial:2017', 'rectifie:2016']
+kayl Budget 2026 -> ['initial:2026', 'rectifie:2025']
+kayl Budget 2025 -> ['initial:2025', 'rectifie:2024']
+kayl Budget 2024 -> ['initial:2024', 'rectifie:2023']
+kayl Budget 2023 -> ['initial:2023', 'rectifie:2022']
+kayl Budget 2021 -> ['initial:2021', 'rectifie:2020']
+kayl Budget 2022 -> ['initial:2022', 'rectifie:2021']
+sanem 2021 -> keine Eckzahlen
+sanem 2022 -> keine Eckzahlen
+sanem 2023 -> keine Eckzahlen
+sanem 2024 -> ok
+sanem 2025 -> ok
+sanem 2026 -> ok
+remich DeBuet_mei-juni_final-web.pdf -> -
+remich DeBuet_juli_august_WEB.pdf -> -
+remich DeBuet_Sept-oct_FINAL_web.pdf -> -
+remich DeBuet_Nov-dec2022_web-1.pdf -> -
+remich DeBuet_Jan-feb_WEB.pdf -> -
+remich 202302_BUET_Mars-Avril_WEB_MODIFIE.pdf -> -
+remich DeBuet_Mai-Jun_web.pdf -> -
+remich DeBuet_Juli_august_FINAL_WEB-3.pdf -> -
+remich 202305_DeBuet_Sept-Oct_WEB.pdf -> -
+remich DeBuet_Nov-Dec2023-web.pdf -> -
+remich 202401_DeBuet_Jan-Feb_web.pdf -> -
+remich De-Buet_March-April_BATweb-1.pdf -> -
+remich De-Buet_Mai-June_BATweb.pdf -> -
+remich De-Buet_Jui_Aout_BATweb.pdf -> -
+remich De-Buet_Sept_Oct_BATweb-1.pdf -> -
+remich De-Buet_Nov_Dec_BATweb.pdf -> -
+remich De-Buet_Jan_Fev_BAT_web.pdf -> -
+remich De-Buet_Mars_Avril_BATweb_02.pdf -> 2025
+remich De-Buet_Mai_Juin_BAT_webSP.pdf -> -
+remich De-Buet_Juillet-Aout_BAT_SP.pdf -> -
+remich De-Buet_Sept_oct_2025_BAT_webSP.pdf -> -
+remich De-Buet_Nov_Dez_BAT_webSP.pdf -> -
+remich De-Buet_Jan_Fev_2026_BAT_webSP.pdf -> -
+remich De-Buet_Mars_avril_BAT_SP.pdf -> 2026
+remich De-Buet_Mai_Juin_2026_BAT_SP.pdf -> -
+remich De-Buet_Juillet_Aout_26_BAT_webSP.pdf -> -
+remich De-Buet_Sept_Oct_26_BAT_web_SP-1.pdf -> -
+remich De-Buet_Nov_Dec_26_BAT_web_SP.pdf -> -
+Budgets: {'petange': 20, 'kayl': 12, 'sanem': 4, 'remich': 3, 'useldange': 0}
+Budgets: {'petange': 20, 'kayl': 12, 'sanem': 4, 'remich': 3, 'useldange': 0}
