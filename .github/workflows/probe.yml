@@ -1,0 +1,62 @@
+name: Probe Gemeindebudgets
+# Einmalige Sichtung der Budget-PDFs (nur Lesen). Bricht nie ab.
+on:
+  push:
+    branches: [claude/gembudget-probe]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y poppler-utils || true
+      - name: Laden
+        continue-on-error: true
+        run: |
+          mkdir -p out pdf
+          UA='parteicheck.lu-import/1.0 (+https://parteicheck.lu)'
+          while read name url; do
+            [ -z "$name" ] && continue
+            echo "== $name $url" >> out/log.txt
+            curl -sSL -A "$UA" --max-time 120 -o "pdf/$name" -w "%{http_code} %{size_download}\n" "$url" >> out/log.txt 2>&1 || true
+            sleep 2
+          done <<'LIST'
+          petange2026.pdf https://petange.lu/wp-content/uploads/2026/04/2025-12-12-Point-06-02-DLB-SCJY-vote-budget-rectifie-2025-budget-2026.pdf
+          petange2025.pdf https://petange.lu/wp-content/uploads/2026/04/Approbation-budget-rectifie-2024-budget-2025.pdf
+          petange2023.pdf https://petange.lu/wp-content/uploads/2023/04/Budget-2023-Arret-definitif_09-01-2023.pdf
+          petange_pres2023.pdf https://petange.lu/wp-content/uploads/2022/12/Budget-2023_MEPI_Presentation.pdf
+          kayl2026.pdf https://www.kayl.lu/wp-content/uploads/2025/12/Budget-2026-approuve.pdf
+          kayl2024.pdf https://www.kayl.lu/wp-content/uploads/2024/02/Budget-2024-arrete-MINT.pdf
+          kayl_pres2027.pdf https://www.kayl.lu/wp-content/uploads/2026/12/Presentation_Budget-2027-Conseil-communal-11.12.2026.pdf
+          remich_buet_2026_01.pdf https://bierger.remich.lu/wp-content/uploads/sites/3/2025/12/De-Buet_Jan_Fev_2026_BAT_webSP.pdf
+          remich_buet_2026_02.pdf https://bierger.remich.lu/wp-content/uploads/sites/3/2026/02/De-Buet_Mars_avril_BAT_SP.pdf
+          remich_buet_2025_01.pdf https://bierger.remich.lu/wp-content/uploads/sites/3/2024/12/De-Buet_Jan_Fev_BAT_web.pdf
+          sanem_kk_2026_01.pdf https://www.suessem.lu/wp-content/uploads/2023/03/kk_36_nr01-26_PRESS.pdf
+          sanem_kk_2025_01.pdf https://suessem.lu/wp-content/uploads/2025/04/kk_32_nr01-25_ISSUU.pdf
+          LIST
+          for f in pdf/*.pdf; do b=$(basename $f .pdf); pdfinfo $f > out/$b.info.txt 2>&1 || true; pdftotext -layout $f out/$b.layout.txt 2>>out/log.txt || true; pdftotext $f out/$b.raw.txt 2>>out/log.txt || true; done
+          for u in "https://petange.lu/wp-json/wp/v2/media?search=budget&per_page=100&_fields=source_url,date,title" \
+                   "https://petange.lu/wp-json/wp/v2/media?search=compte&per_page=100&_fields=source_url,date,title" \
+                   "https://www.kayl.lu/wp-json/wp/v2/media?search=budget&per_page=100&_fields=source_url,date,title" \
+                   "https://www.kayl.lu/wp-json/wp/v2/media?search=compte&per_page=100&_fields=source_url,date,title" \
+                   "https://www.suessem.lu/wp-json/wp/v2/media?search=budget&per_page=100&_fields=source_url,date,title" \
+                   "https://www.suessem.lu/wp-json/wp/v2/media?search=kk_&per_page=100&_fields=source_url,date,title" \
+                   "https://bierger.remich.lu/wp-json/wp/v2/media?search=budget&per_page=100&_fields=source_url,date,title" \
+                   "https://useldeng.lu/wp-json/wp/v2/media?search=budget&per_page=100&_fields=source_url,date,title" \
+                   "https://useldeng.lu/wp-json/wp/v2/search?search=budget&per_page=100" \
+                   "https://useldeng.lu/20261218-seance-cc-ordre-du-jour-2/" \
+                   "https://useldeng.lu/robots.txt" "https://www.suessem.lu/robots.txt" "https://petange.lu/robots.txt" "https://www.kayl.lu/robots.txt" "https://bierger.remich.lu/robots.txt"; do
+            n=$(echo "$u" | sed 's#https://##; s#[^A-Za-z0-9]#_#g' | cut -c1-90)
+            curl -sSL -A "$UA" --max-time 60 -o "out/web_$n.txt" -w "$u %{http_code}\n" "$u" >> out/log.txt 2>&1 || true
+            sleep 2
+          done
+          find out -name '*.txt' -size +200k -exec gzip {} \; || true
+          ls -la out pdf >> out/log.txt
+      - name: Ausgabe
+        continue-on-error: true
+        run: |
+          cd out && git init -q && git checkout -q -b gembudget-probe-out
+          git config user.name parteicheck-bot && git config user.email actions@users.noreply.github.com
+          git add -A && git commit -qm probe
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:gembudget-probe-out
