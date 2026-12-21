@@ -18,7 +18,7 @@
  "seat_dist": "Sitzverteilung",
  "gov_h": "Regierung oder Opposition, 2004 bis 2028",
  "lastvotes_h": "Letzte Abstimmungen",
- "lastvotes_note": "Mehrheit der Stimmen je Partei. Quelle: Chambre des Députés, Open Data (CC0).",
+ "lastvotes_note": "Mehrheit der Stimmen je Partei. Quelle: Chambre des Députés, Open Data (CC0); ab dem 16.07.2026 aus den namentlichen Listen der Comptes rendus.",
  "loading": "Wird geladen …",
  "aktiv_h": "Parlamentarische Fragen und Präsenz",
  "aktiv_lead": "Zählt, was die Chamber selbst veröffentlicht: parlamentarische Fragen (QP) seit 2004, Anwesenheit in öffentlichen Sitzungen und Teilnahme an Abstimmungen. Viele Fragen sagen nichts über ihre Qualität; Regierungsparteien stellen traditionell weniger Fragen, weil sie die Minister stellen.",
