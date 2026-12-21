@@ -98,5 +98,15 @@
  "ph_bilan": "Bilanz des Gesetzes von 2021",
  "ph_cr": "Protokolle der Pressehilfe-Kommission",
  "ph_stand": "Abgerufen am {d}.",
- "ph_notiz": "Anmerkungen der Quelle"
+ "ph_notiz": "Anmerkungen der Quelle",
+ "ph_rf_h": "Öffentlich finanzierter Rundfunk: RTL und Radio 100,7",
+ "ph_rf_lead": "RTL und Radio 100,7 bekommen keine Pressehilfe, sondern Geld direkt aus dem Staatshaushalt: RTL (CLT-UFA) für seinen Auftrag als Service public in Radio, Fernsehen und online, 100,7 als öffentlich-rechtlicher Sender. Beträge in Millionen Euro.",
+ "ph_rf_emp": "Empfänger",
+ "ph_rf_art": "Haushaltsartikel",
+ "ph_rf_budget_t": "Verabschiedeter Haushalt; die Abrechnung liegt noch nicht vor",
+ "ph_rf_note": "Normal gesetzt: abgerechnete Ausgaben (Compte provisoire). Kursiv: verabschiedeter Haushalt, solange keine Abrechnung veröffentlicht ist. Der Staatsbeitrag an RTL gilt seit 2021; seit 2024 regelt ihn die Konvention mit CLT-UFA bis 2030, der Staat deckt das Defizit des Service public nach RTLs eigenen Einnahmen und Beiträgen. Bis 2020 gab es nur einen Zuschuss an die RTL-Tochter BCE für die Fernsehinfrastruktur. Die Haushaltsdateien auf data.public.lu reichen bis 2014 zurück.",
+ "ph_rf_info": "Öffentliche Mittel für {n}:",
+ "ph_rf_ist": "{b} im Jahr {j} (abgerechnet)",
+ "ph_rf_bud": "· {b} im Haushalt {j}.",
+ "ph_rf_src": "Staatshaushalt (data.public.lu)"
 }
