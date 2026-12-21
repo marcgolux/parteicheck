@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{t:ew_title}} – Parteicheck</title>
+<meta name="description" content="{{t:ew_meta}}">
+<link href="/fonts/libre-franklin.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4effb,#15101d);--card:light-dark(#fdfbff,#211a2c);--ink:light-dark(#1d1330,#efe9f7);--mute:light-dark(#5b5070,#b3a8c6);--line:light-dark(#ddd2ef,#3a2e4d);--acc:light-dark(#482a7a,#c4a8f0);--pir:light-dark(#efe6fb,#2f2342);--hd:#482a7a;--ok:light-dark(#1d6b35,#8fd6a3);--bad:light-dark(#a1262b,#ff9a9a);--bar:light-dark(#b9a7d3,#6c5a8a)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif}
+header{background:var(--hd);color:#fff;padding:18px 20px}
+header .in{max-width:1180px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header img{height:44px;width:auto;background:#fff;border-radius:6px;padding:3px}
+header img.pir{height:20px;padding:1px;border-radius:50%;vertical-align:-5px;margin-right:6px}
+header img.chd{height:52px;background:none;padding:0;border-radius:0}
+header a{color:#fff}
+header nav.main{margin-left:auto;display:flex;gap:14px;font-weight:600;flex-wrap:wrap}
+main{max-width:1180px;margin:0 auto;padding:20px}
+h1{font-weight:800;font-size:clamp(1.6rem,3.5vw,2.4rem);line-height:1.15;margin:.2em 0 .3em}
+h2{font-weight:800;font-size:1.2rem;margin:1.4em 0 .4em}
+.lead{max-width:860px;color:var(--mute);margin:0 0 14px}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.kachel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.kachel b{display:block;font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--acc)}
+.kachel span{font-size:.85rem;color:var(--mute)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center;font-size:.9rem}
+.seg button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;min-height:32px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#1d1330);font-weight:700}
+.filter{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0;font-size:.9rem}
+.filter select,.filter input[type=search]{font:inherit;font-size:.9rem;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:34px}
+.filter input[type=search]{min-width:220px;flex:1}
+.filter label.cb{display:flex;gap:6px;align-items:center}
+.anz{color:var(--mute);font-size:.88rem;margin:6px 0}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:nth-child(2),td:nth-child(2),th.l,td.l{text-align:left}
+thead th{position:sticky;top:0;background:var(--card);font-size:.8rem;color:var(--mute);vertical-align:bottom}
+thead th button{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;white-space:normal}
+thead th[aria-sort] button{color:var(--acc)}
+thead th[aria-sort=ascending] button::after{content:" ▲"}
+thead th[aria-sort=descending] button::after{content:" ▼"}
+tbody tr:hover{background:var(--bg)}
+tr.pir td:nth-child(2){box-shadow:inset 4px 0 0 var(--acc)}
+td small{color:var(--mute);display:block;font-size:.75rem;line-height:1.2}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+.ba{display:inline-block;height:8px;background:var(--bar);border-radius:2px;vertical-align:middle;margin-right:6px}
+.pb{display:inline-block;font-size:.7rem;font-weight:700;border-radius:5px;padding:0 5px;margin-left:6px;border:1px solid var(--acc);color:var(--acc);vertical-align:1px}
+.pb.akt{background:var(--acc);color:light-dark(#fff,#1d1330)}
+tfoot td{font-weight:700}
+.zwei{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start}
+@media (max-width:860px){.zwei{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.box svg{width:100%;height:auto;display:block}
+.box svg text{fill:var(--mute);font-size:11px}
+.regeln{font-size:.92rem;color:var(--mute);max-width:900px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:14px 0}
+.regeln summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.regeln ul{margin:.4em 0 .2em 1.1em;padding:0}
+.regeln a,.dl{color:var(--acc)}
+.dl{font:inherit;font-size:.85rem;background:none;border:1px solid var(--acc);border-radius:8px;padding:5px 10px;cursor:pointer}
+footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a href="{{link:index.html}}"><img class="chd" src="../chamber.svg" alt="parteicheck.lu – Chambre des Députés"></a>
+<div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem"><img class="pir" src="../logo.png" alt="Sensibilité Politique Piraten" title="Sensibilité Politique Piraten">{{t:ew_title}}</div></div>
+<nav class="main"><a href="{{link:index.html}}">{{t:ew_nav_start}}</a>{{ifpage:gemeinden.html}}<a href="{{link:gemeinden.html}}">{{t:nav_gemeinden}}</a>{{/ifpage}}<a href="{{link:einwohner.html}}" aria-current="page">{{t:nav_einwohner}}</a><a href="{{link:statistik.html}}">{{t:nav_stat}}</a></nav>
+{{langswitch}}
+</div></header>
+<main>
+<h1>{{t:ew_h1}}</h1>
+<p class="lead">{{t:ew_lead}}</p>
+<div class="kacheln" id="kacheln" aria-live="polite"><div class="kachel"><span>{{t:loading}}</span></div></div>
+
+<h2>{{t:ew_group_h}}</h2>
+<div class="seg" id="gruppe" role="group" aria-label="{{t:ew_group_h}}"></div>
+<div class="zwei">
+<div class="tw"><table id="gtab"></table></div>
+<section class="box"><h2 style="margin-top:0;font-size:1rem" id="chart_h"></h2><div id="chart"></div></section>
+</div>
+
+<h2 id="liste">{{t:ew_list_h}}</h2>
+<div class="filter">
+<input type="search" id="suche" placeholder="{{t:ew_search}}" aria-label="{{t:ew_search}}" autocomplete="off">
+<label>{{t:ew_col_kanton}} <select id="f_kanton"></select></label>
+<label>{{t:ew_col_wb}} <select id="f_wb"></select></label>
+<label>{{t:ew_col_distrikt}} <select id="f_distrikt"></select></label>
+<label class="cb"><input type="checkbox" id="f_pir"> {{t:ew_only_pir}}</label>
+<button type="button" class="dl" id="csv">{{t:ew_csv}}</button>
+</div>
+<p class="anz" id="anz"></p>
+<div class="tw"><table id="tab"></table></div>
+
+<details class="regeln"><summary>{{t:ew_rules_h}}</summary><ul>
+<li>{{t:ew_rule_rnpp}}</li><li>{{t:ew_rule_statec}}</li><li>{{t:ew_rule_area}}</li><li>{{t:ew_rule_geo}}</li><li>{{t:ew_rule_pir}}</li></ul>
+<p id="quellen"></p></details>
+</main>
+<footer id="fuss"></footer>
+<script>
+const T = /*I18N*/null;
+const LANG = document.documentElement.lang;
+/* Sicherheit: kein innerHTML. DOM nur über h()/s(), Fremddaten nur als Textknoten. */
+const tx = (k, o = {}) => String(T[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => o[x] ?? '');
+const safeUrl = u => /^https?:\/\/[^\s"'<>]+$/i.test(String(u ?? '').trim()) ? String(u).trim() : null;
+function setKids(el, ...kids) { el.replaceChildren(...kids.flat(9).filter(c => c != null && c !== false)); }
+function h(tag, a, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(a || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'href') { const u = /^(#|\.\.\/|\/(?!\/))[\w\/.#%-]*$/.test(String(v)) ? v : safeUrl(v); if (u) e.setAttribute('href', u); }
+    else if (k === 'style') e.style.cssText = v;
+    else if (k === 'click') e.addEventListener('click', v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat(9)) if (c != null && c !== false) e.append(c instanceof Node ? c : String(c));
+  return e;
+}
+const NS = 'http://www.w3.org/2000/svg';
+function s(tag, a, ...kids) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(a || {})) if (v != null) e.setAttribute(k, v);
+  for (const c of kids.flat(9)) if (c != null && c !== false) e.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return e;
+}
+const norm = x => String(x || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const LOC = LANG === 'fr' ? 'fr-FR' : 'de-DE';
+const NF = new Intl.NumberFormat(LOC), N1 = new Intl.NumberFormat(LOC, {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const dt = d => d ? String(d).slice(0, 10).split('-').reverse().join('.') : '';
+const pct = (v, sign = true) => v == null || !isFinite(v) ? '–' : (sign && v > 0 ? '+' : '') + N1.format(v) + ' %';
+const cls = v => v > 0 ? 'pos' : v < 0 ? 'neg' : '';
+const nm = g => LANG === 'fr' ? g.fr : (g.lb || g.fr);
+const nm2 = g => LANG === 'fr' ? (g.lb !== g.fr ? g.lb : '') : (g.lb !== g.fr ? g.fr : '');
+
+let D, G = [], J0, J1, VJ;
+const F = {q: '', kanton: '', wb: '', distrikt: '', pir: false, sort: 'ew', dir: -1, grp: 'kanton'};
+const GRPNAME = {kanton: k => D.kantone[k], wb: k => tx('ew_wb_' + k), distrikt: k => tx('ew_di_' + k)};
+
+// Spalten: Schlüssel, Überschrift, Wert, Anzeige
+const COLS = [
+  ['rang', 'ew_col_rang', g => g.rang, g => g.rang],
+  ['name', 'ew_col_name', g => norm(nm(g)), g => [h('span', {}, nm(g), g.pir ? h('span', {class: 'pb' + (g.aktiv ? ' akt' : ''), title: tx(g.aktiv ? 'ew_pir_akt' : 'ew_pir_2023', {n: g.pir})}, tx('ew_pir_badge')) : null), nm2(g) ? h('small', {}, nm2(g)) : null]],
+  ['kanton', 'ew_col_kanton', g => D.kantone[g.kanton], g => D.kantone[g.kanton], 'l'],
+  ['wb', 'ew_col_wb', g => tx('ew_wb_' + g.wb), g => tx('ew_wb_' + g.wb), 'l'],
+  ['ew', 'ew_col_ew', g => g.ew, g => [h('span', {class: 'ba', style: `width:${Math.max(1, Math.round(60 * Math.sqrt(g.ew / MAXEW)))}px`}), NF.format(g.ew)]],
+  ['anteil', 'ew_col_anteil', g => g.ew, g => N1.format(100 * g.ew / SUM) + ' %'],
+  ['km2', 'ew_col_km2', g => g.km2, g => g.km2 != null ? N1.format(g.km2) : '–'],
+  ['dichte', 'ew_col_dichte', g => g.dichte, g => g.dichte != null ? NF.format(Math.round(g.dichte)) : '–'],
+  ['minder', 'ew_col_minder', g => g.pmin, g => pct(g.pmin, false)],
+  ['vj', 'ew_col_vj', g => g.vj, g => h('span', {class: cls(g.vj)}, pct(g.vj))],
+  ['lang', 'ew_col_lang', g => g.lang, g => h('span', {class: cls(g.lang)}, pct(g.lang))],
+];
+let MAXEW = 1, SUM = 1;
+
+function vorbereiten() {
+  const st = D.rnpp_staende, last = D.stand_rnpp;
+  // Stand etwa ein Jahr vorher (gleiches Quartal), sonst der älteste
+  const ziel = (+last.slice(0, 4) - 1) + last.slice(4);
+  VJ = st.filter(d => d <= ziel).sort().pop() || st[0];
+  J0 = D.statec_jahre[0]; J1 = D.statec_jahre[D.statec_jahre.length - 1];
+  G = D.gemeinden.map(g => {
+    const x = Object.assign({}, g);
+    x.dichte = g.km2 ? g.ew / g.km2 : null;
+    x.pmin = g.ew ? 100 * g.minder / g.ew : null;
+    x.vj = g.rnpp[VJ] ? 100 * (g.ew / g.rnpp[VJ] - 1) : null;
+    x.lang = g.statec[J0] ? 100 * (g.statec[J1] / g.statec[J0] - 1) : null;
+    x.n = norm(g.fr + ' ' + g.lb + ' ' + D.kantone[g.kanton]);
+    return x;
+  });
+  G.slice().sort((a, b) => b.ew - a.ew).forEach((g, i) => g.rang = i + 1);
+  MAXEW = Math.max(...G.map(g => g.ew)); SUM = G.reduce((a, g) => a + g.ew, 0);
+}
+
+function kacheln() {
+  const k = (n, t) => h('div', {class: 'kachel'}, h('b', {}, n), h('span', {}, t));
+  const by = G.slice().sort((a, b) => b.ew - a.ew);
+  const s0 = G.reduce((a, g) => a + (g.statec[J0] || 0), 0), s1 = G.reduce((a, g) => a + (g.statec[J1] || 0), 0);
+  const unter = G.filter(g => g.ew < 3000).length;
+  setKids(document.getElementById('kacheln'),
+    k(NF.format(SUM), tx('ew_k_sum', {d: dt(D.stand_rnpp)})),
+    k(NF.format(by[0].ew), tx('ew_k_max', {g: nm(by[0])})),
+    k(NF.format(by[by.length - 1].ew), tx('ew_k_min', {g: nm(by[by.length - 1])})),
+    k(NF.format(Math.round(SUM / G.length)), tx('ew_k_avg', {m: NF.format(by[49].ew)})),
+    k(pct(100 * (s1 / s0 - 1)), tx('ew_k_lang', {a: J0, b: J1})),
+    k(NF.format(unter), tx('ew_k_klein')));
+}
+
+// ---------- Gruppen (Kanton / Wahlbezirk / Distrikt)
+function gruppen() {
+  const b = (id, lab) => h('button', {type: 'button', 'aria-pressed': String(F.grp === id), click: () => { F.grp = id; gruppen(); }}, lab);
+  setKids(document.getElementById('gruppe'), b('kanton', tx('ew_col_kanton')), b('wb', tx('ew_col_wb')), b('distrikt', tx('ew_col_distrikt')));
+  const m = {};
+  G.forEach(g => { const k = g[F.grp]; const e = m[k] = m[k] || {k, n: 0, ew: 0, km2: 0, a: 0, b: 0, gross: null}; e.n++; e.ew += g.ew; e.km2 += g.km2 || 0; e.a += g.statec[J0] || 0; e.b += g.statec[J1] || 0; if (!e.gross || g.ew > e.gross.ew) e.gross = g; });
+  const rows = Object.values(m).sort((a, b) => b.ew - a.ew);
+  const th = (k, c) => h('th', {class: c}, tx(k, {a: J0, b: J1}));
+  setKids(document.getElementById('gtab'),
+    h('thead', {}, h('tr', {}, th('ew_col_' + F.grp, 'l'), th('ew_col_n'), th('ew_col_ew'), th('ew_col_anteil'), th('ew_col_dichte'), th('ew_col_lang'), th('ew_col_gross', 'l'))),
+    h('tbody', {}, rows.map(r => {
+      const lang = 100 * (r.b / r.a - 1);
+      return h('tr', {}, h('td', {class: 'l'}, h('a', {href: '#liste', click: () => { filtern(F.grp, r.k); }}, GRPNAME[F.grp](r.k))), h('td', {}, r.n), h('td', {}, NF.format(r.ew)), h('td', {}, N1.format(100 * r.ew / SUM) + ' %'),
+        h('td', {}, NF.format(Math.round(r.ew / r.km2))), h('td', {class: cls(lang)}, pct(lang)), h('td', {class: 'l'}, nm(r.gross)));
+    })),
+    h('tfoot', {}, h('tr', {}, h('td', {class: 'l'}, tx('ew_total')), h('td', {}, G.length), h('td', {}, NF.format(SUM)), h('td', {}, '100 %'), h('td', {}, NF.format(Math.round(SUM / G.reduce((a, g) => a + (g.km2 || 0), 0)))), h('td', {}), h('td', {}))));
+  chart(rows);
+}
+
+// Verlauf je Gruppe (STATEC, 1. Januar), indexiert auf das erste Jahr
+function chart(rows) {
+  setKids(document.getElementById('chart_h'), tx('ew_chart_h', {a: J0, b: J1}));
+  const js = D.statec_jahre, W = 460, H = 250, L = 40, R = 110, B = 22, TOP = 8;
+  const ser = rows.map(r => ({lab: GRPNAME[F.grp](r.k), v: js.map(j => G.filter(g => g[F.grp] === r.k).reduce((a, g) => a + (g.statec[j] || 0), 0))}));
+  const idx = ser.map(x => x.v.map(v => 100 * v / x.v[0]));
+  const mx = Math.ceil(Math.max(...idx.flat()) / 10) * 10, mn = 100;
+  const X = i => L + (W - L - R) * i / (js.length - 1), Y = v => TOP + (H - TOP - B) * (1 - (v - mn) / (mx - mn));
+  const g = s('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': tx('ew_chart_h', {a: J0, b: J1})});
+  for (let t = mn; t <= mx; t += 10) g.append(s('line', {x1: L, x2: W - R, y1: Y(t), y2: Y(t), stroke: 'currentColor', 'stroke-opacity': .12}), s('text', {x: L - 4, y: Y(t) + 4, 'text-anchor': 'end'}, t));
+  js.forEach((j, i) => { if ((i % 4 === 0 && js.length - 1 - i >= 3) || i === js.length - 1) g.append(s('text', {x: X(i), y: H - 6, 'text-anchor': 'middle'}, j)); });
+  const farben = ['#7a3fc4', '#4f8fd6', '#d98a8a', '#3f9b6b', '#e5a50b', '#8a6d3b', '#c94f9a', '#5b5070', '#2bb3c0', '#a1262b', '#9a9a2e', '#b9a7d3'];
+  const ends = idx.map((v, i) => ({i, y: Y(v[v.length - 1])})).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 12) ends[i].y = ends[i - 1].y + 12;
+  const ly = {}; ends.forEach(e => ly[e.i] = e.y);
+  idx.forEach((v, i) => {
+    const c = farben[i % farben.length];
+    g.append(s('g', {}, s('title', {}, `${ser[i].lab}: ${NF.format(ser[i].v[0])} → ${NF.format(ser[i].v[ser[i].v.length - 1])} (${pct(v[v.length - 1] - 100)})`),
+      s('polyline', {points: v.map((y, k) => X(k) + ',' + Y(y)).join(' '), fill: 'none', stroke: c, 'stroke-width': 2}),
+      s('text', {x: W - R + 6, y: ly[i] + 4, style: 'fill:' + c}, ser[i].lab.length > 16 ? ser[i].lab.slice(0, 15) + '…' : ser[i].lab)));
+  });
+  setKids(document.getElementById('chart'), g, h('div', {class: 'anz'}, tx('ew_chart_note', {a: J0})));
+}
+
+// ---------- Liste
+function filtern(feld, wert) {
+  ['kanton', 'wb', 'distrikt'].forEach(f => { F[f] = f === feld ? wert : ''; document.getElementById('f_' + f).value = F[f]; });
+  liste();
+}
+
+function selects() {
+  const opt = (id, keys, lab) => setKids(document.getElementById(id), h('option', {value: ''}, tx('ew_all')), keys.map(k => h('option', {value: k}, lab(k))));
+  opt('f_kanton', Object.keys(D.kantone).sort((a, b) => D.kantone[a].localeCompare(D.kantone[b])), k => D.kantone[k]);
+  opt('f_wb', ['zentrum', 'sud', 'nord', 'ost'], k => tx('ew_wb_' + k));
+  opt('f_distrikt', ['luxembourg', 'diekirch', 'grevenmacher'], k => tx('ew_di_' + k));
+}
+
+function gefiltert() {
+  const q = norm(F.q).trim().split(/\s+/).filter(Boolean);
+  let rs = G.filter(g => (!F.kanton || g.kanton === F.kanton) && (!F.wb || g.wb === F.wb) && (!F.distrikt || g.distrikt === F.distrikt) && (!F.pir || g.pir) && q.every(w => g.n.includes(w)));
+  const c = COLS.find(c => c[0] === F.sort);
+  return rs.sort((a, b) => { const x = c[2](a), y = c[2](b); if (x == null) return 1; if (y == null) return -1; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * F.dir || a.rang - b.rang; });
+}
+
+function liste() {
+  const rs = gefiltert();
+  const sum = rs.reduce((a, g) => a + g.ew, 0);
+  setKids(document.getElementById('anz'), tx(rs.length === G.length ? 'ew_count' : 'ew_count_f', {n: rs.length, e: NF.format(sum), p: N1.format(100 * sum / SUM)}));
+  const head = h('tr', {}, COLS.map(([k, lab, , , c]) => h('th', {class: c, scope: 'col', 'aria-sort': F.sort === k ? (F.dir > 0 ? 'ascending' : 'descending') : null},
+    h('button', {type: 'button', title: tx(lab + '_t') !== lab + '_t' ? tx(lab + '_t', {a: J0, b: J1, v: dt(VJ)}) : null, click: () => { if (F.sort === k) F.dir = -F.dir; else { F.sort = k; F.dir = (k === 'name' || k === 'kanton' || k === 'wb' || k === 'rang') ? 1 : -1; } liste(); }}, tx(lab, {a: J0, b: J1})))));
+  setKids(document.getElementById('tab'), h('thead', {}, head),
+    h('tbody', {}, rs.map(g => h('tr', {class: g.pir ? 'pir' : null}, COLS.map(([k, , , f, c]) => h('td', {class: c}, f(g)))))));
+}
+
+function csv() {
+  const rs = gefiltert();
+  const esc = v => /[";\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v);
+  const kopf = ['Gemeng/Commune', 'Commune (fr)', 'Kanton', 'Wahlbezirk', 'Distrikt', 'Einwohner ' + D.stand_rnpp, 'km2', 'Einwohner/km2', 'Minderjaehrige %', 'Veraenderung seit ' + VJ + ' %', 'STATEC ' + J0, 'STATEC ' + J1];
+  const z = rs.map(g => [g.lb, g.fr, D.kantone[g.kanton], tx('ew_wb_' + g.wb), tx('ew_di_' + g.distrikt), g.ew, g.km2 ?? '', g.dichte ? Math.round(g.dichte) : '', g.pmin?.toFixed(1) ?? '', g.vj?.toFixed(2) ?? '', g.statec[J0] ?? '', g.statec[J1] ?? '']);
+  const blob = new Blob(['\ufeff' + [kopf, ...z].map(r => r.map(esc).join(';')).join('\n')], {type: 'text/csv;charset=utf-8'});
+  const a = h('a', {download: 'einwohner-gemeinden-' + D.stand_rnpp + '.csv'}); a.href = URL.createObjectURL(blob); document.body.append(a); a.click(); a.remove();
+}
+
+let sT; document.getElementById('suche').addEventListener('input', e => { clearTimeout(sT); sT = setTimeout(() => { F.q = e.target.value; liste(); }, 150); });
+['kanton', 'wb', 'distrikt'].forEach(f => document.getElementById('f_' + f).addEventListener('change', e => { F[f] = e.target.value; liste(); }));
+document.getElementById('f_pir').addEventListener('change', e => { F.pir = e.target.checked; liste(); });
+document.getElementById('csv').addEventListener('click', csv);
+
+function fuss() {
+  const a = (u, t) => h('a', {href: u, target: '_blank', rel: 'noopener'}, t + ' ↗');
+  setKids(document.getElementById('quellen'), a(D.quellen.rnpp, 'RNPP (CTIE) – data.public.lu'), ' · ', a(D.quellen.statec, 'STATEC – LUSTAT'));
+  setKids(document.getElementById('fuss'), h('p', {}, tx('ew_foot', {r: dt(D.stand_rnpp), s: J1, a: dt(D.abgerufen)})), h('p', {}, h('a', {href: '../' + LANG + '/index.html#impressum'}, tx('nav_impressum'))));
+}
+
+fetch('../data/statec/einwohner.json').then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
+  if (!d) { setKids(document.getElementById('kacheln'), h('div', {class: 'kachel'}, h('span', {}, tx('ew_nodata')))); return; }
+  D = d; vorbereiten(); kacheln(); gruppen(); selects(); fuss(); liste();
+});
+</script>
+</body>
+</html>

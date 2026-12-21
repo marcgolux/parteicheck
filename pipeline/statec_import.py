@@ -258,6 +258,12 @@ def main():
     }
     (ziel / "reihen.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
     print(len(out["reihen"]), "Reihen geschrieben nach", ziel / "reihen.json")
+    if not a.offline:
+        # Einwohner je Gemeinde (einwohner.html): läuft im selben monatlichen Workflow mit, Fehler brechen ihn nicht ab
+        import subprocess
+        r = subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("einwohner_import.py")), str(ziel / "einwohner.json")])
+        if r.returncode:
+            print("WARNUNG Einwohner-Import fehlgeschlagen, alte Datei bleibt", file=sys.stderr)
 
 
 if __name__ == "__main__":
