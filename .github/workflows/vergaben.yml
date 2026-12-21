@@ -1,0 +1,34 @@
+name: vergaben
+# Öffentliche Aufträge (Rubrik Staatsaufträge, auftraege.html): neue Tagespakete des EU-Amtsblatts (TED) laden,
+# Vergabebekanntmachungen luxemburgischer Auftraggeber herausfiltern und data/vergaben/ neu bauen
+# (pipeline/vergaben_import.py, Branch src). Stand: data/vergaben/stand.json (letztes geladenes Paket).
+on:
+  schedule:
+    - cron: '17 4 * * 2,6'
+  workflow_dispatch:
+    inputs:
+      src_ref: { description: 'Branch mit der Pipeline', default: 'src' }
+permissions:
+  contents: write
+concurrency: daily
+jobs:
+  vergaben:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: site }
+      - uses: actions/checkout@v4
+        with: { ref: '${{ inputs.src_ref || ''src'' }}', path: srcrepo }
+      - name: TED-Pakete laden und lesen
+        run: |
+          pip install --quiet lxml
+          python3 srcrepo/pipeline/vergaben_import.py site neu --roh /tmp/ted-roh
+      - name: Veröffentlichen
+        working-directory: site
+        run: |
+          git config user.name "parteicheck-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/vergaben
+          if git diff --cached --quiet; then echo "keine Änderung"; exit 0; fi
+          git commit -m "Staatsaufträge $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done; exit 1
