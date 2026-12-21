@@ -81,6 +81,8 @@ table.ub td.ph-reg,table.ub th.ph-reg{font-size:.8rem;color:var(--mute)}
 .ph-up,.ph-dn{color:inherit}
 .ph-sp{vertical-align:middle}
 .ph-hl{background:var(--pir)}
+#rftab td.b{font-style:italic;color:var(--mute)}
+#rftab th.sj,#rftab td.sj{background:var(--pir)}
 .ph-info{font-size:.88rem;margin:4px 0 8px;padding:6px 10px;border-left:3px solid var(--acc);background:var(--card);border-radius:4px}
 footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
 </style>
@@ -139,10 +141,16 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 <p class="src">Ein Jahr anklicken, um es in der Tabelle zu zeigen.</p>
 <div style="overflow-x:auto"><table class="ub" id="phtab"></table></div>
 <p class="src" id="phweg"></p>
+<div id="rf" hidden>
+<h2 id="rundfunk">Öffentlich finanzierter Rundfunk: RTL und Radio 100,7</h2>
+<p class="lead">RTL und Radio 100,7 bekommen keine Pressehilfe, sondern Geld direkt aus dem Staatshaushalt: RTL (CLT-UFA) für seinen Auftrag als Service public in Radio, Fernsehen und online, 100,7 als öffentlich-rechtlicher Sender. Beträge in Millionen Euro.</p>
+<div style="overflow-x:auto"><table class="ub" id="rftab"></table></div>
+<p class="src">Normal gesetzt: abgerechnete Ausgaben (Compte provisoire). Kursiv: verabschiedeter Haushalt, solange keine Abrechnung veröffentlicht ist. Der Staatsbeitrag an RTL gilt seit 2021; seit 2024 regelt ihn die Konvention mit CLT-UFA bis 2030, der Staat deckt das Defizit des Service public nach RTLs eigenen Einnahmen und Beiträgen. Bis 2020 gab es nur einen Zuschuss an die RTL-Tochter BCE für die Fernsehinfrastruktur. Die Haushaltsdateien auf data.public.lu reichen bis 2014 zurück.</p>
+</div>
 <details class="regeln"><summary>Wie die Pressehilfe funktioniert</summary><p>Bis zum 15. August 2021 galt das alte System der Pressehilfe für gedruckte Zeitungen; ab 2017 kam eine Hilfe für Onlinemedien von bis zu 100.000 € im Jahr dazu. Seit dem Gesetz vom 30. Juli 2021 hängt die Hilfe für etablierte Medien vor allem von der Zahl der fest angestellten Berufsjournalisten ab (30.000 € je Vollzeitstelle plus 200.000 € fester Anteil, „Erhalt des Pluralismus“), egal ob gedruckt oder online. Neue Titel können drei Jahre lang 100.000 € bekommen („Förderung neuer Titel“), Bürgermedien von Vereinen bis zu 100.000 € („Medienbildung“). Wer im alten System mehr bekam, erhält fünf Jahre lang den Unterschied als Übergangshilfe.</p><p>Für 2021 steht die Summe aus altem und neuem System. Gezeigt werden die Beträge so, wie sie in der Datei des Staates stehen, ohne Umrechnung oder Inflationsbereinigung. Die Zuordnung zu den Medien der Presserevue (Knopf „Artikel“) ist unsere. Ein Reformgesetz (Dossier 8421) wurde im Juli 2026 verabschiedet; seine Wirkung zeigt sich erst in späteren Jahreszahlen. Die Zahlen werden einmal im Jahr automatisch aktualisiert.</p><p id="phquelle"></p></details>
 </main>
 <aside class="pc-ad" aria-label="Anzeige" style="max-width:1100px;margin:18px auto;padding:0 max(5vw,16px)"><a href="https://news24.lu" target="_blank" rel="sponsored noopener" style="display:flex;gap:10px;align-items:center;border:1px solid #ddd5ea;border-radius:6px;padding:10px 14px;text-decoration:none;color:inherit;font:15px/1.4 system-ui,sans-serif"><small style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;opacity:.6">Anzeige</small><b style="color:#482a7a">news24.lu</b><span>Nachrichten aus Luxemburg, jeden Tag.</span></a></aside>
 <footer id="fuss"></footer>
-<script src="presse.js?v=1cc0066d9b"></script>
+<script src="presse.js?v=27c0421fd3"></script>
 </body>
 </html>

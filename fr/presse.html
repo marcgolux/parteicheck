@@ -81,6 +81,8 @@ table.ub td.ph-reg,table.ub th.ph-reg{font-size:.8rem;color:var(--mute)}
 .ph-up,.ph-dn{color:inherit}
 .ph-sp{vertical-align:middle}
 .ph-hl{background:var(--pir)}
+#rftab td.b{font-style:italic;color:var(--mute)}
+#rftab th.sj,#rftab td.sj{background:var(--pir)}
 .ph-info{font-size:.88rem;margin:4px 0 8px;padding:6px 10px;border-left:3px solid var(--acc);background:var(--card);border-radius:4px}
 footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
 </style>
@@ -139,10 +141,16 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-s
 <p class="src">Cliquez sur une année pour l&#x27;afficher dans le tableau.</p>
 <div style="overflow-x:auto"><table class="ub" id="phtab"></table></div>
 <p class="src" id="phweg"></p>
+<div id="rf" hidden>
+<h2 id="rundfunk">Audiovisuel financé par l&#x27;État : RTL et Radio 100,7</h2>
+<p class="lead">RTL et Radio 100,7 ne reçoivent pas l&#x27;aide à la presse, mais des crédits directs du budget de l&#x27;État : RTL (CLT-UFA) pour sa mission de service public en radio, télévision et en ligne, 100,7 en tant que média de service public. Montants en millions d&#x27;euros.</p>
+<div style="overflow-x:auto"><table class="ub" id="rftab"></table></div>
+<p class="src">En romain : dépenses réalisées (compte provisoire). En italique : budget voté, tant qu&#x27;aucun compte n&#x27;est publié. La contribution de l&#x27;État à RTL existe depuis 2021 ; depuis 2024, la convention avec CLT-UFA la règle jusqu&#x27;en 2030, l&#x27;État couvrant le déficit du service public après les recettes et contributions propres de RTL. Jusqu&#x27;en 2020, seul un subside à la filiale BCE de RTL pour l&#x27;infrastructure de télévision existait. Les fichiers budgétaires sur data.public.lu remontent à 2014.</p>
+</div>
 <details class="regeln"><summary>Comment fonctionne l&#x27;aide à la presse</summary><p>Jusqu&#x27;au 15 août 2021, l&#x27;ancien régime d&#x27;aide à la presse écrite s&#x27;appliquait ; à partir de 2017 s&#x27;y ajoutait une aide aux médias en ligne de 100 000 € par an au maximum. Depuis la loi du 30 juillet 2021, l&#x27;aide aux médias établis dépend surtout du nombre de journalistes professionnels en CDI (30 000 € par équivalent temps plein plus une part fixe de 200 000 €, « maintien du pluralisme »), imprimé ou en ligne. Les nouveaux titres peuvent recevoir 100 000 € pendant trois ans (« promotion du pluralisme »), les médias citoyens associatifs jusqu&#x27;à 100 000 € (« éducation aux médias »). Les éditeurs qui touchaient davantage sous l&#x27;ancien régime reçoivent la différence pendant cinq ans.</p><p>Pour 2021, le montant est la somme de l&#x27;ancien et du nouveau régime. Les montants sont repris tels quels du fichier de l&#x27;État, sans conversion ni correction de l&#x27;inflation. Le lien avec les médias de la revue de presse (bouton « Articles ») est le nôtre. Une loi de réforme (dossier 8421) a été votée en juillet 2026 ; ses effets n&#x27;apparaîtront que dans les chiffres des années suivantes. Les chiffres sont mis à jour automatiquement une fois par an.</p><p id="phquelle"></p></details>
 </main>
 <aside class="pc-ad" aria-label="Publicité" style="max-width:1100px;margin:18px auto;padding:0 max(5vw,16px)"><a href="https://journal24.lu" target="_blank" rel="sponsored noopener" style="display:flex;gap:10px;align-items:center;border:1px solid #ddd5ea;border-radius:6px;padding:10px 14px;text-decoration:none;color:inherit;font:15px/1.4 system-ui,sans-serif"><small style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;opacity:.6">Publicité</small><b style="color:#482a7a">journal24.lu</b><span>L’actualité du Luxembourg, chaque jour.</span></a></aside>
 <footer id="fuss"></footer>
-<script src="presse.js?v=36cb5558b3"></script>
+<script src="presse.js?v=72cc5f7ed4"></script>
 </body>
 </html>
