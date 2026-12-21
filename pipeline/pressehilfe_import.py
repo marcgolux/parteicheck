@@ -7,9 +7,13 @@ enthält je Publikation die jährlich ausgezahlten Beträge ab 2010, getrennt na
   - Promotion du pluralisme (neue Titel)
   - Éducation aux médias
 Jedes Jahr erscheint ein neuer Datensatz (Slug aide-a-la-presse-JJJJ); genommen wird der neueste.
+Dazu öffentlich finanzierter Rundfunk aus dem Staatshaushalt (data.public.lu, Datensätze budget-JJJJ, Dateien
+„Dépenses“, Liste in src/budget/inventar.json): Art. 00.8.31.051 Staatsbeitrag zum Service public von CLT-UFA (RTL),
+00.8.31.052 Zuschuss an BCE (RTL-Gruppe, Fernsehinfrastruktur), 00.8.41.014 Dotation von Radio 100,7.
+Je Jahr gilt die Abrechnung („Compte provisoire“), sonst der verabschiedete Haushalt (art: budget).
 Läuft jährlich in GitHub Actions (pressehilfe.yml auf main) und schreibt src/site/data/pressehilfe/pressehilfe.json.
 
-  python pipeline/pressehilfe_import.py [--datei lokal.xlsx]
+  python pipeline/pressehilfe_import.py [--datei lokal.xlsx] [--budget-ordner ordner_mit_xlsx]
 """
 import argparse, datetime, io, json, pathlib, re, urllib.request
 
@@ -34,6 +38,15 @@ QUELLE = {
     'lëtzebuerger land': 'land', 'woxx': 'woxx', 'woxx.lu': 'woxx', 'reporter.lu': 'reporter',
     'luxtimes.lu': 'luxtimes', 'virgule.lu': 'virgule', 'contacto.lu': 'contacto',
 }
+
+
+INVENTAR = ROOT / 'src/budget/inventar.json'
+# Haushaltsartikel (Abschnitt 00.8 Médias et Communications) -> Eintrag; q = Medien der Presserevue
+RUNDFUNK = [
+    {'id': 'rtl', 'name': 'RTL (CLT-UFA): Service public Radio, Fernsehen, Digital', 'artikel': '31.051', 'q': ['rtl', 'rtl-today']},
+    {'id': 'bce', 'name': 'BCE (RTL-Gruppe): Zuschuss Fernsehinfrastruktur', 'artikel': '31.052', 'q': ['rtl']},
+    {'id': '100komma7', 'name': 'Radio 100,7 (Média de service public)', 'artikel': '41.014', 'q': ['100komma7']},
+]
 
 
 def get(url, timeout=120):
@@ -106,9 +119,69 @@ def lesen(inhalt):
     return jahre, titel, summe, notizen
 
 
+def rundfunk(dateien):
+    """dateien: Liste (Budgetjahr, xlsx-Bytes). Liefert je Eintrag {jahr: [betrag, art]}."""
+    ist, budget = {}, {}
+    for bj, inhalt in sorted(dateien):
+        wb = openpyxl.load_workbook(io.BytesIO(inhalt), read_only=True, data_only=True)
+        for ws in wb.worksheets:
+            if 'ecette' in ws.title:
+                continue
+            kopf = None
+            for z in ws.iter_rows(values_only=True):
+                if kopf is None:
+                    if z and any(isinstance(c, str) and c.startswith('Libell') for c in z):
+                        kopf = z
+                    continue
+                if z[0] != 'Article' or not str(z[3] or '').replace('00.08', '00.8').startswith('00.8.'):
+                    continue
+                e = next((r for r in RUNDFUNK if r['artikel'] == str(z[1]).strip()), None)
+                if not e:
+                    continue
+                for i, k in enumerate(kopf):
+                    k = str(k or '').strip(); v = z[i] if i < len(z) else None
+                    if not isinstance(v, (int, float)) or v <= 100:       # 100 = symbolischer Ansatz
+                        continue
+                    m = re.fullmatch(r'Compte provisoire (\d{4})', k)
+                    if m:
+                        ist.setdefault(e['id'], {})[m.group(1)] = float(v)
+                        continue
+                    m = re.fullmatch(r'(?:Budget voté )?(\d{4})', k)
+                    if m and (k.startswith('Budget voté') or m.group(1) == str(bj)):   # Folgejahre = Planung, nicht übernehmen
+                        budget.setdefault(e['id'], {})[m.group(1)] = float(v)
+    out = []
+    for e in RUNDFUNK:
+        w = {j: [v, 'budget'] for j, v in budget.get(e['id'], {}).items()}
+        w.update({j: [v, 'ist'] for j, v in ist.get(e['id'], {}).items()})
+        if w:
+            out.append({k: e[k] for k in ('id', 'name', 'artikel', 'q')} | {'werte': {j: w[j] for j in sorted(w)}})
+    return out
+
+
+def budget_dateien(ordner=None):
+    if ordner:
+        for f in sorted(pathlib.Path(ordner).glob('*.xlsx')):
+            m = re.search(r'(20\d\d)', f.name)
+            if m:
+                yield int(m.group(1)), f.read_bytes()
+        return
+    for ds in json.loads(INVENTAR.read_text(encoding='utf-8')):
+        if not re.fullmatch(r'budget-\d{4}', ds['slug']):
+            continue
+        bj = int(ds['slug'][-4:])
+        for f in ds['dateien']:
+            u = f['url']
+            if f['format'] in ('xlsx', 'xls') and 'download.data.public.lu' in u and 'ecette' not in u.lower():
+                try:
+                    yield bj, get(u)
+                except Exception as ex:      # einzelne Datei fehlt: Rest trotzdem
+                    print('Budgetdatei nicht geladen:', u, ex)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--datei')
+    ap.add_argument('--budget-ordner')
     a = ap.parse_args()
     if a.datei:
         seite, datei, inhalt = None, a.datei, pathlib.Path(a.datei).read_bytes()
@@ -122,8 +195,18 @@ def main():
         'quelle': {'seite': seite, 'datei': datei, 'bilan': BILAN, 'protokolle': CR},
         'jahre': jahre, 'summe': summe, 'titel': titel, 'notizen': notizen,
     }
+    rf = rundfunk(list(budget_dateien(a.budget_ordner)))
+    if rf:
+        out['rundfunk'] = rf
+        out['quelle']['budget'] = max((d for d in json.loads(INVENTAR.read_text(encoding='utf-8')) if re.fullmatch(r'budget-\d{4}', d['slug'])), key=lambda d: d['slug'])['seite']
+    elif ZIEL.exists():   # Haushalt nicht erreichbar: alten Stand behalten
+        alt = json.loads(ZIEL.read_text(encoding='utf-8'))
+        if alt.get('rundfunk'):
+            out['rundfunk'] = alt['rundfunk']; out['quelle']['budget'] = alt['quelle'].get('budget')
     ZIEL.parent.mkdir(parents=True, exist_ok=True)
     ZIEL.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    for r in out.get('rundfunk', []):
+        print(r['id'], {j: f"{v:,.0f} {a}" for j, (v, a) in r['werte'].items()})
     print(f'{len(titel)} Titel, {jahre[0]}–{jahre[-1]}, {jahre[-1]}: {summe[jahre[-1]]:,.0f} € -> {ZIEL}')
 
 

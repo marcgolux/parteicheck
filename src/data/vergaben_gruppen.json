@@ -1,0 +1,26 @@
+{
+  "hinweis": "Zusammenführung von Schreibvarianten und gleichnamigen Tochterfirmen einer Marke (regulärer Ausdruck auf den normalisierten Namen: Kleinbuchstaben, ohne Akzente/Satzzeichen/Rechtsform). Keine Konzernzuordnung aus dem Handelsregister; nur, was der Name selbst zeigt.",
+  "gruppen": {
+    "Tralux": ["^tralux( constructions?| societe generale de travaux)?$"],
+    "Félix Giorgetti": ["^(felix |f )?giorgetti$"],
+    "BAM / Galère": ["^bam (lux|galere)$", "^galere( lux)?$"],
+    "Karp-Kneip": ["^(c )?karp kneip( constructions?)?$"],
+    "Rollinger Tec": ["^rollinger ?tec$"],
+    "Prefalux": ["^prefalux( construction)?$"],
+    "Rinnen": ["^rinnen( constructions?( generales)?)?$"],
+    "Baatz": ["^baatz( ?3| constructions?( exploitations?)?)?$"],
+    "Sopinor": ["^sopinor( constructions?)?$"],
+    "Alpha Bau": ["^alpha ?bau$"],
+    "Mersch & Schmitz": ["^mersch et schmitz( production)?$"],
+    "Wickler Frères": ["^wickler freres( exploitation)?$"],
+    "Schreinerei Messerich": ["^schreinerei (v|vincent) messerich$"],
+    "Solelec": ["^(engie )?solelec$"],
+    "Universal-Bau (UVB)": ["^(uvb )?universal bau$", "^uvb$"],
+    "Poeckes": ["^(entreprise )?poeckes$"],
+    "A+P Kieffer Omnitec": ["^a et p kieffer omnitec$", "^kieffer omnitec$"],
+    "Lux TP": ["^lux tp$"],
+    "CDCL": ["^cdcl$", "^compagnie de construction luxembourgeoise$"],
+    "Costantini": ["^costantini$"],
+    "Entrapaulus": ["^entrapaulus( construction)?$"]
+  }
+}
