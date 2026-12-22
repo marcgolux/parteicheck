@@ -301,236 +301,371 @@
    }
   ]
  },
- "vergabe": {
-  "datum": "2022-12-14",
-  "ted": "695718-2022",
-  "url": "https://ted.europa.eu/de/notice/-/detail/695718-2022",
-  "lose": [
-   {
-    "los": "Luxembourg - Lorraine",
-    "firmen": [
-     "Voyages Emile Weber"
-    ],
-    "wert": 60587950
-   },
-   {
-    "los": "Ettelbruck-Diekirch-Vianden",
-    "firmen": [
-     "Voyages Emile Weber",
-     "Autocars Meyers"
-    ],
-    "wert": 53673441
-   },
-   {
-    "los": "Luxembourg-Redange",
-    "firmen": [
-     "SLA (Sales-Lentz)"
-    ],
-    "wert": 41085630
-   },
-   {
-    "los": "Ettelbruck-Wiltz",
-    "firmen": [
-     "SLA (Sales-Lentz)"
-    ],
-    "wert": 41987178
-   },
-   {
-    "los": "Luxembourg - Trèves - Saarebourg – Grevenmacher",
-    "firmen": [
-     "Voyages Emile Weber"
-    ],
-    "wert": 43270124
-   },
-   {
-    "los": "Luxembourg-Capellen",
-    "firmen": [
-     "Demy Schandeler"
-    ],
-    "wert": 57847887
-   },
-   {
-    "los": "Luxembourg - Remich - Sarre",
-    "firmen": [
-     "Voyages Emile Weber"
-    ],
-    "wert": 39100719
-   },
-   {
-    "los": "Canton Capellen - Belgique - Luxembourg",
-    "firmen": [
-     "Demy Schandeler"
-    ],
-    "wert": 51789023
-   },
-   {
-    "los": "Luxembourg - Ottange - Piennes – Briey",
-    "firmen": [
-     "Voyages Emile Weber"
-    ],
-    "wert": 43096936
-   },
-   {
-    "los": "Luxembourg - Canton d'Esch-sur-Alzette",
-    "firmen": [
-     "SLA (Sales-Lentz)"
-    ],
-    "wert": 47858287
-   },
-   {
-    "los": "Wiltz - Redange - Troisvierges",
-    "firmen": [
-     "SLA (Sales-Lentz)"
-    ],
-    "wert": 35505992
-   },
-   {
-    "los": "Ettelbruck - Canton Redange - Arlon",
-    "firmen": [
-     "Demy Schandeler",
-     "Voyages Koob",
-     "Voyages Schmit"
-    ],
-    "wert": 37677128
-   },
-   {
-    "los": "Luxembourg - Mersch - Ettelbruck",
-    "firmen": [
-     "Voyages Emile Weber"
-    ],
-    "wert": 58937502
-   },
-   {
-    "los": "Luxembourg - Aubange - Longwy",
-    "firmen": [
-     "SLA (Sales-Lentz)"
-    ],
-    "wert": 47659412
-   },
-   {
-    "los": "Clervaux - Bastogne - Wiltz - Troisvierges",
-    "firmen": [
-     "SLA (Sales-Lentz)"
-    ],
-    "wert": 32475190
-   },
-   {
-    "los": "Luxembourg - Canton Grevenmacher",
-    "firmen": [
-     "Voyages Emile Weber"
-    ],
-    "wert": 39706094
-   },
-   {
-    "los": "Wiltz",
-    "firmen": [
-     "Voyages Emile Weber",
-     "Autocars Meyers"
-    ],
-    "wert": 21495754
-   },
-   {
-    "los": "Canton Clervaux - St Vith",
-    "firmen": [
-     "SLA (Sales-Lentz)"
-    ],
-    "wert": 28245498
-   },
-   {
-    "los": "Canton Mersch",
-    "firmen": [
-     "SLA (Sales-Lentz)",
-     "Voyages Josy Clement"
-    ],
-    "wert": 35875282
-   },
-   {
-    "los": "Canton Remich",
-    "firmen": [
-     "Voyages Emile Weber"
-    ],
-    "wert": 30127441
-   },
-   {
-    "los": "Luxembourg - Leudelange - Itzig – Munsbach",
-    "firmen": [
-     "Voyages Emile Weber"
-    ],
-    "wert": 29897098
-   },
-   {
-    "los": "Howald-Dudelange-Esch-sur-Alzette",
-    "firmen": [
-     "Voyages Emile Weber"
-    ],
-    "wert": 36046823
-   },
-   {
-    "los": "Mersch - Medernach",
-    "firmen": [
-     "Voyages Emile Weber"
-    ],
-    "wert": 26091323
-   },
-   {
-    "los": "Howald – Moselle",
-    "firmen": [
-     "SLA (Sales-Lentz)",
-     "Voyages Josy Clement"
-    ],
-    "wert": 21427062
-   },
-   {
-    "los": "Grevenmacher - Echternach",
-    "firmen": [
-     "Voyages Emile Weber"
-    ],
-    "wert": 20950276
-   },
-   {
-    "los": "Clervaux - Vianden",
-    "firmen": [
-     "Voyages Emile Weber",
-     "Autocars Meyers"
-    ],
-    "wert": 23997975
-   },
-   {
-    "los": "Communes autour de Luxembourg-Ville",
-    "firmen": [
-     "SLA (Sales-Lentz)",
-     "Voyages Josy Clement"
-    ],
-    "wert": 30201637
-   },
-   {
-    "los": "Nordstad",
-    "firmen": [
-     "Voyages Emile Weber"
-    ],
-    "wert": 26732399
-   },
-   {
-    "los": "Remich - Grevenmacher - Konz – Junglinster",
-    "firmen": [
-     "Voyages Emile Weber"
-    ],
-    "wert": 19817264
-   },
-   {
-    "los": "Diekirch - Echternach - Junglinster - Grevenmacher",
-    "firmen": [
-     "Voyages Emile Weber"
-    ],
-    "wert": 25952741
-   },
-   {
-    "los": "Troine - Clervaux - Niederwampach",
-    "firmen": [
-     "SLA (Sales-Lentz)"
-    ],
-    "wert": 9964816
-   }
-  ]
+ "vergaben": {
+  "rgtr": {
+   "datum": "2022-12-14",
+   "ted": "695718-2022",
+   "url": "https://ted.europa.eu/de/notice/-/detail/695718-2022",
+   "lose": [
+    {
+     "los": "Luxembourg - Lorraine",
+     "firmen": [
+      "Voyages Emile Weber"
+     ],
+     "wert": 60587950
+    },
+    {
+     "los": "Ettelbruck-Diekirch-Vianden",
+     "firmen": [
+      "Voyages Emile Weber",
+      "Autocars Meyers"
+     ],
+     "wert": 53673441
+    },
+    {
+     "los": "Luxembourg-Redange",
+     "firmen": [
+      "SLA (Sales-Lentz)"
+     ],
+     "wert": 41085630
+    },
+    {
+     "los": "Ettelbruck-Wiltz",
+     "firmen": [
+      "SLA (Sales-Lentz)"
+     ],
+     "wert": 41987178
+    },
+    {
+     "los": "Luxembourg - Trèves - Saarebourg – Grevenmacher",
+     "firmen": [
+      "Voyages Emile Weber"
+     ],
+     "wert": 43270124
+    },
+    {
+     "los": "Luxembourg-Capellen",
+     "firmen": [
+      "Demy Schandeler"
+     ],
+     "wert": 57847887
+    },
+    {
+     "los": "Luxembourg - Remich - Sarre",
+     "firmen": [
+      "Voyages Emile Weber"
+     ],
+     "wert": 39100719
+    },
+    {
+     "los": "Canton Capellen - Belgique - Luxembourg",
+     "firmen": [
+      "Demy Schandeler"
+     ],
+     "wert": 51789023
+    },
+    {
+     "los": "Luxembourg - Ottange - Piennes – Briey",
+     "firmen": [
+      "Voyages Emile Weber"
+     ],
+     "wert": 43096936
+    },
+    {
+     "los": "Luxembourg - Canton d'Esch-sur-Alzette",
+     "firmen": [
+      "SLA (Sales-Lentz)"
+     ],
+     "wert": 47858287
+    },
+    {
+     "los": "Wiltz - Redange - Troisvierges",
+     "firmen": [
+      "SLA (Sales-Lentz)"
+     ],
+     "wert": 35505992
+    },
+    {
+     "los": "Ettelbruck - Canton Redange - Arlon",
+     "firmen": [
+      "Demy Schandeler",
+      "Voyages Koob",
+      "Voyages Schmit"
+     ],
+     "wert": 37677128
+    },
+    {
+     "los": "Luxembourg - Mersch - Ettelbruck",
+     "firmen": [
+      "Voyages Emile Weber"
+     ],
+     "wert": 58937502
+    },
+    {
+     "los": "Luxembourg - Aubange - Longwy",
+     "firmen": [
+      "SLA (Sales-Lentz)"
+     ],
+     "wert": 47659412
+    },
+    {
+     "los": "Clervaux - Bastogne - Wiltz - Troisvierges",
+     "firmen": [
+      "SLA (Sales-Lentz)"
+     ],
+     "wert": 32475190
+    },
+    {
+     "los": "Luxembourg - Canton Grevenmacher",
+     "firmen": [
+      "Voyages Emile Weber"
+     ],
+     "wert": 39706094
+    },
+    {
+     "los": "Wiltz",
+     "firmen": [
+      "Voyages Emile Weber",
+      "Autocars Meyers"
+     ],
+     "wert": 21495754
+    },
+    {
+     "los": "Canton Clervaux - St Vith",
+     "firmen": [
+      "SLA (Sales-Lentz)"
+     ],
+     "wert": 28245498
+    },
+    {
+     "los": "Canton Mersch",
+     "firmen": [
+      "SLA (Sales-Lentz)",
+      "Voyages Josy Clement"
+     ],
+     "wert": 35875282
+    },
+    {
+     "los": "Canton Remich",
+     "firmen": [
+      "Voyages Emile Weber"
+     ],
+     "wert": 30127441
+    },
+    {
+     "los": "Luxembourg - Leudelange - Itzig – Munsbach",
+     "firmen": [
+      "Voyages Emile Weber"
+     ],
+     "wert": 29897098
+    },
+    {
+     "los": "Howald-Dudelange-Esch-sur-Alzette",
+     "firmen": [
+      "Voyages Emile Weber"
+     ],
+     "wert": 36046823
+    },
+    {
+     "los": "Mersch - Medernach",
+     "firmen": [
+      "Voyages Emile Weber"
+     ],
+     "wert": 26091323
+    },
+    {
+     "los": "Howald – Moselle",
+     "firmen": [
+      "SLA (Sales-Lentz)",
+      "Voyages Josy Clement"
+     ],
+     "wert": 21427062
+    },
+    {
+     "los": "Grevenmacher - Echternach",
+     "firmen": [
+      "Voyages Emile Weber"
+     ],
+     "wert": 20950276
+    },
+    {
+     "los": "Clervaux - Vianden",
+     "firmen": [
+      "Voyages Emile Weber",
+      "Autocars Meyers"
+     ],
+     "wert": 23997975
+    },
+    {
+     "los": "Communes autour de Luxembourg-Ville",
+     "firmen": [
+      "SLA (Sales-Lentz)",
+      "Voyages Josy Clement"
+     ],
+     "wert": 30201637
+    },
+    {
+     "los": "Nordstad",
+     "firmen": [
+      "Voyages Emile Weber"
+     ],
+     "wert": 26732399
+    },
+    {
+     "los": "Remich - Grevenmacher - Konz – Junglinster",
+     "firmen": [
+      "Voyages Emile Weber"
+     ],
+     "wert": 19817264
+    },
+    {
+     "los": "Diekirch - Echternach - Junglinster - Grevenmacher",
+     "firmen": [
+      "Voyages Emile Weber"
+     ],
+     "wert": 25952741
+    },
+    {
+     "los": "Troine - Clervaux - Niederwampach",
+     "firmen": [
+      "SLA (Sales-Lentz)"
+     ],
+     "wert": 9964816
+    }
+   ]
+  },
+  "mobibus": {
+   "datum": "2025-06-10",
+   "ted": "372576-2025",
+   "url": "https://ted.europa.eu/de/notice/-/detail/372576-2025",
+   "lose": [
+    {
+     "los": "Belair-Limpertsberg",
+     "firmen": [
+      "Voyages Emile Weber"
+     ],
+     "wert": 6478555
+    },
+    {
+     "los": "Bettembourg-Dudelange-Thionville",
+     "firmen": [
+      "Voyages Emile Weber"
+     ],
+     "wert": 4944790
+    },
+    {
+     "los": "Bonnevoie-Hollerich",
+     "firmen": [
+      "SLA (Sales-Lentz)"
+     ],
+     "wert": 2480422
+    },
+    {
+     "los": "Capellen-Rédange-Arlon",
+     "firmen": [
+      "SLA (Sales-Lentz)"
+     ],
+     "wert": 7940113
+    },
+    {
+     "los": "Clervaux-St.Vith",
+     "firmen": [
+      "SLA (Sales-Lentz)"
+     ],
+     "wert": 3947050
+    },
+    {
+     "los": "Differdange-Virton",
+     "firmen": [
+      "SLA (Sales-Lentz)"
+     ],
+     "wert": 2233163
+    },
+    {
+     "los": "Dippach",
+     "firmen": [
+      "SLA (Sales-Lentz)"
+     ],
+     "wert": 3343542
+    },
+    {
+     "los": "Dommeldange-Kirchberg",
+     "firmen": [
+      "Siedler-Thill et Fils"
+     ],
+     "wert": 996116
+    },
+    {
+     "los": "Echternach-Grevenmacher-Junglinster-Moutfort",
+     "firmen": [
+      "Voyages Emile Weber"
+     ],
+     "wert": 4839977
+    },
+    {
+     "los": "Esch-sur-Alzette",
+     "firmen": [
+      "Voyages Emile Weber"
+     ],
+     "wert": 4663187
+    },
+    {
+     "los": "Leudelange",
+     "firmen": [
+      "Car & Bus / Carbon G."
+     ],
+     "wert": 780920
+    },
+    {
+     "los": "Lorentzweiler-Mersch",
+     "firmen": [
+      "Voyages Emile Weber"
+     ],
+     "wert": 4585696
+    },
+    {
+     "los": "Mondorf-Saarburg",
+     "firmen": [
+      "Voyages Emile Weber"
+     ],
+     "wert": 2142058
+    },
+    {
+     "los": "Nordstad",
+     "firmen": [
+      "SLA (Sales-Lentz)"
+     ],
+     "wert": 2669818
+    },
+    {
+     "los": "Rambrouch",
+     "firmen": [
+      "Car & Bus / Carbon G."
+     ],
+     "wert": 725977
+    },
+    {
+     "los": "Strassen",
+     "firmen": [
+      "SLA (Sales-Lentz)"
+     ],
+     "wert": 2579834
+    },
+    {
+     "los": "Vianden",
+     "firmen": [
+      "Voyages Emile Weber"
+     ],
+     "wert": 1756311
+    },
+    {
+     "los": "Wiltz-Bastogne",
+     "firmen": [
+      "SLA (Sales-Lentz)"
+     ],
+     "wert": 3223373
+    }
+   ]
+  }
  }
 }

@@ -74,7 +74,7 @@ footer a{color:var(--acc)}
 <header><div class="in">
 <a href="{{link:index.html}}"><img class="chd" src="../chamber.svg" alt="parteicheck.lu – Chambre des Députés"></a>
 <div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem"><img class="pir" src="../logo.png" alt="Sensibilité Politique Piraten" title="Sensibilité Politique Piraten">{{t:tr_title}}</div></div>
-<nav class="main"><a href="{{link:index.html}}">{{t:tr_nav_start}}</a><a href="{{link:statistik.html}}">{{t:nav_stat}}</a><a href="{{link:transport.html}}" aria-current="page">{{t:nav_transport}}</a></nav>
+<nav class="main"><a href="{{link:index.html}}">{{t:tr_nav_start}}</a><a href="{{link:statistik.html}}">{{t:nav_stat}}</a><a href="{{link:transport.html}}" aria-current="page">{{t:nav_transport}}</a><a href="#rgtr">{{t:nav_rgtr}}</a></nav>
 {{langswitch}}
 </div></header>
 <main>
@@ -127,7 +127,7 @@ const zahl = v => v == null ? '–' : Number(v).toLocaleString(LOC);
 // Empfänger: Reihenfolge, Farbe
 const EMPF = [
   ['cfl', '#b4232a'], ['cfl_pension', '#e0848a'], ['fonds_rail', '#6b1a1f'], ['rail_int', '#d9a3a6'],
-  ['rgtr', '#2563a8'], ['schule', '#6fa3dc'], ['spezial', '#2f8f83'], ['grenz', '#9cc7e8'],
+  ['rgtr', '#2563a8'], ['schule', '#6fa3dc'], ['mobibus', '#2f8f83'], ['adapto', '#7cc4b8'], ['grenz', '#9cc7e8'],
   ['avl', '#d29b00'], ['tice', '#e46d1b'], ['luxtram', '#4d4d4d'], ['luxtram_inv', '#9a9a9a'], ['gemeinden', '#8a7bb0']];
 const ECOL = Object.fromEntries(EMPF);
 const ename = e => T['tr_e_' + e] || e;
@@ -163,7 +163,7 @@ function regierung(j) {
 function kacheln(j) {
   const js = Object.keys(G.jahre).sort().filter(x => G.jahre[x].art === 'ist');
   const erst = js[0], t = summe(j), t0 = summe(erst);
-  const ops = ['rgtr', 'schule', 'spezial'].reduce((s, e) => s + (G.jahre[j].empf[e]?.wert || 0), 0);
+  const ops = ['rgtr', 'schule', 'mobibus', 'adapto'].reduce((s, e) => s + (G.jahre[j].empf[e]?.wert || 0), 0);
   document.getElementById('kacheln').innerHTML = [
     [mio(t), fm(T.tr_k_total, {j})],
     [mio(G.jahre[j].empf.cfl?.wert + (G.jahre[j].empf.cfl_pension?.wert || 0)), fm(T.tr_k_cfl, {j})],
@@ -180,11 +180,11 @@ function bars(j) {
     <div class="p">${esc(ename(e))}<small>${esc(T['tr_ed_' + e] || '')}</small></div>
     <div><div class="bar" style="width:${(x.wert / max * 100).toFixed(1)}%;background:${col(ECOL[e])}"></div></div>
     <div class="v">${esc(mio(x.wert))} <small>(${(x.wert / tot * 100).toLocaleString(LOC, {maximumFractionDigits: 1})} %)</small></div>
-    <details><summary>${esc(fm(T.tr_articles, {n: x.artikel.length}))}</summary><ul>${x.artikel.map(a => `<li>${esc(a.nr)} – ${esc(a.text)}: <b>${esc(mio(a.wert))}</b></li>`).join('')}</ul></details>`).join('');
+    <details><summary>${(fm(T.tr_articles, {n: x.artikel.length}))}</summary><ul>${x.artikel.map(a => `<li>${esc(a.nr)} – ${esc(a.text)}: <b>${esc(mio(a.wert))}</b></li>`).join('')}</ul></details>`).join('');
   const rg = regierung(j), min = rg && (RES[rg.id]?.mobilitaet || []);
   document.getElementById('barsrc').innerHTML = `<span class="art ${esc(Y.art)}">${esc(T['tr_art_' + Y.art])}</span> ` +
-    esc(fm(T.tr_bar_src, {j, b: Y.budget, s: mio(tot)})) +
-    (rg ? ' ' + esc(fm(T.tr_bar_reg, {r: rg.name, p: rg.parteien.map(p => P[p]?.kurz || P[p]?.name || p).join(', '), m: (min || []).map(([n, p]) => `${n} (${P[p]?.kurz || P[p]?.name || p})`).join(', ') || '–'})) : '');
+    (fm(T.tr_bar_src, {j, b: Y.budget, s: mio(tot)})) +
+    (rg ? ' ' + (fm(T.tr_bar_reg, {r: rg.name, p: rg.parteien.map(p => P[p]?.kurz || P[p]?.name || p).join(', '), m: (min || []).map(([n, p]) => `${n} (${P[p]?.kurz || P[p]?.name || p})`).join(', ') || '–'})) : '');
 }
 
 function legende() {
@@ -247,45 +247,50 @@ function verlauf() {
   });
 }
 
-let rb = 'rgtr', rj = null, rgrp = true;
+let rb = 'alle', rj = null, rgrp = true;
+const VGL = ['cfl', 'cfl_pension', 'tice', 'avl', 'luxtram', 'mobibus', 'adapto', 'schule'];
 function rgtr() {
   const el = document.getElementById('rgtrbox');
   if (!R || !R.reihen) { el.innerHTML = `<div class="hinweis">${esc(T.tr_rgtr_leer)}</div>`; return; }
-  const RH = R.reihen[rb], js = Object.keys(RH.werte).sort();
+  const RH = R.reihen[rb === 'alle' ? 'rgtr' : rb], js = Object.keys(RH.werte).sort();
   if (!js.includes(rj)) rj = js.at(-1);
   const W = RH.werte[rj], grp = f => rgrp && R.firmen[f] ? R.firmen[f] : null;
   const gname = g => R.gruppen[g]?.name || g;
   const xs = {};
-  Object.entries(W).forEach(([f, v]) => { const g = grp(f), k = g ? 'g:' + g : f; (xs[k] ||= {name: g ? gname(g) : f, g, wert: 0, firmen: []}); xs[k].wert += v; xs[k].firmen.push([f, v]); });
+  Object.entries(W).forEach(([f, v]) => { const g = grp(f), k = g ? 'g:' + g : f; (xs[k] ||= {name: g ? gname(g) : f, g, wert: 0, firmen: [], typ: rb === 'alle' ? 'rgtr' : null}); xs[k].wert += v; xs[k].firmen.push([f, v]); });
+  const GJ = G.jahre[rj];
+  if (rb === 'alle' && GJ) VGL.forEach(e => { const x = GJ.empf[e]; if (x?.wert) xs['e:' + e] = {name: ename(e), e, wert: x.wert, firmen: [], art: GJ.art}; });
   const L = R.leistung.werte[rj] || {};
   const list = Object.values(xs).sort((a, b) => b.wert - a.wert), tot = list.reduce((s2, x) => s2 + x.wert, 0), max = list[0]?.wert || 1;
-  const leist = fs => { if (rb !== 'rgtr') return ''; let n = 0, km = 0, ok = false; fs.forEach(([f]) => { const l = L[f]; if (l) { ok = true; n += l[0] || 0; km += l[1] || 0; } }); return ok ? fm(n ? T.tr_rg_leist : T.tr_rg_leist_km, {n, km: (km / 1e6).toLocaleString(LOC, {maximumFractionDigits: 1})}) : ''; };
+  const leist = fs => { if (rb === 'schule') return ''; let n = 0, km = 0, ok = false; fs.forEach(([f]) => { const l = L[f]; if (l) { ok = true; n += l[0] || 0; km += l[1] || 0; } }); return ok ? fm(n ? T.tr_rg_leist : T.tr_rg_leist_km, {n, km: (km / 1e6).toLocaleString(LOC, {maximumFractionDigits: 1})}) : ''; };
   const q = RH.quellen.find(x => x.jahre.includes(rj));
   const fn = RH.fussnoten?.[rj];
-  let h = `<div class="sel"><label>${esc(T.tr_rg_bereich)}<select id="rb" autocomplete="off">${['rgtr', 'schule'].map(k => `<option value="${k}"${k === rb ? ' selected' : ''}>${esc(T['tr_rg_b_' + k])}</option>`).join('')}</select></label>
+  let h = `<div class="sel"><label>${esc(T.tr_rg_bereich)}<select id="rb" autocomplete="off">${['alle', 'rgtr', 'schule'].map(k => `<option value="${k}"${k === rb ? ' selected' : ''}>${esc(T['tr_rg_b_' + k])}</option>`).join('')}</select></label>
     <label>${esc(T.tr_year)}<select id="rj" autocomplete="off">${js.slice().reverse().map(j => `<option${j === rj ? ' selected' : ''}>${esc(j)}</option>`).join('')}</select></label>
     <label style="flex-direction:row;align-items:center;gap:6px;font-size:.9rem;color:var(--ink)"><input type="checkbox" id="rg"${rgrp ? ' checked' : ''}> ${esc(T.tr_rg_grp)}</label></div>`;
-  h += `<p class="lead">${esc(fm(T['tr_rg_lead_' + rb], {j: rj, s: mio(tot), n: Object.keys(W).length}))}</p><div class="bars">` + list.map(x => `
-    <div class="p">${esc(x.name)}<small>${esc(x.g ? x.firmen.map(([f]) => f).join(', ') : '')}${x.g && leist(x.firmen) ? ' · ' : ''}${esc(leist(x.firmen))}</small></div>
-    <div><div class="bar" style="width:${(x.wert / max * 100).toFixed(1)}%;background:${x.g === 'weber' ? '#1f4f8a' : x.g === 'saleslentz' ? '#5b8fd0' : '#2563a8'}"></div></div>
+  h += `<p class="lead">${(fm(T['tr_rg_lead_' + rb], {j: rj, s: mio(Object.values(W).reduce((a, b) => a + b, 0)), n: Object.keys(W).length}))}</p><div class="bars">` + list.map(x => `
+    <div class="p">${x.typ ? '<span class="netz" style="background:#2563a8">RGTR</span> ' : x.e ? `<span class="netz" style="background:${col(ECOL[x.e])}">${esc(T.tr_rg_staat)}</span> ` : ''}${esc(x.name)}<small>${x.e ? esc(T['tr_ed_' + x.e] || '') + (x.art !== 'ist' ? ` <span class="art ${esc(x.art)}">${esc(T['tr_art_' + x.art])}</span>` : '') : ''}${esc(x.g ? x.firmen.map(([f]) => f).join(', ') : '')}${x.g && leist(x.firmen) ? ' · ' : ''}${esc(leist(x.firmen))}</small></div>
+    <div><div class="bar" style="width:${(x.wert / max * 100).toFixed(1)}%;background:${x.e ? col(ECOL[x.e]) : x.g === 'weber' ? '#1f4f8a' : x.g === 'saleslentz' ? '#5b8fd0' : '#2563a8'}"></div></div>
     <div class="v">${esc(mio(x.wert))} <small>(${(x.wert / tot * 100).toLocaleString(LOC, {maximumFractionDigits: 1})} %)</small></div>
     ${x.g ? `<details><summary>${esc(T.tr_rgtr_gruppe)}</summary><ul>${x.firmen.sort((a, b) => b[1] - a[1]).map(([f, v]) => `<li>${esc(f)}: ${esc(mio(v))}</li>`).join('')}</ul>${R.gruppen[x.g].belege.map(b => `<a href="${url(b.url)}" target="_blank" rel="noopener">${esc(b.text)} ↗</a>`).join('<br>')}</details>` : ''}`).join('') + '</div>';
-  h += `<p class="src">${fn === 'alt' ? esc(fm(T.tr_rg_fn_alt, {s: mio(RH.alt[rj])})) + ' ' : fn ? esc(T['tr_rg_fn_' + fn]) + ' ' : ''}${q ? `${esc(T.tr_quelle)}: <a href="${url(q.url)}" target="_blank" rel="noopener">${esc(fm(T.tr_rg_qp, {n: q.qp, d: q.datum}))} ↗</a>.` : ''} ${esc(T.tr_rg_grp_note)}</p>`;
+  if (rb === 'alle') h += `<p class="src">${esc(T.tr_rg_alle_note)}</p>`;
+  h += `<p class="src">${fn === 'alt' ? (fm(T.tr_rg_fn_alt, {s: mio(RH.alt[rj])})) + ' ' : fn ? esc(T['tr_rg_fn_' + fn]) + ' ' : ''}${q ? `${esc(T.tr_quelle)}: <a href="${url(q.url)}" target="_blank" rel="noopener">${(fm(T.tr_rg_qp, {n: q.qp, d: q.datum}))} ↗</a>.` : ''} ${esc(T.tr_rg_grp_note)}</p>`;
   // Tabelle Firmen × Jahre
   const firmen = [...new Set(js.flatMap(j => Object.keys(RH.werte[j])))].sort((a, b) => (RH.werte[js.at(-1)][b] || 0) - (RH.werte[js.at(-1)][a] || 0) || a.localeCompare(b));
   h += `<details class="regeln" style="margin:8px 0"><summary>${esc(T.tr_rg_tab)}</summary><div class="tw" style="max-height:none"><table><thead><tr><th>${esc(T.tr_rg_firma)}</th><th class="l">${esc(T.tr_rg_gruppe)}</th>${js.map(j => `<th>${esc(j)}</th>`).join('')}</tr></thead><tbody>` +
     firmen.map(f => `<tr><td>${esc(f)}</td><td class="l" style="min-width:0">${esc(R.firmen[f] ? gname(R.firmen[f]) : '')}</td>${js.map(j => `<td>${RH.werte[j][f] ? esc(mio(RH.werte[j][f])) : '–'}</td>`).join('')}</tr>`).join('') +
     `<tr><td><b>${esc(T.tr_rg_sum)}</b></td><td></td>${js.map(j => `<td><b>${esc(mio(Object.values(RH.werte[j]).reduce((a, b) => a + b, 0)))}</b></td>`).join('')}</tr></tbody></table></div></details>`;
-  // Vergabe RGTR-Netz
-  const V = R.vergabe;
-  if (V && rb === 'rgtr') {
+  // Vergaben (EU-Amtsblatt): RGTR-Netz, Mobibus
+  const VS = R.vergaben || {};
+  (rb === 'schule' ? [] : rb === 'rgtr' ? ['rgtr'] : ['rgtr', 'mobibus']).forEach(k => {
+    const V = VS[k]; if (!V) return;
     const vg = {};
     V.lose.forEach(l => { const g = rgrp && R.firmen[l.firmen[0]] ? gname(R.firmen[l.firmen[0]]) : l.firmen[0]; (vg[g] ||= {n: 0, w: 0}); vg[g].n++; vg[g].w += l.wert; });
     const vt = V.lose.reduce((a, l) => a + l.wert, 0);
-    h += `<details class="regeln" style="margin:8px 0"><summary>${esc(fm(T.tr_rg_vergabe, {n: V.lose.length, d: V.datum, s: mio(vt)}))}</summary><p>${Object.entries(vg).sort((a, b) => b[1].w - a[1].w).map(([g, x]) => esc(fm(T.tr_rg_verg_g, {g, n: x.n, s: mio(x.w)}))).join(' · ')}</p>
+    h += `<details class="regeln" style="margin:8px 0"><summary>${(fm(T['tr_rg_vergabe_' + k], {n: V.lose.length, d: V.datum, s: mio(vt)}))}</summary><p>${Object.entries(vg).sort((a, b) => b[1].w - a[1].w).map(([g, x]) => (fm(T.tr_rg_verg_g, {g, n: x.n, s: mio(x.w)}))).join(' · ')}</p>
       <div class="tw" style="max-height:none"><table><thead><tr><th>${esc(T.tr_rg_los)}</th><th class="l">${esc(T.tr_rg_firma)}</th><th>${esc(T.tr_rg_wert)}</th></tr></thead><tbody>${V.lose.slice().sort((a, b) => b.wert - a.wert).map(l => `<tr><td style="white-space:normal">${esc(l.los)}</td><td class="l">${esc(l.firmen.join(' + '))}</td><td>${esc(mio(l.wert))}</td></tr>`).join('')}</tbody></table></div>
       <p class="src">${esc(T.tr_rg_verg_note)} <a href="${url(V.url)}" target="_blank" rel="noopener">TED ${esc(V.ted)} ↗</a></p></details>`;
-  }
+  });
   el.innerHTML = h;
   document.getElementById('rb').onchange = e => { rb = e.target.value; rgtr(); };
   document.getElementById('rj').onchange = e => { rj = e.target.value; rgtr(); };
@@ -302,7 +307,7 @@ function linienInit() {
   document.getElementById('tag').onchange = linien;
   const tot = L.linien.reduce((s, x) => s + x.werktag.fahrten, 0);
   document.getElementById('linlead').textContent = fm(T.tr_lines_lead, {n: zahl(L.linien.length), f: zahl(tot), d: L.referenztage.werktag});
-  document.getElementById('linsrc').innerHTML = `${esc(fm(T.tr_lines_src, {p: L.fahrplan, w: L.referenztage.werktag, sa: L.referenztage.samstag, so: L.referenztage.sonntag}))} <a href="${url(L.quelle)}" target="_blank" rel="noopener">data.public.lu ↗</a>`;
+  document.getElementById('linsrc').innerHTML = `${(fm(T.tr_lines_src, {p: L.fahrplan, w: L.referenztage.werktag, sa: L.referenztage.samstag, so: L.referenztage.sonntag}))} <a href="${url(L.quelle)}" target="_blank" rel="noopener">data.public.lu ↗</a>`;
   linien();
 }
 function linien() {
@@ -323,7 +328,7 @@ function linien() {
 const tk = v => v == null ? '–' : esc(v + ' min');
 
 function fuss() {
-  document.getElementById('fuss').innerHTML = `<p>${esc(fm(T.tr_foot, {g: G.stand, l: L.stand}))}</p><p><a href="../${esc(LANG)}/index.html#impressum">${esc(T.nav_impressum)}</a></p>`;
+  document.getElementById('fuss').innerHTML = `<p>${(fm(T.tr_foot, {g: G.stand, l: L.stand}))}</p><p><a href="../${esc(LANG)}/index.html#impressum">${esc(T.nav_impressum)}</a></p>`;
 }
 </script>
 </body>

@@ -44,7 +44,9 @@ EMPF = [
     ('avl', r"Ville de Luxembourg.*convention|autobus.*Ville de Luxembourg", None),
     ('tice', r"T\.I\.C\.E", None),
     ('schule', r"transports? scolaires? assurés|autobus.*établissements scolaires|ATSEE|transport des élèves de l'enseignement postprimaire", None),
-    ('spezial', r"transports? spécifiques|personnes infirmes à mobilité réduite|éducation différenciée", r"Cours de formation"),
+    # Adapto: Transport auf Bestellung (occasionnel / à la demande / sur commande); Mobibus: regelmäßiger Spezialtransport
+    ('adapto', r"(occasionnels|à la demande|sur commande).*(spécifiques|infirmes)|(spécifiques|infirmes).*(occasionnels|à la demande|sur commande)", r"Cours de formation"),
+    ('mobibus', r"transports? spécifiques|Transports effectués pour le compte des élèves.*éducation différenciée", r"Cours de formation"),
     ('grenz', r"transfrontaliers", None),
     ('gemeinden', r"Late Night Bus|terminus d'une ligne RGTR", None),
     ('rgtr', r"autobus.*entreprises privées|entreprises privées.*autobus", r"établissements scolaires"),
