@@ -51,7 +51,7 @@ def slug(s):
 _ROBOTS = {}
 
 
-def get(url, n=80_000_000, timeout=90):
+def get(url, n=80_000_000, timeout=90, daten=None):
     p = urllib.parse.urlsplit(url)
     key = f'{p.scheme}://{p.netloc}'
     if key not in _ROBOTS:
@@ -64,8 +64,33 @@ def get(url, n=80_000_000, timeout=90):
         _ROBOTS[key] = rp
     if _ROBOTS[key] is not None and not _ROBOTS[key].can_fetch(UA, url):
         raise PermissionError('robots.txt verbietet ' + url)
-    with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=timeout) as r:
+    body = urllib.parse.urlencode(daten).encode() if daten else None
+    with urllib.request.urlopen(urllib.request.Request(url, data=body, headers={'User-Agent': UA}), timeout=timeout) as r:
         return r.read(n)
+
+
+EXPORT = {}   # Pseudo-URL -> (POST-URL, Formulardaten, Abschnitt, Link für die Seite)
+
+
+def export_urls(c):
+    """Chamber: aktueller Gesamtstand über den PDF-Knopf der Registerseite, je Fraktion ein PDF."""
+    e = c.get('export') or {}
+    out = []
+    for gid, name in (e.get('gruppen') or {}).items():
+        u = f"{e['url']}#gruppe={gid}"
+        EXPORT[u] = (e['url'], {'downloadOption': gid, 'search': '', 'sort': 'asc'}, name, e.get('link') or e['url'])
+        out.append(u)
+    return out
+
+
+def laden(u):
+    if u in EXPORT:
+        post, daten, _, _ = EXPORT[u]
+        b = get(post, daten=daten)
+        if not b.startswith(b'%PDF'):
+            raise ValueError('kein PDF')
+        return b
+    return get(u)
 
 
 def pdfs(art):
@@ -80,6 +105,9 @@ def pdfs(art):
             urls.append(urllib.parse.urljoin(s, html.unescape(m.group(1))))
     urls = list(dict.fromkeys(urls))
     if art == 'chamber':
+        ex = export_urls(c)
+        if ex:
+            return ex
         urls = [u for u in urls if chamber_ok(u)]
         urls = sorted(urls, key=chamber_datum)[-1:]          # Register ist fortlaufend: neuester Stand reicht
     else:
@@ -187,16 +215,16 @@ def main():
         status[art] = {'ok': True, 'pdfs': urls, 'seiten': 0, 'fehler': []}
         for u in urls:
             try:
-                ss = seiten(get(u))
+                ss = seiten(laden(u))
             except Exception as e:
                 status[art]['ok'] = False; status[art]['fehler'].append(f'{u}: {e!r}'[:200]); log('  Fehler', u, repr(e)[:120]); continue
             status[art]['seiten'] += len(ss)
-            abschnitt = ''
+            abschnitt = EXPORT[u][2] if u in EXPORT else ''
             for i, s in enumerate(ss):
                 if s.strip():
                     k = hashlib.sha1((art + '|' + abschnitt + '|' + s).encode()).hexdigest()[:16]
                     jobs.append((k, art, abschnitt, s, ss[i + 1] if i + 1 < len(ss) else '', u))
-                if art == 'chamber':
+                if art == 'chamber' and u not in EXPORT:
                     hs = ABSCHNITT.findall(s)
                     if hs:
                         abschnitt = hs[-1].strip()
@@ -249,7 +277,7 @@ def main():
         i = hashlib.sha1('|'.join(key).encode()).hexdigest()[:12]
         if i in eint:
             continue
-        eint[i] = {'id': i, 'q': art, 'u': u, 'd': z['datum'], 'p': parteien, 'amt': amt, 'o': orgs,
+        eint[i] = {'id': i, 'q': art, 'u': EXPORT[u][3] if u in EXPORT else u, 'd': z['datum'], 'p': parteien, 'amt': amt, 'o': orgs,
                    'w_de': z['thema_de'], 'w_fr': z['thema_fr'], 'w_lb': z['thema_lb']}
     if unbekannt:
         log('Minister ohne Partei (in src/data/minister.json ergänzen):', unbekannt)
