@@ -1,5 +1,5 @@
 {
-"stand": "2026-12-22T06:23:13Z",
+"stand": "2026-12-22T17:29:46Z",
 "jahre": [
 "2002",
 "2003",
@@ -583,7 +583,7 @@
 "2026-W42": 3,
 "2026-W44": 3,
 "2026-W51": 3,
-"2027-W01": 6,
+"2027-W01": 8,
 "2027-W02": 13,
 "2027-W03": 1,
 "2027-W04": 4,
@@ -594,6 +594,20 @@
 "2027-W27": 1
 },
 "organe": {
+"665": {
+"name": "",
+"art": "delegation",
+"seite": "https://www.chd.lu/fr/delegation/665",
+"piraten": [],
+"ics": false
+},
+"149": {
+"name": "",
+"art": "delegation",
+"seite": "https://www.chd.lu/fr/delegation/149",
+"piraten": [],
+"ics": false
+},
 "136": {
 "name": "Bureau",
 "art": "bureau",
@@ -1151,20 +1165,6 @@
 "piraten": [],
 "ics": true
 },
-"665": {
-"name": "Délégation luxembourgeoise du groupe de contrôle parlementaire conjoint d'Europol (Europol \"JPSG\" - joint parliamentary scrutiny group)",
-"art": "delegation",
-"seite": "https://www.chd.lu/fr/delegation/665",
-"piraten": [],
-"ics": true
-},
-"149": {
-"name": "Délégation luxembourgeoise à l'Assemblée parlementaire de l'Organisation pour la Sécurité et la Coopération en Europe (OSCE)",
-"art": "delegation",
-"seite": "https://www.chd.lu/fr/delegation/149",
-"piraten": [],
-"ics": true
-},
 "779": {
 "name": "Groupe de Travail \"Conférence des Présidents des Commissions\"",
 "art": "kommission",
@@ -1222,7 +1222,7 @@
 "ics": false
 }
 },
-"feeds": 33,
+"feeds": 41,
 "od110": "2024-07-15T14:36:28.819000+00:00",
 "abst_bis": "2026-10-29"
 }
