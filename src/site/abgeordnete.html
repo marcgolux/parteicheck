@@ -327,10 +327,11 @@ function legView(p, l, box) {
   const vs = p.abstimmungen.filter(v => legOf(v[0]) === l);
   const org = p.organe.filter(o => o.von && legOf(o.von) === l);
   const gs = (p.gesetze || []).filter(x => legOf(x[0]) === l), ws = (p.wortmeldungen || []).filter(x => legOf(x[0]) === l);
+  const bs = (p.berichte || []).filter(x => legOf(x[0]) === l);
   setKids(box, h('div', {id: 'legview'},
     h('h3', {}, tx('leg_label', {l: LEGNAME(l)}) + ' · ' + pname(pa) + ' · ' + (gov ? tx('gov') : tx('opp'))),
     h('div', {class: 'kpis'},
-      [[A ? pctS(A.gesamt - A.abwesend, A.gesamt) : '–', tx('ab_k_part')], [PZ ? pctS(PZ.PRESENT || 0, Object.values(PZ).reduce((a, b) => a + b, 0)) : '–', tx('ab_k_pres')], [qs.length, tx('ab_k_qp')], [ms.length, tx('ab_k_mot')], [rs.length, tx('ab_k_reden')], [ws.length, tx('ab_k_wort')], [gs.length, tx('ab_k_ges')], [org.length, tx('ab_k_org')]]
+      [[A ? pctS(A.gesamt - A.abwesend, A.gesamt) : '–', tx('ab_k_part')], [PZ ? pctS(PZ.PRESENT || 0, Object.values(PZ).reduce((a, b) => a + b, 0)) : '–', tx('ab_k_pres')], [qs.length, tx('ab_k_qp')], [ms.length, tx('ab_k_mot')], [rs.length, tx('ab_k_reden')], [ws.length, tx('ab_k_wort')], [gs.length, tx('ab_k_ges')], ...(bs.length ? [[bs.length, tx('ab_k_ber')]] : []), [org.length, tx('ab_k_org')]]
         .map(([v, k]) => h('div', {class: 'kpi'}, h('div', {class: 'v'}, v), h('div', {class: 'l'}, k)))),
     charts,
     vs.length ? stimmTabelle(vs) : null,
@@ -339,9 +340,12 @@ function legView(p, l, box) {
     ms.length ? h('details', {class: 'panel'}, h('summary', {}, tx('ab_mot_list', {n: ms.length})), h('ul', {class: 'plain'}, ms.map(m => h('li', {}, h('span', {class: 'note'}, dt(m[0]) + ' · ' + m[2] + ' · ' + m[4]), h('br'), h('b', {}, m[3]), m[5].includes(',') ? h('span', {class: 'note'}, ' · ' + m[5]) : null)))) : null,
     rs.length ? h('details', {class: 'panel'}, h('summary', {}, tx('ab_reden_list', {n: rs.length})), h('ul', {class: 'plain'}, rs.slice(0, 120).map(r => h('li', {}, h('span', {class: 'note'}, dt(r[0]) + ' · ' + themaName(r[1]) + ' · '), safeUrl(r[3]) ? h('a', {href: r[3], rel: 'noopener'}, tx('ab_pdf')) : null, h('br'), '„' + r[2] + '“')))) : null,
     ws.length ? h('details', {class: 'panel'}, h('summary', {}, tx('ab_wort_list', {n: ws.length})), h('ul', {class: 'plain'}, ws.slice(0, 400).map(w => h('li', {}, h('span', {class: 'note'}, dt(w[0]) + (w[2] ? ' · ' + w[2] : '')), h('br'), w[1] || '–'))), h('p', {class: 'note'}, tx('ab_wort_note'))) : null,
-    gs.length ? h('details', {class: 'panel'}, h('summary', {}, tx('ab_ges_list', {n: gs.length})), h('ul', {class: 'plain'}, gs.map(x => h('li', {}, h('span', {class: 'note'}, dt(x[0]) + ' · ' + x[2] + ' ' + x[1] + (x[4] ? ' · ' + x[4] : '')), h('br'), h('b', {}, x[3]))))) : null,
+    gs.length ? h('details', {class: 'panel'}, h('summary', {}, tx('ab_ges_list', {n: gs.length})), h('ul', {class: 'plain'}, gs.map(x => h('li', {}, h('span', {class: 'note'}, dt(x[0]) + ' · ' + x[2] + ' ' + x[1] + (x[5] ? ' · ' + dosStand(x[5], x[6], x[7]) : x[4] ? ' · ' + x[4] : '')), h('br'), h('b', {}, x[3]))))) : null,
+    bs.length ? h('details', {class: 'panel'}, h('summary', {}, tx('ab_ber_list', {n: bs.length})), h('ul', {class: 'plain'}, bs.map(x => h('li', {}, h('span', {class: 'note'}, dt(x[0]) + ' · ' + (T['ab_art_' + x[2]] || x[2]) + ' ' + x[1] + (x[4] ? ' · ' + dosStand(x[4], x[5], x[6]) : '')), h('br'), h('b', {}, x[3])))), h('p', {class: 'note'}, tx('ab_ber_note'))) : null,
     org.length ? h('details', {class: 'panel'}, h('summary', {}, tx('ab_org_list', {n: org.length})), h('ul', {class: 'plain'}, org.map(o => h('li', {}, h('b', {}, o.rolle), ' – ', safeUrl(o.url) ? h('a', {href: o.url, rel: 'noopener'}, o.organ) : o.organ, o.zusatz ? h('span', {class: 'note'}, ' (' + o.zusatz + ')') : null, h('span', {class: 'note'}, ' · ' + dt(o.von) + ' – ' + (o.bis ? dt(o.bis) : tx('ab_today'))))))) : null));
 }
+/* Stand eines Dossiers (Etat des travaux): Code, Datum 1. Abstimmung, Datum Amtsblatt */
+const dosStand = (st, v, jo) => { const k = 'ab_st_' + String(st).replace(/\W/g, '_'); return (T[k] || st) + (st === 'PUB_JO' && jo ? ' ' + dt(jo) : (st === 'VOTE_OK' || st === 'VOTE_KO') && v ? ' ' + dt(v) : ''); };
 const legOf = d => { let c = null; for (const [k, v] of Object.entries(WAHL)) if (d >= v) c = k; return c; };
 const themaName = id => { const t = (S.themen || []).find(t => t.id === id); return t ? (t['name_' + LANG] || t.name || id) : id; };
 

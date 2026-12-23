@@ -124,6 +124,12 @@ try:
     petitionen_import.run(OUT)
 except Exception as e:
     print('Petitionen fehlgeschlagen:', repr(e))
+# --- Stand der Dossiers ab 12/2018 (Etat des travaux), vor den Profilen (Berichterstatter), nur bei neuer Quelldatei
+try:
+    import etat_travaux
+    etat_travaux.run(OUT)
+except Exception as e:
+    print('Etat des travaux fehlgeschlagen:', repr(e))
 # --- Profile aller Abgeordneten (nach QP/Motionen, weil es deren Dateien liest; Fehler stoppen den Import nicht)
 try:
     import abgeordnete_import
