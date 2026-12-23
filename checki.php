@@ -243,7 +243,7 @@ $tools = [[
             'begriffe' => ['type' => 'array', 'items' => ['type' => 'string'], 'description' => '2 bis 12 Stichwörter oder kurze Wortgruppen'],
             'typen' => ['type' => 'array', 'items' => ['type' => 'string', 'enum' => CHECKI_TYPEN],
                 'description' => 'programm = Wahlprogramme 2023; koalition = Koalitionsabkommen und Regierungserklärungen 2004–2023; abstimmung = Abstimmungen im Plenum der Chamber mit Stimmen je Partei; '
-                    . 'motion = Motionen, Resolutionen, Interpellationen (bis 07/2024); gesetz = Gesetzentwürfe und -vorschläge (bis 07/2024); frage = parlamentarische Fragen (Titel; schriftliche 2013–2025 mit Auszug aus Frage und Antwort); '
+                    . 'motion = Motionen, Resolutionen, Interpellationen (bis 07/2024); gesetz = Gesetzentwürfe und -vorschläge (bis 03/2025; ab 12/2018 mit Verlauf: Staatsrat, Bericht, Abstimmung, Amtsblatt, Berichterstatter); frage = parlamentarische Fragen (Titel; schriftliche 2013–2025 mit Auszug aus Frage und Antwort); '
                     . 'rede = Auszüge aus Reden im Plenum (Chamberblietchen, bis ca. 06/2025); gemeinde = Gemeinderatsbeschlüsse und Gemeindewahlen 2023; statistik = STATEC-/Observatoire-Zeitreihen, Anzahl Fragen je Partei; budget = Staatsausgaben, Schulden, Ministerien; petition = Petitionen an die Chamber 2006–03/2025 (ohne Parteibezug; Status, Unterschriften, Ziel). Leer = alle.'],
             'partei' => ['type' => 'string', 'enum' => CHECKI_PARTEIEN, 'description' => 'Nur Fundstellen dieser Partei'],
             'von_jahr' => ['type' => 'integer'],
@@ -442,7 +442,7 @@ Legislaturen:
 $leg
 Themen auf der Seite: $themen.
 Links zur Seite: https://parteicheck.lu/<lb|de|fr>/#thema-<thema-id> (Themenseite), /<sprache>/stemmcheck.html (Wahlkompass), /<sprache>/statistik.html, /<sprache>/gemeinden.html, /<sprache>/abgeordnete.html#<id> (Profil eines Abgeordneten, Typ „abgeordneter“: Kennzahlen je Legislatur), /<sprache>/petitionen.html#<nr> (Petition, Typ „petition“).
-Datenbestand (Fundstellen je Typ): $typen. Wahlprogramme bisher nur 2023 und nur ausgewählte Themen; Motionen und Gesetzentwürfe nur bis Juli 2024; Reden bis ca. Juni 2025; Abstimmungen und Fragen aktuell (täglich).
+Datenbestand (Fundstellen je Typ): $typen. Wahlprogramme bisher nur 2023 und nur ausgewählte Themen; Motionen nur bis Juli 2024, Gesetzentwürfe bis März 2025; Reden bis ca. Juni 2025; Abstimmungen und Fragen aktuell (täglich).
 TXT;
 }
 
