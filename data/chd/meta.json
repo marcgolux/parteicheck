@@ -1,7 +1,7 @@
 {
  "votes": {
-  "url": "https://download.data.public.lu/resources/liste-des-votes-en-seances-plenieres/20261222-043014/109-votes.csv",
-  "stand": "2026-12-22T04:30:15+00:00"
+  "url": "https://download.data.public.lu/resources/liste-des-votes-en-seances-plenieres/20261223-043013/109-votes.csv",
+  "stand": "2026-12-23T04:30:14+00:00"
  },
  "lois": {
   "url": "https://download.data.public.lu/resources/la-liste-des-projets-propositions-de-lois/20240715-143833/112-texte-loi.csv",
@@ -17,5 +17,5 @@
   "anzahl": 45,
   "quelle": "https://www.chd.lu/fr/chamberblietchen"
  },
- "importiert": "2026-12-23T01:32:53Z"
+ "importiert": "2026-12-23T05:33:50Z"
 }
