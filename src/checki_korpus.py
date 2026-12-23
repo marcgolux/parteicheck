@@ -81,10 +81,28 @@ def build(src, out, d):
              'url': f"https://www.chd.lu/fr/dossier/{dossier}" if dossier and 'Interpellation' not in (m.get('dossier') or '') else (meta.get('motions') or {}).get('url')})
 
     # Gesetzentwürfe
+    # Verlauf je Dossier ab 12/2018 (Etat des travaux, pipeline/etat_travaux.py): Staatsrat, Bericht, Abstimmung, Amtsblatt, Berichterstatter
+    dos = (_load(data / 'chd/dossiers.json') or {}).get('dossiers', {})
+    def verlauf(nr):
+        x = dos.get(str(nr))
+        if not x:
+            return {}
+        v = {k: x[k] for k in ('stand', 'depot', 'ce1', 'bericht', 'vote1', 'vote2', 'dispense', 'jo', 'komm_name', 'rapporteure', 'eu') if x.get(k)}
+        return {'verlauf': v}
+    gnr = set()
     for g in _load(data / 'chd/gesetze.json') or []:
+        gnr.add(str(g.get('nr')))
         add('gesetz', '', g.get('depot'), f"{g.get('titel', '')} {g.get('nr', '')} {g.get('autoren', '')}",
             {'nr': g.get('nr'), 'art': g.get('typ'), 'titel': _clean(g.get('titel')), 'autoren': g.get('autoren'), 'status': g.get('status'),
-             'erledigt': g.get('erledigt'), 'url': f"https://www.chd.lu/fr/dossier/{g['nr']}" if g.get('nr') else None})
+             'erledigt': g.get('erledigt'), 'url': f"https://www.chd.lu/fr/dossier/{g['nr']}" if g.get('nr') else None, **verlauf(g.get('nr'))})
+    for nr, x in dos.items():   # Dossiers nach 07/2024 (gesetze.json endet dort) und Nicht-Gesetze (Debatten, Reglement)
+        if nr in gnr:
+            continue
+        add('gesetz', '', x.get('depot'), f"{x.get('titel', '')} {nr} {' '.join(x.get('autoren', []))} {x.get('komm_name', '')}",
+            {'nr': nr, 'art': x.get('art'), 'titel': _clean(x.get('titel')), 'autoren': ', '.join(x.get('autoren', [])),
+             'url': f"https://www.chd.lu/fr/dossier/{nr}", **verlauf(nr)})
+    if dos:
+        info['gesetz'] = {'hinweis': 'verlauf (ab 12/2018, Etat des travaux, Stand 03/2025): stand PUB_JO = im Amtsblatt, COMM = in Kommission, VOTE_OK/VOTE_KO = angenommen/abgelehnt, RETIRE = zurückgezogen; ce1 = 1. Gutachten Staatsrat, bericht = Kommissionsbericht, vote1 = 1. Abstimmung, jo = Amtsblatt'}
 
     # Parlamentarische Fragen; schriftliche ab 2013 mit Wortlaut von Frage und Antwort (data/chd/qp_text, siehe pipeline/qp_texte.py)
     akt = _load(data / 'chd/aktivitaet.json') or {}

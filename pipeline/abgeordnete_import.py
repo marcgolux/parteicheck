@@ -551,6 +551,32 @@ def run(out):
                 qp_volltext[(f.stem.split('-')[0], nr)] = x.get('d', '')
         except Exception:
             pass
+    # Etat des travaux (etat_travaux.py, Dossiers ab 12/2018): Stand je Dossier, Berichterstatter („J.Elvinger“ = Initiale.Nachname)
+    dossiers = {}
+    try:
+        dossiers = json.load(open(out / 'dossiers.json', encoding='utf-8')).get('dossiers', {})
+    except Exception:
+        pass
+    kurz = collections.defaultdict(set)
+    for k, P in R.p.items():
+        for nn in {P.get('nachname', ''), P.get('nachname', '').split('-')[-1]}:
+            if P.get('vorname') and nn:
+                kurz[(norm(P['vorname'])[:1], norm(nn))].add(k)
+    def kurz_find(s, datum):
+        m = re.match(r'\s*([A-Za-zÀ-ÿ])[A-Za-zÀ-ÿ]*\.\s*(.+)', s or '')
+        if not m:
+            return None
+        ks = kurz.get((norm(m.group(1))[:1], norm(m.group(2))), set())
+        if len(ks) > 1:   # gleiche Initiale und Name: nur wer zum Datum ein Mandat hatte
+            ks = {k for k in ks if any(x['von'] <= datum <= (x['bis'] or '9999') for x in mandate.get(k, []))}
+        return next(iter(ks)) if len(ks) == 1 else None
+    berichte = collections.defaultdict(list)
+    for nr, x in dossiers.items():
+        for s in x.get('rapporteure', []):
+            k = kurz_find(s, x.get('rapp1') or x.get('depot', ''))
+            if k:
+                berichte[k].append([x.get('rapp1') or x.get('depot', ''), nr, x.get('art', ''), x.get('titel', ''), x.get('stand', ''), x.get('vote1', ''), x.get('jo', '')])
+    log(f"Berichterstatter: {sum(len(v) for v in berichte.values())} Zuordnungen, {len(berichte)} Personen")
     # ---------- Profile zusammensetzen
     index = []
     keys = [k for k in R.p if mandate.get(k) or any(k in s for s in stimmen.values()) or praes.get(k)]
@@ -624,6 +650,9 @@ def run(out):
             g = [x for x in gesetze.get(k, []) if leg_of(x[0]) == lid]
             if g:
                 legs[lid]['gesetze'] = len(g)
+            b = [x for x in berichte.get(k, []) if leg_of(x[0]) == lid]
+            if b:
+                legs[lid]['berichte'] = len(b)
             w = [x for x in wort.get(k, {}).values() if leg_of(x[0]) == lid]
             if w:
                 legs[lid]['wortmeldungen'] = len(w)
@@ -631,7 +660,7 @@ def run(out):
             if o:
                 legs[lid]['organe'] = len(o)
         # eine Legislatur zählt nur mit Mandat oder eigener parlamentarischer Tätigkeit (Organe und Regierungsprojekte allein nicht)
-        legs = {l: v for l, v in legs.items() if set(v) - {'organe', 'gesetze'}}
+        legs = {l: v for l, v in legs.items() if set(v) - {'organe', 'gesetze', 'berichte'}}
         if not legs:
             continue
         reg = regierungsaemter(cp)
@@ -648,7 +677,8 @@ def run(out):
             'abstimmungen': sorted(liste, reverse=True),
             'fragen': [[q['nr'], q['datum'], q['typ'], q['titel'], q['an'], q['antwort'], q.get('leg', '') if q['typ'] == 'schriftlich' and qp_volltext.get((q.get('leg', ''), q['nr'])) == q['datum'] else ''] for q in qp.get(k, [])],
             'motionen': [[m['depot'], m['typ'], m['untertyp'], m['titel'], m['status'], m['autoren']] for m in sorted(mo.get(k, []), key=lambda m: m['depot'], reverse=True)],
-            'gesetze': sorted(gesetze.get(k, []), reverse=True),
+            'gesetze': [g + [dossiers.get(g[1], {}).get('stand', ''), dossiers.get(g[1], {}).get('vote1', ''), dossiers.get(g[1], {}).get('jo', '')] for g in sorted(gesetze.get(k, []), reverse=True)],
+            'berichte': sorted(berichte.get(k, []), reverse=True),
             'wortmeldungen': sorted(wort.get(k, {}).values(), reverse=True),
             'reden': [[x['datum'], t, x['auszug'][:420], x['pdf']] for t, x in sorted(reden.get(k, []), key=lambda r: r[1]['datum'], reverse=True)],
             'finanzen': {'erklaerungen': [dict(e, auszug={k2: v for k2, v in fin[e['url']].items() if not k2.startswith('_')}) if e['url'] in fin else e for e in cp.get('erklaerungen', [])], 'taetigkeiten_aktuell': cp.get('nebentaetigkeiten_aktuell', []),
@@ -661,7 +691,7 @@ def run(out):
         index.append({'id': k, 'name': P['name'], 'nachname': P['nachname'], 'aktiv': aktiv, 'partei': partei_jetzt,
                       'parteien': list(dict.fromkeys(s['partei'] for s in seg)), 'legs': list(legs), 'wahlbezirk': prof['wahlbezirk'],
                       'regierung': bool(reg), 'wechsel': len(wechsel), 'qp': len(prof['fragen']), 'motionen': len(prof['motionen']), 'reden': len(prof['reden']),
-                      'gesetze': len(prof['gesetze']), 'wortmeldungen': len(prof['wortmeldungen']),
+                      'gesetze': len(prof['gesetze']), 'wortmeldungen': len(prof['wortmeldungen']), 'berichte': len(prof['berichte']),
                       'abst': [sum(a['gesamt'] - a['abwesend'] for a in ab), sum(a['gesamt'] for a in ab), sum(a['abweichend'] for a in ab)] if ab else None,
                       'praesenz': [pz.get('PRESENT', 0), sum(pz.values())] if pz else None,
                       'erklaerungen': len(prof['finanzen']['erklaerungen'])})
