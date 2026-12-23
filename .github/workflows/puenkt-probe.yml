@@ -1,0 +1,22 @@
+# Nur zum Test vor dem Merge, wird wieder entfernt
+name: Puenktlichkeit Probe
+on: {push: {branches: [claude/project-thread-2crj0o]}}
+permissions: {contents: read}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Messen
+        env: {MOBILITEIT_API_KEY: '${{ secrets.MOBILITEIT_API_KEY }}'}
+        run: |
+          python3 pipeline/puenktlichkeit.py --zustand z --probe
+          python3 - <<'PY'
+          import json, glob, collections
+          for f in sorted(glob.glob('z/20*.json')):
+              d = json.load(open(f)); c = collections.Counter((v[0], v[1]) for v in d.values())
+              print(f, len(d), 'mit Echtzeit', sum(v[2] is not None for v in d.values()), 'Ausfall', sum(v[3] for v in d.values()))
+              print(c.most_common(60)); print(collections.Counter(v[4] for v in d.values()).most_common(20))
+          print(open('z/knoten.json').read())
+          PY
