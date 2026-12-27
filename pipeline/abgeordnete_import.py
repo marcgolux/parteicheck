@@ -535,12 +535,23 @@ def run(out):
     reden = collections.defaultdict(list)
     rd = ROOT / 'src/site/data/reden'
     for f in sorted(rd.glob('*.json')) if rd.exists() else []:
-        if f.stem in ('meta', 'personen'):
+        if f.stem in ('meta', 'personen', 'statistik', 'begruendungen'):
             continue
         for x in json.load(open(f, encoding='utf-8')):
             k = R.find(x['name']) or R.find(x['name'], fuzzy=True)
             if k:
                 reden[k].append((f.stem, x))
+    # Redestatistik (reden_import.py, alle Wortmeldungen im Plenum ab 2004 aus dem Chamberblietchen): je Jahr [Anzahl, Wörter]
+    reden_jahr = collections.defaultdict(dict)
+    try:
+        for n, s in json.load(open(rd / 'statistik.json', encoding='utf-8')).get('personen', {}).items():
+            k = R.find(n) or R.find(n, fuzzy=True)
+            if k:
+                for y, c in s.get('j', {}).items():
+                    a0 = reden_jahr[k].get(y, [0, 0])
+                    reden_jahr[k][y] = [a0[0] + c, a0[1] + s.get('w', {}).get(y, 0)]
+    except Exception as e:
+        print('Redestatistik übersprungen:', repr(e)[:120])
 
     log('QP/Motionen/Reden zugeordnet')
     # Welche schriftlichen Fragen haben einen Volltext (qp_texte.py)? Nur dann zeigt die Seite den Knopf „Text“.
@@ -681,6 +692,7 @@ def run(out):
             'berichte': sorted(berichte.get(k, []), reverse=True),
             'wortmeldungen': sorted(wort.get(k, {}).values(), reverse=True),
             'reden': [[x['datum'], t, x['auszug'][:420], x['pdf']] for t, x in sorted(reden.get(k, []), key=lambda r: r[1]['datum'], reverse=True)],
+            'reden_jahr': dict(sorted(reden_jahr.get(k, {}).items())),
             'finanzen': {'erklaerungen': [dict(e, auszug={k2: v for k2, v in fin[e['url']].items() if not k2.startswith('_')}) if e['url'] in fin else e for e in cp.get('erklaerungen', [])], 'taetigkeiten_aktuell': cp.get('nebentaetigkeiten_aktuell', []),
                          'taetigkeiten_frueher': cp.get('nebentaetigkeiten_frueher', []), 'abgerufen': cp.get('abgerufen', '')},
         }

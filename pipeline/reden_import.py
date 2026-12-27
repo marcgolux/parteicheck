@@ -186,6 +186,19 @@ def main():
     for r in reden:
         if not r['partei'] and pmap.get(r['name']):
             r['partei'] = pmap[r['name']].most_common(1)[0][0]
+    # Redestatistik je Person und Jahr (alle Wortmeldungen ab 200 Zeichen, ohne Sitzungsleitung): Anzahl und Wörter
+    stat = collections.defaultdict(lambda: {'partei': '', 'j': collections.Counter(), 'w': collections.Counter()})
+    for r in reden:
+        if not r['datum'] or len(r['text']) < 200 or r['rolle'].lower().startswith(('président', 'presidente', 'présidente')):
+            continue
+        s = stat[r['name']]
+        s['partei'] = s['partei'] or r['partei'] or ''
+        s['j'][r['datum'][:4]] += 1
+        s['w'][r['datum'][:4]] += len(r['text'].split())
+    json.dump({'stand': datetime.date.today().isoformat(), 'regel': 'Wortmeldungen ab 200 Zeichen, ohne Sitzungsleitung',
+               'personen': {n: {'partei': s['partei'], 'j': dict(sorted(s['j'].items())), 'w': dict(sorted(s['w'].items()))} for n, s in sorted(stat.items())}},
+              open(OUT / 'statistik.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('Redestatistik:', len(stat), 'Personen', flush=True)
     themen = collections.defaultdict(list)
     for r in reden:
         if not r['partei'] or not r['datum'] or len(r['text']) < 400 or r['rolle'].lower().startswith(('président', 'presidente', 'présidente')):

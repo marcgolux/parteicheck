@@ -161,5 +161,7 @@
  "ab_art_PRCONS": "révision constitutionnelle",
  "ab_art_DO": "débat d'orientation",
  "ab_art_RAC": "rapport d'activité",
- "ab_art_CSI": "comptes de la Chambre"
+ "ab_art_CSI": "comptes de la Chambre",
+ "ab_reden_year": "Interventions en séance plénière par année",
+ "ab_reden_year_note": "Au total environ {w} mots. Sont comptées toutes les interventions d'au moins 200 caractères dans le compte rendu, sans la présidence de séance. La Chambre publie le recueil avec retard, actuellement jusqu'en juillet 2024."
 }

@@ -161,5 +161,7 @@
  "ab_art_PRCONS": "Verfassungsänderung",
  "ab_art_DO": "Orientierungsdebatte",
  "ab_art_RAC": "Tätigkeitsbericht",
- "ab_art_CSI": "Konten der Chamber"
+ "ab_art_CSI": "Konten der Chamber",
+ "ab_reden_year": "Reden im Plenum je Jahr",
+ "ab_reden_year_note": "Zusammen etwa {w} Wörter. Gezählt sind alle Wortmeldungen ab 200 Zeichen im Chamberblietchen, ohne Sitzungsleitung. Die Chamber veröffentlicht den Sammelband mit Verzug, derzeit bis Juli 2024."
 }
