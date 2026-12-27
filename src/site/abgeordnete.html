@@ -322,6 +322,9 @@ function legView(p, l, box) {
   const qpY = {}; p.fragen.filter(q => legOf(q[1]) === l).forEach(q => qpY[q[1].slice(0, 4)] = (qpY[q[1].slice(0, 4)] || 0) + 1);
   if (Object.keys(qpY).length) charts.append(h('div', {class: 'panel'}, h('b', {}, tx('ab_qp_year')), bars(Object.entries(qpY).sort(), pcol(pa))));
   if (yrs.length > 1) charts.append(h('div', {class: 'panel'}, h('b', {}, tx('ab_pres_year')), bars(yrs.map(y => { const o = p.praesenz_jahr[y]; const t = Object.values(o).reduce((a, b) => a + b, 0); return [y, pct(o.PRESENT || 0, t)]; }), 'var(--ja)', '%', 100)));
+  const rjY = Object.entries(p.reden_jahr || {}).filter(([y]) => { const li = legInfo(l); return li && +y >= li.von && +y <= li.bis; }).sort();
+  if (rjY.length) charts.append(h('div', {class: 'panel'}, h('b', {}, tx('ab_reden_year')), bars(rjY.map(([y, v]) => [y, v[0]]), pcol(pa)),
+    h('p', {class: 'note'}, tx('ab_reden_year_note', {w: NF.format(rjY.reduce((s, [, v]) => s + v[1], 0))}))));
   if (!A && !PZ) charts.append(h('div', {class: 'panel note'}, tx('ab_no_votes_data', {s: VSTART()})));
   const qs = p.fragen.filter(q => legOf(q[1]) === l), ms = p.motionen.filter(m => legOf(m[0]) === l), rs = p.reden.filter(r => legOf(r[0]) === l);
   const vs = p.abstimmungen.filter(v => legOf(v[0]) === l);
