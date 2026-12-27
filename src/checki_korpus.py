@@ -154,7 +154,7 @@ def build(src, out, d):
 
     # Reden (Auszüge aus dem Chamberblietchen)
     for f in sorted((data / 'reden').glob('*.json')) if (data / 'reden').exists() else []:
-        if f.stem in ('meta', 'personen'):
+        if f.stem in ('meta', 'personen', 'statistik', 'begruendungen'):
             continue
         for r in _load(f) or []:
             add('rede', r.get('partei'), r.get('datum'), f"{r.get('auszug', '')} {r.get('name', '')} {themen.get(f.stem, {}).get('name', '')}",
