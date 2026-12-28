@@ -35,8 +35,9 @@ h2{font-weight:800;font-size:1.2rem;margin:1.4em 0 .4em}
 .filter input[type=search]{min-width:240px;flex:1}
 .anz{color:var(--mute);font-size:.88rem;margin:6px 0}
 .fall{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c5);border-radius:10px;padding:10px 12px;margin:10px 0;overflow-wrap:anywhere}
-.fall.gleich,.fall.ganz{border-left-color:var(--c1)}
-.fall.minister{border-left-color:var(--c2)}
+.fall.gleich{border-left-color:var(--c1)}
+.fall.stand{border-left-color:var(--c2)}
+.fall.nachfrage{border-left-color:var(--c3)}
 .badge{display:inline-block;font-size:.72rem;font-weight:700;border-radius:5px;padding:1px 6px;line-height:1.4;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
 .badge.stark{border-color:var(--acc);color:var(--acc)}
 .kopf{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:.8rem;color:var(--mute);align-items:center}
@@ -47,7 +48,8 @@ h2{font-weight:800;font-size:1.2rem;margin:1.4em 0 .4em}
 .fr .rolle{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);font-weight:700}
 .pt{display:inline-block;border-radius:4px;padding:0 5px;font-size:.74rem;font-weight:700;color:#fff}
 blockquote{margin:8px 0;padding:4px 12px;border-left:3px solid var(--acc);font-size:.9rem}
-blockquote small{display:block;color:var(--mute)}
+blockquote p{margin:2px 0}
+blockquote b{font-size:.78rem;color:var(--mute)}
 .fall details summary{cursor:pointer;color:var(--acc);font-size:.86rem}
 .txt{font-size:.88rem;white-space:pre-line}
 .txt h4{margin:8px 0 2px;font-size:.85rem}
@@ -56,6 +58,8 @@ blockquote small{display:block;color:var(--mute)}
 .regel{border-left:4px solid var(--acc);max-width:900px;margin:12px 0}
 .regel p{margin:.3em 0}
 .tab{overflow-x:auto}
+.hoch{max-height:360px;overflow-y:auto}
+.hoch th{position:sticky;top:0;background:var(--card)}
 table{border-collapse:collapse;width:100%;font-size:.9rem}
 th,td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 th:first-child,td:first-child{text-align:left}
@@ -66,7 +70,7 @@ tr.pir td{background:var(--pir);font-weight:700}
 .regeln summary{cursor:pointer;font-weight:700;color:var(--ink)}
 .regeln ul{margin:.4em 0 .2em 1.1em;padding:0}
 .zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
-@media (max-width:860px){.zwei{grid-template-columns:1fr}}
+@media (max-width:860px){.zwei{grid-template-columns:minmax(0,1fr)}}
 .hinweis{font-size:.85rem;color:var(--mute)}
 footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
 footer a{color:var(--mute)}
@@ -89,8 +93,9 @@ footer a{color:var(--mute)}
 <p class="hinweis" style="max-width:900px">{{t:df_limit}}</p>
 <div class="zwei">
 <section class="box"><h2 style="margin-top:0">{{t:df_party_h}}</h2><div class="tab" id="parteien"></div><p class="hinweis">{{t:df_party_note}}</p></section>
-<section class="box"><h2 style="margin-top:0">{{t:df_leg_h}}</h2><div class="tab" id="legs"></div><p class="hinweis">{{t:df_leg_note}}</p></section>
+<section class="box"><h2 style="margin-top:0">{{t:df_abg_h}}</h2><div class="tab hoch" id="abg" tabindex="0" role="region" aria-label="{{t:df_abg_h}}"></div><p class="hinweis">{{t:df_abg_note}}</p></section>
 </div>
+<section class="box" style="margin-top:14px"><h2 style="margin-top:0">{{t:df_leg_h}}</h2><div class="tab" id="legs"></div><p class="hinweis">{{t:df_leg_note}}</p></section>
 <h2>{{t:df_list_h}}</h2>
 <div class="filter">
 <input type="search" id="suche" placeholder="{{t:df_search}}" aria-label="{{t:df_search}}" autocomplete="off">
@@ -98,13 +103,13 @@ footer a{color:var(--mute)}
 <label>{{t:df_wer}} <select id="wer"><option value="">{{t:df_all}}</option><option value="1">{{t:df_wer_andere}}</option><option value="0">{{t:df_wer_selbe}}</option></select></label>
 <label>{{t:df_partei}} <select id="partei"></select></label>
 <label>{{t:df_leg}} <select id="leg"></select></label>
-<label>{{t:df_sort}} <select id="sort"><option value="s">{{t:df_sort_s}}</option><option value="d">{{t:df_sort_d}}</option><option value="t">{{t:df_sort_t}}</option></select></label>
+<label>{{t:df_sort}} <select id="sort"><option value="d">{{t:df_sort_d}}</option><option value="t">{{t:df_sort_t}}</option></select></label>
 </div>
 <p class="anz" id="anz"></p>
 <div id="liste"></div>
 <button type="button" class="mehr" id="mehr" hidden></button>
 <details class="regeln"><summary>{{t:df_how_h}}</summary><ul>
-<li>{{t:df_how_1}}</li><li>{{t:df_how_2}}</li><li>{{t:df_how_3}}</li><li>{{t:df_how_4}}</li><li>{{t:df_how_5}}</li><li>{{t:df_how_6}}</li></ul></details>
+<li>{{t:df_how_1}}</li><li>{{t:df_how_2}}</li><li>{{t:df_how_3}}</li><li>{{t:df_how_4}}</li><li>{{t:df_how_5}}</li><li>{{t:df_how_6}}</li><li>{{t:df_how_7}}</li></ul></details>
 </main>
 <footer id="fuss"></footer>
 <script>
@@ -135,36 +140,34 @@ const $ = id => document.getElementById(id);
 const PT = {}; (S.parteien || []).forEach(p => PT[p.id] = p);
 const TXT = {};
 let D = null, ROWS = [], SHOWN = 25;
-const FIL = {art: 'text', wer: '', partei: '', leg: '', q: '', sort: 's'};
-// Belegstärke: wortgleich oder „schon beantwortet“ zuerst, dann Verweise auf Teile, dann reine Titelgleichheit
-const klasse = f => f.art === 'gleich' ? 'gleich' : f.art === 'titel' ? 'titel' : f.u === 'ganz' ? 'ganz' : 'minister';
-const RANG = {gleich: 0, ganz: 0, minister: 1, titel: 2};
-const mitText = f => f.art !== 'titel';
+const FIL = {art: 'gleich', wer: '', partei: '', leg: '', q: '', sort: 'd'};
+const ARTEN = ['gleich', 'stand', 'nachfrage'];     // aus dem Vergleich der Texte; „titel“ zählt nirgends mit
+const zahl = (fs, a) => fs.filter(f => f.art === a).length;
 
 function kacheln() {
-  const t = ROWS.filter(mitText), sum = Object.values(D.basis).reduce((a, b) => a + b, 0);
-  const k = (n, x) => h('div', {class: 'kachel'}, h('b', {}, n), h('span', {}, x));
+  const sum = Object.values(D.basis).reduce((a, b) => a + b, 0), g = ROWS.filter(f => f.art === 'gleich');
+  const k = (n, x) => h('div', {class: 'kachel'}, h('b', {}, NF.format(n)), h('span', {}, x));
   setKids($('kacheln'),
-    k(NF.format(t.length), tx('df_k_all', {n: NF.format(sum), p: PZ.format(100 * t.length / sum), v: D.text_von.slice(0, 4), b: dt(D.text_bis)})),
-    k(NF.format(t.filter(f => klasse(f) !== 'minister').length), tx('df_k_stark')),
-    k(NF.format(t.filter(f => f.andere).length), tx('df_k_andere')),
-    k(NF.format(ROWS.length - t.length), tx('df_k_titel', {b: dt(D.titel_bis)})));
+    k(g.length, tx('df_k_gleich', {n: NF.format(sum), p: PZ.format(100 * g.length / sum), v: dt(D.text_von), b: dt(D.text_bis)})),
+    k(g.filter(f => f.andere).length, tx('df_k_andere', {n: NF.format(g.filter(f => !f.andere).length)})),
+    k(zahl(ROWS, 'stand'), tx('df_k_stand')),
+    k(zahl(ROWS, 'nachfrage'), tx('df_k_nachfrage')));
+}
+
+// Zeilen: [Name, Fälle, Grundgesamtheit, hervorgehoben]
+function tabelle(id, kopf, zeilen) {
+  setKids($(id), h('table', {}, h('thead', {}, h('tr', {}, [kopf, ...ARTEN.map(a => tx('df_c_' + a)), tx('df_c_basis'), tx('df_c_anteil')].map(x => h('th', {scope: 'col'}, x)))),
+    h('tbody', {}, zeilen.map(([n, fs, b, pir]) => h('tr', {class: pir ? 'pir' : null}, h('td', {}, n), ARTEN.map(a => h('td', {}, NF.format(zahl(fs, a)))),
+      h('td', {}, NF.format(b)), h('td', {}, PZ.format(100 * zahl(fs, 'gleich') / b) + ' %'))))));
 }
 
 function tabellen() {
-  const t = ROWS.filter(mitText);
-  const kopf = c => h('tr', {}, c.map(x => h('th', {scope: 'col'}, x)));
   const legs = Object.keys(D.basis).sort().reverse();
-  setKids($('parteien'), h('table', {}, h('thead', {}, kopf([tx('df_partei'), tx('df_c_faelle'), tx('df_c_basis'), tx('df_c_anteil')])),
-    h('tbody', {}, (S.parteien || []).map(p => {
-      const n = t.filter(f => f.p.includes(p.id)).length, b = legs.reduce((a, l) => a + ((D.basis_partei[l] || {})[p.id] || 0), 0);
-      return b ? h('tr', {class: p.id === 'piraten' ? 'pir' : null}, h('td', {}, p.name), h('td', {}, NF.format(n)), h('td', {}, NF.format(b)), h('td', {}, PZ.format(100 * n / b) + ' %')) : null;
-    }))));
-  setKids($('legs'), h('table', {}, h('thead', {}, kopf([tx('df_leg'), tx('df_c_faelle'), tx('df_c_basis'), tx('df_c_anteil')])),
-    h('tbody', {}, legs.map(l => {
-      const n = t.filter(f => f.l === l).length;
-      return h('tr', {}, h('td', {}, l), h('td', {}, NF.format(n)), h('td', {}, NF.format(D.basis[l])), h('td', {}, PZ.format(100 * n / D.basis[l]) + ' %'));
-    }))));
+  tabelle('parteien', tx('df_partei'), (S.parteien || []).map(p => [p.name, ROWS.filter(f => f.p.includes(p.id)), legs.reduce((a, l) => a + ((D.basis_partei[l] || {})[p.id] || 0), 0), p.id === 'piraten']).filter(z => z[2]));
+  tabelle('legs', tx('df_leg'), legs.map(l => [l, ROWS.filter(f => f.l === l), D.basis[l]]));
+  const abg = Object.entries(D.basis_abg).map(([n, [p, b]]) => [[n, ' ', ptb(p)], ROWS.filter(f => f.von.includes(n)), b, p === 'piraten', n]).filter(z => zahl(z[1], 'gleich') + zahl(z[1], 'stand'));
+  abg.sort((a, b) => b[3] - a[3] || zahl(b[1], 'gleich') - zahl(a[1], 'gleich') || zahl(b[1], 'stand') - zahl(a[1], 'stand') || a[4].localeCompare(b[4]));
+  tabelle('abg', tx('df_c_abg'), abg);
 }
 
 const ptb = p => PT[p] ? h('span', {class: 'pt', style: 'background:' + PT[p].farbe}, PT[p].name) : null;
@@ -183,12 +186,17 @@ async function text(f) {
   return (await TXT[f.b])[String(f.nr)];
 }
 
+const roh = x => x.replace(/^\s*(\d+|[a-z])\s?[.)]\s*/, '');     // Nummer der Teilfrage weglassen
+function stellen(v, f) {
+  return (v.tf || []).slice(0, 2).map(([neu, alt]) => h('blockquote', {}, h('p', {}, h('b', {}, 'n° ' + v.nr + ': '), roh(alt)), h('p', {}, h('b', {}, 'n° ' + f.nr + ': '), roh(neu))));
+}
+
 function karte(f) {
-  const kl = klasse(f), v0 = f.vor[0];
-  const kids = [h('div', {class: 'kopf'}, h('span', {class: 'badge' + (RANG[kl] ? '' : ' stark')}, tx('df_a_' + kl)), f.g ? h('span', {class: 'badge'}, tx('df_g_' + f.g)) : null,
-    h('span', {class: 'badge'}, tx('df_b_von', {v: tx(f.andere ? 'df_wer_andere' : 'df_wer_selbe')})), h('span', {}, tx(v0.tage === 1 ? 'df_tag' : 'df_tage', {n: v0.tage})), f.s ? h('span', {}, tx('df_selbst')) : null)];
+  const v0 = f.vor[0], b = (x, stark) => h('span', {class: 'badge' + (stark ? ' stark' : '')}, x);
+  const kids = [h('div', {class: 'kopf'}, b(tx('df_a_' + f.art), f.art === 'gleich'), b(tx(f.andere ? 'df_b_andere' : 'df_b_selbe')), v0.auto ? b(tx('df_auto')) : null,
+    h('span', {}, tx(v0.tage === 1 ? 'df_tag' : 'df_tage', {n: v0.tage})), v0.nennt && f.art !== 'nachfrage' ? h('span', {}, tx('df_selbst')) : null, v0.mv ? h('span', {}, tx('df_mv')) : null)];
   kids.push(h('div', {class: 'reihe'}, h('div', {style: 'display:grid;gap:8px'}, f.vor.map(v => frage(v, tx('df_frueher')))), frage(f, tx('df_spaeter'))));
-  (f.z || []).slice(0, 2).forEach(z => kids.push(h('blockquote', {}, '„' + z + '“', h('small', {}, tx('df_zitat', {n: f.nr})))));
+  kids.push(f.vor.flatMap(v => stellen(v, f)).slice(0, 3));
   if (f.b && f.vor.some(v => v.b)) {
     const box = h('div', {class: 'reihe'}, tx('loading'));
     const det = h('details', {}, h('summary', {}, tx('df_texte')), box);
@@ -199,11 +207,11 @@ function karte(f) {
     });
     kids.push(det);
   }
-  return h('article', {class: 'fall ' + kl, id: f.id}, kids);
+  return h('article', {class: 'fall ' + f.art, id: f.id}, kids);
 }
 
 function passt(f) {
-  if (FIL.art === 'text' ? !mitText(f) : FIL.art === 'stark' ? RANG[klasse(f)] : FIL.art && klasse(f) !== FIL.art) return false;
+  if (FIL.art && f.art !== FIL.art) return false;
   if (FIL.wer !== '' && String(f.andere) !== FIL.wer) return false;
   if (FIL.partei && !f.p.includes(FIL.partei)) return false;
   if (FIL.leg && f.l !== FIL.leg) return false;
@@ -213,7 +221,7 @@ function passt(f) {
 function liste(neu) {
   if (neu) SHOWN = 25;
   const rs = ROWS.filter(passt), neuer = (a, b) => b.d.localeCompare(a.d) || b.nr - a.nr;
-  rs.sort(FIL.sort === 'd' ? neuer : FIL.sort === 't' ? (a, b) => a.vor[0].tage - b.vor[0].tage || neuer(a, b) : (a, b) => RANG[klasse(a)] - RANG[klasse(b)] || neuer(a, b));
+  rs.sort(FIL.sort === 't' ? (a, b) => a.vor[0].tage - b.vor[0].tage || neuer(a, b) : neuer);
   setKids($('anz'), tx('df_count', {n: NF.format(rs.length), a: NF.format(ROWS.length)}));
   setKids($('liste'), rs.slice(0, SHOWN).map(karte));
   const m = $('mehr'); m.hidden = rs.length <= SHOWN; m.textContent = tx('df_more', {n: NF.format(Math.min(25, rs.length - SHOWN))});
@@ -221,7 +229,7 @@ function liste(neu) {
 
 function selects() {
   const o = (v, t) => h('option', {value: v}, t);
-  setKids($('art'), o('text', tx('df_f_text')), o('stark', tx('df_f_stark')), ['gleich', 'ganz', 'minister', 'titel'].map(a => o(a, tx('df_a_' + a))), o('', tx('df_all')));
+  setKids($('art'), [...ARTEN, 'titel'].map(a => o(a, tx('df_a_' + a))), o('', tx('df_all')));
   setKids($('partei'), o('', tx('df_all')), (S.parteien || []).filter(p => ROWS.some(f => f.p.includes(p.id))).map(p => o(p.id, p.name)));
   setKids($('leg'), o('', tx('df_all')), [...new Set(ROWS.map(f => f.l))].sort().reverse().map(l => o(l, l)));
   for (const id of ['art', 'wer', 'partei', 'leg', 'sort']) { $(id).value = FIL[id]; $(id).addEventListener('change', e => { FIL[id] = e.target.value; liste(true); }); }
@@ -230,7 +238,7 @@ function selects() {
 $('mehr').addEventListener('click', () => { SHOWN += 25; liste(false); });
 let sT; $('suche').addEventListener('input', e => { clearTimeout(sT); sT = setTimeout(() => { FIL.q = e.target.value.trim(); liste(true); }, 200); });
 
-fetch('../data/doppelt/fragen.json').then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
+fetch('../data/chd/doppelte_fragen.json').then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
   if (!d) { setKids($('kacheln'), h('div', {class: 'kachel'}, h('span', {}, tx('df_nodata')))); return; }
   D = d; ROWS = d.faelle;
   ROWS.forEach(f => { f.id = 'f' + f.l.slice(0, 4) + '-' + f.nr; f.n = norm([f, ...f.vor].map(q => q.nr + ' ' + q.t + ' ' + q.von.join(' ')).join(' ')); });
