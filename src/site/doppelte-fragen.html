@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{t:df_title}} – Parteicheck</title>
+<meta name="description" content="{{t:df_meta}}">
+<link href="/fonts/libre-franklin.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4effb,#15101d);--card:light-dark(#fdfbff,#211a2c);--ink:light-dark(#1d1330,#efe9f7);--mute:light-dark(#5b5070,#b3a8c6);--line:light-dark(#ddd2ef,#3a2e4d);--acc:light-dark(#482a7a,#c4a8f0);--pir:light-dark(#efe6fb,#2f2342);--hd:#482a7a;--ok:light-dark(#1d6b35,#8fd6a3);--bad:light-dark(#a1262b,#ff9a9a);--c1:#7a3fc4;--c2:#4f8fd6;--c3:#b9a7d3;--c4:#d98a8a;--c5:#c9c2d4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif}
+header{background:var(--hd);color:#fff;padding:18px 20px}
+header .in{max-width:1180px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header img{height:44px;width:auto;background:#fff;border-radius:6px;padding:3px}
+header img.pir{height:20px;padding:1px;border-radius:50%;vertical-align:-5px;margin-right:6px}
+header img.chd{height:52px;background:none;padding:0;border-radius:0}
+header a{color:#fff}
+header nav.main{margin-left:auto;display:flex;gap:14px;font-weight:600;flex-wrap:wrap}
+main{max-width:1180px;margin:0 auto;padding:20px}
+h1{font-weight:800;font-size:clamp(1.6rem,3.5vw,2.4rem);line-height:1.15;margin:.2em 0 .3em}
+h2{font-weight:800;font-size:1.2rem;margin:1.4em 0 .4em}
+.lead{max-width:860px;color:var(--mute);margin:0 0 14px}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.kachel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.kachel b{display:block;font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--acc)}
+.kachel span{font-size:.85rem;color:var(--mute)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.box svg{width:100%;height:auto;display:block}
+.box svg text{fill:var(--mute);font-size:11px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;color:var(--mute);margin-top:6px}
+.chip{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.filter{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0;font-size:.9rem}
+.filter select,.filter input{font:inherit;font-size:.9rem;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:34px}
+.filter input[type=search]{min-width:240px;flex:1}
+.anz{color:var(--mute);font-size:.88rem;margin:6px 0}
+.fall{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c5);border-radius:10px;padding:10px 12px;margin:10px 0;overflow-wrap:anywhere}
+.fall.gleich,.fall.ganz{border-left-color:var(--c1)}
+.fall.minister{border-left-color:var(--c2)}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;border-radius:5px;padding:1px 6px;line-height:1.4;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+.badge.stark{border-color:var(--acc);color:var(--acc)}
+.kopf{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:.8rem;color:var(--mute);align-items:center}
+.reihe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+@media (max-width:700px){.reihe{grid-template-columns:1fr}}
+.fr{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);font-size:.9rem}
+.fr h3{font-size:.95rem;margin:2px 0;line-height:1.3}
+.fr .rolle{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);font-weight:700}
+.pt{display:inline-block;border-radius:4px;padding:0 5px;font-size:.74rem;font-weight:700;color:#fff}
+blockquote{margin:8px 0;padding:4px 12px;border-left:3px solid var(--acc);font-size:.9rem}
+blockquote small{display:block;color:var(--mute)}
+.fall details summary{cursor:pointer;color:var(--acc);font-size:.86rem}
+.txt{font-size:.88rem;white-space:pre-line}
+.txt h4{margin:8px 0 2px;font-size:.85rem}
+.lk a,.hinweis a{color:var(--acc)}
+.lk{font-size:.8rem;margin-top:4px}
+.regel{border-left:4px solid var(--acc);max-width:900px;margin:12px 0}
+.regel p{margin:.3em 0}
+.tab{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{font-size:.8rem;color:var(--mute)}
+tr.pir td{background:var(--pir);font-weight:700}
+.mehr{font:inherit;border:1px solid var(--acc);background:var(--card);color:var(--acc);border-radius:8px;padding:8px 16px;cursor:pointer;font-weight:700;margin:8px 0}
+.regeln{font-size:.92rem;color:var(--mute);max-width:900px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:14px 0}
+.regeln summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.regeln ul{margin:.4em 0 .2em 1.1em;padding:0}
+.zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+@media (max-width:860px){.zwei{grid-template-columns:1fr}}
+.hinweis{font-size:.85rem;color:var(--mute)}
+footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a href="{{link:index.html}}"><img class="chd" src="../chamber.svg" alt="parteicheck.lu – Chambre des Députés"></a>
+<div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem"><img class="pir" src="../logo.png" alt="Sensibilité Politique Piraten" title="Sensibilité Politique Piraten">{{t:df_title}}</div></div>
+<nav class="main"><a href="{{link:index.html}}">{{t:df_nav_start}}</a>{{ifpage:abgeordnete.html}}<a href="{{link:abgeordnete.html}}">{{t:ab_nav}}</a>{{/ifpage}}<a href="{{link:doppelte-fragen.html}}" aria-current="page">{{t:nav_doppelt}}</a>{{ifpage:petitionen.html}}<a href="{{link:petitionen.html}}">{{t:nav_petitionen}}</a>{{/ifpage}}{{ifpage:agenda.html}}<a href="{{link:agenda.html}}">{{t:nav_agenda}}</a>{{/ifpage}}{{ifpage:presse.html}}<a href="{{link:presse.html}}">{{t:nav_presse}}</a>{{/ifpage}}</nav>
+{{langswitch}}
+</div></header>
+<main>
+<h1>{{t:df_h1}}</h1>
+<p class="lead">{{t:df_lead}}</p>
+<div class="box regel"><p><b>{{t:df_rule_h}}</b></p>
+<p lang="fr">« Une question, à laquelle le Ministre compétent a fourni une réponse, ne peut être représentée dans les mêmes conditions au cours de la même législature, avant l’expiration d’un délai de douze mois à compter de la réponse ministérielle. »</p>
+<p class="hinweis">{{t:df_rule_src}} <a href="https://www.chd.lu/sites/default/files/2025-09/reglement-chd-15-09-2025.pdf" target="_blank" rel="noopener">{{t:df_rule_link}} ↗</a></p></div>
+<div class="kacheln" id="kacheln" aria-live="polite"><div class="kachel"><span>{{t:loading}}</span></div></div>
+<p class="hinweis" style="max-width:900px">{{t:df_limit}}</p>
+<div class="zwei">
+<section class="box"><h2 style="margin-top:0">{{t:df_party_h}}</h2><div class="tab" id="parteien"></div><p class="hinweis">{{t:df_party_note}}</p></section>
+<section class="box"><h2 style="margin-top:0">{{t:df_leg_h}}</h2><div class="tab" id="legs"></div><p class="hinweis">{{t:df_leg_note}}</p></section>
+</div>
+<h2>{{t:df_list_h}}</h2>
+<div class="filter">
+<input type="search" id="suche" placeholder="{{t:df_search}}" aria-label="{{t:df_search}}" autocomplete="off">
+<label>{{t:df_art}} <select id="art"></select></label>
+<label>{{t:df_wer}} <select id="wer"><option value="">{{t:df_all}}</option><option value="1">{{t:df_wer_andere}}</option><option value="0">{{t:df_wer_selbe}}</option></select></label>
+<label>{{t:df_partei}} <select id="partei"></select></label>
+<label>{{t:df_leg}} <select id="leg"></select></label>
+<label>{{t:df_sort}} <select id="sort"><option value="s">{{t:df_sort_s}}</option><option value="d">{{t:df_sort_d}}</option><option value="t">{{t:df_sort_t}}</option></select></label>
+</div>
+<p class="anz" id="anz"></p>
+<div id="liste"></div>
+<button type="button" class="mehr" id="mehr" hidden></button>
+<details class="regeln"><summary>{{t:df_how_h}}</summary><ul>
+<li>{{t:df_how_1}}</li><li>{{t:df_how_2}}</li><li>{{t:df_how_3}}</li><li>{{t:df_how_4}}</li><li>{{t:df_how_5}}</li><li>{{t:df_how_6}}</li></ul></details>
+</main>
+<footer id="fuss"></footer>
+<script>
+const T = /*I18N*/null;
+const S = /*STAMM*/null;
+const LANG = document.documentElement.lang;
+/* Sicherheit: kein innerHTML. DOM nur über h()/s(), Fremddaten (Titel, Texte, Vereinsnamen) nur als Textknoten. */
+const tx = (k, o = {}) => String(T[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => o[x] ?? '');
+const safeUrl = u => /^https?:\/\/[^\s"'<>]+$/i.test(String(u ?? '').trim()) ? String(u).trim() : null;
+function setKids(el, ...kids) { el.replaceChildren(...kids.flat(9).filter(c => c != null && c !== false)); }
+function h(tag, a, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(a || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'href') { const u = /^(#|\.\.\/|\/(?!\/))[\w\/.#%-]*$/.test(String(v)) ? v : safeUrl(v); if (u) e.setAttribute('href', u); }
+    else if (k === 'style') e.style.cssText = v;
+    else if (k === 'click') e.addEventListener('click', v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat(9)) if (c != null && c !== false) e.append(c instanceof Node ? c : String(c));
+  return e;
+}
+const norm = x => String(x || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const NF = new Intl.NumberFormat(LANG === 'fr' ? 'fr-FR' : 'de-DE');
+const PZ = new Intl.NumberFormat(LANG === 'fr' ? 'fr-FR' : 'de-DE', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const dt = d => d ? String(d).slice(0, 10).split('-').reverse().join('.') : '';
+const $ = id => document.getElementById(id);
+const PT = {}; (S.parteien || []).forEach(p => PT[p.id] = p);
+const TXT = {};
+let D = null, ROWS = [], SHOWN = 25;
+const FIL = {art: 'text', wer: '', partei: '', leg: '', q: '', sort: 's'};
+// Belegstärke: wortgleich oder „schon beantwortet“ zuerst, dann Verweise auf Teile, dann reine Titelgleichheit
+const klasse = f => f.art === 'gleich' ? 'gleich' : f.art === 'titel' ? 'titel' : f.u === 'ganz' ? 'ganz' : 'minister';
+const RANG = {gleich: 0, ganz: 0, minister: 1, titel: 2};
+const mitText = f => f.art !== 'titel';
+
+function kacheln() {
+  const t = ROWS.filter(mitText), sum = Object.values(D.basis).reduce((a, b) => a + b, 0);
+  const k = (n, x) => h('div', {class: 'kachel'}, h('b', {}, n), h('span', {}, x));
+  setKids($('kacheln'),
+    k(NF.format(t.length), tx('df_k_all', {n: NF.format(sum), p: PZ.format(100 * t.length / sum), v: D.text_von.slice(0, 4), b: dt(D.text_bis)})),
+    k(NF.format(t.filter(f => klasse(f) !== 'minister').length), tx('df_k_stark')),
+    k(NF.format(t.filter(f => f.andere).length), tx('df_k_andere')),
+    k(NF.format(ROWS.length - t.length), tx('df_k_titel', {b: dt(D.titel_bis)})));
+}
+
+function tabellen() {
+  const t = ROWS.filter(mitText);
+  const kopf = c => h('tr', {}, c.map(x => h('th', {scope: 'col'}, x)));
+  const legs = Object.keys(D.basis).sort().reverse();
+  setKids($('parteien'), h('table', {}, h('thead', {}, kopf([tx('df_partei'), tx('df_c_faelle'), tx('df_c_basis'), tx('df_c_anteil')])),
+    h('tbody', {}, (S.parteien || []).map(p => {
+      const n = t.filter(f => f.p.includes(p.id)).length, b = legs.reduce((a, l) => a + ((D.basis_partei[l] || {})[p.id] || 0), 0);
+      return b ? h('tr', {class: p.id === 'piraten' ? 'pir' : null}, h('td', {}, p.name), h('td', {}, NF.format(n)), h('td', {}, NF.format(b)), h('td', {}, PZ.format(100 * n / b) + ' %')) : null;
+    }))));
+  setKids($('legs'), h('table', {}, h('thead', {}, kopf([tx('df_leg'), tx('df_c_faelle'), tx('df_c_basis'), tx('df_c_anteil')])),
+    h('tbody', {}, legs.map(l => {
+      const n = t.filter(f => f.l === l).length;
+      return h('tr', {}, h('td', {}, l), h('td', {}, NF.format(n)), h('td', {}, NF.format(D.basis[l])), h('td', {}, PZ.format(100 * n / D.basis[l]) + ' %'));
+    }))));
+}
+
+const ptb = p => PT[p] ? h('span', {class: 'pt', style: 'background:' + PT[p].farbe}, PT[p].name) : null;
+const farbe = f => [...new Set(f.p.filter(Boolean))].map(ptb);
+
+function frage(f, rolle) {
+  return h('div', {class: 'fr'}, h('div', {class: 'rolle'}, rolle), h('h3', {}, 'n° ' + f.nr + ' · ' + f.t),
+    h('div', {class: 'kopf'}, f.von.join(', '), farbe(f)),
+    h('div', {class: 'kopf'}, tx('df_eingereicht', {d: dt(f.d)}), ' · ', tx('df_beantwortet', {d: dt(f.a)}), f.an.length ? ' · ' + tx('df_an', {v: f.an.join(', ')}) : null),
+    f.pq || f.pa ? h('div', {class: 'lk'}, f.pq ? h('a', {href: f.pq, target: '_blank', rel: 'noopener'}, tx('df_pdf_q') + ' ↗') : null, f.pq && f.pa ? ' · ' : null, f.pa ? h('a', {href: f.pa, target: '_blank', rel: 'noopener'}, tx('df_pdf_a') + ' ↗') : null) : null);
+}
+
+async function text(f) {
+  if (!f.b) return null;
+  if (!TXT[f.b]) TXT[f.b] = fetch('../data/chd/qp_text/' + f.b + '.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  return (await TXT[f.b])[String(f.nr)];
+}
+
+function karte(f) {
+  const kl = klasse(f), v0 = f.vor[0];
+  const kids = [h('div', {class: 'kopf'}, h('span', {class: 'badge' + (RANG[kl] ? '' : ' stark')}, tx('df_a_' + kl)), f.g ? h('span', {class: 'badge'}, tx('df_g_' + f.g)) : null,
+    h('span', {class: 'badge'}, tx('df_b_von', {v: tx(f.andere ? 'df_wer_andere' : 'df_wer_selbe')})), h('span', {}, tx(v0.tage === 1 ? 'df_tag' : 'df_tage', {n: v0.tage})), f.s ? h('span', {}, tx('df_selbst')) : null)];
+  kids.push(h('div', {class: 'reihe'}, h('div', {style: 'display:grid;gap:8px'}, f.vor.map(v => frage(v, tx('df_frueher')))), frage(f, tx('df_spaeter'))));
+  (f.z || []).slice(0, 2).forEach(z => kids.push(h('blockquote', {}, '„' + z + '“', h('small', {}, tx('df_zitat', {n: f.nr})))));
+  if (f.b && f.vor.some(v => v.b)) {
+    const box = h('div', {class: 'reihe'}, tx('loading'));
+    const det = h('details', {}, h('summary', {}, tx('df_texte')), box);
+    det.addEventListener('toggle', async () => {
+      if (!det.open || det.dataset.ok) return; det.dataset.ok = '1';
+      const sp = async q => { const t = await text(q); return h('div', {class: 'txt'}, h('h4', {}, 'n° ' + q.nr + ' · ' + tx('df_frage')), t ? t.f : tx('df_kein_text'), t ? [h('h4', {}, tx('df_antwort')), t.a] : null); };
+      setKids(box, h('div', {}, await Promise.all(f.vor.map(sp))), await sp(f));
+    });
+    kids.push(det);
+  }
+  return h('article', {class: 'fall ' + kl, id: f.id}, kids);
+}
+
+function passt(f) {
+  if (FIL.art === 'text' ? !mitText(f) : FIL.art === 'stark' ? RANG[klasse(f)] : FIL.art && klasse(f) !== FIL.art) return false;
+  if (FIL.wer !== '' && String(f.andere) !== FIL.wer) return false;
+  if (FIL.partei && !f.p.includes(FIL.partei)) return false;
+  if (FIL.leg && f.l !== FIL.leg) return false;
+  return !FIL.q || norm(FIL.q).split(/\s+/).every(w => f.n.includes(w));
+}
+
+function liste(neu) {
+  if (neu) SHOWN = 25;
+  const rs = ROWS.filter(passt), neuer = (a, b) => b.d.localeCompare(a.d) || b.nr - a.nr;
+  rs.sort(FIL.sort === 'd' ? neuer : FIL.sort === 't' ? (a, b) => a.vor[0].tage - b.vor[0].tage || neuer(a, b) : (a, b) => RANG[klasse(a)] - RANG[klasse(b)] || neuer(a, b));
+  setKids($('anz'), tx('df_count', {n: NF.format(rs.length), a: NF.format(ROWS.length)}));
+  setKids($('liste'), rs.slice(0, SHOWN).map(karte));
+  const m = $('mehr'); m.hidden = rs.length <= SHOWN; m.textContent = tx('df_more', {n: NF.format(Math.min(25, rs.length - SHOWN))});
+}
+
+function selects() {
+  const o = (v, t) => h('option', {value: v}, t);
+  setKids($('art'), o('text', tx('df_f_text')), o('stark', tx('df_f_stark')), ['gleich', 'ganz', 'minister', 'titel'].map(a => o(a, tx('df_a_' + a))), o('', tx('df_all')));
+  setKids($('partei'), o('', tx('df_all')), (S.parteien || []).filter(p => ROWS.some(f => f.p.includes(p.id))).map(p => o(p.id, p.name)));
+  setKids($('leg'), o('', tx('df_all')), [...new Set(ROWS.map(f => f.l))].sort().reverse().map(l => o(l, l)));
+  for (const id of ['art', 'wer', 'partei', 'leg', 'sort']) { $(id).value = FIL[id]; $(id).addEventListener('change', e => { FIL[id] = e.target.value; liste(true); }); }
+}
+
+$('mehr').addEventListener('click', () => { SHOWN += 25; liste(false); });
+let sT; $('suche').addEventListener('input', e => { clearTimeout(sT); sT = setTimeout(() => { FIL.q = e.target.value.trim(); liste(true); }, 200); });
+
+fetch('../data/doppelt/fragen.json').then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
+  if (!d) { setKids($('kacheln'), h('div', {class: 'kachel'}, h('span', {}, tx('df_nodata')))); return; }
+  D = d; ROWS = d.faelle;
+  ROWS.forEach(f => { f.id = 'f' + f.l.slice(0, 4) + '-' + f.nr; f.n = norm([f, ...f.vor].map(q => q.nr + ' ' + q.t + ' ' + q.von.join(' ')).join(' ')); });
+  kacheln(); tabellen(); selects(); liste(true);
+  setKids($('fuss'), h('p', {}, tx('df_foot', {s: dt(D.stand)}), ' ', h('a', {href: 'https://data.public.lu/fr/datasets/liste-des-questions-parlementaires/', target: '_blank', rel: 'noopener'}, 'data.public.lu ↗')), h('p', {}, h('a', {href: '../' + LANG + '/index.html#impressum'}, tx('nav_impressum'))));
+});
+</script>
+</body>
+</html>
