@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doppelte Fragen – Parteicheck</title>
+<meta name="description" content="Wie oft stellen Abgeordnete in der Chamber eine Frage erneut, die schon beantwortet ist? Eigener Textvergleich aller schriftlichen Fragen seit 2018.">
+<link href="/fonts/libre-franklin.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4effb,#15101d);--card:light-dark(#fdfbff,#211a2c);--ink:light-dark(#1d1330,#efe9f7);--mute:light-dark(#5b5070,#b3a8c6);--line:light-dark(#ddd2ef,#3a2e4d);--acc:light-dark(#482a7a,#c4a8f0);--pir:light-dark(#efe6fb,#2f2342);--hd:#482a7a;--ok:light-dark(#1d6b35,#8fd6a3);--bad:light-dark(#a1262b,#ff9a9a);--c1:#7a3fc4;--c2:#4f8fd6;--c3:#b9a7d3;--c4:#d98a8a;--c5:#c9c2d4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif}
+header{background:var(--hd);color:#fff;padding:18px 20px}
+header .in{max-width:1180px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header img{height:44px;width:auto;background:#fff;border-radius:6px;padding:3px}
+header img.pir{height:20px;padding:1px;border-radius:50%;vertical-align:-5px;margin-right:6px}
+header img.chd{height:52px;background:none;padding:0;border-radius:0}
+header a{color:#fff}
+header nav.main{margin-left:auto;display:flex;gap:14px;font-weight:600;flex-wrap:wrap}
+main{max-width:1180px;margin:0 auto;padding:20px}
+h1{font-weight:800;font-size:clamp(1.6rem,3.5vw,2.4rem);line-height:1.15;margin:.2em 0 .3em}
+h2{font-weight:800;font-size:1.2rem;margin:1.4em 0 .4em}
+.lead{max-width:860px;color:var(--mute);margin:0 0 14px}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.kachel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.kachel b{display:block;font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--acc)}
+.kachel span{font-size:.85rem;color:var(--mute)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.box svg{width:100%;height:auto;display:block}
+.box svg text{fill:var(--mute);font-size:11px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;color:var(--mute);margin-top:6px}
+.chip{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.filter{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0;font-size:.9rem}
+.filter select,.filter input{font:inherit;font-size:.9rem;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:34px}
+.filter input[type=search]{min-width:240px;flex:1}
+.anz{color:var(--mute);font-size:.88rem;margin:6px 0}
+.fall{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c5);border-radius:10px;padding:10px 12px;margin:10px 0;overflow-wrap:anywhere}
+.fall.gleich{border-left-color:var(--c1)}
+.fall.stand{border-left-color:var(--c2)}
+.fall.nachfrage{border-left-color:var(--c3)}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;border-radius:5px;padding:1px 6px;line-height:1.4;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+.badge.stark{border-color:var(--acc);color:var(--acc)}
+.kopf{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:.8rem;color:var(--mute);align-items:center}
+.reihe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+@media (max-width:700px){.reihe{grid-template-columns:1fr}}
+.fr{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);font-size:.9rem}
+.fr h3{font-size:.95rem;margin:2px 0;line-height:1.3}
+.fr .rolle{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);font-weight:700}
+.pt{display:inline-block;border-radius:4px;padding:0 5px;font-size:.74rem;font-weight:700;color:#fff}
+blockquote{margin:8px 0;padding:4px 12px;border-left:3px solid var(--acc);font-size:.9rem}
+blockquote p{margin:2px 0}
+blockquote b{font-size:.78rem;color:var(--mute)}
+.fall details summary{cursor:pointer;color:var(--acc);font-size:.86rem}
+.txt{font-size:.88rem;white-space:pre-line}
+.txt h4{margin:8px 0 2px;font-size:.85rem}
+.lk a,.hinweis a{color:var(--acc)}
+.lk{font-size:.8rem;margin-top:4px}
+.regel{border-left:4px solid var(--acc);max-width:900px;margin:12px 0}
+.regel p{margin:.3em 0}
+.tab{overflow-x:auto}
+.hoch{max-height:360px;overflow-y:auto}
+.hoch th{position:sticky;top:0;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{font-size:.8rem;color:var(--mute)}
+tr.pir td{background:var(--pir);font-weight:700}
+.mehr{font:inherit;border:1px solid var(--acc);background:var(--card);color:var(--acc);border-radius:8px;padding:8px 16px;cursor:pointer;font-weight:700;margin:8px 0}
+.regeln{font-size:.92rem;color:var(--mute);max-width:900px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:14px 0}
+.regeln summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.regeln ul{margin:.4em 0 .2em 1.1em;padding:0}
+.zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+@media (max-width:860px){.zwei{grid-template-columns:minmax(0,1fr)}}
+.hinweis{font-size:.85rem;color:var(--mute)}
+footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
+footer a{color:var(--mute)}
+</style>
+<link rel="alternate" hreflang="lb" href="https://parteicheck.lu/lb/doppelte-fragen.html"><link rel="alternate" hreflang="de" href="https://parteicheck.lu/de/doppelte-fragen.html"><link rel="alternate" hreflang="fr" href="https://parteicheck.lu/fr/doppelte-fragen.html">
+<script src="/assets/site.js?v=a425cf5887" defer></script>
+<link rel="stylesheet" href="/checki.css?v=8c1e047d26"><script src="/checki.js?v=70da7b2ff4" defer></script>
+</head>
+<body>
+<header><div class="in">
+<a href="index.html"><img class="chd" src="../chamber.svg" alt="parteicheck.lu – Chambre des Députés"></a>
+<div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem"><img class="pir" src="../logo.png" alt="Sensibilité Politique Piraten" title="Sensibilité Politique Piraten">Doppelte Fragen</div></div>
+<nav class="main"><a href="index.html">Start</a><a href="abgeordnete.html">Abgeordnete</a><a href="doppelte-fragen.html" aria-current="page">Doppelte Fragen</a><a href="petitionen.html">Petitionen</a><a href="agenda.html">Chamber-Kalender</a><a href="presse.html">Presserevue</a></nav>
+<nav class="langsw" aria-label="Sprooch / Sprache / Langue" style="display:flex;gap:6px;margin-top:10px"><a href="../lb/doppelte-fragen.html" hreflang="lb" lang="lb" title="Lëtzebuergesch">LB</a><a href="../de/doppelte-fragen.html" hreflang="de" lang="de" title="Deutsch" aria-current="true">DE</a><a href="../fr/doppelte-fragen.html" hreflang="fr" lang="fr" title="Français">FR</a></nav><style>.langsw a{font:600 13px/1 system-ui,sans-serif;padding:5px 8px;border:1px solid currentColor;border-radius:4px;color:inherit;text-decoration:none;opacity:.75}.langsw a[aria-current]{opacity:1;background:#fff;color:#482a7a}</style>
+</div></header>
+<main>
+<h1>Wie oft wird die gleiche Frage noch einmal gestellt?</h1>
+<p class="lead">Eine Frage, die in den letzten zwölf Monaten beantwortet wurde, kann die Chamber ablehnen. Parteicheck vergleicht deshalb den Text aller schriftlichen Fragen seit der Legislatur 2018 miteinander. Gezeigt wird, was trotz früherer Antwort zugelassen und beantwortet wurde, für alle Abgeordneten nach denselben Regeln.</p>
+<div class="box regel"><p><b>Die Regel: Artikel 79 (5) des Reglements der Chamber</b></p>
+<p lang="fr">« Une question, à laquelle le Ministre compétent a fourni une réponse, ne peut être représentée dans les mêmes conditions au cours de la même législature, avant l’expiration d’un délai de douze mois à compter de la réponse ministérielle. »</p>
+<p class="hinweis">Über die Zulässigkeit entscheidet allein der Präsident der Chamber (Artikel 79 (4)). Was „dans les mêmes conditions“ heißt, legt das Reglement nicht fest. <a href="https://www.chd.lu/sites/default/files/2025-09/reglement-chd-15-09-2025.pdf" target="_blank" rel="noopener">Reglement, Stand 15.09.2025 ↗</a></p></div>
+<div class="kacheln" id="kacheln" aria-live="polite"><div class="kachel"><span>Wird geladen …</span></div></div>
+<p class="hinweis" style="max-width:900px">Was diese Zahlen nicht zeigen: Abgelehnte Fragen sind in den offenen Daten nicht erkennbar. Belegt ist, was zugelassen wurde, nicht, wie oft abgelehnt wurde. Die Texte liegen nur bis März 2025 offen vor; neuere Fragen kommen automatisch dazu, sobald die Chamber sie veröffentlicht.</p>
+<div class="zwei">
+<section class="box"><h2 style="margin-top:0">Nach Partei</h2><div class="tab" id="parteien"></div><p class="hinweis">Fragen mehrerer Parteien zählen bei jeder Partei. Anteil: „gleich“ an allen beantworteten Fragen der Partei.</p></section>
+<section class="box"><h2 style="margin-top:0">Nach Abgeordneten</h2><div class="tab hoch" id="abg" tabindex="0" role="region" aria-label="Nach Abgeordneten"></div><p class="hinweis">Alle mit mindestens einem Fall „gleich“ oder „andere Jahre“. Wer viele Fragen stellt, hat eher Treffer, deshalb der Anteil. Gemeinsame Fragen zählen bei jedem.</p></section>
+</div>
+<section class="box" style="margin-top:14px"><h2 style="margin-top:0">Nach Legislatur</h2><div class="tab" id="legs"></div><p class="hinweis">Für 2023–2028 reichen die Texte nur bis März 2025.</p></section>
+<h2>Alle Fälle</h2>
+<div class="filter">
+<input type="search" id="suche" placeholder="Suche (Abgeordnete, Stichwort oder Nummer)" aria-label="Suche (Abgeordnete, Stichwort oder Nummer)" autocomplete="off">
+<label>Art <select id="art"></select></label>
+<label>Vorher gestellt von <select id="wer"><option value="">alle</option><option value="1">jemand anderem</option><option value="0">derselben Person</option></select></label>
+<label>Partei <select id="partei"></select></label>
+<label>Legislatur <select id="leg"></select></label>
+<label>Sortierung <select id="sort"><option value="d">neueste zuerst</option><option value="t">kürzester Abstand zuerst</option></select></label>
+</div>
+<p class="anz" id="anz"></p>
+<div id="liste"></div>
+<button type="button" class="mehr" id="mehr" hidden></button>
+<details class="regeln"><summary>Wie diese Übersicht entsteht</summary><ul>
+<li>Verglichen werden schriftliche und dringende Fragen aus dem Open-Data-Bestand der Chamber (CC0). Volltexte gibt es bis März 2025, danach nur Titel (bis Juli 2026).</li><li>Ein Paar zählt nur, wenn beide Fragen in derselben Legislatur liegen und die spätere 1 bis 365 Tage nach der Antwort auf die frühere eingereicht wurde. Das entspricht der Frist im Reglement.</li><li>Verglichen wird Teilfrage mit Teilfrage. Ähnliche Paare bis März 2025 wurden von einer KI einzeln gelesen und eingestuft, spätere werden automatisch eingestuft und gekennzeichnet. Bei der automatischen Einstufung waren 4 von 5 Treffern richtig.</li><li>„Gleiche Frage“: mindestens eine konkrete Teilfrage wird in der Sache noch einmal gestellt. Oft steht dabei, dass die erste Antwort unvollständig war.</li><li>„Andere Jahre oder neuer Stand“: gleiche Frage, aber zu anderen Jahren, neuen Zahlen oder einem neuen Ereignis. „Nachfrage“: Die Frage nennt eine frühere Fragenummer, wiederholt aber nichts. Beides zählt nicht als doppelt.</li><li>Ein Verweis des Ministers auf eine frühere Antwort zählt nicht als Beleg, er wird nur angezeigt.</li><li>Die Liste ist eine Untergrenze: Gleiche Fragen in verschiedenen Sprachen oder mit ganz anderen Worten findet der Vergleich nur zum Teil.</li></ul></details>
+</main>
+<aside class="pc-ad" aria-label="Anzeige" style="max-width:1100px;margin:18px auto;padding:0 max(5vw,16px)"><a href="https://news24.lu" target="_blank" rel="sponsored noopener" style="display:flex;gap:10px;align-items:center;border:1px solid #ddd5ea;border-radius:6px;padding:10px 14px;text-decoration:none;color:inherit;font:15px/1.4 system-ui,sans-serif"><small style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;opacity:.6">Anzeige</small><b style="color:#482a7a">news24.lu</b><span>Nachrichten aus Luxemburg, jeden Tag.</span></a></aside>
+<footer id="fuss"></footer>
+<script src="doppelte-fragen.js?v=e0af7df70f"></script>
+</body>
+</html>
