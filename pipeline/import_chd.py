@@ -118,6 +118,12 @@ try:
     qp_texte.run(OUT)
 except Exception as e:
     print('QP-Volltexte fehlgeschlagen:', repr(e))
+# --- Gleiche Fragen erneut gestellt (doppelte-fragen.html): Abgleich aller Volltexte ab 2018
+try:
+    import doppelte_fragen
+    doppelte_fragen.run(OUT)
+except Exception as e:
+    print('Doppelte Fragen fehlgeschlagen:', repr(e))
 # --- Petitionen seit 2006 (eigene Übersichtsseite), nur bei neuer Quelldatei
 try:
     import petitionen_import
