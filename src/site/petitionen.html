@@ -65,9 +65,23 @@ h2{font-weight:800;font-size:1.2rem;margin:1.4em 0 .4em}
 .regeln ul{margin:.4em 0 .2em 1.1em;padding:0}
 .zwei{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start}
 @media (max-width:860px){.zwei{grid-template-columns:1fr}}
-.top li{margin:4px 0;font-size:.9rem}
+.top{padding-left:1.7em}.top li{margin:4px 0;font-size:.9rem}
 .top li small{color:var(--mute)}
-.top button{font:inherit;background:none;border:0;color:var(--acc);cursor:pointer;padding:0;text-align:left;text-decoration:underline}
+.top a{color:var(--acc)}
+.umsch{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center;font-size:.9rem}
+.umsch button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:4px 11px;min-height:32px;cursor:pointer}
+.umsch button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#1d1330);font-weight:700}
+.umsch select{font:inherit;font-size:.9rem;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:32px;max-width:100%}
+.rang{width:100%;border-collapse:collapse;font-size:.92rem}
+.rang th{font-size:.78rem;color:var(--mute);font-weight:600;text-align:right;padding:4px 8px;vertical-align:bottom}
+.rang td{padding:6px 8px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;vertical-align:top}
+.rang th:first-child,.rang td:first-child{text-align:left;width:46%}
+.rang td.an{font-weight:800;color:var(--acc)}
+.rang button{font:inherit;font-weight:700;background:none;border:0;color:var(--acc);cursor:pointer;padding:0;text-align:left;text-decoration:underline;overflow-wrap:anywhere}
+.rang .balk{height:6px;background:var(--c1);border-radius:3px;margin-top:4px;min-width:2px}
+.rang small{display:block;color:var(--mute);font-size:.78rem}
+@media (max-width:560px){.rang th,.rang td{padding:6px 4px}.rang .nb,.rang .nd:not(.an){display:none}.rang th:first-child,.rang td:first-child{width:auto}}
+.badge.an{border-color:var(--c2);color:var(--ink);cursor:pointer;font:inherit;font-size:.72rem;font-weight:600}
 .hinweis{font-size:.85rem;color:var(--mute)}
 footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
 footer a{color:var(--mute)}
@@ -88,10 +102,16 @@ footer a{color:var(--mute)}
 <section class="box"><h2 style="margin-top:0">{{t:pe_chart_h}}</h2><div id="chart"></div><div class="leg" id="leg"></div></section>
 <section class="box"><h2 style="margin-top:0">{{t:pe_top_h}}</h2><ol class="top" id="top"></ol></section>
 </div>
-<h2>{{t:pe_list_h}}</h2>
+<section class="box" style="margin-top:14px"><h2 style="margin-top:0">{{t:pe_rank_h}}</h2><p class="hinweis" style="margin-top:0">{{t:pe_rank_p}}</p>
+<div class="umsch" id="rangwahl" role="group" aria-label="{{t:pe_sort}}"></div>
+<div id="rang"></div><button type="button" class="mehr" id="rangmehr" hidden></button></section>
+<section class="box" style="margin-top:14px" id="wer" hidden><h2 style="margin-top:0">{{t:pe_who_h}}</h2><p id="werlead" style="margin:0 0 8px"></p>
+<div class="zwei"><div id="werstufen"></div><div id="wervereine"></div></div><p class="hinweis" id="werhin"></p></section>
+<h2 id="alle">{{t:pe_list_h}}</h2>
 <div class="themen" id="themen" role="group" aria-label="{{t:pe_themes}}"></div>
 <div class="filter">
 <input type="search" id="suche" placeholder="{{t:pe_search}}" aria-label="{{t:pe_search}}" autocomplete="off">
+<label>{{t:pe_concern}} <select id="anl" style="max-width:260px"></select></label>
 <label>{{t:pe_status}} <select id="status"></select></label>
 <label>{{t:pe_year}} <select id="jahr"></select></label>
 <label>{{t:pe_sort}} <select id="sort"><option value="d">{{t:pe_sort_date}}</option><option value="s">{{t:pe_sort_sig}}</option></select></label>
@@ -133,36 +153,40 @@ function s(tag, a, ...kids) {
 const norm = x => String(x || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const NF = new Intl.NumberFormat(LANG === 'fr' ? 'fr-FR' : 'de-DE');
 const dt = d => d ? String(d).slice(0, 10).split('-').reverse().join('.') : '';
-const SCHWELLE = 4500;   // Unterschriften für eine öffentliche Debatte (Règlement de la Chambre, seit 2014)
+// Unterschriften für eine öffentliche Debatte (Règlement de la Chambre): 4.500, seit März 2025 5.500
+const schwelle = r => r.d >= '2025-03-01' ? 5500 : 4500;
+// abgeschlossene Petitionen führt die Chamber nur noch als „abgeschlossen“: Schwelle dann an den Unterschriften erkennen
+const erreicht = r => r.st === 'schwelle_ja' || (r.typ === 'oeffentlich' && r.st === 'abgeschlossen' && sig(r) >= schwelle(r));
 const THN = th => th['name_' + LANG] || th.name;
 const TH = {}; (S.themen || []).forEach(t => TH[t.id] = t);
 // Statusgruppen für Diagramm und Farbe
 const GRP = [['schwelle_ja', 'var(--c1)'], ['erledigt', 'var(--c2)'], ['umgewandelt', 'var(--c3)'], ['unzulaessig', 'var(--c4)'], ['sonst', 'var(--c5)']];
-const grp = st => st === 'schwelle_ja' ? 'schwelle_ja' : (st === 'abgeschlossen' || st === 'zulaessig' || st === 'schwelle_nein') ? 'erledigt' : st === 'umgewandelt' ? 'umgewandelt' : st === 'unzulaessig' ? 'unzulaessig' : 'sonst';
+const grp = r => grpSt(erreicht(r) ? 'schwelle_ja' : r.st);
+const grpSt = st => st === 'schwelle_ja' ? 'schwelle_ja' : (st === 'abgeschlossen' || st === 'zulaessig' || st === 'schwelle_nein') ? 'erledigt' : st === 'umgewandelt' ? 'umgewandelt' : st === 'unzulaessig' ? 'unzulaessig' : 'sonst';
 const PURL = nr => LANG === 'lb' ? 'https://www.petitiounen.lu/lb/petitioun/' + nr : 'https://www.petitiounen.lu/' + (LANG === 'fr' ? 'fr' : 'de') + '/petition/' + nr;
 let D = null, ROWS = [], TXT = {}, SHOWN = 50;
-const FIL = {th: '', st: '', y: '', q: '', sort: 'd'};
+const FIL = {th: '', an: '', st: '', y: '', q: '', sort: 'd'};
 const sig = r => r.so + r.sp;
 
 function kacheln() {
-  const pub = ROWS.filter(r => r.typ === 'oeffentlich'), ja = ROWS.filter(r => r.st === 'schwelle_ja');
+  const pub = ROWS.filter(r => r.typ === 'oeffentlich'), ja = ROWS.filter(erreicht);
   const unz = ROWS.filter(r => r.st === 'unzulaessig').length;
   const k = (n, t) => h('div', {class: 'kachel'}, h('b', {}, n), h('span', {}, t));
   setKids(document.getElementById('kacheln'),
     k(NF.format(ROWS.length), tx('pe_k_all', {v: D.von.slice(0, 4), b: D.bis.slice(0, 4)})),
     k(NF.format(pub.length), tx('pe_k_pub')),
-    k(NF.format(ja.length), tx('pe_k_debate', {n: NF.format(SCHWELLE)})),
+    k(NF.format(ja.length), tx('pe_k_debate')),
     k(Math.round(100 * unz / ROWS.length) + ' %', tx('pe_k_inadm')),
     k(NF.format(pub.reduce((a, r) => a + sig(r), 0)), tx('pe_k_sig')));
 }
 
 function chart() {
   const by = {};
-  ROWS.forEach(r => { const y = r.d.slice(0, 4); if (!y) return; (by[y] = by[y] || {})[grp(r.st)] = (by[y]?.[grp(r.st)] || 0) + 1; });
+  ROWS.forEach(r => { const y = r.d.slice(0, 4); if (!y) return; (by[y] = by[y] || {})[grp(r)] = (by[y]?.[grp(r)] || 0) + 1; });
   const ys = Object.keys(by).filter(y => y >= '2014').sort();
   const max = Math.max(...ys.map(y => Object.values(by[y]).reduce((a, b) => a + b, 0)));
   const W = 560, H = 230, L = 34, B = 22, bw = (W - L) / ys.length;
-  const g = s('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': tx('pe_chart_h')});
+  const g = s('svg', {viewBox: `0 -8 ${W} ${H + 8}`, role: 'img', 'aria-label': tx('pe_chart_h')});
   const sc = v => (H - B) * v / max;
   for (let t = 0; t <= max; t += max > 400 ? 100 : 50) g.append(s('line', {x1: L, x2: W, y1: H - B - sc(t), y2: H - B - sc(t), stroke: 'currentColor', 'stroke-opacity': .12}), s('text', {x: L - 4, y: H - B - sc(t) + 4, 'text-anchor': 'end'}, t));
   ys.forEach((y, i) => {
@@ -179,12 +203,12 @@ function chart() {
 
 function topListe() {
   const t = ROWS.filter(r => sig(r) > 0).sort((a, b) => sig(b) - sig(a)).slice(0, 10);
-  setKids(document.getElementById('top'), t.map(r => h('li', {}, h('button', {type: 'button', click: () => zeige(r.nr)}, r.titel.split('\n')[0].slice(0, 110)), ' ', h('small', {}, `${NF.format(sig(r))} · ${r.d.slice(0, 4)}`))));
+  setKids(document.getElementById('top'), t.map(r => h('li', {}, h('a', {href: '#' + r.nr, click: e => { e.preventDefault(); zeige(r.nr); }}, r.titel.split('\n')[0].slice(0, 110)), ' ', h('small', {}, `${NF.format(sig(r))} · ${r.d.slice(0, 4)}`))));
 }
 
 function zeige(nr) {
-  FIL.th = ''; FIL.st = ''; FIL.y = ''; FIL.q = '#' + nr;
-  document.getElementById('suche').value = '#' + nr; document.getElementById('status').value = ''; document.getElementById('jahr').value = '';
+  FIL.th = ''; FIL.an = ''; FIL.st = ''; FIL.y = ''; FIL.q = '#' + nr;
+  document.getElementById('suche').value = '#' + nr; document.getElementById('status').value = ''; document.getElementById('anl').value = ''; document.getElementById('jahr').value = '';
   themen(); liste(true); document.getElementById('liste').scrollIntoView({behavior: 'smooth'});
 }
 
@@ -194,7 +218,55 @@ function themen() {
   setKids(document.getElementById('themen'), b('', tx('pe_all_themes')), (S.themen || []).filter(t => n[t.id]).map(t => b(t.id, THN(t), n[t.id])), b('-', tx('pe_no_theme'), ROWS.filter(r => !r.th.length).length));
 }
 
+// ---- Anliegen: wie oft zum selben Thema, wie viele Unterschriften ----
+const AN = {}, GR = {}; let RANG = 's', RGR = '', RALLE = false;
+const ANN = a => a[LANG === 'lb' ? 2 : LANG === 'fr' ? 4 : 3];
+const GRN = g => g[LANG === 'lb' ? 0 : LANG === 'fr' ? 2 : 1];
+function zeigeAnliegen(id) {
+  FIL.an = id; FIL.th = ''; FIL.st = ''; FIL.y = ''; FIL.q = ''; FIL.sort = 's';
+  document.getElementById('anl').value = id; document.getElementById('suche').value = ''; document.getElementById('status').value = '';
+  document.getElementById('jahr').value = ''; document.getElementById('sort').value = 's';
+  themen(); liste(true); document.getElementById('alle').scrollIntoView({behavior: 'smooth'});
+}
+function rang() {
+  const st = {};
+  ROWS.forEach(r => r.an.forEach(i => { const a = st[i] = st[i] || {i, n: 0, u: 0, p: 0, s: 0, j: 0, e: '9999', l: ''};
+    const y = r.d.slice(0, 4); a.n++; if (y) { if (y < a.e) a.e = y; if (y > a.l) a.l = y; }
+    if (r.st === 'unzulaessig') a.u++;
+    if (r.typ === 'oeffentlich' && sig(r)) { a.p++; a.s += sig(r); if (erreicht(r)) a.j++; } }));
+  const wert = {s: a => a.s, n: a => a.n, d: a => a.p >= 5 ? a.s / a.p : -1}[RANG];
+  const rs = Object.values(st).filter(a => AN[a.i] && (!RGR || AN[a.i][1] === RGR) && wert(a) >= 0).sort((a, b) => wert(b) - wert(a));
+  const max = Math.max(1, ...rs.map(wert));
+  const kn = (k, t) => h('button', {type: 'button', 'aria-pressed': String(RANG === k), click: () => { RANG = k; rang(); }}, t);
+  const sel = h('select', {'aria-label': tx('pe_rank_group')}, h('option', {value: ''}, tx('pe_rank_allgroups')), Object.entries(GR).map(([k, g]) => h('option', {value: k, selected: k === RGR}, GRN(g))));
+  sel.addEventListener('change', () => { RGR = sel.value; rang(); });
+  setKids(document.getElementById('rangwahl'), kn('s', tx('pe_rank_s')), kn('n', tx('pe_rank_n')), kn('d', tx('pe_rank_d')), sel);
+  const kl = k => RANG === k ? 'an' : null;
+  setKids(document.getElementById('rang'), h('table', {class: 'rang'}, h('thead', {}, h('tr', {}, h('th', {scope: 'col'}, tx('pe_concern')), h('th', {scope: 'col'}, tx('pe_col_n')), h('th', {scope: 'col'}, tx('pe_col_s')), h('th', {scope: 'col', class: 'nd' + (RANG === 'd' ? ' an' : '')}, tx('pe_col_d')), h('th', {scope: 'col', class: 'nb'}, tx('pe_col_j')))),
+    h('tbody', {}, (RALLE ? rs : rs.slice(0, 15)).map(a => h('tr', {}, h('td', {}, h('button', {type: 'button', click: () => zeigeAnliegen(a.i)}, ANN(AN[a.i])), h('small', {}, a.e + (a.l !== a.e ? '–' + a.l : '') + (a.u ? ' · ' + tx('pe_rank_inadm', {n: NF.format(a.u)}) : '')), h('div', {class: 'balk', style: `width:${Math.max(1, 100 * wert(a) / max)}%`})),
+      h('td', {class: kl('n')}, NF.format(a.n)), h('td', {class: kl('s')}, NF.format(a.s)), h('td', {class: 'nd' + (RANG === 'd' ? ' an' : '')}, a.p ? NF.format(Math.round(a.s / a.p)) : '–'), h('td', {class: 'nb'}, a.j || '–'))))));
+  const m = document.getElementById('rangmehr'); m.hidden = rs.length <= 15; m.textContent = tx(RALLE ? 'pe_rank_less' : 'pe_rank_all', {n: rs.length});
+}
+document.getElementById('rangmehr').addEventListener('click', () => { RALLE = !RALLE; rang(); });
+
+// ---- Einreicher: nur Anzahlen, keine Personennamen ----
+function wer() {
+  const e = D.einreicher; if (!e || !Array.isArray(e.stufen) || !e.personen) return;
+  document.getElementById('wer').hidden = false;
+  const mehr = e.stufen.filter(x => x[0] >= 5), np = mehr.reduce((a, x) => a + x[2], 0), nn = mehr.reduce((a, x) => a + x[3], 0);
+  setKids(document.getElementById('werlead'), tx('pe_who_lead', {p: NF.format(e.personen), n: NF.format(e.petitionen), m: NF.format(np), q: Math.round(100 * nn / e.petitionen), h: NF.format(e.hoechstens)}));
+  const max = Math.max(...e.stufen.map(x => x[3]));
+  const lab = x => x[0] === x[1] ? NF.format(x[0]) : x[1] > 999 ? tx('pe_who_from', {n: x[0]}) : x[0] + '–' + x[1];
+  setKids(document.getElementById('werstufen'), h('table', {class: 'rang'}, h('thead', {}, h('tr', {}, h('th', {scope: 'col'}, tx('pe_who_c1')), h('th', {scope: 'col'}, tx('pe_who_c2')), h('th', {scope: 'col'}, tx('pe_col_n')), h('th', {scope: 'col'}, tx('pe_who_c4')))),
+    h('tbody', {}, e.stufen.filter(x => x[2]).map(x => h('tr', {}, h('td', {}, lab(x), h('div', {class: 'balk', style: `width:${100 * x[3] / max}%`})), h('td', {}, NF.format(x[2])), h('td', {}, NF.format(x[3])), h('td', {}, Math.round(100 * x[3] / e.petitionen) + ' %'))))));
+  const v = (D.vereine || []).slice(0, 10);
+  if (v.length) setKids(document.getElementById('wervereine'), h('h3', {style: 'margin:0 0 4px;font-size:1rem'}, tx('pe_who_assoc')), h('ol', {class: 'top', style: 'margin:0;padding-left:1.4em'}, v.map(x => h('li', {}, x[0], ' ', h('small', {}, NF.format(x[1]))))));
+  setKids(document.getElementById('werhin'), tx('pe_who_note', {s: dt(e.stand), o: NF.format(e.ohne_namen)}));
+}
+
 function selects() {
+  const an = document.getElementById('anl');
+  setKids(an, h('option', {value: ''}, tx('pe_all')), Object.entries(GR).map(([k, g]) => h('optgroup', {label: GRN(g)}, Object.values(AN).filter(a => a[1] === k).map(a => h('option', {value: a[0]}, ANN(a))))));
   const st = document.getElementById('status');
   setKids(st, h('option', {value: ''}, tx('pe_all')), GRP.map(([k]) => h('option', {value: k}, tx('pe_g_' + k))));
   const ys = [...new Set(ROWS.map(r => r.d.slice(0, 4)).filter(Boolean))].sort().reverse();
@@ -203,7 +275,8 @@ function selects() {
 
 function passt(r) {
   if (FIL.th === '-' ? r.th.length : FIL.th && !r.th.includes(FIL.th)) return false;
-  if (FIL.st && grp(r.st) !== FIL.st) return false;
+  if (FIL.an && !r.an.includes(FIL.an)) return false;
+  if (FIL.st && grp(r) !== FIL.st) return false;
   if (FIL.y && !r.d.startsWith(FIL.y)) return false;
   if (FIL.q) {
     const q = norm(FIL.q).trim();
@@ -220,11 +293,12 @@ async function texte(nr) {
 }
 
 function karte(r) {
-  const g = grp(r.st), tot = sig(r);
-  const kids = [h('div', {class: 'kopf'}, h('b', {}, 'n° ' + r.nr), dt(r.d), h('span', {class: 'badge ' + (r.st === 'schwelle_ja' ? 'schwelle_ja' : r.st === 'unzulaessig' ? 'unzulaessig' : '')}, tx('pe_st_' + r.st)), h('span', {}, tx(r.typ === 'oeffentlich' ? 'pe_typ_pub' : 'pe_typ_ord')),
-    r.th.filter(t => TH[t]).map(t => h('button', {type: 'button', class: 'badge th', click: () => { FIL.th = t; themen(); liste(true); }}, THN(TH[t])))),
+  const g = grp(r), tot = sig(r), ja = erreicht(r), sw = schwelle(r);
+  const kids = [h('div', {class: 'kopf'}, h('b', {}, 'n° ' + r.nr), dt(r.d), h('span', {class: 'badge ' + (ja ? 'schwelle_ja' : r.st === 'unzulaessig' ? 'unzulaessig' : '')}, tx('pe_st_' + (ja ? 'schwelle_ja' : r.st))), h('span', {}, tx(r.typ === 'oeffentlich' ? 'pe_typ_pub' : 'pe_typ_ord')),
+    r.th.filter(t => TH[t]).map(t => h('button', {type: 'button', class: 'badge th', click: () => { FIL.th = t; themen(); liste(true); }}, THN(TH[t]))),
+    r.an.filter(a => AN[a]).map(a => h('button', {type: 'button', class: 'badge an', click: () => zeigeAnliegen(a)}, ANN(AN[a])))),
     h('div', {class: 't'}, r.titel)];
-  if (r.typ === 'oeffentlich' && tot) kids.push(h('div', {class: 'sig'}, h('span', {class: 'bar', title: tx('pe_sig_t', {n: NF.format(SCHWELLE)})}, h('i', {style: `width:${Math.min(100, 100 * tot / (2 * SCHWELLE))}%`}), h('u', {style: 'left:50%'})), tx('pe_sig', {n: NF.format(tot), o: NF.format(r.so), p: NF.format(r.sp)})));
+  if (r.typ === 'oeffentlich' && tot) kids.push(h('div', {class: 'sig'}, h('span', {class: 'bar', title: tx('pe_sig_t', {n: NF.format(sw)})}, h('i', {style: `width:${Math.min(100, 100 * tot / (2 * sw))}%`}), h('u', {style: 'left:50%'})), tx('pe_sig', {n: NF.format(tot), o: NF.format(r.so), p: NF.format(r.sp)})));
   if (r.ve) kids.push(h('div', {class: 'kopf'}, tx('pe_assoc', {v: r.ve})));
   if (D.mit.has(r.nr)) {
     const box = h('div', {class: 'txt'}, tx('loading'));
@@ -251,20 +325,22 @@ function liste(neu) {
 
 document.getElementById('mehr').addEventListener('click', () => { SHOWN += 50; liste(false); });
 let sT; document.getElementById('suche').addEventListener('input', e => { clearTimeout(sT); sT = setTimeout(() => { FIL.q = e.target.value.trim(); liste(true); }, 200); });
+document.getElementById('anl').addEventListener('change', e => { FIL.an = e.target.value; liste(true); });
 document.getElementById('status').addEventListener('change', e => { FIL.st = e.target.value; liste(true); });
 document.getElementById('jahr').addEventListener('change', e => { FIL.y = e.target.value; liste(true); });
 document.getElementById('sort').addEventListener('change', e => { FIL.sort = e.target.value; liste(true); });
 
 function fuss() {
-  setKids(document.getElementById('fuss'), h('p', {}, tx('pe_foot', {s: dt(D.quelle_stand)}), ' ', h('a', {href: 'https://data.public.lu/fr/datasets/liste-des-petitions/', target: '_blank', rel: 'noopener'}, 'data.public.lu ↗')), h('p', {}, h('a', {href: '../' + LANG + '/index.html#impressum'}, tx('nav_impressum'))));
+  setKids(document.getElementById('fuss'), h('p', {}, tx('pe_foot', {s: dt(D.web_stand || D.quelle_stand), o: dt(D.quelle_stand)}), ' ', h('a', {href: 'https://www.petitiounen.lu/', target: '_blank', rel: 'noopener'}, 'petitiounen.lu ↗'), ' ', h('a', {href: 'https://data.public.lu/fr/datasets/liste-des-petitions/', target: '_blank', rel: 'noopener'}, 'data.public.lu ↗')), h('p', {}, h('a', {href: '../' + LANG + '/index.html#impressum'}, tx('nav_impressum'))));
 }
 
 fetch('../data/chd/petitionen.json').then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
   if (!d) { setKids(document.getElementById('kacheln'), h('div', {class: 'kachel'}, h('span', {}, tx('pe_nodata')))); return; }
   D = d; D.mit = new Set(d.mit_text || []);
-  ROWS = d.petitionen.map(x => ({nr: x[0], d: x[1] || '', titel: String(x[2] || ''), typ: x[3], st: x[4], so: +x[5] || 0, sp: +x[6] || 0, ve: x[7] || '', la: x[8] || '', th: Array.isArray(x[9]) ? x[9] : []}));
+  ROWS = d.petitionen.map(x => ({nr: x[0], d: x[1] || '', titel: String(x[2] || ''), typ: x[3], st: x[4], so: +x[5] || 0, sp: +x[6] || 0, ve: x[7] || '', la: x[8] || '', th: Array.isArray(x[9]) ? x[9] : [], an: Array.isArray(x[10]) ? x[10] : []}));
+  (d.anliegen || []).forEach(a => AN[a[0]] = a); Object.assign(GR, d.gruppen || {});
   ROWS.forEach(r => r.n = norm(r.nr + ' ' + r.titel + ' ' + r.ve));
-  kacheln(); chart(); topListe(); themen(); selects(); fuss();
+  kacheln(); chart(); topListe(); themen(); selects(); if (d.anliegen) rang(); wer(); fuss();
   const m = /^#(\d+)$/.exec(location.hash); if (m) zeige(+m[1]); else liste(true);
 });
 </script>

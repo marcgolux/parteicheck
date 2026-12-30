@@ -148,8 +148,8 @@ def build(src, out, d):
             {'nr': nr, 'titel': _clean(titel)[:400], 'art': typ, 'status': status, 'unterschriften': (so or 0) + (sp or 0) or None, 'verein': verein,
              'themen': th, 'ziel': _clean(tx.get('z'))[:500], 'url': f'https://www.petitiounen.lu/fr/petition/{nr}'})
     if pet:
-        info['petition'] = {'quelle': f"Chamber, Liste der Petitionen (data.public.lu, Stand {pet.get('quelle_stand', '')}); neuere nur auf petitiounen.lu",
-                            'hinweis': 'status schwelle_ja = 4.500 Unterschriften erreicht, öffentliche Debatte; umgewandelt = Schwelle verfehlt, als einfache Petition weiterbehandelt',
+        info['petition'] = {'quelle': f"Chamber, petitiounen.lu (Stand {pet.get('web_stand') or pet.get('quelle_stand', '')}) und Open Data",
+                            'hinweis': 'status schwelle_ja = 4.500 (seit März 2025: 5.500) Unterschriften erreicht, öffentliche Debatte; umgewandelt = Schwelle verfehlt, als einfache Petition weiterbehandelt',
                             'seite': '/<sprache>/petitionen.html#<nr>'}
 
     # Reden (Auszüge aus dem Chamberblietchen)

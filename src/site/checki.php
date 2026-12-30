@@ -244,7 +244,7 @@ $tools = [[
             'typen' => ['type' => 'array', 'items' => ['type' => 'string', 'enum' => CHECKI_TYPEN],
                 'description' => 'programm = Wahlprogramme 2023; koalition = Koalitionsabkommen und Regierungserklärungen 2004–2023; abstimmung = Abstimmungen im Plenum der Chamber mit Stimmen je Partei; '
                     . 'motion = Motionen, Resolutionen, Interpellationen (bis 07/2024); gesetz = Gesetzentwürfe und -vorschläge (bis 03/2025; ab 12/2018 mit Verlauf: Staatsrat, Bericht, Abstimmung, Amtsblatt, Berichterstatter); frage = parlamentarische Fragen (Titel; schriftliche 2013–2025 mit Auszug aus Frage und Antwort); '
-                    . 'rede = Auszüge aus Reden im Plenum (Chamberblietchen, bis ca. 06/2025); gemeinde = Gemeinderatsbeschlüsse und Gemeindewahlen 2023; statistik = STATEC-/Observatoire-Zeitreihen, Anzahl Fragen je Partei; budget = Staatsausgaben, Schulden, Ministerien; petition = Petitionen an die Chamber 2006–03/2025 (ohne Parteibezug; Status, Unterschriften, Ziel). Leer = alle.'],
+                    . 'rede = Auszüge aus Reden im Plenum (Chamberblietchen, bis ca. 06/2025); gemeinde = Gemeinderatsbeschlüsse und Gemeindewahlen 2023; statistik = STATEC-/Observatoire-Zeitreihen, Anzahl Fragen je Partei; budget = Staatsausgaben, Schulden, Ministerien; petition = Petitionen an die Chamber seit 2006 (ohne Parteibezug; Status, Unterschriften, Ziel). Leer = alle.'],
             'partei' => ['type' => 'string', 'enum' => CHECKI_PARTEIEN, 'description' => 'Nur Fundstellen dieser Partei'],
             'von_jahr' => ['type' => 'integer'],
             'bis_jahr' => ['type' => 'integer'],
