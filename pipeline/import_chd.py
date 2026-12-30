@@ -136,6 +136,12 @@ try:
     etat_travaux.run(OUT)
 except Exception as e:
     print('Etat des travaux fehlgeschlagen:', repr(e))
+# --- Zusammensetzung der Kommissionen, Delegationen und Organe (Seite kommissionen.html)
+try:
+    import kommissionen_import
+    kommissionen_import.run(OUT)
+except Exception as e:
+    print('Kommissionen fehlgeschlagen:', repr(e))
 # --- Profile aller Abgeordneten (nach QP/Motionen, weil es deren Dateien liest; Fehler stoppen den Import nicht)
 try:
     import abgeordnete_import

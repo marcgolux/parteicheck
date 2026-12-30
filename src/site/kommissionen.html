@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{t:ko_title}} – Parteicheck</title>
+<meta name="description" content="{{t:ko_meta}}">
+<link href="/fonts/libre-franklin.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4effb,#15101d);--card:light-dark(#fdfbff,#211a2c);--ink:light-dark(#1d1330,#efe9f7);--mute:light-dark(#5b5070,#b3a8c6);--line:light-dark(#ddd2ef,#3a2e4d);--acc:light-dark(#482a7a,#c4a8f0);--pir:light-dark(#efe6fb,#2f2342);--hd:#482a7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif}
+header{background:var(--hd);color:#fff;padding:18px 20px}
+header .in{max-width:1180px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header img{height:44px;width:auto;background:#fff;border-radius:6px;padding:3px}
+header img.pir{height:20px;padding:1px;border-radius:50%;vertical-align:-5px;margin-right:6px}
+header img.chd{height:52px;background:none;padding:0;border-radius:0}
+header a{color:#fff}
+header nav.main{margin-left:auto;display:flex;gap:14px;font-weight:600;flex-wrap:wrap}
+main{max-width:1180px;margin:0 auto;padding:20px}
+h1{font-weight:800;font-size:clamp(1.6rem,3.5vw,2.4rem);line-height:1.15;margin:.2em 0 .3em}
+h2{font-weight:800;font-size:1.15rem;margin:1.4em 0 .4em}
+.lead{max-width:860px;color:var(--mute);margin:0 0 14px}
+.filter{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0;font-size:.9rem}
+.filter select,.filter input,.filter button{font:inherit;font-size:.9rem;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:34px}
+.filter button{cursor:pointer}
+.filter button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#1d1330);font-weight:700}
+.filter input[type=search]{min-width:220px;flex:1}
+.pirbox{background:var(--pir);border:1px solid var(--acc);border-radius:12px;padding:10px 14px;margin:10px 0}
+.pirbox b{color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.gr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.gr.pir{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}
+.gr h3{margin:0 0 2px;font-size:1rem;line-height:1.3}
+.gr .typ{font-size:.75rem;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+.sitz{display:flex;height:12px;border-radius:4px;overflow:hidden;margin:8px 0 4px;border:1px solid var(--line)}
+.sitz i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:.78rem;color:var(--mute)}
+.leg b{font-weight:800}
+.chip{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:3px;vertical-align:0}
+.vors{font-size:.86rem;margin:6px 0 2px}
+.vors span{color:var(--mute)}
+.gr details summary{cursor:pointer;color:var(--acc);font-size:.84rem;margin-top:4px}
+.gr ul{list-style:none;margin:4px 0 0;padding:0;font-size:.85rem;columns:2;column-gap:14px}
+.gr li{break-inside:avoid;margin:1px 0}
+.gr li a{color:inherit}
+.gr li.p{font-weight:800}
+.gr li small{color:var(--mute)}
+.anz,.hinweis{color:var(--mute);font-size:.88rem;margin:6px 0}
+.regeln{font-size:.92rem;color:var(--mute);max-width:900px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:14px 0}
+.regeln summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.regeln ul{margin:.4em 0 .2em 1.1em;padding:0;columns:1}
+footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a href="{{link:index.html}}"><img class="chd" src="../chamber.svg" alt="parteicheck.lu – Chambre des Députés"></a>
+<div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem"><img class="pir" src="../logo.png" alt="Sensibilité Politique Piraten" title="Sensibilité Politique Piraten">{{t:ko_title}}</div></div>
+<nav class="main"><a href="{{link:index.html}}">{{t:ko_nav_start}}</a>{{ifpage:abgeordnete.html}}<a href="{{link:abgeordnete.html}}">{{t:ab_nav}}</a>{{/ifpage}}<a href="{{link:kommissionen.html}}" aria-current="page">{{t:nav_kommissionen}}</a>{{ifpage:agenda.html}}<a href="{{link:agenda.html}}">{{t:nav_agenda}}</a>{{/ifpage}}{{ifpage:petitionen.html}}<a href="{{link:petitionen.html}}">{{t:nav_petitionen}}</a>{{/ifpage}}</nav>
+{{langswitch}}
+</div></header>
+<main>
+<h1>{{t:ko_h1}}</h1>
+<p class="lead">{{t:ko_lead}}</p>
+<div class="filter" role="group" aria-label="{{t:ko_when}}">
+<span>{{t:ko_when}}</span><span id="stichtage"></span>
+<label>{{t:ko_date}} <input type="date" id="datum"></label>
+</div>
+<div class="filter">
+<label>{{t:ko_type}} <select id="typ"></select></label>
+<input type="search" id="suche" placeholder="{{t:ko_search}}" aria-label="{{t:ko_search}}" autocomplete="off">
+</div>
+<div class="pirbox" id="pirbox" hidden></div>
+<p class="anz" id="anz" aria-live="polite">{{t:loading}}</p>
+<p class="hinweis" id="hinweis" hidden></p>
+<div class="grid" id="liste"></div>
+<details class="regeln"><summary>{{t:ko_rules_h}}</summary><ul>
+<li>{{t:ko_rule_src}}</li><li>{{t:ko_rule_staff}}</li><li>{{t:ko_rule_rot}}</li><li>{{t:ko_rule_seats}}</li></ul></details>
+</main>
+<footer id="fuss"></footer>
+<script>
+const T = /*I18N*/null;
+const S = /*STAMM*/null;
+const LANG = document.documentElement.lang;
+/* Sicherheit: kein innerHTML. DOM nur über h(), Fremddaten (Gremien, Namen, Rollen) nur als Textknoten, Farben nur #hex. */
+const tx = (k, o = {}) => String(T[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => o[x] ?? '');
+const col = c => /^#[0-9a-f]{3,8}$/i.test(String(c ?? '')) ? c : '#9a92a8';
+const safeUrl = u => /^https?:\/\/[^\s"'<>]+$/i.test(String(u ?? '').trim()) ? String(u).trim() : null;
+function setKids(el, ...kids) { el.replaceChildren(...kids.flat(9).filter(c => c != null && c !== false)); }
+function h(tag, a, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(a || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'href') { const u = /^(#|\.\.\/|\/(?!\/))[\w\/.#%-]*$/.test(String(v)) ? v : safeUrl(v); if (u) e.setAttribute('href', u); }
+    else if (k === 'style') e.style.cssText = v;
+    else if (k === 'click') e.addEventListener('click', v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat(9)) if (c != null && c !== false) e.append(c instanceof Node ? c : String(c));
+  return e;
+}
+const norm = x => String(x || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const dt = d => d ? String(d).slice(0, 10).split('-').reverse().join('.') : '';
+const P = {}; (S.parteien || []).forEach(p => P[p.id] = p);
+const ORDER = ['piraten', 'csv', 'dp', 'lsap', 'greng', 'adr', 'lenk'];
+const prank = id => { const i = ORDER.indexOf(id); return i < 0 ? 99 : i; };
+const pname = id => P[id]?.name || id || '–';
+const heute = () => new Date().toLocaleDateString('sv-SE', {timeZone: 'Europe/Luxembourg'});
+const TYPEN = [['Commission permanente', 'perm'], ['Commission réglementaire', 'regl'], ['Commission spéciale', 'spez'], ["Commission d'enquête", 'enq'], ['Délégation internationale', 'del'], ['Organe', 'org']];
+const typKey = t => (TYPEN.find(x => x[0] === t) || [, 'org'])[1];
+const ROLLE = r => { const n = norm(r); return /^president/.test(n) ? 1 : /^vice/.test(n) ? 2 : /suppl/.test(n) ? 4 : /observ/.test(n) ? 5 : 3; };
+let D = null, AKTIV = new Set(), PROFILE = new Set(), TAG = '', FIL = {typ: 'perm', q: ''};
+
+function stichtage() {
+  const tage = [[tx('ko_today'), '']].concat((S.legislaturen || []).filter(l => l.von >= 2009 && `${l.bis}-06-01` < heute()).slice().reverse()
+    .map(l => [tx('ko_leg', {l: l.id}), `${l.bis}-06-01`]));
+  setKids(document.getElementById('stichtage'), tage.map(([lbl, d]) => h('button', {type: 'button', 'aria-pressed': String(TAG === d), click: () => { TAG = d; document.getElementById('datum').value = d; stichtage(); zeig(); }}, lbl)));
+}
+
+function mitglieder(g, d) {
+  const tagD = d || heute();
+  return g.m.filter(m => m[3] <= tagD && (!m[4] || m[4] >= tagD))
+    .filter(m => d || !PROFILE.has(m[5]) || AKTIV.has(m[5]));   // heute: wer laut chd.lu nicht mehr Abgeordnete(r) ist, fehlt (Open Data hinkt bei Rotationen nach)
+}
+
+function karte(g, ms) {
+  const sitze = {}; ms.filter(m => ROLLE(m[0]) <= 3).forEach(m => { sitze[m[2]] = sitze[m[2]] || new Set(); sitze[m[2]].add(m[5]); });
+  const ps = Object.keys(sitze).sort((a, b) => prank(a) - prank(b));
+  const tot = ps.reduce((s, p) => s + sitze[p].size, 0);
+  const vors = ms.filter(m => ROLLE(m[0]) <= 2).sort((a, b) => ROLLE(a[0]) - ROLLE(b[0]));
+  const pir = ms.some(m => m[2] === 'piraten');
+  const name = m => PROFILE.has(m[5]) ? h('a', {href: '{{link:abgeordnete.html}}#' + encodeURIComponent(m[5])}, m[1]) : m[1];
+  const liste = ms.slice().sort((a, b) => prank(a[2]) - prank(b[2]) || ROLLE(a[0]) - ROLLE(b[0]) || a[1].localeCompare(b[1]));
+  return h('article', {class: 'gr' + (pir ? ' pir' : '')},
+    h('div', {class: 'typ'}, tx('ko_t_' + typKey(g.typ))),
+    h('h3', {}, g.titel),
+    tot ? h('div', {class: 'sitz', role: 'img', 'aria-label': ps.map(p => pname(p) + ' ' + sitze[p].size).join(', ')}, ps.map(p => h('i', {style: `width:${100 * sitze[p].size / tot}%;background:${col(P[p]?.farbe)}`, title: pname(p) + ': ' + sitze[p].size}))) : null,
+    h('div', {class: 'leg'}, ps.map(p => h('span', {}, h('i', {class: 'chip', style: 'background:' + col(P[p]?.farbe)}), p === 'piraten' ? h('b', {}, pname(p) + ' ' + sitze[p].size) : pname(p) + ' ' + sitze[p].size))),
+    vors.length ? h('div', {class: 'vors'}, vors.map((m, i) => [i ? ' · ' : '', h('span', {}, m[0] + ': '), name(m), ' (' + pname(m[2]) + ')'])) : null,
+    h('details', {}, h('summary', {}, tx('ko_members', {n: ms.length})),
+      h('ul', {}, liste.map(m => h('li', {class: m[2] === 'piraten' ? 'p' : null}, h('i', {class: 'chip', style: 'background:' + col(P[m[2]]?.farbe)}), name(m), ROLLE(m[0]) !== 3 ? h('small', {}, ' · ' + m[0]) : null)))));
+}
+
+function zeig() {
+  const d = TAG, tagD = d || heute();
+  const gs = D.gremien.filter(g => g.von <= tagD && (!g.bis || g.bis >= tagD));
+  const sichtbar = gs.map(g => [g, mitglieder(g, d)]).filter(([, ms]) => ms.length);
+  const pir = sichtbar.filter(([, ms]) => ms.some(m => m[2] === 'piraten'));
+  const box = document.getElementById('pirbox');
+  box.hidden = !pir.length;
+  if (pir.length) {
+    const vs = pir.flatMap(([g, ms]) => ms.filter(m => m[2] === 'piraten' && ROLLE(m[0]) <= 2).map(m => `${m[1]} (${m[0]}, ${g.titel})`));
+    setKids(box, h('b', {}, tx('ko_pir', {n: pir.length, a: sichtbar.length})), vs.length ? [' ', tx('ko_pir_vors'), ' ', vs.join('; ')] : null);
+  }
+  const q = norm(FIL.q);
+  const rs = sichtbar.filter(([g, ms]) => (FIL.typ === 'alle' || typKey(g.typ) === FIL.typ) && (!q || q.split(/\s+/).every(w => norm(g.titel + ' ' + ms.map(m => m[1]).join(' ')).includes(w))));
+  rs.sort((a, b) => a[0].titel.localeCompare(b[0].titel, 'fr'));
+  setKids(document.getElementById('anz'), tx('ko_count', {n: rs.length, d: dt(tagD)}));
+  const hw = document.getElementById('hinweis');
+  hw.hidden = !!d; if (!d) setKids(hw, tx('ko_hint_today'));
+  setKids(document.getElementById('liste'), rs.map(([g, ms]) => karte(g, ms)));
+}
+
+function selects() {
+  setKids(document.getElementById('typ'), h('option', {value: 'alle'}, tx('ko_all')), TYPEN.map(([, k]) => h('option', {value: k, selected: k === FIL.typ ? '' : null}, tx('ko_t_' + k))));
+}
+document.getElementById('typ').addEventListener('change', e => { FIL.typ = e.target.value; zeig(); });
+let sT; document.getElementById('suche').addEventListener('input', e => { clearTimeout(sT); sT = setTimeout(() => { FIL.q = e.target.value.trim(); zeig(); }, 200); });
+document.getElementById('datum').addEventListener('change', e => { const v = e.target.value; TAG = /^\d{4}-\d\d-\d\d$/.test(v) && v < heute() ? v : ''; stichtage(); zeig(); });
+
+function fuss() {
+  setKids(document.getElementById('fuss'), h('p', {}, tx('ko_foot', {s: dt(D.quelle_stand)}), ' ', h('a', {href: 'https://data.public.lu/fr/datasets/liste-organes-commissions-et-delegations/', target: '_blank', rel: 'noopener'}, 'data.public.lu ↗')), h('p', {}, h('a', {href: '../' + LANG + '/index.html#impressum'}, tx('nav_impressum'))));
+}
+
+Promise.all([fetch('../data/chd/kommissionen.json').then(r => r.ok ? r.json() : null).catch(() => null),
+             fetch('../data/chd/abgeordnete.json').then(r => r.ok ? r.json() : null).catch(() => null)]).then(([k, a]) => {
+  if (!k) { setKids(document.getElementById('anz'), tx('ko_nodata')); return; }
+  D = k;
+  (a?.personen || []).forEach(p => { PROFILE.add(p.id); if (p.aktiv) AKTIV.add(p.id); });
+  selects(); stichtage(); fuss(); zeig();
+});
+</script>
+</body>
+</html>
