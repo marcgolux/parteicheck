@@ -269,6 +269,20 @@ def ergebnis(ctx, vorne=False):
         if m:
             w = m.group(1).lower()
             r[wert] = int(w) if w.isdigit() else ZAHL[w]
+    # Amtliches Endergebnis („Résultat définitif après redressement: … adopté par 58 voix pour et 2 voix contre“) geht vor
+    rd = list(re.finditer(r'(?:adopté|rejeté|approuvé|accepté)e?s? par (\d+) voix[^.;:]{0,120}', t))
+    if rd:
+        s = rd[-1].group(0)
+        out = {'j': int(rd[-1].group(1)), 'n': 0, 'e': 0}
+        m2 = re.search(r'(\d+) voix contre', s)
+        if m2:
+            out['n'] = int(m2.group(1))
+        m2 = re.search(r'(\d+) abstentions?', s)
+        if m2:
+            out['e'] = int(m2.group(1))
+        if re.search(r'rejeté', s) and 'voix pour' not in s and 'contre' not in s:
+            out = {'j': 0, 'n': int(rd[-1].group(1)), 'e': out['e']}
+        return out
     m = re.search(r'unanimité des (\d+) (?:votants|députés)', t)
     if m:
         return {'j': int(m.group(1)), 'n': 0, 'e': 0}
