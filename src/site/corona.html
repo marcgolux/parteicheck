@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{t:co_title}} – Parteicheck</title>
+<meta name="description" content="{{t:co_meta}}">
+<link href="/fonts/libre-franklin.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4effb,#15101d);--card:light-dark(#fdfbff,#211a2c);--ink:light-dark(#1d1330,#efe9f7);--mute:light-dark(#5b5070,#b3a8c6);--line:light-dark(#ddd2ef,#3a2e4d);--acc:light-dark(#482a7a,#c4a8f0);--pir:light-dark(#efe6fb,#2f2342);--hd:#482a7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif}
+header{background:var(--hd);color:#fff;padding:18px 20px}
+header .in{max-width:1180px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header img{height:44px;width:auto;background:#fff;border-radius:6px;padding:3px}
+header img.pir{height:20px;padding:1px;border-radius:50%;vertical-align:-5px;margin-right:6px}
+header img.chd{height:52px;background:none;padding:0;border-radius:0}
+header a{color:#fff}
+header nav.main{margin-left:auto;display:flex;gap:14px;font-weight:600;flex-wrap:wrap}
+main{max-width:1180px;margin:0 auto;padding:20px}
+h1{font-weight:800;font-size:clamp(1.6rem,3.5vw,2.4rem);line-height:1.15;margin:.2em 0 .3em}
+h2{font-weight:800;font-size:1.15rem;margin:1.4em 0 .4em}
+.lead{max-width:860px;color:var(--mute);margin:0 0 14px}
+.filter{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0;font-size:.9rem}
+.filter select,.filter input,.filter button{font:inherit;font-size:.9rem;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:34px}
+.filter button{cursor:pointer}
+.filter button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#1d1330);font-weight:700}
+.filter input[type=search]{min-width:220px;flex:1}
+.pirbox{background:var(--pir);border:1px solid var(--acc);border-radius:12px;padding:10px 14px;margin:10px 0}
+.pirbox b{color:var(--acc)}
+h2{margin-top:1.6em}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.mx{overflow-x:auto}
+.mx table{border-collapse:separate;border-spacing:2px;font-size:.84rem}
+.mx th{text-align:left;font-weight:600;white-space:nowrap;padding:0 8px 0 0;position:sticky;left:0;background:var(--card)}
+.mx tr.pir th{color:var(--acc);font-weight:800}
+.mx td{padding:0}
+.mx td.j{font-size:.72rem;color:var(--mute);white-space:nowrap;overflow:visible;max-width:0}
+.mx td.n{padding-left:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.z{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border:0;border-radius:5px;font:800 13px/1 inherit;cursor:pointer;padding:0;color:#fff;text-decoration:none}
+.ja{background:#2e7d32}.nein{background:#b3261e}.enth{background:light-dark(#b9aecb,#5d516f);color:light-dark(#1d1330,#fff)}.unk{background:transparent;color:var(--mute);border:1px dashed var(--mute)}
+.z.reg{outline:2px solid var(--ink);outline-offset:-2px}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--mute);margin:8px 0 0;align-items:center}
+.lg span{display:inline-flex;align-items:center;gap:5px}
+.lg .z{width:18px;height:18px;font-size:11px;cursor:default}
+.v{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;scroll-margin-top:12px}
+.v:target,.v.hl{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}
+.v .m{font-size:.8rem;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 10px}
+.v h3{margin:2px 0 6px;font-size:1rem;line-height:1.3}
+.erg{font-weight:700;color:var(--ink)}
+.gr2{display:flex;flex-wrap:wrap;gap:6px 22px}
+.gr2>div{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.gr2 small{color:var(--mute);margin-right:2px}
+.p{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:2px 9px 2px 3px;font-size:.84rem}
+.p.pir{border-color:var(--acc);background:var(--pir);font-weight:800}
+.p .z{width:18px;height:18px;font-size:11px;border-radius:50%;cursor:default}
+.v .no{font-size:.84rem;color:var(--mute);margin:6px 0 0}
+.v .q{font-size:.8rem;margin:6px 0 0}
+.v .q a{color:var(--acc)}
+.jahr{font-weight:800;margin:18px 0 4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.anz,.hinweis{color:var(--mute);font-size:.88rem;margin:6px 0}
+.regeln{font-size:.92rem;color:var(--mute);max-width:900px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:14px 0}
+.regeln summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.regeln ul{margin:.4em 0 .2em 1.1em;padding:0;columns:1}
+footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a href="{{link:index.html}}"><img class="chd" src="../chamber.svg" alt="parteicheck.lu – Chambre des Députés"></a>
+<div><div style="font-weight:800;font-size:1.25rem">Parteicheck</div><div style="opacity:.85;font-size:.9rem"><img class="pir" src="../logo.png" alt="Sensibilité Politique Piraten" title="Sensibilité Politique Piraten">{{t:co_title}}</div></div>
+<nav class="main"><a href="{{link:index.html}}">{{t:co_nav_start}}</a><a href="{{link:corona.html}}" aria-current="page">{{t:nav_corona}}</a>{{ifpage:abgeordnete.html}}<a href="{{link:abgeordnete.html}}">{{t:ab_nav}}</a>{{/ifpage}}{{ifpage:stemmcheck.html}}<a href="{{link:stemmcheck.html}}">{{t:nav_stemmcheck}}</a>{{/ifpage}}</nav>
+{{langswitch}}
+</div></header>
+<main>
+<h1>{{t:co_h1}}</h1>
+<p class="lead">{{t:co_lead}}</p>
+<h2>{{t:co_mx_h}}</h2>
+<p class="lead">{{t:co_mx_lead}}</p>
+<div class="box"><div class="mx" id="matrix" tabindex="0" role="region" aria-label="{{t:co_mx_h}}"></div><div class="lg" id="legende"></div></div>
+<h2 id="liste-h">{{t:co_list_h}}</h2>
+<div class="filter" role="group" aria-label="{{t:co_theme}}" id="themen"></div>
+<div class="filter">
+<label>{{t:co_kind}} <select id="art"></select></label>
+<label>{{t:co_party}} <select id="partei"></select></label>
+<label><span class="sr">{{t:co_pos}}</span><select id="pos"></select></label>
+<button type="button" id="strittig" aria-pressed="false">{{t:co_disputed}}</button>
+<input type="search" id="suche" placeholder="{{t:co_search}}" aria-label="{{t:co_search}}" autocomplete="off">
+</div>
+<p class="anz" id="anz" aria-live="polite">{{t:loading}}</p>
+<div class="pirbox" id="pirbox" hidden></div>
+<div id="liste"></div>
+<details class="regeln"><summary>{{t:co_rules_h}}</summary><ul>
+<li>{{t:co_rule_src}}</li><li>{{t:co_rule_sel}}</li><li>{{t:co_rule_party}}</li><li>{{t:co_rule_hands}}</li><li>{{t:co_rule_date}}</li></ul></details>
+</main>
+<footer id="fuss"></footer>
+<script>
+const T = /*I18N*/null;
+const S = /*STAMM*/null;
+const LANG = document.documentElement.lang;
+/* Sicherheit: kein innerHTML. DOM nur über h(), Texte nur als Textknoten, Links nur über safeUrl. */
+const tx = (k, o = {}) => String(T[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => o[x] ?? '');
+const safeUrl = u => /^https?:\/\/[^\s"'<>]+$/i.test(String(u ?? '').trim()) ? String(u).trim() : null;
+function setKids(el, ...kids) { el.replaceChildren(...kids.flat(9).filter(c => c != null && c !== false)); }
+function h(tag, a, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(a || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'href') { const u = /^(#|\.\.\/|\/(?!\/))[\w\/.#%-]*$/.test(String(v)) ? v : safeUrl(v); if (u) e.setAttribute('href', u); }
+    else if (k === 'style') e.style.cssText = v;
+    else if (k === 'click') e.addEventListener('click', v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat(9)) if (c != null && c !== false) e.append(c instanceof Node ? c : String(c));
+  return e;
+}
+const norm = x => String(x || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const dt = d => d ? String(d).slice(0, 10).split('-').reverse().join('.') : '';
+const P = {}; (S.parteien || []).forEach(p => P[p.id] = p);
+const ORDER = ['piraten', 'csv', 'dp', 'lsap', 'greng', 'adr', 'lenk'];
+const prank = id => { const i = ORDER.indexOf(id); return i < 0 ? 99 : i; };
+const pname = id => P[id]?.name || id || '–';
+const ARTEN = ['gesetz', 'motion', 'resolution', 'amendement'];
+const THEMEN = ['massnahmen', 'impfung', 'tests', 'hilfen', 'schule', 'pflege', 'kontrolle', 'notstand', 'verwaltung'];
+const ZEICHEN = {ja: ['✓', 'ja'], nein: ['✗', 'nein'], enth: ['–', 'enth']};
+const regierung = d => d < '2023-11-17' ? ['dp', 'lsap', 'greng'] : ['csv', 'dp'];
+const CHD = 'https://www.chd.lu/' + (LANG === 'fr' ? 'fr' : LANG === 'lb' ? 'lb' : 'de');
+const titel = v => v['titel_' + LANG] || v.titel_de;
+const pos = (v, p) => v.stimmen[p] || null;
+const posText = k => tx('co_p_' + (k || 'unk'));
+const strittig = v => new Set(ORDER.map(p => pos(v, p) || 'unk')).size > 1;
+let D = [];
+const FIL = {thema: '', art: '', partei: '', pos: '', strittig: false, q: ''};
+
+function zeichen(k, extra = {}, tag = 'span') {
+  const [z, c] = ZEICHEN[k] || ['?', 'unk'];
+  return h(tag, {...extra, class: 'z ' + c + (extra.class ? ' ' + extra.class : '')}, z);
+}
+
+function matrix() {
+  const vs = D.filter(v => v.art === 'gesetz' && v.thema === 'massnahmen');
+  let j = '';
+  const kopf = h('tr', {}, h('th', {}), vs.map(v => { const y = v.datum.slice(0, 4), neu = y !== j; j = y; return h('td', {class: 'j'}, neu ? y : ''); }), h('td', {class: 'j'}));
+  const zeilen = ORDER.map(p => {
+    const n = {ja: 0, nein: 0, enth: 0}; vs.forEach(v => { if (pos(v, p)) n[pos(v, p)]++; });
+    return h('tr', {class: p === 'piraten' ? 'pir' : null}, h('th', {scope: 'row'}, pname(p)),
+      vs.map(v => { const k = pos(v, p), r = regierung(v.datum).includes(p), t = `${dt(v.datum)}: ${titel(v)}. ${pname(p)}: ${posText(k)}${r ? ' (' + tx('co_gov') + ')' : ''}`;
+        return h('td', {}, zeichen(k, {type: 'button', class: r ? 'reg' : '', title: t, 'aria-label': t, click: () => spring(v)}, 'button')); }),
+      h('td', {class: 'n'}, tx('co_sum', n)));
+  });
+  setKids(document.getElementById('matrix'), h('table', {}, h('tbody', {}, kopf, zeilen)));
+  setKids(document.getElementById('legende'), ['ja', 'nein', 'enth'].map(k => h('span', {}, zeichen(k), posText(k))), h('span', {}, h('span', {class: 'z reg', style: 'color:inherit'}), tx('co_gov_leg')));
+}
+
+function spring(v) {
+  Object.assign(FIL, {thema: '', art: '', partei: '', pos: '', strittig: false, q: ''});
+  regler(); zeig();
+  const e = document.getElementById(v.id);
+  if (!e) return;
+  e.classList.add('hl'); e.scrollIntoView({block: 'center'}); e.focus({preventScroll: true});
+}
+
+function eintrag(v) {
+  const reg = regierung(v.datum), opp = ORDER.filter(p => !reg.includes(p));
+  const chip = p => h('span', {class: 'p' + (p === 'piraten' ? ' pir' : '')}, zeichen(pos(v, p), {'aria-hidden': 'true'}), pname(p), h('span', {class: 'sr'}, ': ' + posText(pos(v, p))));
+  const agenda = `${CHD}/agenda?startDate=${v.datum}&endDate=${v.datum}`;
+  return h('article', {class: 'v', id: v.id, tabindex: '-1'},
+    h('div', {class: 'm'}, h('span', {}, dt(v.datum)), h('span', {}, tx('co_a_' + v.art) + (v.art === 'gesetz' ? ' ' + v.dossier : '')),
+      v.art !== 'gesetz' ? h('span', {}, tx('co_by', {p: v.von === 'alle' ? tx('co_all_parties') : v.von === 'div' ? tx('co_several') : pname(v.von)})) : null,
+      h('span', {}, tx('co_t_' + v.thema)),
+      h('span', {class: 'erg'}, tx('co_r_' + v.ergebnis) + (v.handzeichen ? ' · ' + tx('co_hands') : v.zahlen ? ' · ' + tx('co_nums', {j: v.zahlen[0], n: v.zahlen[1], e: v.zahlen[2]}) : ''))),
+    h('h3', {}, titel(v)),
+    h('div', {class: 'gr2'}, h('div', {}, h('small', {}, tx('co_opp')), opp.map(chip)), h('div', {}, h('small', {}, tx('co_gov')), ORDER.filter(p => reg.includes(p)).map(chip))),
+    v.notiz_de ? h('p', {class: 'no'}, v['notiz_' + LANG] || v.notiz_de) : null,
+    h('p', {class: 'q'}, v.dossier ? [h('a', {href: 'https://www.chd.lu/fr/dossier/' + v.dossier, target: '_blank', rel: 'noopener'}, tx('co_link_law', {nr: v.dossier}) + ' ↗'), ' · '] : null,
+      h('a', {href: agenda, target: '_blank', rel: 'noopener'}, tx('co_link_day') + ' ↗')));
+}
+
+function zeig() {
+  const w = norm(FIL.q).split(/\s+/).filter(Boolean);
+  const rs = D.filter(v => (!FIL.thema || (FIL.thema === 'impfpflicht' ? v.tag === 'impfpflicht' : v.thema === FIL.thema)) && (!FIL.art || v.art === FIL.art)
+    && (!FIL.strittig || strittig(v)) && (!FIL.pos || pos(v, FIL.partei || 'piraten') === FIL.pos) && (!FIL.partei || FIL.pos || pos(v, FIL.partei))
+    && w.every(x => norm([v.titel_lb, v.titel_de, v.titel_fr, v.dossier, v.datum, dt(v.datum), v.art === 'gesetz' ? '' : pname(v.von)].join(' ')).includes(x)));
+  setKids(document.getElementById('anz'), tx('co_count', {n: rs.length, a: D.length}));
+  const p = FIL.partei || 'piraten', n = {ja: 0, nein: 0, enth: 0};
+  rs.forEach(v => { if (pos(v, p)) n[pos(v, p)]++; });
+  const box = document.getElementById('pirbox'); box.hidden = !rs.length;
+  setKids(box, h('b', {}, pname(p) + ': '), tx('co_sum_long', n));
+  let j = '';
+  setKids(document.getElementById('liste'), rs.map(v => { const y = v.datum.slice(0, 4), k = y !== j ? h('div', {class: 'jahr'}, y) : null; j = y; return [k, eintrag(v)]; }));
+}
+
+function regler() {
+  setKids(document.getElementById('themen'), [['', tx('co_all')], ['impfpflicht', tx('co_t_impfpflicht')]].concat(THEMEN.map(t => [t, tx('co_t_' + t)])).map(([k, l]) => h('button', {type: 'button', 'aria-pressed': String(FIL.thema === k), click: () => { FIL.thema = k; regler(); zeig(); }}, l)));
+  const sel = (id, opts, wert) => { const s = document.getElementById(id); setKids(s, opts.map(([k, l]) => h('option', {value: k}, l))); s.value = wert; };
+  sel('art', [['', tx('co_all')]].concat(ARTEN.map(a => [a, tx('co_a_' + a)])), FIL.art);
+  sel('partei', [['', tx('co_all')]].concat(ORDER.map(p => [p, pname(p)])), FIL.partei);
+  sel('pos', [['', tx('co_pos_any')]].concat(['ja', 'nein', 'enth'].map(k => [k, posText(k)])), FIL.pos);
+  document.getElementById('strittig').setAttribute('aria-pressed', String(FIL.strittig));
+  document.getElementById('suche').value = FIL.q;
+}
+document.getElementById('art').addEventListener('change', e => { FIL.art = e.target.value; zeig(); });
+document.getElementById('partei').addEventListener('change', e => { FIL.partei = e.target.value; if (!FIL.partei) FIL.pos = ''; regler(); zeig(); });
+document.getElementById('pos').addEventListener('change', e => { FIL.pos = e.target.value; if (FIL.pos && !FIL.partei) FIL.partei = 'piraten'; regler(); zeig(); });
+document.getElementById('strittig').addEventListener('click', () => { FIL.strittig = !FIL.strittig; regler(); zeig(); });
+let sT; document.getElementById('suche').addEventListener('input', e => { clearTimeout(sT); sT = setTimeout(() => { FIL.q = e.target.value.trim(); zeig(); }, 200); });
+
+fetch('../data/corona/abstimmungen.json').then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
+  if (!d) { setKids(document.getElementById('anz'), tx('co_nodata')); return; }
+  D = d.abstimmungen.map((v, i) => ({...v, id: 'v' + i}));
+  matrix(); regler(); zeig();
+  setKids(document.getElementById('fuss'), h('p', {}, tx('co_foot', {s: dt(d.stand)}), ' ', h('a', {href: 'https://data.public.lu/fr/datasets/chamberblietchen-globalise-par-session-legislative/', target: '_blank', rel: 'noopener'}, 'data.public.lu ↗')), h('p', {}, h('a', {href: '../' + LANG + '/index.html#impressum'}, tx('nav_impressum'))));
+});
+</script>
+</body>
+</html>
