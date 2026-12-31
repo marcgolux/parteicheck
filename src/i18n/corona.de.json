@@ -51,7 +51,7 @@
  "co_nodata": "Die Daten konnten nicht geladen werden.",
  "co_rules_h": "Wie diese Übersicht entsteht",
  "co_rule_src": "Quelle: Namenslisten im offiziellen Sitzungsbericht (Chamberblietchen), für viele Abstimmungen ab 2022 der Open-Data-Satz der Chamber.",
- "co_rule_sel": "Aufgenommen sind Gesetze mit direktem Covid-Bezug sowie Motionen, Resolutionen und Änderungsanträge, über die im Plenum abgestimmt wurde. Nicht enthalten: zurückgezogene oder an Kommissionen verwiesene Texte und reine Budget- oder Wohnthemen. Die Titel sind von uns vereinfacht. Eine Motion zur Kurzarbeit (Januar 2021, CSV) fehlt, weil wir ihre Abstimmung im Protokoll nicht gefunden haben.",
+ "co_rule_sel": "Aufgenommen sind Gesetze mit direktem Covid-Bezug sowie Motionen, Resolutionen und Änderungsanträge, über die im Plenum abgestimmt wurde. Nicht enthalten: zurückgezogene oder an Kommissionen verwiesene Texte und reine Budget- oder Wohnthemen. Die Titel sind von uns vereinfacht. Zwei CSV-Motionen fehlen, weil ihre Abstimmung im Protokoll nicht auffindbar oder nicht lesbar ist: Begründung der Verbote (November 2020) und Kurzarbeit (Januar 2021).",
  "co_rule_party": "Die Position einer Partei ist die Mehrheit ihrer Abgeordneten; Abweichungen stehen in der Notiz, soweit bekannt. „?“ heißt: im Protokoll nicht eindeutig. Eine Enthaltung ist weder Zustimmung noch Ablehnung.",
  "co_rule_hands": "Bei einer einstimmigen Abstimmung per Handzeichen gibt es keine Namensliste; dort zählen alle Parteien als Ja.",
  "co_rule_date": "Regierung bis November 2023: DP, LSAP, déi gréng (Bettel). Danach: CSV und DP (Frieden).",

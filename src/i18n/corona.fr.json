@@ -51,7 +51,7 @@
  "co_nodata": "Les données n’ont pas pu être chargées.",
  "co_rules_h": "Comment cette vue est établie",
  "co_rule_src": "Source : listes nominatives du compte rendu officiel (Chamberblietchen) et, pour de nombreux votes depuis 2022, le jeu de données ouvert de la Chambre.",
- "co_rule_sel": "Sont repris les lois directement liées au Covid ainsi que les motions, résolutions et amendements votés en séance plénière. Ne figurent pas : les textes retirés ou renvoyés en commission et les sujets purement budgétaires ou de logement. Les titres sont simplifiés par nos soins. Une motion CSV sur le chômage partiel (janvier 2021) manque, son vote n’ayant pas été trouvé dans le compte rendu.",
+ "co_rule_sel": "Sont repris les lois directement liées au Covid ainsi que les motions, résolutions et amendements votés en séance plénière. Ne figurent pas : les textes retirés ou renvoyés en commission et les sujets purement budgétaires ou de logement. Les titres sont simplifiés par nos soins. Deux motions CSV manquent, leur vote étant introuvable ou illisible dans le compte rendu : justification des interdictions (novembre 2020) et chômage partiel (janvier 2021).",
  "co_rule_party": "La position d’un parti est celle de la majorité de ses députés ; les écarts connus figurent en note. « ? » signifie : non établi par le compte rendu. Une abstention n’est ni un oui ni un non.",
  "co_rule_hands": "En cas de vote unanime à main levée, il n’existe pas de liste nominative ; tous les partis sont comptés comme oui.",
  "co_rule_date": "Majorité jusqu’en novembre 2023 : DP, LSAP, déi gréng (Bettel). Ensuite : CSV et DP (Frieden).",
