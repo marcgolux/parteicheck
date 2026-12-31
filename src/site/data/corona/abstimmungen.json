@@ -1,0 +1,6180 @@
+{
+"stand": "2026-12-31",
+"abstimmungen": [
+{
+"datum": "2020-03-21",
+"art": "gesetz",
+"thema": "notstand",
+"von": "gov",
+"dossier": "7534",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+56,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Verlängerung vum Krisenzoustand (état de crise) ëm dräi Méint",
+"titel_de": "Verlängerung des Krisenzustands (état de crise) um drei Monate",
+"titel_fr": "Prorogation de l’état de crise de trois mois",
+"notiz_lb": "D’Regierung konnt domat Verbuet a Reegelen ouni Chamber per Reglement decidéieren.",
+"notiz_de": "Die Regierung konnte damit Verbote und Regeln ohne Chamber per Verordnung erlassen.",
+"notiz_fr": "Le Gouvernement pouvait ainsi décider d’interdictions et de règles par règlement, sans la Chambre."
+},
+{
+"datum": "2020-03-21",
+"art": "motion",
+"thema": "notstand",
+"von": "csv",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+55,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Chamber gëtt all Woch iwwer d’Kris informéiert",
+"titel_de": "Wöchentliche Information der Chamber über die Krise",
+"titel_fr": "Information hebdomadaire de la Chambre sur la crise"
+},
+{
+"datum": "2020-03-21",
+"art": "resolution",
+"thema": "notstand",
+"von": "alle",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+55,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Chamber: digital Aarbecht am Krisenzoustand",
+"titel_de": "Chamber: digitales Arbeiten im Krisenzustand",
+"titel_fr": "Chambre : travail à distance pendant l’état de crise"
+},
+{
+"datum": "2020-03-31",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7532",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Hëllefe fir Betriber an Artisten a finanzieller Nout",
+"titel_de": "Hilfen für Betriebe und Künstler in finanzieller Not",
+"titel_fr": "Aides aux entreprises et artistes en difficulté financière"
+},
+{
+"datum": "2020-03-31",
+"art": "motion",
+"thema": "hilfen",
+"von": "lenk",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"handzeichen": true,
+"quelle": "cr",
+"titel_lb": "Bilan vun den Ausname bei der Aarbechtszäit",
+"titel_de": "Bilanz der Ausnahmen bei der Arbeitszeit",
+"titel_fr": "Bilan des dérogations à la durée du travail"
+},
+{
+"datum": "2020-03-31",
+"art": "motion",
+"thema": "hilfen",
+"von": "adr",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+4,
+56,
+0
+],
+"quelle": "cr",
+"titel_lb": "EU-Solidaritéit a Finanzinstrumenter an der Kris",
+"titel_de": "EU-Solidarität und Finanzinstrumente in der Krise",
+"titel_fr": "Solidarité européenne et instruments financiers"
+},
+{
+"datum": "2020-04-17",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7546",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+55,
+4,
+0
+],
+"quelle": "cr",
+"titel_lb": "Temporär Reegele fir Stroum a Gas",
+"titel_de": "Befristete Regeln für Strom und Gas",
+"titel_fr": "Mesures temporaires pour l’électricité et le gaz"
+},
+{
+"datum": "2020-04-17",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7550",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Parteienfinanzéierung: méi laang Fristen",
+"titel_de": "Parteienfinanzierung: längere Fristen",
+"titel_fr": "Financement des partis : délais reportés"
+},
+{
+"datum": "2020-04-17",
+"art": "motion",
+"thema": "hilfen",
+"von": "csv",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "enth"
+},
+"zahlen": [
+27,
+31,
+2
+],
+"quelle": "cr",
+"titel_lb": "Krisenzell fir d’Landwirtschaft",
+"titel_de": "Krisenzelle für die Landwirtschaft",
+"titel_fr": "Cellule de crise pour l’agriculture"
+},
+{
+"datum": "2020-04-17",
+"art": "motion",
+"thema": "hilfen",
+"von": "csv",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+27,
+33,
+0
+],
+"quelle": "cr",
+"titel_lb": "Krisenprimme steierlech besserstellen",
+"titel_de": "Krisenprämien steuerlich begünstigen",
+"titel_fr": "Avantage fiscal pour les primes de crise"
+},
+{
+"datum": "2020-04-17",
+"art": "motion",
+"thema": "pflege",
+"von": "csv",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "enth",
+"greng": "nein",
+"lenk": "enth"
+},
+"zahlen": [
+23,
+31,
+6
+],
+"quelle": "cr",
+"titel_lb": "Eemoleg Prime fir d’Fleegepersonal",
+"titel_de": "Einmalige Prämie für das Pflegepersonal",
+"titel_fr": "Prime unique pour le personnel soignant"
+},
+{
+"datum": "2020-04-17",
+"art": "motion",
+"thema": "pflege",
+"von": "csv",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"handzeichen": true,
+"quelle": "cr",
+"titel_lb": "Stierwend Leit däerfe begleet ginn",
+"titel_de": "Begleitung sterbender Menschen ermöglichen",
+"titel_fr": "Permettre l’accompagnement des mourants"
+},
+{
+"datum": "2020-04-17",
+"art": "motion",
+"thema": "tests",
+"von": "adr",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "enth",
+"csv": "enth",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "enth"
+},
+"zahlen": [
+4,
+31,
+25
+],
+"quelle": "cr",
+"titel_lb": "Géint eng Tracing-App",
+"titel_de": "Gegen eine Tracing-App",
+"titel_fr": "Contre une application de traçage"
+},
+{
+"datum": "2020-04-17",
+"art": "motion",
+"thema": "hilfen",
+"von": "adr",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+6,
+53,
+0
+],
+"quelle": "cr",
+"titel_lb": "Hëllefe fir d’Landwirtschaft",
+"titel_de": "Hilfen für die Landwirtschaft",
+"titel_fr": "Aides à l’agriculture"
+},
+{
+"datum": "2020-04-18",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7545",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "enth"
+},
+"zahlen": [
+58,
+0,
+2
+],
+"quelle": "cr",
+"titel_lb": "Staatsgarantie fir Bankkrediter u Betriber",
+"titel_de": "Staatsgarantie für Bankkredite an Betriebe",
+"titel_fr": "Garantie de l’État pour les prêts bancaires aux entreprises"
+},
+{
+"datum": "2020-04-18",
+"art": "amendement",
+"thema": "hilfen",
+"von": "csv",
+"dossier": "7545",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Amendement un der Staatsgarantie fir Krediter",
+"titel_de": "Änderungsantrag zur Staatsgarantie für Kredite",
+"titel_fr": "Amendement à la garantie de l’État"
+},
+{
+"datum": "2020-04-18",
+"art": "amendement",
+"thema": "hilfen",
+"von": "piraten",
+"dossier": "7545",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "nein",
+"greng": "nein",
+"lenk": "enth"
+},
+"zahlen": [
+23,
+35,
+2
+],
+"quelle": "cr",
+"titel_lb": "Amendement un der Staatsgarantie fir Krediter",
+"titel_de": "Änderungsantrag zur Staatsgarantie für Kredite",
+"titel_fr": "Amendement à la garantie de l’État"
+},
+{
+"datum": "2020-04-18",
+"art": "motion",
+"thema": "hilfen",
+"von": "dp",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"handzeichen": true,
+"quelle": "cr",
+"titel_lb": "Betriber a Schwieregkeeten ënnerstëtzen",
+"titel_de": "Betriebe in Schwierigkeiten unterstützen",
+"titel_fr": "Soutien aux entreprises en difficulté"
+},
+{
+"datum": "2020-05-06",
+"art": "motion",
+"thema": "massnahmen",
+"von": "piraten",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"handzeichen": true,
+"quelle": "cr",
+"titel_lb": "Familljen iwwer d’Hygiènemesuren informéieren",
+"titel_de": "Familien über Hygienemaßnahmen informieren",
+"titel_fr": "Informer les familles sur les mesures sanitaires"
+},
+{
+"datum": "2020-05-07",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7540",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Finanzsecteur: Fristen am Krisenzoustand verlängert",
+"titel_de": "Finanzsektor: Fristen im Krisenzustand verlängert",
+"titel_fr": "Secteur financier : délais prorogés pendant l’état de crise"
+},
+{
+"datum": "2020-05-07",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7555",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Steieren a Budget: Fristen ugepasst",
+"titel_de": "Steuern und Budget: Fristen angepasst",
+"titel_fr": "Fiscalité et budget : délais adaptés"
+},
+{
+"datum": "2020-05-07",
+"art": "motion",
+"thema": "tests",
+"von": "piraten",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "nein"
+},
+"zahlen": [
+54,
+6,
+0
+],
+"quelle": "cr",
+"titel_lb": "Tracing-App nëmmen ënner Dateschutz-Konditiounen",
+"titel_de": "Tracing-App nur unter Datenschutz-Bedingungen",
+"titel_fr": "Application de traçage sous conditions de protection des données"
+},
+{
+"datum": "2020-05-12",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7541",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Joreskonte vun de Gesellschaften: méi laang Fristen",
+"titel_de": "Jahresabschlüsse der Gesellschaften: längere Fristen",
+"titel_fr": "Comptes annuels des sociétés : délais prorogés"
+},
+{
+"datum": "2020-05-12",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7557",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Ëffentlechen Déngscht: Ausnamen am Krisenzoustand",
+"titel_de": "Öffentlicher Dienst: Ausnahmen im Krisenzustand",
+"titel_fr": "Fonction publique : dérogations liées à l’état de crise"
+},
+{
+"datum": "2020-05-13",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7544",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Congé pour raisons familiales ugepasst",
+"titel_de": "Urlaub aus familiären Gründen angepasst",
+"titel_fr": "Adaptation du congé pour raisons familiales"
+},
+{
+"datum": "2020-05-26",
+"art": "resolution",
+"thema": "kontrolle",
+"von": "piraten",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "enth",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+25,
+31,
+4
+],
+"quelle": "cr",
+"titel_lb": "Rapport vun alle Kommissiounen iwwer de Wee aus der Kris",
+"titel_de": "Bericht aller Kommissionen zum Weg aus der Krise",
+"titel_fr": "Rapport spécial des commissions sur la sortie de crise"
+},
+{
+"datum": "2020-06-16",
+"art": "motion",
+"thema": "kontrolle",
+"von": "csv",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "All Daten a Modeller iwwer d’Pandemie erausginn",
+"titel_de": "Alle Daten und Modelle zur Pandemie herausgeben",
+"titel_fr": "Mettre à disposition toutes les données et modélisations"
+},
+{
+"datum": "2020-06-17",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7603",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Aarbechtsrecht: temporär Ausnamen",
+"titel_de": "Arbeitsrecht: befristete Ausnahmen",
+"titel_fr": "Droit du travail : dérogations temporaires"
+},
+{
+"datum": "2020-06-17",
+"art": "gesetz",
+"thema": "schule",
+"von": "gov",
+"dossier": "7588",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "enth",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+35,
+4,
+21
+],
+"quelle": "cr",
+"titel_lb": "Schoul a Betreiung am A/B-System: Ausname bei Personal a Sécherheet",
+"titel_de": "Schule und Betreuung im A/B-System: Ausnahmen bei Personal und Sicherheit",
+"titel_fr": "École et accueil en système A/B : dérogations personnel et sécurité"
+},
+{
+"datum": "2020-06-17",
+"art": "gesetz",
+"thema": "schule",
+"von": "gov",
+"dossier": "7604",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "enth",
+"dp": "ja",
+"lsap": "ja",
+"adr": "enth",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+35,
+0,
+25
+],
+"quelle": "cr",
+"titel_lb": "Ausbildung vum Léierpersonal: Ausnamen",
+"titel_de": "Ausbildung des Lehrpersonals: Ausnahmen",
+"titel_fr": "Formation des enseignants : dérogations"
+},
+{
+"datum": "2020-06-17",
+"art": "gesetz",
+"thema": "schule",
+"von": "gov",
+"dossier": "7579",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "enth",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+35,
+4,
+21
+],
+"quelle": "cr",
+"titel_lb": "Personal vun der Grondschoul: Ausnamen",
+"titel_de": "Personal der Grundschule: Ausnahmen",
+"titel_fr": "Personnel de l’enseignement fondamental : dérogations"
+},
+{
+"datum": "2020-06-18",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7595",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+56,
+4,
+0
+],
+"quelle": "cr",
+"titel_lb": "Garantie fir EU-Krisenhëllefen",
+"titel_de": "Garantie für EU-Krisenhilfen",
+"titel_fr": "Garantie de l’État pour les instruments de crise de l’UE"
+},
+{
+"datum": "2020-06-18",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7559",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "enth"
+},
+"zahlen": [
+58,
+0,
+2
+],
+"quelle": "cr",
+"titel_lb": "Hëllefe fir Projete géint Covid (Fuerschung, Produktioun)",
+"titel_de": "Hilfen für Projekte gegen Covid (Forschung, Produktion)",
+"titel_fr": "Aides aux projets de lutte contre le Covid (recherche, production)"
+},
+{
+"datum": "2020-06-18",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7585",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "enth",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+56,
+0,
+4
+],
+"quelle": "cr",
+"titel_lb": "Immigratioun: Openthaltstitelen temporär verlängert",
+"titel_de": "Einwanderung: befristete Sonderregeln für Aufenthalte",
+"titel_fr": "Immigration : mesures temporaires de séjour"
+},
+{
+"datum": "2020-06-18",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7598",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Loyer: Ausnam bei den Hausseen",
+"titel_de": "Mietrecht: befristete Ausnahme bei Mietanpassungen",
+"titel_fr": "Bail à loyer : dérogation temporaire"
+},
+{
+"datum": "2020-06-18",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7586",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Strofprozeduren temporär ugepasst",
+"titel_de": "Strafverfahren befristet angepasst",
+"titel_fr": "Procédure pénale temporairement adaptée"
+},
+{
+"datum": "2020-06-18",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7587",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Geriichter: Audienzen a Fristen",
+"titel_de": "Gerichte: Verhandlungen und Fristen",
+"titel_fr": "Justice : audiences et délais"
+},
+{
+"datum": "2020-06-18",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7577",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Hochzäiten ausserhalb vum Gemengenhaus",
+"titel_de": "Trauungen außerhalb des Gemeindehauses",
+"titel_fr": "Mariages hors de la maison communale"
+},
+{
+"datum": "2020-06-18",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7608",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Congé pour soutien familial agefouert",
+"titel_de": "Urlaub zur Familienunterstützung eingeführt",
+"titel_fr": "Création du congé pour soutien familial"
+},
+{
+"datum": "2020-06-18",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7582",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "enth"
+},
+"zahlen": [
+58,
+0,
+2
+],
+"quelle": "cr",
+"titel_lb": "Krankegeld: Ausnamen verlängert",
+"titel_de": "Krankengeld: Ausnahmen verlängert",
+"titel_fr": "Indemnité de maladie : dérogations prorogées"
+},
+{
+"datum": "2020-06-18",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7583",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Congé pour raisons familiales: Ausnamen",
+"titel_de": "Urlaub aus familiären Gründen: Ausnahmen",
+"titel_fr": "Congé pour raisons familiales : dérogations"
+},
+{
+"datum": "2020-06-18",
+"art": "motion",
+"thema": "hilfen",
+"von": "csv",
+"dossier": "7559",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Fuerschungshëllefen ausbauen",
+"titel_de": "Forschungshilfen ausweiten",
+"titel_fr": "Étendre les aides à la recherche"
+},
+{
+"datum": "2020-06-20",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7566",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Versammlunge vu Gesellschaften op Distanz",
+"titel_de": "Gesellschaftsversammlungen auf Distanz",
+"titel_fr": "Réunions de sociétés à distance"
+},
+{
+"datum": "2020-06-20",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7580",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Hëllefe fir kleng Handels- an Handwierksbetriber",
+"titel_de": "Hilfen für kleine Handels- und Handwerksbetriebe",
+"titel_fr": "Aides aux petits commerces et artisans"
+},
+{
+"datum": "2020-06-20",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7581",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Hëllefe fir Selbststänneger",
+"titel_de": "Hilfen für Selbständige",
+"titel_fr": "Aides aux travailleurs indépendants"
+},
+{
+"datum": "2020-06-22",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "7606",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "enth",
+"csv": "nein",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "enth"
+},
+"zahlen": [
+31,
+25,
+4
+],
+"quelle": "cr",
+"titel_lb": "Éischt Covid-Gesetz (Persounen): Versammlungen, Mask, Quarantän, Isolatioun",
+"titel_de": "Erstes Covid-Gesetz (Personen): Versammlungen, Maske, Quarantäne, Isolation",
+"titel_fr": "Première loi Covid (personnes) : rassemblements, masque, quarantaine, isolement",
+"notiz_lb": "Ersetzt d’Reegelen aus dem Krisenzoustand.",
+"notiz_de": "Löst die Regeln aus dem Krisenzustand ab.",
+"notiz_fr": "Remplace les règles de l’état de crise."
+},
+{
+"datum": "2020-06-22",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "7607",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "enth",
+"csv": "nein",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "enth"
+},
+"zahlen": [
+31,
+25,
+4
+],
+"quelle": "cr",
+"titel_lb": "Éischt Covid-Gesetz (Aktivitéiten): Sport, Kultur, Restauranten a Geschäfter",
+"titel_de": "Erstes Covid-Gesetz (Aktivitäten): Sport, Kultur, Gastronomie, Publikumsbetriebe",
+"titel_fr": "Première loi Covid (activités) : sport, culture, établissements recevant du public"
+},
+{
+"datum": "2020-06-22",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7617",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+58,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Reclassement: Ausnam verlängert",
+"titel_de": "Berufliche Wiedereingliederung: Ausnahme verlängert",
+"titel_fr": "Reclassement professionnel : dérogation prorogée"
+},
+{
+"datum": "2020-06-22",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7568",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Gemengen: Sëtzungen per Visiokonferenz a Prokuratioun",
+"titel_de": "Gemeinden: Sonderregeln für Sitzungen",
+"titel_fr": "Communes : règles temporaires pour les séances"
+},
+{
+"datum": "2020-06-22",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7571",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Bebauungspläng (PAG): Prozeduren am Covid",
+"titel_de": "Bebauungspläne (PAG): Verfahren während Covid",
+"titel_fr": "Plans d’aménagement (PAG) : procédures pendant le Covid"
+},
+{
+"datum": "2020-06-22",
+"art": "motion",
+"thema": "massnahmen",
+"von": "csv",
+"dossier": "7607",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Horeca bis 1 Auer op",
+"titel_de": "Sperrstunde erst um 1 Uhr",
+"titel_fr": "Heure de fermeture de l’horeca à 1 h"
+},
+{
+"datum": "2020-07-09",
+"art": "motion",
+"thema": "hilfen",
+"von": "adr",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein"
+},
+"zahlen": [
+25,
+34,
+1
+],
+"quelle": "cr",
+"titel_lb": "Landwirtschaft a Liewensmëttelvirréit ofsécheren",
+"titel_de": "Landwirtschaft und Lebensmittelvorräte sichern",
+"titel_fr": "Garantir l’agriculture et les réserves alimentaires",
+"notiz_lb": "Déi Lénk: 1 Nee, 1 Enthalung.",
+"notiz_de": "déi Lénk: 1 Nein, 1 Enthaltung.",
+"notiz_fr": "déi Lénk : 1 non, 1 abstention."
+},
+{
+"datum": "2020-07-09",
+"art": "motion",
+"thema": "pflege",
+"von": "adr",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein"
+},
+"zahlen": [
+25,
+34,
+1
+],
+"quelle": "cr",
+"titel_lb": "Genuch Medikamenter a Schutzmaterial am Land",
+"titel_de": "Genug Medikamente und Schutzmaterial im Land",
+"titel_fr": "Stock suffisant de médicaments et de matériel de protection",
+"notiz_lb": "Déi Lénk: 1 Nee, 1 Enthalung.",
+"notiz_de": "déi Lénk: 1 Nein, 1 Enthaltung.",
+"notiz_fr": "déi Lénk : 1 non, 1 abstention."
+},
+{
+"datum": "2020-07-09",
+"art": "motion",
+"thema": "kontrolle",
+"von": "csv",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"handzeichen": true,
+"quelle": "cr",
+"titel_lb": "Rôle vun der WHO an der Kris analyséieren",
+"titel_de": "Rolle der WHO in der Krise analysieren",
+"titel_fr": "Analyser le rôle de l’OMS dans la crise"
+},
+{
+"datum": "2020-07-16",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "7622",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "enth",
+"csv": "nein",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "enth"
+},
+"zahlen": [
+31,
+25,
+4
+],
+"quelle": "cr",
+"titel_lb": "Covid-Gesetz vum 17. Juli 2020 (Basisgesetz fir all spéider Ännerungen)",
+"titel_de": "Covid-Gesetz vom 17. Juli 2020 (Grundgesetz für alle späteren Änderungen)",
+"titel_fr": "Loi Covid du 17 juillet 2020 (base de toutes les modifications ultérieures)"
+},
+{
+"datum": "2020-07-21",
+"art": "gesetz",
+"thema": "tests",
+"von": "gov",
+"dossier": "7628",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Large Scale Testing: Finanzéierung vun der 2. Phas",
+"titel_de": "Large Scale Testing: Finanzierung der 2. Phase",
+"titel_fr": "Large Scale Testing : financement de la 2e phase"
+},
+{
+"datum": "2020-07-21",
+"art": "motion",
+"thema": "tests",
+"von": "piraten",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"handzeichen": true,
+"quelle": "cr",
+"titel_lb": "Gratis Tester fir Leit, déi aus der Vakanz kommen",
+"titel_de": "Gratis-Tests für Urlaubsrückkehrer",
+"titel_fr": "Tests gratuits au retour de vacances"
+},
+{
+"datum": "2020-07-22",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7609",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "enth"
+},
+"zahlen": [
+58,
+0,
+2
+],
+"quelle": "cr",
+"titel_lb": "Relance- a Solidaritéitsfong fir Betriber",
+"titel_de": "Relance- und Solidaritätsfonds für Betriebe",
+"titel_fr": "Fonds de relance et de solidarité pour les entreprises"
+},
+{
+"datum": "2020-07-22",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7594",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Investitiounshëllefe fir Betriber",
+"titel_de": "Investitionshilfen für Betriebe",
+"titel_fr": "Aides à l’investissement des entreprises"
+},
+{
+"datum": "2020-07-23",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "7634",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "enth",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "enth"
+},
+"zahlen": [
+33,
+4,
+23
+],
+"quelle": "cr",
+"titel_lb": "Covid-Gesetz: doheem héchstens 10 Gäscht",
+"titel_de": "Covid-Gesetz: zu Hause höchstens 10 Gäste",
+"titel_fr": "Loi Covid : dix invités au maximum à domicile"
+},
+{
+"datum": "2020-07-23",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7623",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Hochzäiten ausserhalb vum Gemengenhaus: Verlängerung",
+"titel_de": "Trauungen außerhalb des Gemeindehauses: Verlängerung",
+"titel_fr": "Mariages hors de la maison communale : prolongation"
+},
+{
+"datum": "2020-07-23",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7624",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Gemengen: Covid-Reegelen verlängert",
+"titel_de": "Gemeinden: Covid-Regeln verlängert",
+"titel_fr": "Communes : règles Covid prolongées"
+},
+{
+"datum": "2020-07-23",
+"art": "motion",
+"thema": "kontrolle",
+"von": "csv",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"handzeichen": true,
+"quelle": "cr",
+"titel_lb": "Iwwer d’Infektiounsplaze informéieren",
+"titel_de": "Über Infektionsorte informieren",
+"titel_fr": "Informer sur les lieux d’infection"
+},
+{
+"datum": "2020-07-23",
+"art": "motion",
+"thema": "tests",
+"von": "csv",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "nein",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+21,
+39,
+0
+],
+"quelle": "cr",
+"titel_lb": "Tracing-App aféieren",
+"titel_de": "Tracing-App einführen",
+"titel_fr": "Introduire une application de traçage"
+},
+{
+"datum": "2020-09-22",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "7645",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "enth",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+35,
+4,
+21
+],
+"quelle": "cr",
+"titel_lb": "Covid-Gesetz: Verlängerung bis den 31. Dezember 2020",
+"titel_de": "Covid-Gesetz: Verlängerung bis 31. Dezember 2020",
+"titel_fr": "Loi Covid : prolongation jusqu’au 31 décembre 2020"
+},
+{
+"datum": "2020-09-22",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7660",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Gemengen: Covid-Reegelen verlängert",
+"titel_de": "Gemeinden: Covid-Regeln verlängert",
+"titel_fr": "Communes : règles Covid prolongées"
+},
+{
+"datum": "2020-09-22",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7669",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Hochzäiten ausserhalb vum Gemengenhaus: Verlängerung",
+"titel_de": "Trauungen außerhalb des Gemeindehauses: Verlängerung",
+"titel_fr": "Mariages hors de la maison communale : prolongation"
+},
+{
+"datum": "2020-09-22",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7673",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Versammlunge vu Gesellschaften op Distanz",
+"titel_de": "Gesellschaftsversammlungen auf Distanz",
+"titel_fr": "Réunions de sociétés à distance"
+},
+{
+"datum": "2020-10-21",
+"art": "motion",
+"thema": "hilfen",
+"von": "csv",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "enth"
+},
+"zahlen": [
+27,
+31,
+2
+],
+"quelle": "cr",
+"titel_lb": "Kuerzaarbecht méi séier ausbezuelen, och fir Léierjongen",
+"titel_de": "Kurzarbeit schneller auszahlen, auch für Auszubildende",
+"titel_fr": "Accélérer le paiement du chômage partiel, aussi pour les apprentis"
+},
+{
+"datum": "2020-10-28",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7689",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "enth",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "enth"
+},
+"zahlen": [
+37,
+0,
+23
+],
+"quelle": "cr",
+"titel_lb": "Aarbechtszäit: temporär Ausnam vum Code du travail",
+"titel_de": "Arbeitszeit: befristete Ausnahme vom Code du travail",
+"titel_fr": "Durée du travail : dérogation temporaire au Code du travail"
+},
+{
+"datum": "2020-10-28",
+"art": "gesetz",
+"thema": "schule",
+"von": "gov",
+"dossier": "7688",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "nein",
+"csv": "enth",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+37,
+2,
+21
+],
+"quelle": "cr",
+"titel_lb": "Zousätzlecht Personal fir d’Schoulen",
+"titel_de": "Zusätzliches Personal für die Schulen",
+"titel_fr": "Personnel supplémentaire pour les écoles"
+},
+{
+"datum": "2020-10-28",
+"art": "motion",
+"thema": "schule",
+"von": "csv",
+"dossier": "7688",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "enth",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "enth",
+"greng": "nein",
+"lenk": "enth"
+},
+"zahlen": [
+21,
+31,
+8
+],
+"quelle": "cr",
+"titel_lb": "Mesurë géint Covid an de Schoulen",
+"titel_de": "Maßnahmen gegen Covid in den Schulen",
+"titel_fr": "Mesures contre le Covid dans l’enseignement"
+},
+{
+"datum": "2020-10-29",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "7683",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "nein",
+"csv": "enth",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "nein"
+},
+"zahlen": [
+31,
+8,
+21
+],
+"quelle": "cr",
+"titel_lb": "Ausgangsspär vun 23 bis 6 Auer, héchstens 4 Gäscht, méi Maskeflicht",
+"titel_de": "Ausgangssperre 23 bis 6 Uhr, höchstens 4 Gäste, mehr Maskenpflicht",
+"titel_fr": "Couvre-feu de 23 h à 6 h, quatre invités au maximum, port du masque étendu"
+},
+{
+"datum": "2020-10-29",
+"art": "motion",
+"thema": "hilfen",
+"von": "piraten",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+28,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Frist fir d’Demande op Kuerzaarbecht",
+"titel_de": "Frist für Anträge auf Kurzarbeit",
+"titel_fr": "Délai pour les demandes de chômage partiel"
+},
+{
+"datum": "2020-11-19",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7698",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Congé pour soutien familial: Verlängerung",
+"titel_de": "Urlaub zur Familienunterstützung: Verlängerung",
+"titel_fr": "Congé pour soutien familial : prolongation"
+},
+{
+"datum": "2020-11-19",
+"art": "motion",
+"thema": "impfung",
+"von": "lenk",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"handzeichen": true,
+"quelle": "cr",
+"titel_lb": "Impfstrategie der Chamber virstellen",
+"titel_de": "Impfstrategie der Chamber vorstellen",
+"titel_fr": "Présenter la stratégie vaccinale à la Chambre"
+},
+{
+"datum": "2020-11-19",
+"art": "resolution",
+"thema": "kontrolle",
+"von": "piraten",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "enth"
+},
+"zahlen": [
+6,
+52,
+2
+],
+"quelle": "cr",
+"titel_lb": "Zwee Covid-Gesetzer zesummen debattéieren (7694, 7703)",
+"titel_de": "Zwei Covid-Gesetze gemeinsam behandeln (7694, 7703)",
+"titel_fr": "Examiner deux projets de loi Covid ensemble (7694, 7703)"
+},
+{
+"datum": "2020-11-25",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "7694",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "nein"
+},
+"zahlen": [
+31,
+29,
+0
+],
+"quelle": "cr",
+"titel_lb": "Partielle Lockdown: Restauranten, Caféen, Sport a Kultur zou, 2 Gäscht",
+"titel_de": "Teil-Lockdown: Gastronomie, Sport und Kultur geschlossen, 2 Gäste",
+"titel_fr": "Confinement partiel : horeca, sport et culture fermés, deux invités"
+},
+{
+"datum": "2020-11-25",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7692",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Gesellschaften a Geriichter: Covid-Reegelen verlängert",
+"titel_de": "Gesellschaften und Gerichte: Covid-Regeln verlängert",
+"titel_fr": "Sociétés et justice : règles Covid prolongées"
+},
+{
+"datum": "2020-11-25",
+"art": "motion",
+"thema": "pflege",
+"von": "csv",
+"dossier": "7694",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "enth",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+25,
+33,
+2
+],
+"quelle": "cr",
+"titel_lb": "Covid-Zentren opbauen",
+"titel_de": "Covid-Zentren aufbauen",
+"titel_fr": "Mettre en place des centres Covid"
+},
+{
+"datum": "2020-11-25",
+"art": "motion",
+"thema": "massnahmen",
+"von": "csv",
+"dossier": "7694",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Kantinnen a Betriber",
+"titel_de": "Betriebskantinen",
+"titel_fr": "Cantines d’entreprise"
+},
+{
+"datum": "2020-11-25",
+"art": "motion",
+"thema": "massnahmen",
+"von": "csv",
+"dossier": "7694",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Visitten doheem: ee ganze Stot amplaz 2 Persounen",
+"titel_de": "Besuche zu Hause: ein ganzer Haushalt statt 2 Personen",
+"titel_fr": "Visites à domicile : un ménage entier au lieu de deux personnes"
+},
+{
+"datum": "2020-11-25",
+"art": "motion",
+"thema": "massnahmen",
+"von": "csv",
+"dossier": "7694",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"csv": "ja"
+},
+"quelle": "cr",
+"titel_lb": "Maskeflicht a Foussgängerzonen",
+"titel_de": "Maskenpflicht in Fußgängerzonen",
+"titel_fr": "Port du masque dans les zones piétonnes",
+"notiz_lb": "D’Parteivote sinn am Protokoll net kloer.",
+"notiz_de": "Parteivoten im Protokoll nicht eindeutig.",
+"notiz_fr": "Votes par parti non univoques dans le compte rendu."
+},
+{
+"datum": "2020-11-25",
+"art": "motion",
+"thema": "massnahmen",
+"von": "csv",
+"dossier": "7694",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "nein",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+23,
+37,
+0
+],
+"quelle": "cr",
+"titel_lb": "Strofe proportional halen",
+"titel_de": "Strafen verhältnismäßig halten",
+"titel_fr": "Proportionnalité des sanctions"
+},
+{
+"datum": "2020-11-25",
+"art": "motion",
+"thema": "massnahmen",
+"von": "csv",
+"dossier": "7694",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "enth"
+},
+"zahlen": [
+27,
+31,
+2
+],
+"quelle": "cr",
+"titel_lb": "Kloer Reegele fir Geschäfter",
+"titel_de": "Klare Regeln für Geschäfte",
+"titel_fr": "Règles claires pour les commerces"
+},
+{
+"datum": "2020-11-25",
+"art": "motion",
+"thema": "massnahmen",
+"von": "csv",
+"dossier": "7694",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Méi Sécherheet am ëffentlechen Transport",
+"titel_de": "Mehr Sicherheit im öffentlichen Transport",
+"titel_fr": "Sécurité dans les transports publics"
+},
+{
+"datum": "2020-11-25",
+"art": "motion",
+"thema": "massnahmen",
+"von": "csv",
+"dossier": "7694",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Objektiv Zuelen als Krittäre fir den Ausstieg",
+"titel_de": "Objektive Zahlen als Kriterien für den Ausstieg",
+"titel_fr": "Critères chiffrés objectifs pour sortir des restrictions"
+},
+{
+"datum": "2020-11-25",
+"art": "motion",
+"thema": "tests",
+"von": "csv",
+"dossier": "7694",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Strategie fir Schnelltester",
+"titel_de": "Strategie für Schnelltests",
+"titel_fr": "Stratégie pour les tests rapides"
+},
+{
+"datum": "2020-11-25",
+"art": "motion",
+"thema": "impfung",
+"von": "csv",
+"dossier": "7694",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Impfstoffer gratis verdeelen",
+"titel_de": "Impfstoffe gratis verteilen",
+"titel_fr": "Distribution gratuite des vaccins"
+},
+{
+"datum": "2020-11-25",
+"art": "motion",
+"thema": "hilfen",
+"von": "adr",
+"dossier": "7694",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "enth",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "enth"
+},
+"zahlen": [
+4,
+52,
+4
+],
+"quelle": "cr",
+"titel_lb": "Kuerzaarbecht mat 100 % vum Loun",
+"titel_de": "Kurzarbeit mit 100 % des Lohns",
+"titel_fr": "Chômage partiel à 100 % du salaire"
+},
+{
+"datum": "2020-12-01",
+"art": "gesetz",
+"thema": "tests",
+"von": "gov",
+"dossier": "7678",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Staat iwwerhëlt Covid-Käschte vun der Krankekeess",
+"titel_de": "Staat übernimmt Covid-Kosten der Krankenversicherung",
+"titel_fr": "L’État prend en charge les coûts Covid de l’assurance maladie"
+},
+{
+"datum": "2020-12-08",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7679",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Landesplanung: Prozeduren am Covid",
+"titel_de": "Landesplanung: Verfahren während Covid",
+"titel_fr": "Aménagement du territoire : procédures pendant le Covid"
+},
+{
+"datum": "2020-12-08",
+"art": "motion",
+"thema": "impfung",
+"von": "adr",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+4,
+56,
+0
+],
+"quelle": "cr",
+"titel_lb": "Niewewierkunge vum Impfstoff kontrolléieren",
+"titel_de": "Nebenwirkungen des Impfstoffs kontrollieren",
+"titel_fr": "Contrôle des effets secondaires du vaccin"
+},
+{
+"datum": "2020-12-09",
+"art": "motion",
+"thema": "schule",
+"von": "csv",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Loftreiniger fir d’Schoulen",
+"titel_de": "Luftreiniger für die Schulen",
+"titel_fr": "Purificateurs d’air pour les écoles"
+},
+{
+"datum": "2020-12-09",
+"art": "motion",
+"thema": "schule",
+"von": "csv",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "CO2-Miessgeräter fir Schoulen a Gemengen",
+"titel_de": "CO2-Messgeräte für Schulen und Gemeinden",
+"titel_fr": "Détecteurs de CO2 pour écoles et communes"
+},
+{
+"datum": "2020-12-09",
+"art": "motion",
+"thema": "schule",
+"von": "csv",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Kohärent Mesuren a genuch Personal a Schoul a Betreiung",
+"titel_de": "Einheitliche Maßnahmen und genug Personal in Schule und Betreuung",
+"titel_fr": "Mesures cohérentes et personnel suffisant à l’école et en maison relais"
+},
+{
+"datum": "2020-12-09",
+"art": "motion",
+"thema": "schule",
+"von": "csv",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Detachéiert Léierpersonal zréck an d’Schoulen, Projeten aussetzen",
+"titel_de": "Freigestelltes Lehrpersonal zurück an die Schulen, Projekte aussetzen",
+"titel_fr": "Libérer le personnel enseignant détaché, moratoire sur des projets"
+},
+{
+"datum": "2020-12-15",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "7733",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "nein"
+},
+"zahlen": [
+31,
+29,
+0
+],
+"quelle": "cr",
+"titel_lb": "Covid-Gesetz: Verlängerung vum partielle Lockdown bis de 15. Januar 2021",
+"titel_de": "Covid-Gesetz: Verlängerung des Teil-Lockdowns bis 15. Januar 2021",
+"titel_fr": "Loi Covid : prolongation du confinement partiel jusqu’au 15 janvier 2021"
+},
+{
+"datum": "2020-12-15",
+"art": "amendement",
+"thema": "massnahmen",
+"von": "adr",
+"dossier": "7733",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+4,
+56,
+0
+],
+"quelle": "cr",
+"titel_lb": "Lockerunge fir d’Feierdeeg",
+"titel_de": "Lockerungen für die Feiertage",
+"titel_fr": "Assouplissements pour les fêtes"
+},
+{
+"datum": "2020-12-15",
+"art": "motion",
+"thema": "massnahmen",
+"von": "csv",
+"dossier": "7733",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"handzeichen": true,
+"quelle": "cr",
+"titel_lb": "Gesamtstrategie: Gesondheet, Soziales, Wirtschaft",
+"titel_de": "Gesamtstrategie: Gesundheit, Soziales, Wirtschaft",
+"titel_fr": "Stratégie globale : santé, social, économie"
+},
+{
+"datum": "2020-12-15",
+"art": "motion",
+"thema": "massnahmen",
+"von": "csv",
+"dossier": "7733",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "enth",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "nein",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+23,
+35,
+2
+],
+"quelle": "cr",
+"titel_lb": "Geschäfter op zousätzleche Sonndeger",
+"titel_de": "Öffnung der Geschäfte an zusätzlichen Sonntagen",
+"titel_fr": "Ouverture dominicale des commerces"
+},
+{
+"datum": "2020-12-15",
+"art": "motion",
+"thema": "massnahmen",
+"von": "adr",
+"dossier": "7733",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+4,
+56,
+0
+],
+"quelle": "cr",
+"titel_lb": "Géint d’Zoumaache vu Betriber",
+"titel_de": "Gegen die Schließung von Betrieben",
+"titel_fr": "Contre les fermetures d’établissements"
+},
+{
+"datum": "2020-12-17",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7704",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "enth"
+},
+"zahlen": [
+58,
+0,
+2
+],
+"quelle": "cr",
+"titel_lb": "Nei Relance-Hëllef fir Betriber",
+"titel_de": "Neue Relance-Hilfe für Betriebe",
+"titel_fr": "Nouvelle aide de relance aux entreprises"
+},
+{
+"datum": "2020-12-17",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7718",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "nein"
+},
+"zahlen": [
+58,
+2,
+0
+],
+"quelle": "cr",
+"titel_lb": "Kompensatioun u Betriber fir déi héchst Mindestlounerhéijung",
+"titel_de": "Ausgleich an Betriebe für die Erhöhung des Mindestlohns",
+"titel_fr": "Compensation aux entreprises de la hausse du salaire minimum"
+},
+{
+"datum": "2020-12-17",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7690",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "nein",
+"dp": "ja",
+"lsap": "ja",
+"adr": "enth",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+35,
+21,
+4
+],
+"quelle": "cr",
+"titel_lb": "Gemengen: Visiokonferenz am Gemengerot verlängert",
+"titel_de": "Gemeinden: Videokonferenz im Gemeinderat verlängert",
+"titel_fr": "Communes : visioconférence au conseil communal prolongée"
+},
+{
+"datum": "2020-12-17",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7709",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Aarbechtsrecht: Ausname verlängert",
+"titel_de": "Arbeitsrecht: Ausnahmen verlängert",
+"titel_fr": "Droit du travail : dérogations prolongées"
+},
+{
+"datum": "2020-12-17",
+"art": "motion",
+"thema": "hilfen",
+"von": "csv",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"handzeichen": true,
+"quelle": "cr",
+"titel_lb": "Hotelbongen iwwer 2020 eraus gülteg",
+"titel_de": "Hotelgutscheine über 2020 hinaus gültig",
+"titel_fr": "Prolonger la validité des bons d’hébergement"
+},
+{
+"datum": "2020-12-17",
+"art": "motion",
+"thema": "hilfen",
+"von": "csv",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "enth"
+},
+"zahlen": [
+27,
+31,
+2
+],
+"quelle": "cr",
+"titel_lb": "Hëllefen nom Réckgang vum Ëmsaz berechnen",
+"titel_de": "Hilfen nach Umsatzrückgang berechnen",
+"titel_fr": "Aides calculées sur la baisse du chiffre d’affaires"
+},
+{
+"datum": "2020-12-17",
+"art": "motion",
+"thema": "hilfen",
+"von": "csv",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+27,
+33,
+0
+],
+"quelle": "cr",
+"titel_lb": "Käschtenhëllef schonn ab 30 % amplaz 40 % Ëmsazverloscht",
+"titel_de": "Kostenhilfe schon ab 30 statt 40 % Umsatzverlust",
+"titel_fr": "Aide aux coûts dès 30 % de perte au lieu de 40 %"
+},
+{
+"datum": "2020-12-19",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7732",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Hochzäiten ausserhalb vum Gemengenhaus: Verlängerung",
+"titel_de": "Trauungen außerhalb des Gemeindehauses: Verlängerung",
+"titel_fr": "Mariages hors de la maison communale : prolongation"
+},
+{
+"datum": "2020-12-19",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7720",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Strofprozeduren: Verlängerung",
+"titel_de": "Strafverfahren: Verlängerung",
+"titel_fr": "Procédure pénale : prolongation"
+},
+{
+"datum": "2020-12-19",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7721",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Zivil- an Handelsprozeduren temporär ugepasst",
+"titel_de": "Zivil- und Handelsverfahren befristet angepasst",
+"titel_fr": "Procédures civiles et commerciales adaptées"
+},
+{
+"datum": "2020-12-19",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7705",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "enth"
+},
+"zahlen": [
+58,
+0,
+2
+],
+"quelle": "cr",
+"titel_lb": "Kredittgarantie an Hëllefe verlängert",
+"titel_de": "Kreditgarantie und Hilfen verlängert",
+"titel_fr": "Garantie de crédit et aides prolongées"
+},
+{
+"datum": "2020-12-19",
+"art": "motion",
+"thema": "massnahmen",
+"von": "csv",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "nein",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "nein"
+},
+"zahlen": [
+52,
+8,
+0
+],
+"quelle": "cr",
+"titel_lb": "Alkoholverbuet op der Strooss",
+"titel_de": "Alkoholverbot auf der Straße",
+"titel_fr": "Interdiction de l’alcool sur la voie publique"
+},
+{
+"datum": "2020-12-24",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "7738",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "nein",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "nein"
+},
+"zahlen": [
+52,
+8,
+0
+],
+"quelle": "cr",
+"titel_lb": "Lockdown bis den 10. Januar 2021: net essenziell Geschäfter zou",
+"titel_de": "Lockdown bis 10. Januar 2021: nicht lebensnotwendige Geschäfte geschlossen",
+"titel_fr": "Confinement jusqu’au 10 janvier 2021 : commerces non essentiels fermés",
+"notiz_lb": "Den Artikel 1 gouf separat gestëmmt: 31 Jo, 29 Nee (och d’CSV dogéint).",
+"notiz_de": "Artikel 1 wurde getrennt abgestimmt: 31 Ja, 29 Nein (auch die CSV dagegen).",
+"notiz_fr": "L’article 1er a été voté séparément : 31 oui, 29 non (CSV également contre)."
+},
+{
+"datum": "2020-12-24",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7739",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Congé pour raisons familiales wéinst zouene Schoulen",
+"titel_de": "Urlaub aus familiären Gründen wegen geschlossener Schulen",
+"titel_fr": "Congé pour raisons familiales, écoles fermées"
+},
+{
+"datum": "2020-12-24",
+"art": "motion",
+"thema": "schule",
+"von": "csv",
+"dossier": "7738",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Computer fir Schüler am Homeschooling",
+"titel_de": "Computer für Schüler im Homeschooling",
+"titel_fr": "Matériel informatique pour les élèves"
+},
+{
+"datum": "2020-12-24",
+"art": "motion",
+"thema": "kontrolle",
+"von": "csv",
+"dossier": "7738",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"handzeichen": true,
+"quelle": "cr",
+"titel_lb": "Krittäre fir Covid-Decisioune der Chamber matdeelen",
+"titel_de": "Kriterien der Covid-Entscheidungen der Chamber mitteilen",
+"titel_fr": "Communiquer à la Chambre les critères de décision Covid"
+},
+{
+"datum": "2020-12-24",
+"art": "motion",
+"thema": "massnahmen",
+"von": "adr",
+"dossier": "7738",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "enth"
+},
+"zahlen": [
+25,
+33,
+2
+],
+"quelle": "cr",
+"titel_lb": "Gratis FFP2-Masken fir jiddereen",
+"titel_de": "Gratis FFP2-Masken für alle",
+"titel_fr": "Masques FFP2 gratuits pour tous"
+},
+{
+"datum": "2021-01-08",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "7743",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "nein"
+},
+"zahlen": [
+31,
+29,
+0
+],
+"quelle": "cr",
+"titel_lb": "Covid-Gesetz: Geschäfter op, Horeca bleift zou bis den 31. Januar",
+"titel_de": "Covid-Gesetz: Geschäfte öffnen, Gastronomie bleibt bis 31. Januar zu",
+"titel_fr": "Loi Covid : réouverture des commerces, horeca fermé jusqu’au 31 janvier"
+},
+{
+"datum": "2021-01-08",
+"art": "motion",
+"thema": "impfung",
+"von": "adr",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+4,
+56,
+0
+],
+"quelle": "cr",
+"titel_lb": "Digitale Impfpass (App)",
+"titel_de": "Digitaler Impfpass (App)",
+"titel_fr": "Carnet de vaccination électronique"
+},
+{
+"datum": "2021-01-08",
+"art": "motion",
+"thema": "impfung",
+"von": "adr",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+4,
+56,
+0
+],
+"quelle": "cr",
+"titel_lb": "Keen Ënnerscheed tëscht Geimpften an Net-Geimpften",
+"titel_de": "Keine Unterscheidung zwischen Geimpften und Ungeimpften",
+"titel_fr": "Aucune différence entre vaccinés et non-vaccinés"
+},
+{
+"datum": "2021-01-08",
+"art": "motion",
+"thema": "impfung",
+"von": "adr",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+25,
+35,
+0
+],
+"quelle": "cr",
+"titel_lb": "Fräi Decisioun iwwer d’Impfung an den Altersheemer",
+"titel_de": "Freie Entscheidung über die Impfung in Altenheimen",
+"titel_fr": "Libre choix de la vaccination dans les maisons de retraite"
+},
+{
+"datum": "2021-01-08",
+"art": "motion",
+"thema": "massnahmen",
+"von": "adr",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+4,
+56,
+0
+],
+"quelle": "cr",
+"titel_lb": "Spectateuren am Sport zouloossen",
+"titel_de": "Zuschauer beim Sport zulassen",
+"titel_fr": "Admettre des spectateurs au sport"
+},
+{
+"datum": "2021-01-08",
+"art": "motion",
+"thema": "impfung",
+"von": "csv",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "enth"
+},
+"zahlen": [
+27,
+31,
+2
+],
+"quelle": "cr",
+"titel_lb": "Perspektiven a Strategie fir d’Impfung",
+"titel_de": "Perspektiven und Strategie fürs Impfen",
+"titel_fr": "Perspectives et stratégie de vaccination"
+},
+{
+"datum": "2021-01-21",
+"art": "gesetz",
+"thema": "impfung",
+"von": "gov",
+"dossier": "7735",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "TVA-Befreiung fir Covid-Impfstoffer an Tester",
+"titel_de": "MwSt.-Befreiung für Covid-Impfstoffe und Tests",
+"titel_fr": "Exonération de TVA pour vaccins et tests Covid"
+},
+{
+"datum": "2021-01-27",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7745",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Nei Hëllef fir Selbststänneger",
+"titel_de": "Neue Hilfe für Selbständige",
+"titel_fr": "Nouvelle aide aux travailleurs indépendants"
+},
+{
+"datum": "2021-01-29",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "7752",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "nein"
+},
+"zahlen": [
+31,
+29,
+0
+],
+"quelle": "cr",
+"titel_lb": "Covid-Gesetz: Verlängerung bis den 21. Februar 2021",
+"titel_de": "Covid-Gesetz: Verlängerung bis 21. Februar 2021",
+"titel_fr": "Loi Covid : prolongation jusqu’au 21 février 2021"
+},
+{
+"datum": "2021-01-29",
+"art": "amendement",
+"thema": "impfung",
+"von": "div",
+"dossier": "7752",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Amendement vun ADR, Piraten an déi Lénk: Impfdaten",
+"titel_de": "Änderungsantrag von ADR, Piraten und déi Lénk: Impfdaten",
+"titel_fr": "Amendement ADR, Piraten et déi Lénk : données de vaccination"
+},
+{
+"datum": "2021-01-29",
+"art": "motion",
+"thema": "impfung",
+"von": "adr",
+"dossier": "7752",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "enth"
+},
+"zahlen": [
+27,
+31,
+2
+],
+"quelle": "cr",
+"titel_lb": "Zougang zu den Impfzentren",
+"titel_de": "Zugang zu den Impfzentren",
+"titel_fr": "Accès aux centres de vaccination"
+},
+{
+"datum": "2021-01-29",
+"art": "motion",
+"thema": "hilfen",
+"von": "piraten",
+"dossier": "7752",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Hëllefe bis Enn 2021 garantéieren",
+"titel_de": "Hilfen bis Ende 2021 garantieren",
+"titel_fr": "Garantir les aides jusqu’à fin 2021"
+},
+{
+"datum": "2021-02-09",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7746",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+58,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Steierfristen: Verlängerung",
+"titel_de": "Steuerfristen: Verlängerung",
+"titel_fr": "Délais fiscaux : prolongation"
+},
+{
+"datum": "2021-02-19",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "7768",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "nein"
+},
+"zahlen": [
+31,
+29,
+0
+],
+"quelle": "cr",
+"titel_lb": "Covid-Gesetz: Verlängerung bis de 14. Mäerz 2021",
+"titel_de": "Covid-Gesetz: Verlängerung bis 14. März 2021",
+"titel_fr": "Loi Covid : prolongation jusqu’au 14 mars 2021"
+},
+{
+"datum": "2021-02-19",
+"art": "motion",
+"thema": "kontrolle",
+"von": "piraten",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"handzeichen": true,
+"quelle": "cr",
+"titel_lb": "Wocherapport mat Zuele fir d’Gemengen",
+"titel_de": "Wochenbericht mit Zahlen für die Gemeinden",
+"titel_fr": "Rapport hebdomadaire avec chiffres pour les communes"
+},
+{
+"datum": "2021-02-19",
+"art": "motion",
+"thema": "kontrolle",
+"von": "piraten",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Pressekonferenze vun der Regierung mat alle Froe publizéieren",
+"titel_de": "Pressekonferenzen der Regierung mit allen Fragen veröffentlichen",
+"titel_fr": "Publier les conférences de presse avec toutes les questions"
+},
+{
+"datum": "2021-02-19",
+"art": "resolution",
+"thema": "kontrolle",
+"von": "adr",
+"dossier": "7768",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "enth",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+4,
+35,
+21
+],
+"quelle": "cr",
+"titel_lb": "Rechnungshaff soll de Large Scale Testing préiwen",
+"titel_de": "Rechnungshof soll das Large Scale Testing prüfen",
+"titel_fr": "Rapport de la Cour des comptes sur le Large Scale Testing"
+},
+{
+"datum": "2021-03-11",
+"art": "gesetz",
+"thema": "tests",
+"von": "gov",
+"dossier": "7757",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "enth",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "enth"
+},
+"zahlen": [
+33,
+4,
+23
+],
+"quelle": "cr",
+"titel_lb": "Large Scale Testing: Finanzéierung vun der 3. Phas",
+"titel_de": "Large Scale Testing: Finanzierung der 3. Phase",
+"titel_fr": "Large Scale Testing : financement de la 3e phase"
+},
+{
+"datum": "2021-03-11",
+"art": "motion",
+"thema": "tests",
+"von": "piraten",
+"dossier": "7757",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Zuelen a Resultater vun de Schnelltester publizéieren",
+"titel_de": "Zahl und Ergebnisse der Schnelltests veröffentlichen",
+"titel_fr": "Publier le nombre et les résultats des tests rapides"
+},
+{
+"datum": "2021-03-12",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "7784",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "nein"
+},
+"zahlen": [
+31,
+29,
+0
+],
+"quelle": "cr",
+"titel_lb": "Covid-Gesetz: Verlängerung bis den 2. Abrëll 2021",
+"titel_de": "Covid-Gesetz: Verlängerung bis 2. April 2021",
+"titel_fr": "Loi Covid : prolongation jusqu’au 2 avril 2021"
+},
+{
+"datum": "2021-03-12",
+"art": "motion",
+"thema": "impfung",
+"von": "piraten",
+"dossier": "7784",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Strofreegele fir Impfvirdrängler iwwerschaffen",
+"titel_de": "Strafregeln für Impfvordrängler überarbeiten",
+"titel_fr": "Réviser les sanctions pour non-respect du plan de vaccination"
+},
+{
+"datum": "2021-03-18",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7769",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "enth"
+},
+"zahlen": [
+58,
+0,
+2
+],
+"quelle": "cr",
+"titel_lb": "Relancefong an Hëllefe verlängert",
+"titel_de": "Relance-Fonds und Hilfen verlängert",
+"titel_fr": "Fonds de relance et aides prolongés"
+},
+{
+"datum": "2021-03-18",
+"art": "motion",
+"thema": "hilfen",
+"von": "csv",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Ersatzakommes fir Selbststänneger",
+"titel_de": "Ersatzeinkommen für Selbständige",
+"titel_fr": "Revenu de remplacement pour indépendants"
+},
+{
+"datum": "2021-03-18",
+"art": "motion",
+"thema": "hilfen",
+"von": "csv",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "enth"
+},
+"zahlen": [
+27,
+31,
+2
+],
+"quelle": "cr",
+"titel_lb": "Zousätzlech Hëllefe fir Betriber",
+"titel_de": "Zusätzliche Hilfen für Betriebe",
+"titel_fr": "Aides supplémentaires aux entreprises"
+},
+{
+"datum": "2021-03-18",
+"art": "motion",
+"thema": "tests",
+"von": "csv",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "enth",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+25,
+31,
+4
+],
+"quelle": "cr",
+"titel_lb": "Transparent Strategie fir Schnelltester",
+"titel_de": "Transparente Strategie für Schnelltests",
+"titel_fr": "Stratégie transparente de tests rapides"
+},
+{
+"datum": "2021-03-18",
+"art": "motion",
+"thema": "impfung",
+"von": "adr",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "enth",
+"csv": "enth",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "enth"
+},
+"zahlen": [
+4,
+31,
+25
+],
+"quelle": "cr",
+"titel_lb": "Selwecht Behandlung fir Geimpften an Net-Geimpften",
+"titel_de": "Gleiche Behandlung für Geimpfte und Ungeimpfte",
+"titel_fr": "Même traitement pour vaccinés et non-vaccinés"
+},
+{
+"datum": "2021-03-18",
+"art": "motion",
+"thema": "hilfen",
+"von": "adr",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "enth",
+"csv": "enth",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "enth"
+},
+"zahlen": [
+4,
+31,
+25
+],
+"quelle": "cr",
+"titel_lb": "Kuerzaarbecht, soulaang et Restriktioune gëtt",
+"titel_de": "Kurzarbeit, solange Einschränkungen gelten",
+"titel_fr": "Chômage partiel tant qu’il y a des restrictions"
+},
+{
+"datum": "2021-04-01",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "7795",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "nein"
+},
+"zahlen": [
+31,
+29,
+0
+],
+"quelle": "cr",
+"titel_lb": "Covid-Gesetz: Terrassen op ab dem 7. Abrëll, de Rescht verlängert",
+"titel_de": "Covid-Gesetz: Terrassen öffnen ab 7. April, Rest verlängert",
+"titel_fr": "Loi Covid : ouverture des terrasses dès le 7 avril, le reste prolongé"
+},
+{
+"datum": "2021-04-01",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7794",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Congé pour raisons familiales: Verlängerung",
+"titel_de": "Urlaub aus familiären Gründen: Verlängerung",
+"titel_fr": "Congé pour raisons familiales : prolongation"
+},
+{
+"datum": "2021-04-01",
+"art": "motion",
+"thema": "tests",
+"von": "csv",
+"dossier": "7795",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "enth",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+25,
+31,
+4
+],
+"quelle": "cr",
+"titel_lb": "Schnelltester méi breet asetzen",
+"titel_de": "Schnelltests breiter einsetzen",
+"titel_fr": "Recours élargi aux tests rapides"
+},
+{
+"datum": "2021-04-01",
+"art": "motion",
+"thema": "hilfen",
+"von": "csv",
+"dossier": "7795",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Kuerzaarbecht am Horeca",
+"titel_de": "Kurzarbeit in der Gastronomie",
+"titel_fr": "Chômage partiel dans l’horeca"
+},
+{
+"datum": "2021-04-01",
+"art": "motion",
+"thema": "pflege",
+"von": "csv",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Extern Etüd iwwer d’Clusteren an den Altersheemer",
+"titel_de": "Externe Studie zu den Clustern in Altenheimen",
+"titel_fr": "Étude externe sur les clusters dans les maisons de retraite"
+},
+{
+"datum": "2021-04-01",
+"art": "motion",
+"thema": "pflege",
+"von": "lsap",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "nein"
+},
+"zahlen": [
+31,
+29,
+0
+],
+"quelle": "cr",
+"titel_lb": "Etüd iwwer d’Clusteren (Versioun vun der Majoritéit)",
+"titel_de": "Studie zu den Clustern (Fassung der Mehrheit)",
+"titel_fr": "Étude sur les clusters (version de la majorité)"
+},
+{
+"datum": "2021-04-01",
+"art": "motion",
+"thema": "pflege",
+"von": "csv",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Demissioun vun der Familljeministesch Corinne Cahen",
+"titel_de": "Rücktritt von Familienministerin Corinne Cahen",
+"titel_fr": "Démission de la ministre de la Famille Corinne Cahen"
+},
+{
+"datum": "2021-04-23",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "7802",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "nein"
+},
+"zahlen": [
+31,
+29,
+0
+],
+"quelle": "cr",
+"titel_lb": "Covid-Gesetz: Verlängerung bis de 15. Mee 2021",
+"titel_de": "Covid-Gesetz: Verlängerung bis 15. Mai 2021",
+"titel_fr": "Loi Covid : prolongation jusqu’au 15 mai 2021"
+},
+{
+"datum": "2021-04-23",
+"art": "motion",
+"thema": "schule",
+"von": "csv",
+"dossier": "7802",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "enth"
+},
+"zahlen": [
+27,
+31,
+2
+],
+"quelle": "cr",
+"titel_lb": "2 Schnelltester d’Woch an de Schoulen",
+"titel_de": "2 Schnelltests pro Woche in den Schulen",
+"titel_fr": "Deux tests rapides par semaine dans les écoles"
+},
+{
+"datum": "2021-04-23",
+"art": "motion",
+"thema": "impfung",
+"von": "csv",
+"dossier": "7802",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "enth",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+23,
+33,
+4
+],
+"quelle": "cr",
+"titel_lb": "Green Pass virbereeden",
+"titel_de": "Green Pass vorbereiten",
+"titel_fr": "Préparer le Green Pass"
+},
+{
+"datum": "2021-04-23",
+"art": "motion",
+"thema": "massnahmen",
+"von": "adr",
+"dossier": "7802",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+4,
+56,
+0
+],
+"quelle": "cr",
+"titel_lb": "Restriktiounen ophiewen",
+"titel_de": "Einschränkungen aufheben",
+"titel_fr": "Abolition des restrictions"
+},
+{
+"datum": "2021-04-27",
+"art": "motion",
+"thema": "massnahmen",
+"von": "adr",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+4,
+56,
+0
+],
+"quelle": "cr",
+"titel_lb": "Méi laang Auerzäite fir Terrassen",
+"titel_de": "Längere Öffnung der Terrassen",
+"titel_fr": "Horaires élargis pour les terrasses"
+},
+{
+"datum": "2021-04-27",
+"art": "motion",
+"thema": "massnahmen",
+"von": "adr",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+4,
+56,
+0
+],
+"quelle": "cr",
+"titel_lb": "Spectateure bei Sport am Fräien",
+"titel_de": "Zuschauer beim Sport im Freien",
+"titel_fr": "Spectateurs au sport en plein air"
+},
+{
+"datum": "2021-05-05",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7803",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Congé pour soutien familial: Verlängerung",
+"titel_de": "Urlaub zur Familienunterstützung: Verlängerung",
+"titel_fr": "Congé pour soutien familial : prolongation"
+},
+{
+"datum": "2021-05-05",
+"art": "motion",
+"thema": "impfung",
+"von": "lenk",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "enth",
+"csv": "enth",
+"dp": "nein",
+"lsap": "nein",
+"adr": "nein",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+2,
+35,
+23
+],
+"quelle": "cr",
+"titel_lb": "Patenter op Impfstoffer suspendéieren",
+"titel_de": "Impfstoff-Patente aussetzen",
+"titel_fr": "Lever les brevets sur les vaccins"
+},
+{
+"datum": "2021-05-05",
+"art": "motion",
+"thema": "impfung",
+"von": "lsap",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "enth"
+},
+"zahlen": [
+58,
+0,
+2
+],
+"quelle": "cr",
+"titel_lb": "Gerechten Zougang zu Impfstoffer weltwäit",
+"titel_de": "Gerechter Zugang zu Impfstoffen weltweit",
+"titel_fr": "Accès équitable aux vaccins"
+},
+{
+"datum": "2021-05-14",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "7820",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "nein"
+},
+"zahlen": [
+31,
+29,
+0
+],
+"quelle": "cr",
+"titel_lb": "Covid-Gesetz: Restaurant bannen nëmme mat negativem Test",
+"titel_de": "Covid-Gesetz: Innengastronomie nur mit negativem Test",
+"titel_fr": "Loi Covid : restaurants en intérieur uniquement avec test négatif"
+},
+{
+"datum": "2021-05-14",
+"art": "motion",
+"thema": "massnahmen",
+"von": "csv",
+"dossier": "7820",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Hygiènekonzept fir Evenementer präziséieren",
+"titel_de": "Hygieneprotokoll für Veranstaltungen präzisieren",
+"titel_fr": "Préciser le protocole sanitaire des événements"
+},
+{
+"datum": "2021-05-14",
+"art": "motion",
+"thema": "tests",
+"von": "csv",
+"dossier": "7820",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "2 gratis Selbsttester d’Woch",
+"titel_de": "2 Gratis-Selbsttests pro Woche",
+"titel_fr": "Deux autotests gratuits par semaine"
+},
+{
+"datum": "2021-05-14",
+"art": "motion",
+"thema": "impfung",
+"von": "csv",
+"dossier": "7820",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+25,
+35,
+0
+],
+"quelle": "cr",
+"titel_lb": "Verschidde Beruffer fir d’éischt impfen",
+"titel_de": "Bestimmte Berufe zuerst impfen",
+"titel_fr": "Vacciner certaines professions en priorité"
+},
+{
+"datum": "2021-05-14",
+"art": "motion",
+"thema": "tests",
+"von": "csv",
+"dossier": "7820",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "nein",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+21,
+39,
+0
+],
+"quelle": "cr",
+"titel_lb": "Schnelltester 48 Stonne gülteg",
+"titel_de": "Schnelltests 48 Stunden gültig",
+"titel_fr": "Tests rapides valables 48 heures"
+},
+{
+"datum": "2021-06-12",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "7836",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "enth",
+"greng": "ja",
+"lenk": "enth"
+},
+"zahlen": [
+54,
+1,
+5
+],
+"quelle": "cr",
+"titel_lb": "CovidCheck (3G) agefouert, Ausgangsspär opgehuewen",
+"titel_de": "CovidCheck (3G) eingeführt, Ausgangssperre aufgehoben",
+"titel_fr": "Introduction du CovidCheck (3G), levée du couvre-feu",
+"notiz_lb": "1 vu 4 ADR-Deputéierte war dogéint.",
+"notiz_de": "1 von 4 ADR-Abgeordneten stimmte dagegen.",
+"notiz_fr": "1 des 4 députés ADR a voté contre."
+},
+{
+"datum": "2021-06-12",
+"art": "motion",
+"thema": "hilfen",
+"von": "lenk",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "nein",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+5,
+55,
+0
+],
+"quelle": "cr",
+"titel_lb": "Loyerstopp bis Enn 2021 verlängeren",
+"titel_de": "Mietstopp bis Ende 2021 verlängern",
+"titel_fr": "Prolonger le gel des loyers jusqu’à fin 2021",
+"notiz_lb": "1 CSV-Stëmm derfir.",
+"notiz_de": "1 CSV-Stimme dafür.",
+"notiz_fr": "1 voix CSV pour."
+},
+{
+"datum": "2021-06-29",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7829",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Aarbechtsrecht: Ausname verlängert",
+"titel_de": "Arbeitsrecht: Ausnahmen verlängert",
+"titel_fr": "Droit du travail : dérogations prolongées"
+},
+{
+"datum": "2021-06-29",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7837",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Hochzäiten ausserhalb vum Gemengenhaus: Verlängerung",
+"titel_de": "Trauungen außerhalb des Gemeindehauses: Verlängerung",
+"titel_fr": "Mariages hors de la maison communale : prolongation"
+},
+{
+"datum": "2021-07-13",
+"art": "motion",
+"thema": "pflege",
+"von": "csv",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Demissioun vun der Ministesch Cahen (Waringo-Rapport)",
+"titel_de": "Rücktritt der Ministerin Cahen (Waringo-Bericht)",
+"titel_fr": "Démission de la ministre Cahen (rapport Waringo)"
+},
+{
+"datum": "2021-07-13",
+"art": "motion",
+"thema": "pflege",
+"von": "dp",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "enth"
+},
+"zahlen": [
+31,
+23,
+6
+],
+"quelle": "cr",
+"titel_lb": "Fleeg am Alter: weider Aarbecht nom Waringo-Rapport",
+"titel_de": "Altenpflege: Folgearbeit nach dem Waringo-Bericht",
+"titel_fr": "Soins aux personnes âgées : suites du rapport Waringo",
+"notiz_lb": "4 CSV-Deputéiert hu sech enthalen.",
+"notiz_de": "4 CSV-Abgeordnete enthielten sich.",
+"notiz_fr": "4 députés CSV se sont abstenus."
+},
+{
+"datum": "2021-07-13",
+"art": "motion",
+"thema": "impfung",
+"von": "piraten",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Nei Invitatioun fir d’Fleegepersonal ze impfen",
+"titel_de": "Neue Impfeinladung für das Pflegepersonal",
+"titel_fr": "Nouvelle invitation à vacciner le personnel soignant"
+},
+{
+"datum": "2021-07-13",
+"art": "resolution",
+"thema": "notstand",
+"von": "csv",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"handzeichen": true,
+"quelle": "cr",
+"titel_lb": "Chamber-Sëtzunge mat CovidCheck",
+"titel_de": "Chamber-Sitzungen mit CovidCheck",
+"titel_fr": "Séances de la Chambre sous CovidCheck"
+},
+{
+"datum": "2021-07-14",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "7835",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+59,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Gemengen: Covid-Reegelen verlängert",
+"titel_de": "Gemeinden: Covid-Regeln verlängert",
+"titel_fr": "Communes : règles Covid prolongées"
+},
+{
+"datum": "2021-07-14",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7840",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "enth"
+},
+"zahlen": [
+58,
+0,
+2
+],
+"quelle": "cr",
+"titel_lb": "Relance- a Käschtenhëllefe verlängert",
+"titel_de": "Relance- und Kostenhilfen verlängert",
+"titel_fr": "Aides de relance et aux coûts non couverts prolongées"
+},
+{
+"datum": "2021-07-15",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "7857",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "enth"
+},
+"zahlen": [
+54,
+4,
+2
+],
+"quelle": "cr",
+"titel_lb": "Covid-Gesetz: Verlängerung bis de 14. September 2021",
+"titel_de": "Covid-Gesetz: Verlängerung bis 14. September 2021",
+"titel_fr": "Loi Covid : prolongation jusqu’au 14 septembre 2021"
+},
+{
+"datum": "2021-07-15",
+"art": "motion",
+"thema": "pflege",
+"von": "csv",
+"dossier": "7857",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Gesondheetssystem op déi nächst Well virbereeden",
+"titel_de": "Gesundheitssystem auf die nächste Welle vorbereiten",
+"titel_fr": "Préparer le système de santé à la prochaine vague"
+},
+{
+"datum": "2021-07-15",
+"art": "resolution",
+"thema": "notstand",
+"von": "adr",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+26,
+33,
+0
+],
+"quelle": "cr",
+"titel_lb": "Chamber zréck an den eegene Sëtzungssall",
+"titel_de": "Rückkehr der Chamber in den eigenen Sitzungssaal",
+"titel_fr": "Retour de la Chambre dans son hémicycle"
+},
+{
+"datum": "2021-09-14",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "7875",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "enth"
+},
+"zahlen": [
+54,
+4,
+2
+],
+"quelle": "cr",
+"titel_lb": "Covid-Gesetz: Verlängerung an d’Hierscht 2021",
+"titel_de": "Covid-Gesetz: Verlängerung in den Herbst 2021",
+"titel_fr": "Loi Covid : prolongation à l’automne 2021"
+},
+{
+"datum": "2021-09-14",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7865",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Hëllef fir Betriber, déi Léierjongen a Léiermeedercher astellen",
+"titel_de": "Hilfe für Betriebe, die Auszubildende einstellen",
+"titel_fr": "Aide aux organismes engageant des apprentis"
+},
+{
+"datum": "2021-09-14",
+"art": "gesetz",
+"thema": "schule",
+"von": "gov",
+"dossier": "7871",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Léierverträg: méi laang Frist",
+"titel_de": "Lehrverträge: längere Frist",
+"titel_fr": "Contrats d’apprentissage : délai prolongé"
+},
+{
+"datum": "2021-09-14",
+"art": "motion",
+"thema": "tests",
+"von": "csv",
+"dossier": "7875",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+27,
+33,
+0
+],
+"quelle": "cr",
+"titel_lb": "3 Schnelltester d’Woch fir Kanner ënner 12",
+"titel_de": "3 Schnelltests pro Woche für Kinder unter 12",
+"titel_fr": "Trois tests rapides par semaine pour les moins de 12 ans"
+},
+{
+"datum": "2021-09-14",
+"art": "motion",
+"thema": "tests",
+"von": "csv",
+"dossier": "7875",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein"
+},
+"zahlen": [
+27,
+33,
+0
+],
+"quelle": "cr",
+"titel_lb": "Gratis PCR-Tester fir Kanner ënner 12 a Leit, déi net geimpft kënne ginn",
+"titel_de": "Gratis-PCR-Tests für Kinder unter 12 und nicht Impfbare",
+"titel_fr": "PCR gratuits pour les moins de 12 ans et les non-vaccinables",
+"notiz_lb": "Piraten an déi Lénk: Lëscht am Protokoll net komplett.",
+"notiz_de": "Piraten und déi Lénk: Liste im Protokoll unvollständig.",
+"notiz_fr": "Piraten et déi Lénk : liste incomplète dans le compte rendu."
+},
+{
+"datum": "2021-09-14",
+"art": "motion",
+"thema": "impfung",
+"von": "csv",
+"dossier": "7875",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+27,
+33,
+0
+],
+"quelle": "cr",
+"titel_lb": "Impfbus duerch d’Land",
+"titel_de": "Impfbus durchs Land",
+"titel_fr": "Impfbus à travers le pays"
+},
+{
+"datum": "2021-09-14",
+"art": "motion",
+"thema": "massnahmen",
+"von": "adr",
+"dossier": "7875",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+4,
+56,
+0
+],
+"quelle": "cr",
+"titel_lb": "Krittäre fir d’Ophiewe vun de Restriktiounen",
+"titel_de": "Kriterien für die Aufhebung der Einschränkungen",
+"titel_fr": "Critères pour lever les restrictions"
+},
+{
+"datum": "2021-09-14",
+"art": "motion",
+"thema": "tests",
+"von": "piraten",
+"dossier": "7875",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+27,
+33,
+0
+],
+"quelle": "cr",
+"titel_lb": "Gratis PCR-Tester fir Leit, déi net geimpft kënne ginn",
+"titel_de": "Gratis-PCR-Tests für Menschen, die nicht geimpft werden können",
+"titel_fr": "PCR gratuits pour les personnes non vaccinables"
+},
+{
+"datum": "2021-10-18",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "7897",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "nein"
+},
+"zahlen": [
+31,
+29,
+0
+],
+"quelle": "cr",
+"titel_lb": "CovidCheck obligatoresch am Restaurant, fräiwëlleg am Betrib",
+"titel_de": "CovidCheck Pflicht im Restaurant, freiwillig im Betrieb",
+"titel_fr": "CovidCheck obligatoire au restaurant, facultatif en entreprise"
+},
+{
+"datum": "2021-10-18",
+"art": "motion",
+"thema": "impfung",
+"von": "csv",
+"dossier": "7897",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Méi Impfbussen, Impfen och owes",
+"titel_de": "Mehr Impfbusse, Impfen auch abends",
+"titel_fr": "Plus de bus de vaccination, aussi en soirée"
+},
+{
+"datum": "2021-11-11",
+"art": "motion",
+"thema": "hilfen",
+"von": "csv",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Impakt vun der Pandemie op de Wäibau",
+"titel_de": "Folgen der Pandemie für den Weinbau",
+"titel_fr": "Impact de la pandémie sur la viticulture"
+},
+{
+"datum": "2021-11-16",
+"art": "motion",
+"thema": "impfung",
+"von": "csv",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "enth"
+},
+"zahlen": [
+58,
+0,
+2
+],
+"quelle": "cr",
+"titel_lb": "Booster-Impfung fir jiddereen ubidden, fräiwëlleg",
+"titel_de": "Booster-Impfung für alle anbieten, freiwillig",
+"titel_fr": "Proposer à tous une dose de rappel volontaire"
+},
+{
+"datum": "2021-12-02",
+"art": "motion",
+"thema": "impfung",
+"von": "csv",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+29,
+31,
+0
+],
+"quelle": "cr",
+"titel_lb": "Impfzentren an alle Regiounen",
+"titel_de": "Impfzentren in allen Regionen",
+"titel_fr": "Centres de vaccination dans toutes les régions"
+},
+{
+"datum": "2021-12-14",
+"art": "gesetz",
+"thema": "schule",
+"von": "gov",
+"dossier": "7929",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "enth",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+39,
+0,
+21
+],
+"quelle": "cr",
+"titel_lb": "Personal fir d’Schoulen: Verlängerung",
+"titel_de": "Personal für die Schulen: Verlängerung",
+"titel_fr": "Personnel des écoles : prolongation"
+},
+{
+"datum": "2021-12-16",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "7924",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "nein",
+"csv": "enth",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "nein"
+},
+"zahlen": [
+31,
+8,
+21
+],
+"quelle": "cr",
+"titel_lb": "3G op der Aarbechtsplaz ab dem 15. Januar 2022, 2G an der Fräizäit",
+"titel_de": "3G am Arbeitsplatz ab 15. Januar 2022, 2G in der Freizeit",
+"titel_fr": "3G au travail dès le 15 janvier 2022, 2G pour les loisirs"
+},
+{
+"datum": "2021-12-16",
+"art": "gesetz",
+"thema": "impfung",
+"von": "gov",
+"dossier": "7888",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "TVA-Befreiung fir EU-Akeef géint Covid",
+"titel_de": "MwSt.-Befreiung für EU-Käufe gegen Covid",
+"titel_fr": "Exonération de TVA pour les achats de l’UE contre le Covid"
+},
+{
+"datum": "2021-12-16",
+"art": "motion",
+"thema": "schule",
+"von": "adr",
+"dossier": "7924",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "enth",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+27,
+31,
+2
+],
+"quelle": "cr",
+"titel_lb": "Wierkung vu Loftreiniger analyséieren",
+"titel_de": "Wirkung von Luftreinigern untersuchen",
+"titel_fr": "Analyser l’efficacité des purificateurs d’air"
+},
+{
+"datum": "2021-12-16",
+"art": "motion",
+"thema": "tests",
+"von": "lenk",
+"dossier": "7924",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "enth",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "nein",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+2,
+56,
+2
+],
+"quelle": "cr",
+"titel_lb": "Patron soll d’Tester fir 3G bezuelen",
+"titel_de": "Arbeitgeber soll die 3G-Tests bezahlen",
+"titel_fr": "L’employeur paie les tests 3G"
+},
+{
+"datum": "2021-12-16",
+"art": "motion",
+"thema": "kontrolle",
+"von": "lenk",
+"dossier": "7924",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "nein",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+23,
+37,
+0
+],
+"quelle": "cr",
+"titel_lb": "Mesuren evaluéieren, Stufeplang",
+"titel_de": "Maßnahmen evaluieren, Stufenplan",
+"titel_fr": "Évaluer les mesures sanitaires, plan par paliers"
+},
+{
+"datum": "2021-12-16",
+"art": "motion",
+"thema": "pflege",
+"von": "csv",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+27,
+33,
+0
+],
+"quelle": "cr",
+"titel_lb": "Spideeler: Visitten an Tester",
+"titel_de": "Spitäler: Besuche und Tests",
+"titel_fr": "Hôpitaux : visites et tests"
+},
+{
+"datum": "2021-12-16",
+"art": "resolution",
+"thema": "impfung",
+"von": "adr",
+"dossier": "7924",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+4,
+56,
+0
+],
+"quelle": "cr",
+"titel_lb": "Géint eng Impfflicht",
+"titel_de": "Gegen eine Impfpflicht",
+"titel_fr": "Contre l’obligation vaccinale",
+"tag": "impfpflicht"
+},
+{
+"datum": "2021-12-24",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "7936",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "enth",
+"csv": "nein",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "nein"
+},
+"zahlen": [
+31,
+27,
+2
+],
+"quelle": "cr",
+"titel_lb": "2G+ an der Fräizäit an am Horeca",
+"titel_de": "2G+ in Freizeit und Gastronomie",
+"titel_fr": "2G+ pour les loisirs et l’horeca"
+},
+{
+"datum": "2021-12-24",
+"art": "amendement",
+"thema": "massnahmen",
+"von": "adr",
+"dossier": "7936",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "enth"
+},
+"zahlen": [
+4,
+54,
+2
+],
+"quelle": "cr",
+"titel_lb": "Amendement um 2G+-Gesetz",
+"titel_de": "Änderungsantrag zum 2G+-Gesetz",
+"titel_fr": "Amendement à la loi 2G+"
+},
+{
+"datum": "2021-12-24",
+"art": "motion",
+"thema": "tests",
+"von": "csv",
+"dossier": "7936",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+27,
+33,
+0
+],
+"quelle": "cr",
+"titel_lb": "Schnelltester fir Leit, déi kee Booster kréie kënnen",
+"titel_de": "Schnelltests für Menschen, die keine Impfung erhalten können",
+"titel_fr": "Tests antigéniques pour ceux qui ne peuvent être vaccinés"
+},
+{
+"datum": "2021-12-24",
+"art": "motion",
+"thema": "impfung",
+"von": "csv",
+"dossier": "7936",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "nein",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+21,
+39,
+0
+],
+"quelle": "cr",
+"titel_lb": "Allgemeng Impfflicht ab 18 virbereeden",
+"titel_de": "Allgemeine Impfpflicht ab 18 vorbereiten",
+"titel_fr": "Préparer une obligation vaccinale générale dès 18 ans",
+"tag": "impfpflicht"
+},
+{
+"datum": "2021-12-24",
+"art": "motion",
+"thema": "impfung",
+"von": "dp",
+"dossier": "7936",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "nein"
+},
+"zahlen": [
+31,
+29,
+0
+],
+"quelle": "cr",
+"titel_lb": "Impfflicht (sektoriell oder universell) préiwen",
+"titel_de": "Impfpflicht (sektoriell oder allgemein) prüfen",
+"titel_fr": "Analyser une obligation vaccinale sectorielle ou universelle",
+"tag": "impfpflicht"
+},
+{
+"datum": "2021-12-24",
+"art": "motion",
+"thema": "impfung",
+"von": "lenk",
+"dossier": "7936",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "enth",
+"dp": "nein",
+"lsap": "nein",
+"adr": "nein",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+4,
+35,
+21
+],
+"quelle": "cr",
+"titel_lb": "Patenter op Impfstoffer suspendéieren",
+"titel_de": "Impfstoff-Patente aussetzen",
+"titel_fr": "Lever les brevets sur les vaccins"
+},
+{
+"datum": "2022-01-11",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "7943",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "nein"
+},
+"zahlen": [
+31,
+29,
+0
+],
+"quelle": "cr",
+"titel_lb": "Covid-Gesetz: méi kuerz Isolatioun, nei Dauer vun den Zertifikater",
+"titel_de": "Covid-Gesetz: kürzere Isolation, neue Gültigkeit der Zertifikate",
+"titel_fr": "Loi Covid : isolement raccourci, nouvelle durée des certificats"
+},
+{
+"datum": "2022-01-19",
+"art": "motion",
+"thema": "impfung",
+"von": "csv",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "ja",
+"dp": "nein",
+"lsap": "nein",
+"adr": "nein",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+21,
+39,
+0
+],
+"quelle": "cr",
+"titel_lb": "Gesetz fir eng allgemeng Impfflicht ab 18",
+"titel_de": "Gesetz für eine allgemeine Impfpflicht ab 18",
+"titel_fr": "Projet de loi pour une obligation vaccinale générale",
+"tag": "impfpflicht"
+},
+{
+"datum": "2022-01-19",
+"art": "motion",
+"thema": "impfung",
+"von": "dp",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "nein"
+},
+"zahlen": [
+31,
+29,
+0
+],
+"quelle": "cr",
+"titel_lb": "Impfflicht fir Leit iwwer 50 a fir de Gesondheets- a Fleegesecteur",
+"titel_de": "Impfpflicht für über 50-Jährige und das Gesundheits- und Pflegepersonal",
+"titel_fr": "Obligation vaccinale dès 50 ans et pour le personnel de santé et de soins",
+"tag": "impfpflicht",
+"notiz_lb": "Eng Impfflicht ass ni a Kraaft getrueden.",
+"notiz_de": "Eine Impfpflicht trat nie in Kraft.",
+"notiz_fr": "L’obligation vaccinale n’est jamais entrée en vigueur."
+},
+{
+"datum": "2022-01-19",
+"art": "motion",
+"thema": "impfung",
+"von": "lenk",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+8,
+52,
+0
+],
+"quelle": "cr",
+"titel_lb": "Geziilte Impfcampagne amplaz enger Impfflicht",
+"titel_de": "Gezielte Impfkampagne statt Impfpflicht",
+"titel_fr": "Campagne ciblée plutôt qu’obligation vaccinale",
+"tag": "impfpflicht"
+},
+{
+"datum": "2022-02-10",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7935",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "enth",
+"greng": "ja",
+"lenk": "enth"
+},
+"zahlen": [
+54,
+0,
+6
+],
+"quelle": "cr",
+"titel_lb": "Relance- a Käschtenhëllefe verlängert",
+"titel_de": "Relance- und Kostenhilfen verlängert",
+"titel_fr": "Aides de relance et aux coûts non couverts prolongées"
+},
+{
+"datum": "2022-02-10",
+"art": "motion",
+"thema": "hilfen",
+"von": "csv",
+"dossier": "7935",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"handzeichen": true,
+"quelle": "cr",
+"titel_lb": "Lag vun de Betriber no Covid suivéieren",
+"titel_de": "Lage der Betriebe nach Covid beobachten",
+"titel_fr": "Suivi de la situation des entreprises"
+},
+{
+"datum": "2022-02-11",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "7964",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "nein"
+},
+"zahlen": [
+31,
+29,
+0
+],
+"quelle": "cr",
+"titel_lb": "Covid-Gesetz: vun 2G+ zréck op 3G, doheem keng Limitt méi",
+"titel_de": "Covid-Gesetz: von 2G+ zurück zu 3G, privat keine Obergrenze mehr",
+"titel_fr": "Loi Covid : retour du 2G+ au 3G, plus de limite à domicile"
+},
+{
+"datum": "2022-02-11",
+"art": "motion",
+"thema": "impfung",
+"von": "adr",
+"dossier": "7964",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "nein"
+},
+"zahlen": [
+4,
+56,
+0
+],
+"quelle": "cr",
+"titel_lb": "Dokteren d’Mellen vun Impf-Niewewierkunge bezuelen",
+"titel_de": "Ärzten das Melden von Impf-Nebenwirkungen vergüten",
+"titel_fr": "Tarif médical pour déclarer les effets secondaires"
+},
+{
+"datum": "2022-02-11",
+"art": "motion",
+"thema": "impfung",
+"von": "adr",
+"dossier": "7964",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "enth"
+},
+"zahlen": [
+6,
+52,
+2
+],
+"quelle": "cr",
+"titel_lb": "Impfflicht falen loossen",
+"titel_de": "Impfpflicht aufgeben",
+"titel_fr": "Abandon de l’obligation vaccinale",
+"tag": "impfpflicht"
+},
+{
+"datum": "2022-03-11",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "7971",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+60,
+0,
+0
+],
+"quelle": "cr",
+"titel_lb": "Enn vun de meeschte Restriktiounen",
+"titel_de": "Ende der meisten Einschränkungen",
+"titel_fr": "Fin de la plupart des restrictions"
+},
+{
+"datum": "2022-04-28",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "7976",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "enth"
+},
+"zahlen": [
+49,
+0,
+2
+],
+"quelle": "opendata",
+"titel_lb": "Relance- a Käschtenhëllefen: lescht Verlängerung",
+"titel_de": "Relance- und Kostenhilfen: letzte Verlängerung",
+"titel_fr": "Aides de relance et aux coûts non couverts : dernière prolongation"
+},
+{
+"datum": "2022-06-09",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "8010",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+53,
+0,
+0
+],
+"quelle": "opendata",
+"titel_lb": "Covid-Gesetz: Reschtmoossname geännert",
+"titel_de": "Covid-Gesetz: Restmaßnahmen angepasst",
+"titel_fr": "Loi Covid : adaptation des mesures restantes"
+},
+{
+"datum": "2022-06-09",
+"art": "motion",
+"thema": "kontrolle",
+"von": "adr",
+"dossier": "8010",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+6,
+54,
+0
+],
+"quelle": "cr",
+"titel_lb": "Wëssenschaftleche Rot fir Covid",
+"titel_de": "Wissenschaftlicher Rat für Covid",
+"titel_fr": "Conseil scientifique Covid"
+},
+{
+"datum": "2022-06-16",
+"art": "motion",
+"thema": "kontrolle",
+"von": "csv",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"handzeichen": true,
+"quelle": "cr",
+"titel_lb": "Problemer vun de Jonken no der Pandemie erfaassen",
+"titel_de": "Probleme der Jugend nach der Pandemie erfassen",
+"titel_fr": "Inventaire des problèmes des jeunes après la pandémie"
+},
+{
+"datum": "2022-06-28",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "8004",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+48,
+0,
+0
+],
+"quelle": "opendata",
+"titel_lb": "Aarbechtsrecht: Ausname verlängert",
+"titel_de": "Arbeitsrecht: Ausnahmen verlängert",
+"titel_fr": "Droit du travail : dérogations prolongées"
+},
+{
+"datum": "2022-06-29",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "8030",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+52,
+0,
+0
+],
+"quelle": "opendata",
+"titel_lb": "Covid-Gesetz: Verlängerung (Summer 2022)",
+"titel_de": "Covid-Gesetz: Verlängerung (Sommer 2022)",
+"titel_fr": "Loi Covid : prolongation (été 2022)"
+},
+{
+"datum": "2022-06-29",
+"art": "motion",
+"thema": "impfung",
+"von": "adr",
+"dossier": "8030",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "enth"
+},
+"zahlen": [
+4,
+46,
+2
+],
+"quelle": "opendata",
+"titel_lb": "Impfung dierf kee Virdeel oder Nodeel bréngen",
+"titel_de": "Freie Impfentscheidung ohne Nachteile",
+"titel_fr": "Libre choix de se faire vacciner, sans désavantage",
+"tag": "impfpflicht"
+},
+{
+"datum": "2022-07-14",
+"art": "motion",
+"thema": "impfung",
+"von": "lsap",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "nein",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "enth"
+},
+"zahlen": [
+41,
+6,
+2
+],
+"quelle": "opendata",
+"titel_lb": "Impfflicht: Gesetz fir den Noutfall virbereeden",
+"titel_de": "Impfpflicht: Gesetz für den Bedarfsfall vorbereiten",
+"titel_fr": "Obligation vaccinale : préparer un texte en cas de besoin",
+"tag": "impfpflicht"
+},
+{
+"datum": "2022-10-20",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "8077",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+54,
+0,
+0
+],
+"quelle": "opendata",
+"titel_lb": "Covid-Gesetz: Verlängerung (Hierscht 2022)",
+"titel_de": "Covid-Gesetz: Verlängerung (Herbst 2022)",
+"titel_fr": "Loi Covid : prolongation (automne 2022)"
+},
+{
+"datum": "2022-11-23",
+"art": "motion",
+"thema": "kontrolle",
+"von": "lsap",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "enth",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "enth",
+"greng": "ja",
+"lenk": "enth"
+},
+"zahlen": [
+46,
+0,
+8
+],
+"quelle": "opendata",
+"titel_lb": "Léieren aus der Covid-Kris",
+"titel_de": "Lehren aus der Covid-Krise",
+"titel_fr": "Leçons à tirer de la crise du Covid-19"
+},
+{
+"datum": "2022-12-15",
+"art": "gesetz",
+"thema": "tests",
+"von": "gov",
+"dossier": "8097",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+48,
+0,
+0
+],
+"quelle": "opendata",
+"titel_lb": "Covid-Käschte vun der Krankekeess: Verlängerung",
+"titel_de": "Covid-Kosten der Krankenversicherung: Verlängerung",
+"titel_fr": "Coûts Covid de l’assurance maladie : prolongation"
+},
+{
+"datum": "2022-12-22",
+"art": "gesetz",
+"thema": "hilfen",
+"von": "gov",
+"dossier": "8120",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+53,
+0,
+0
+],
+"quelle": "opendata",
+"titel_lb": "Aarbechtsrecht: Ausname verlängert",
+"titel_de": "Arbeitsrecht: Ausnahmen verlängert",
+"titel_fr": "Droit du travail : dérogations prolongées"
+},
+{
+"datum": "2022-12-22",
+"art": "gesetz",
+"thema": "verwaltung",
+"von": "gov",
+"dossier": "8091",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+56,
+0,
+0
+],
+"quelle": "opendata",
+"titel_lb": "Gemengen: Covid-Reegelen verlängert",
+"titel_de": "Gemeinden: Covid-Regeln verlängert",
+"titel_fr": "Communes : règles Covid prolongées"
+},
+{
+"datum": "2023-03-23",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "8171",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+57,
+0,
+0
+],
+"quelle": "opendata",
+"titel_lb": "Covid-Gesetz: Verlängerung (Fréijoer 2023)",
+"titel_de": "Covid-Gesetz: Verlängerung (Frühjahr 2023)",
+"titel_fr": "Loi Covid : prolongation (printemps 2023)"
+},
+{
+"datum": "2023-03-23",
+"art": "motion",
+"thema": "kontrolle",
+"von": "csv",
+"dossier": "8171",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"handzeichen": true,
+"quelle": "cr",
+"titel_lb": "Mesurë géint Covid evaluéieren",
+"titel_de": "Covid-Maßnahmen evaluieren",
+"titel_fr": "Évaluer les mesures Covid"
+},
+{
+"datum": "2023-03-23",
+"art": "motion",
+"thema": "massnahmen",
+"von": "adr",
+"dossier": "8171",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "enth"
+},
+"zahlen": [
+3,
+52,
+2
+],
+"quelle": "opendata",
+"titel_lb": "Pandemie offiziell fir eriwwer erklären",
+"titel_de": "Pandemie offiziell für beendet erklären",
+"titel_fr": "Déclarer officiellement la fin de la pandémie"
+},
+{
+"datum": "2023-03-23",
+"art": "motion",
+"thema": "impfung",
+"von": "adr",
+"dossier": "8171",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "enth",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "enth"
+},
+"zahlen": [
+3,
+48,
+5
+],
+"quelle": "opendata",
+"titel_lb": "Aarbechten un der Impfflicht stoppen",
+"titel_de": "Arbeiten an der Impfpflicht stoppen",
+"titel_fr": "Arrêt définitif des travaux sur l’obligation vaccinale",
+"tag": "impfpflicht"
+},
+{
+"datum": "2023-03-23",
+"art": "resolution",
+"thema": "kontrolle",
+"von": "adr",
+"dossier": "8171",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "nein",
+"lsap": "nein",
+"adr": "ja",
+"greng": "nein",
+"lenk": "ja"
+},
+"zahlen": [
+5,
+51,
+0
+],
+"quelle": "opendata",
+"titel_lb": "Enquêtëkommissioun iwwer de Covid-Krisemanagement",
+"titel_de": "Untersuchungskommission zum Covid-Krisenmanagement",
+"titel_fr": "Commission d’enquête sur la gestion de la pandémie"
+},
+{
+"datum": "2023-07-04",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "8252",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+43,
+0,
+0
+],
+"quelle": "opendata",
+"titel_lb": "Covid-Gesetz: Verlängerung (Summer 2023)",
+"titel_de": "Covid-Gesetz: Verlängerung (Sommer 2023)",
+"titel_fr": "Loi Covid : prolongation (été 2023)"
+},
+{
+"datum": "2024-05-02",
+"art": "motion",
+"thema": "kontrolle",
+"von": "greng",
+"ergebnis": "angenommen",
+"stimmen": {},
+"quelle": "cr",
+"titel_lb": "Covid-Mesuren evaluéieren",
+"titel_de": "Covid-Maßnahmen evaluieren",
+"titel_fr": "Évaluer les mesures Covid",
+"notiz_lb": "Ugeholl; Parteivoten net an den Open-Data-Date.",
+"notiz_de": "Angenommen; Parteivoten nicht in den Open-Data-Daten.",
+"notiz_fr": "Adoptée ; votes par parti absents des données ouvertes."
+},
+{
+"datum": "2024-06-27",
+"art": "gesetz",
+"thema": "massnahmen",
+"von": "gov",
+"dossier": "8394",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+48,
+4,
+0
+],
+"quelle": "opendata",
+"titel_lb": "Covid-Gesetz: Suivi vum Virus, Verlängerung ënner CSV-DP",
+"titel_de": "Covid-Gesetz: Überwachung des Virus, Verlängerung unter CSV-DP",
+"titel_fr": "Loi Covid : suivi du virus, prolongation sous CSV-DP"
+},
+{
+"datum": "2024-06-27",
+"art": "motion",
+"thema": "kontrolle",
+"von": "csv",
+"dossier": "8394",
+"ergebnis": "angenommen",
+"stimmen": {
+"piraten": "ja",
+"csv": "ja",
+"dp": "ja",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+48,
+4,
+0
+],
+"quelle": "opendata",
+"titel_lb": "Covid-Gesetz bis Enn 2024 analyséieren",
+"titel_de": "Covid-Gesetz bis Ende 2024 analysieren",
+"titel_fr": "Analyser la loi Covid avant fin 2024"
+},
+{
+"datum": "2024-06-27",
+"art": "motion",
+"thema": "kontrolle",
+"von": "lsap",
+"dossier": "8394",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "nein",
+"dp": "nein",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+22,
+29,
+0
+],
+"quelle": "opendata",
+"titel_lb": "Covid-Mesuren evaluéieren, Gesetz fir kënfteg Pandemien",
+"titel_de": "Covid-Maßnahmen evaluieren, Gesetz für künftige Pandemien",
+"titel_fr": "Évaluer les mesures Covid, loi pour de futures pandémies"
+},
+{
+"datum": "2024-06-27",
+"art": "motion",
+"thema": "notstand",
+"von": "lsap",
+"dossier": "8394",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "ja",
+"csv": "nein",
+"dp": "nein",
+"lsap": "ja",
+"adr": "ja",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+23,
+29,
+0
+],
+"quelle": "opendata",
+"titel_lb": "Genuch Zäit fir Gesetzer an der Chamber ze préiwen",
+"titel_de": "Genug Zeit für die Prüfung von Gesetzen in der Chamber",
+"titel_fr": "Délais raisonnables pour examiner les projets de loi"
+},
+{
+"datum": "2026-06-18",
+"art": "motion",
+"thema": "massnahmen",
+"von": "lsap",
+"ergebnis": "abgelehnt",
+"stimmen": {
+"piraten": "nein",
+"csv": "nein",
+"dp": "nein",
+"lsap": "ja",
+"adr": "nein",
+"greng": "ja",
+"lenk": "ja"
+},
+"zahlen": [
+17,
+37,
+0
+],
+"quelle": "opendata",
+"titel_lb": "Covid-Gesetz verlängeren an duerch e Pandemiegesetz ersetzen",
+"titel_de": "Covid-Gesetz verlängern und durch ein Pandemiegesetz ersetzen",
+"titel_fr": "Prolonger la loi Covid et la remplacer par une loi pandémie"
+}
+]
+}
