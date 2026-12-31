@@ -1,18 +1,35 @@
-"""Petitionen an die Chamber seit 2006 aus Open Data (data.public.lu, Satz 102 „liste-des-petitions“, CC0).
+"""Petitionen an die Chamber seit 2006.
+
+Quellen:
+  1. Open Data (data.public.lu, Satz 102 „liste-des-petitions“, CC0), Stand März 2025: Grundbestand
+  2. petitiounen.lu (Chamber; Wiedergabe nicht kommerziell mit Quellenangabe erlaubt): alles danach und
+     Status/Unterschriften älterer Petitionen. src/data/petitionen_stand.json.gz ist der volle Abzug vom
+     30.12.2026; der tägliche Lauf holt die neuesten Seiten und reihum einige ältere (der Server ist langsam).
 
 Schreibt
-  <OUT>/petitionen.json          Liste ohne Langtexte (für Übersicht, Diagramme, Suche)
+  <OUT>/petitionen.json            Liste ohne Langtexte (für Übersicht, Diagramme, Suche)
   <OUT>/petitionen/<nr//100>.json  Ziel und Begründung je Petition (lädt die Seite erst beim Aufklappen)
 
-Personendaten: Der Satz enthält keine Namen von Einzelpersonen, nur ggf. eine Vereinigung
-(Name, Rolle) und das Wohnsitzland. Übernommen werden nur Vereinsname und Land.
-Themen: automatisch über die Stichworte der Themenseiten (stichworte_fr + stichworte_rede).
-Läuft nur, wenn sich die Quelldatei geändert hat (URL in petitionen.json → quelle).
+  <OUT>/petitionen_namen.json      {Nummer: Name der einreichenden Person}
+
+Personendaten: Die Chamber veröffentlicht die Namen der Einreicher auf petitiounen.lu; auf Marcs Entscheidung
+(31.12.2026) werden sie hier gezeigt. Sie stehen nur in petitionen_namen.json (robots.txt: Disallow). Wer sich bei
+der Chamber anonymisieren lässt, verschwindet beim nächsten Abruf der Seite (alle Seiten in rund 30 Tagen).
+Sofort ausblenden: Petitionsnummer in src/data/petitionen_ohne_namen.json eintragen.
+Unterschriftenlisten werden nicht abgerufen.
+Themen: Stichworte der Themenseiten (themen) und feinere Anliegen (src/data/petitionen_anliegen.json).
 """
-import csv, io, json, pathlib, re, sys, unicodedata, urllib.request, datetime
+import collections, csv, gzip, io, json, pathlib, re, sys, time, unicodedata, urllib.parse, urllib.request, datetime
 
 API = 'https://data.public.lu/api/1/datasets/liste-des-petitions/'
 MAXTXT = 3000
+WEB = 'https://www.petitiounen.lu/petition-web-back-for-front/petitions'
+SEITE = 20            # Petitionen je Abruf (größere Seiten laufen auf dem Server in Zeitüberschreitungen)
+NEUESTE = 14          # Seiten der neuesten Petitionen je Lauf (rund 7 Monate)
+AELTERE = 8           # dazu reihum ältere Seiten (Statusänderungen)
+ZEITBUDGET = 420      # Sekunden je Lauf
+VERSION = 3
+DATEN = pathlib.Path(__file__).resolve().parent.parent / 'src' / 'data'
 STAMM = pathlib.Path(__file__).resolve().parent.parent / 'src' / 'data' / 'stammdaten.json'
 
 # Status der Chamber → kurze Schlüssel für die Seite
@@ -20,7 +37,9 @@ STATUS = {
     'CLOTUREE': 'abgeschlossen', 'IRRECEVABLE': 'unzulaessig', 'RECLASSEE': 'umgewandelt',
     'RECLASSE_IRRECEVABLE': 'unzulaessig', 'RECEVABLE': 'zulaessig', 'SEUIL_NON_ATTEINT': 'schwelle_nein',
     'RECLASSEE_SEUIL_NON_ATTEINT': 'schwelle_nein', 'SEUIL_ATTEINT': 'schwelle_ja', 'RETIREE': 'zurueckgezogen',
-    'SIGNATURE_EN_COURS': 'laeuft', 'EN_ATTENTE_DE_SIGNATURE': 'laeuft', 'EN_ATTENTE_DE_RESULTATS': 'laeuft',
+    'SIGNATURE_EN_COURS': 'laeuft', 'EN_ATTENTE_DE_SIGNATURE': 'laeuft', 'EN_ATTENTE_DE_RESULTATS': 'auszaehlung',
+    'SEUIL_ATTEINT_APRES_DEBAT': 'schwelle_ja', 'EN_EXAMEN_RECEVABILITE': 'laeuft', 'DEPOSEE': 'laeuft', 'A_ACTIVER': 'laeuft',
+    'RECLASSEE_IRRECUE': 'umgewandelt', 'RECEVABLE_RECLASSEE_IRRECUE': 'umgewandelt',
 }
 
 
@@ -58,63 +77,264 @@ def themen_regeln():
             for t in st.get('themen', [])]
 
 
-def run(out):
-    out = pathlib.Path(out)
-    meta = json.loads(get(API))
-    res = sorted([r for r in meta['resources'] if r['format'] == 'csv'], key=lambda r: r['last_modified'])[-1]
-    ziel = out / 'petitionen.json'
-    try:
-        alt = json.loads(ziel.read_text(encoding='utf-8'))
-        if alt.get('quelle') == res['url'] and alt.get('version') == 2:
-            print('Petitionen: Quelle unverändert')
-            return
-    except Exception:
-        pass
-    text = get(res['url']).decode('utf-8-sig')
-    rows = list(csv.DictReader(io.StringIO(text)))
-    regeln = themen_regeln()
-    # Öffentliche Petitionen, die die Schwelle verfehlen, werden als einfache Petition neu eingetragen
-    # (gleiche Nummer, zweite Zeile). Je Nummer eine Petition: Unterschriften und Datum der ersten Zeile,
-    # Status aus dem Verlauf.
-    gruppen = {}
-    for r in rows:
-        nr = zahl(r.get('PETITION_NBR'))
-        if nr:
-            gruppen.setdefault(nr, []).append(r)
+def anliegen_regeln():
+    """[(id, Muster)]: jede Alternative gilt am Wortanfang; ein Leerzeichen am Ende verlangt das ganze Wort."""
+    d = json.loads((DATEN / 'petitionen_anliegen.json').read_text(encoding='utf-8'))
+    return [(a[0], re.compile('(?<= )(?:' + re.sub(r'(^|\|) ', r'\1', a[5]) + ')')) for a in d['anliegen']]
+
+
+def wortform(titel):
+    return ' ' + re.sub(r'[^a-z0-9]+', ' ', norm(titel)) + ' '
+
+
+# sehr weite Anliegen: gelten nur, wenn kein genaueres passt (z. B. „Smartphones in der Schule“ zählt nicht zum Schulsystem)
+AUFFANG = {'schule_allg', 'arbeitsrecht', 'verwaltung'}
+
+
+def zuordnen(liste):
+    """Themen und Anliegen aus dem Titel (nur der Anfang: manche Titel enthalten den ganzen Petitionstext)."""
+    regeln, anl = themen_regeln(), anliegen_regeln()
+    for x in liste:
+        t, kurz = wortform(x[2]), wortform(x[2][:220])
+        a = [i for i, m in anl if m.search(kurz)]
+        genau = [i for i in a if i not in AUFFANG]
+        if 'steuerklassen' in genau:
+            genau = [i for i in genau if i != 'steuern_allg']
+        x[9:] = [[i for i, ws in regeln if any(w in t for w in ws)], genau or a]
+
+
+def zusammen(gruppen):
+    """Öffentliche Petitionen, die die Schwelle verfehlen, werden als einfache Petition neu eingetragen (gleiche
+    Nummer, zweite Zeile). Je Nummer eine Petition: Unterschriften und Datum der öffentlichen, Status aus dem Verlauf."""
     liste, texte = [], {}
     for nr, rs in gruppen.items():
-        rs.sort(key=lambda x: datum(x.get('FILING_DATE')))
-        pub = next((x for x in rs if x.get('TYPE') == 'PUB'), None)
+        rs = sorted((dict(r) for r in rs), key=lambda x: x['datum'])
+        pub = next((x for x in rs if x['typ'] == 'PUB'), None)
         r = pub or rs[0]
-        st = (r.get('STATUS') or '').strip()
-        if len(rs) > 1 and pub and st not in ('SEUIL_ATTEINT', 'IRRECEVABLE'):
+        st = r['status']
+        if len(rs) > 1 and pub and st not in ('SEUIL_ATTEINT', 'SEUIL_ATTEINT_APRES_DEBAT', 'IRRECEVABLE'):
             st = 'RECLASSEE'
         for x in rs:
-            for k in ('GOAL', 'MOTIVATION', 'ASSOCIATION_NAME'):
-                if not (r.get(k) or '').strip() and (x.get(k) or '').strip():
-                    r[k] = x[k]
-        titel = sauber(r.get('OFFICIAL_TITLE'))
-        t = ' ' + re.sub(r'[^a-z0-9]+', ' ', norm(titel)) + ' '
-        th = [i for i, ws in regeln if any(w in t for w in ws)]
-        liste.append([nr, datum(r.get('FILING_DATE')), titel, 'oeffentlich' if r.get('TYPE') == 'PUB' else 'ordentlich',
-                      STATUS.get(st, st.lower()), zahl(r.get('SIGN_NBR_ELECTRONIC')), zahl(r.get('SIGN_NBR_PAPER')),
-                      sauber(r.get('ASSOCIATION_NAME'))[:160], (r.get('RESIDENCY_COUNTRY') or '').strip()[:2], th])
-        z, b = sauber(r.get('GOAL'))[:MAXTXT], sauber(r.get('MOTIVATION'))[:MAXTXT]
+            for k in ('ziel', 'grund', 'verein'):
+                r[k] = r[k] or x[k]
+        liste.append([nr, r['datum'], sauber(r['titel']), 'oeffentlich' if r['typ'] == 'PUB' else 'ordentlich',
+                      STATUS.get(st, st.lower()), r['online'], r['papier'], sauber(r['verein'])[:160], r['land'], [], []])
+        z, b = sauber(r['ziel'])[:MAXTXT], sauber(r['grund'])[:MAXTXT]
         if z or b:
-            texte.setdefault(nr // 100, {})[str(nr)] = {'z': z, 'b': b}
-    liste.sort(key=lambda x: (x[1], x[0]), reverse=True)
+            texte[nr] = {'z': z, 'b': b}
+    return liste, texte
+
+
+def opendata(res):
+    gruppen = {}
+    for r in csv.DictReader(io.StringIO(get(res['url']).decode('utf-8-sig'))):
+        nr = zahl(r.get('PETITION_NBR'))
+        if nr:
+            gruppen.setdefault(nr, []).append({
+                'datum': datum(r.get('FILING_DATE')), 'titel': r.get('OFFICIAL_TITLE'), 'typ': r.get('TYPE'),
+                'status': (r.get('STATUS') or '').strip(), 'online': zahl(r.get('SIGN_NBR_ELECTRONIC')), 'papier': zahl(r.get('SIGN_NBR_PAPER')),
+                'verein': (r.get('ASSOCIATION_NAME') or '').strip(), 'land': (r.get('RESIDENCY_COUNTRY') or '').strip()[:2],
+                'ziel': (r.get('GOAL') or '').strip(), 'grund': (r.get('MOTIVATION') or '').strip()})
+    return zusammen(gruppen)
+
+
+def seite(n):
+    q = urllib.parse.urlencode({'page': n, 'size': SEITE, 'language': 'FR', 'petitionGroup': 'ALL_PETITIONS', 'count': 'false', 'sort': 'number,desc'})
+    with urllib.request.urlopen(urllib.request.Request(WEB + '?' + q, headers={'User-Agent': 'parteicheck-import', 'Accept': 'application/json'}), timeout=60) as r:
+        d = json.loads(r.read())
+    return d['content'], d.get('totalPages') or 0
+
+
+def verein(p):
+    """Reicht eine Vereinigung ein, steht ihr Name in lastName und die handelnde Person in associationName."""
+    n = (p.get('lastName') or '').strip()
+    return n if (p.get('associationName') or '').strip() and not (p.get('firstName') or '').strip() and wortform(n).strip() else ''
+
+
+def ohne_name(text, p):
+    """Manche unterschreiben im Text: eigenen Namen und E-Mail-Adressen durch […] ersetzen."""
+    v, n = (p.get('firstName') or '').strip(), (p.get('lastName') or '').strip()
+    text = re.sub(r'[\w.+-]+@[\w-]+\.[\w.]+', '[…]', text or '')
+    if len(v) > 1 and len(n) > 1:
+        v, n = (r'[\s-]+'.join(map(re.escape, re.split(r'[\s-]+', x))) for x in (v, n))
+        text = re.sub(rf'\b(?:{v}[\s,]+{n}|{n}[\s,]+{v})\b', '[…]', text, flags=re.I)
+    return text
+
+
+def person(p):
+    """Name der einreichenden Person; leer bei Vereinigungen, anonymen und anonymisierten Petitionen („---“)."""
+    n = [(p.get(k) or '').strip() for k in ('firstName', 'lastName')]
+    if p.get('anonymous') or (p.get('associationName') or '').strip() or not wortform(n[1]).strip():
+        return ''
+    return sauber(' '.join(n))[:120]
+
+
+def webgruppen(eintraege):
+    """Antwortzeilen → Gruppen je Nummer."""
+    g = {}
+    for p in eintraege:
+        if p.get('number') and p.get('status') != 'SUPPRIMEE':
+            g.setdefault(int(p['number']), {})[p['id']] = {
+                'datum': (p.get('depositDate') or '')[:10], 'titel': p.get('officialTitle') or p.get('initialTitle') or '', 'typ': p.get('type'),
+                'status': p.get('status') or '', 'online': p.get('electronicalSignatureCount') or 0, 'papier': p.get('paperSignatureCount') or 0,
+                'verein': verein(p), 'name': person(p), 'land': '', 'ziel': ohne_name(p.get('purpose'), p), 'grund': ohne_name(p.get('motivation'), p)}
+    return {nr: list(d.values()) for nr, d in g.items()}
+
+
+def petitiounen(heute):
+    """Neueste Seiten und reihum einige ältere. Eine Nummer kann über zwei Seiten verteilt sein (zwei Zeilen):
+    angeschnittene Nummern am Rand eines Seitenblocks werden nicht übernommen."""
+    ende = time.monotonic() + ZEITBUDGET
+    fertig = []
+    erste, gesamt = seite(0)
+    alt = max(1, gesamt - NEUESTE)
+    start = NEUESTE + (heute.toordinal() * (AELTERE - 1)) % alt
+    for block in (range(0, NEUESTE), range(start, min(gesamt, start + AELTERE))):
+        zeilen, voll = [], True
+        for n in block:
+            if time.monotonic() > ende:
+                voll = False
+                break
+            try:
+                zeilen += erste if n == 0 else seite(n)[0]
+            except Exception as e:
+                print('  Seite', n, 'nicht geladen:', e)
+                voll = False
+                break
+        g = webgruppen(zeilen)
+        if g:
+            if block.start > 0:
+                g.pop(max(g))
+            if g and not (voll and block.stop >= gesamt):
+                g.pop(min(g))
+        fertig.append(g)
+    return {**fertig[1], **fertig[0]}
+
+
+def namen_aus(gruppen):
+    """{Nummer: Name} für alle Nummern der Gruppen; '' = ohne Namen (unzulässig, anonymisiert, Vereinigung)."""
+    return {nr: next((r['name'] for r in rs if r['name']), '') for nr, rs in gruppen.items()}
+
+
+def vereine(liste):
+    """Vereinigungen mit mehreren Petitionen (Schreibweisen mit und ohne „asbl“ zusammengefasst)."""
+    n, titel = collections.Counter(), {}
+    for x in liste:
+        k = re.sub(r' (a s b l|asbl|sarl( s)?|fodp)(?= )', '', wortform(x[7])).strip()
+        if k:
+            n[k] += 1
+            titel.setdefault(k, x[7])
+    return [[titel[k], c] for k, c in n.most_common() if c > 1]
+
+
+def lies(datei):
+    try:
+        return json.loads(datei.read_text(encoding='utf-8'))
+    except Exception:
+        return {}
+
+
+def run(out):
+    out = pathlib.Path(out)
+    ziel = out / 'petitionen.json'
+    alt = lies(ziel)
+    liste, texte, namen = {}, {}, {}
+    if alt.get('version') == VERSION:
+        liste = {x[0]: x for x in alt['petitionen']}
+        for f in (out / 'petitionen').glob('*.json'):
+            texte.update({int(k): v for k, v in lies(f).items()})
+        namen = {int(k): v for k, v in lies(out / 'petitionen_namen.json').items()}
+        quelle = {k: alt.get(k, '') for k in ('quelle', 'quelle_stand')}
+    else:
+        # Erstaufbau: Open Data, darüber der Abzug von petitiounen.lu
+        res = sorted([r for r in json.loads(get(API))['resources'] if r['format'] == 'csv'], key=lambda r: r['last_modified'])[-1]
+        l, texte = opendata(res)
+        liste = {x[0]: x for x in l}
+        quelle = {'quelle': res['url'], 'quelle_stand': res['last_modified'][:10]}
+        with gzip.open(DATEN / 'petitionen_stand.json.gz', 'rt', encoding='utf-8') as f:
+            st = json.load(f)
+        for x in st['petitionen']:
+            uebernehmen(liste, x)
+        texte.update({int(k): v for k, v in st['texte'].items()})
+        namen = {int(k): v for k, v in st['namen'].items()}
+        quelle['web_stand'] = st['stand']
+    web_stand = quelle.get('web_stand') or alt.get('web_stand', '')
+    try:
+        g = petitiounen(datetime.date.today())
+        l, t = zusammen(g)
+        namen.update(namen_aus(g))
+        for x in l:
+            uebernehmen(liste, x)
+        texte.update(t)
+        if l:
+            web_stand = datetime.date.today().isoformat()
+        print('petitiounen.lu:', len(l), 'Petitionen aktualisiert')
+    except Exception as e:
+        print('petitiounen.lu nicht erreichbar, Bestand bleibt:', e)
+    schreiben(out, sorted(liste.values(), key=lambda x: (x[1], x[0]), reverse=True), texte, namen, {**quelle, 'web_stand': web_stand})
+
+
+def uebernehmen(liste, x):
+    a = liste.get(x[0])
+    if a:
+        x[8] = x[8] or a[8]                 # Wohnsitzland gibt es nur in Open Data
+        x[7] = x[7] or a[7]
+        if x[5] + x[6] == 0:
+            x[5], x[6] = a[5], a[6]
+    liste[x[0]] = x
+
+
+def schreiben(out, liste, texte, namen, kopf):
+    zuordnen(liste)
+    a = json.loads((DATEN / 'petitionen_anliegen.json').read_text(encoding='utf-8'))
     (out / 'petitionen').mkdir(parents=True, exist_ok=True)
-    for blk, d in texte.items():
-        json.dump(d, open(out / 'petitionen' / f'{blk}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    bloecke = {}
+    for nr in sorted(texte):
+        bloecke.setdefault(nr // 100, {})[str(nr)] = texte[nr]
+    for blk, d in bloecke.items():
+        (out / 'petitionen' / f'{blk}.json').write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    sperre = set(lies(DATEN / 'petitionen_ohne_namen.json').get('nummern', []))
+    (out / 'petitionen_namen.json').write_text(json.dumps({str(k): namen[k] for k in sorted(namen) if namen[k] and k not in sperre},
+                                                          ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     daten = [x[1] for x in liste if x[1]]
-    json.dump({'version': 2, 'quelle': res['url'], 'quelle_stand': res['last_modified'][:10],
-               'stand': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
-               'von': min(daten) if daten else '', 'bis': max(daten) if daten else '',
-               'felder': ['nr', 'datum', 'titel', 'typ', 'status', 'sig_online', 'sig_papier', 'verein', 'land', 'themen'],
-               'mit_text': sorted(int(k) for d in texte.values() for k in d),
-               'petitionen': liste}, open(ziel, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print(len(liste), 'Petitionen (', len(rows), 'Zeilen),', sum(len(d) for d in texte.values()), 'mit Text,', len(texte), 'Textblöcke')
+    (out / 'petitionen.json').write_text(json.dumps({
+        'version': VERSION, **kopf, 'stand': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
+        'von': min(daten, default=''), 'bis': max(daten, default=''),
+        'felder': ['nr', 'datum', 'titel', 'typ', 'status', 'sig_online', 'sig_papier', 'verein', 'land', 'themen', 'anliegen'],
+        'gruppen': a['gruppen'], 'anliegen': [x[:5] for x in a['anliegen']],
+        'vereine': vereine(liste),
+        'mit_text': sorted(texte), 'petitionen': liste}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    print(len(liste), 'Petitionen,', len(texte), 'mit Text,', sum(bool(x[10]) for x in liste), 'mit Anliegen')
+
+
+def abzug(eintraege, stand):
+    """Voller Abzug (Liste von Antwortzeilen) → src/data/petitionen_stand.json.gz."""
+    g = webgruppen(eintraege)
+    l, t = zusammen(g)
+    n = namen_aus(g)
+    b = json.dumps({'stand': stand, 'petitionen': sorted(l), 'namen': {str(k): n[k] for k in sorted(n) if n[k]},
+                    'texte': {str(k): t[k] for k in sorted(t)}}, ensure_ascii=False, separators=(',', ':')).encode()
+    (DATEN / 'petitionen_stand.json.gz').write_bytes(gzip.compress(b, 9, mtime=0))
+
+
+def abzug_laden():
+    zeilen, gesamt = seite(0)
+    for n in range(1, gesamt):
+        for versuch in range(4):
+            try:
+                zeilen += seite(n)[0]
+                break
+            except Exception as e:
+                print('Seite', n, e)
+                time.sleep(10)
+        else:
+            raise SystemExit(f'Seite {n} fehlt, Abzug abgebrochen')
+        time.sleep(1)
+    return zeilen
 
 
 if __name__ == '__main__':
-    run(sys.argv[1] if len(sys.argv) > 1 else 'data/chd')
+    if sys.argv[1:] == ['--abzug']:         # rund 45 Minuten
+        abzug(abzug_laden(), datetime.date.today().isoformat())
+    else:
+        run(sys.argv[1] if len(sys.argv) > 1 else 'data/chd')

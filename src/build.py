@@ -166,7 +166,7 @@ shutil.copy(SRC / 'logo.png', OUT / 'logo.png')
 (OUT / 'data').mkdir(exist_ok=True)   # Programmaussagen auch als Datei, z. B. für stemmcheck.html
 for n in ('positionen', 'quellen', 'stammdaten'):
     shutil.copy(SRC / 'data' / f'{n}.json', OUT / 'data' / f'{n}.json')
-(OUT / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /intern/\nDisallow: /z.php\nDisallow: /checki.php\nDisallow: /data/checki/\nSitemap: https://parteicheck.lu/sitemap.xml\n')
+(OUT / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /intern/\nDisallow: /z.php\nDisallow: /checki.php\nDisallow: /data/checki/\nDisallow: /data/chd/petitionen_namen.json\nSitemap: https://parteicheck.lu/sitemap.xml\n')
 if site.exists():
     for p in site.iterdir():
         if p.is_dir():

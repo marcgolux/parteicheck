@@ -1,0 +1,150 @@
+{
+ "_hinweis": "Anliegen für petitionen.html: Oberthema (gruppen) und Muster je Anliegen. Muster sind reguläre Ausdrücke auf dem normalisierten Titel (klein, ohne Akzente, nur a-z0-9, Leerzeichen am Rand); eine Petition kann mehrere Anliegen haben. Bearbeitet von Hand; gleiche Regeln für alle.",
+ "gruppen": {
+  "tiere": [
+   "Déieren",
+   "Tiere",
+   "Animaux"
+  ],
+  "verkehr": [
+   "Verkéier a Mobilitéit",
+   "Verkehr und Mobilität",
+   "Circulation et mobilité"
+  ],
+  "familie": [
+   "Famill a Kanner",
+   "Familie und Kinder",
+   "Famille et enfants"
+  ],
+  "schule": [
+   "Schoul a Studium",
+   "Schule und Studium",
+   "École et études"
+  ],
+  "arbeit": [
+   "Aarbecht a Loun",
+   "Arbeit und Lohn",
+   "Travail et salaires"
+  ],
+  "steuern": [
+   "Steieren",
+   "Steuern",
+   "Impôts"
+  ],
+  "gesundheit": [
+   "Gesondheet",
+   "Gesundheit",
+   "Santé"
+  ],
+  "wohnen": [
+   "Wunnen",
+   "Wohnen",
+   "Logement"
+  ],
+  "sprache": [
+   "Sprooch a Nationalitéit",
+   "Sprache und Nationalität",
+   "Langue et nationalité"
+  ],
+  "sicherheit": [
+   "Sécherheet a Justiz",
+   "Sicherheit und Justiz",
+   "Sécurité et justice"
+  ],
+  "umwelt": [
+   "Ëmwelt an Energie",
+   "Umwelt und Energie",
+   "Environnement et énergie"
+  ],
+  "staat": [
+   "Staat a Politik",
+   "Staat und Politik",
+   "État et politique"
+  ],
+  "soziales": [
+   "Soziales a Rent",
+   "Soziales und Rente",
+   "Social et retraites"
+  ],
+  "alltag": [
+   "Alldag, Fräizäit, Konsum",
+   "Alltag, Freizeit, Konsum",
+   "Quotidien, loisirs, consommation"
+  ]
+ },
+ "anliegen": [
+  ["tierschutz", "tiere", "Déiereschutz a Mësshandlung", "Tierschutz und Misshandlung", "Protection et maltraitance des animaux", "maltraitance (animal|des animaux|envers les anim)|protection (des |d )?anima|bien etre anim|tierschutz|deiereschutz|tierqual|deiereqal|cruaute|droits? des animaux|sterilis\\w* .*(chat|animal)|deierenasyl|tierheim|refuge.{0,12}anim|cimetieres? (pour|d) anim|deierekierf"],
+  ["hunde_katzen", "tiere", "Hënn a Kazen", "Hunde und Katzen", "Chiens et chats", " (chiens?|chats?|hund\\w*|hond|henn|katz\\w*|kaz|kazen|dogs?|cats?|canin\\w*|felins?) "],
+  ["haustiere", "tiere", "Hausdéieren (Wunneng, Déierendokter)", "Haustiere (Wohnung, Tierarzt)", "Animaux de compagnie (logement, vétérinaire)", "animaux de compagnie|animaux domestiques|animal de compagnie|haustier|hausdeier|veterinair|tierarzt|deieredok|animal domestique"],
+  ["jagd", "tiere", "Juegd a Wëld", "Jagd und Wildtiere", "Chasse et faune sauvage", " (chasse|chasseurs?|jagd|juegd|jeeer|loups?|wolf|wellef|fuchs|fuuss|renards?|treibjagd|piegeage|faune) |battue|klappjuegd"],
+  ["tierversuche", "tiere", "Zirkus, Pelz, Déiereversich", "Zirkus, Pelz, Tierversuche", "Cirque, fourrure, expérimentation animale", " (cirques?|zirkus|fourrure|pelz\\w*|zoos?|foie gras|corridas?) |tierversuch|experimentation animale|schlacht|abattage (des anim|rituel|sans|halal|du be)|obligation d information des consom"],
+  ["feuerwerk", "tiere", "Freedefeier a Knupperten", "Feuerwerk und Böller", "Feux d’artifice et pétards", "artifice|feuerwerk|freedefeier|petards?|knupp?ert|boller|pyrotech|fireworks?"],
+  ["tempo", "verkehr", "Tempolimit a Radaren", "Tempolimits und Radare", "Limitations de vitesse et radars", "vitesse|tempo|geschwindigkeit|vitess|radars?|blitzer|km h| (50|70|80|90|110|130) km|speed"],
+  ["oepnv", "verkehr", "Bus, Zuch an Tram", "Bus, Zug und Tram", "Bus, train et tram", " (bus|busse\\w*|autobus|trams?|trains?|cfl|zuch|zich|zug|zuge|gare|gares|rgtr|tice|adapto|avl|ferroviaire|busarret|quais?) |transports? (en commun|public)|buslinn|buslinie|ligne \\d|effentlech\\w* transport|offentliche\\w* (verkehr|transport)|chemin de fer|tgv|eisebunn|buspersonal|linnebus|zuchab|tramslinn|late ?night bus|bus"],
+  ["velo", "verkehr", "Vëlo a Foussgänger", "Fahrrad und Fußgänger", "Vélos et piétons", "velo|cyclis|cyclab|fahrrad|radfahr|radweg|pieton|foussgang|fussgang|trottoirs?|passages? (pour )?piet|zebra"],
+  ["trottinett", "verkehr", "E-Scooter", "E-Scooter", "Trottinettes électriques", "trottinet|e scooter|escooter"],
+  ["parken", "verkehr", "Parken", "Parken", "Stationnement", "parking|stationnement|parken|parkpl|parkgeb|vignette de resid|park and ride|horodateur|parkge|(se )?garer"],
+  ["fuehrerschein", "verkehr", "Führerschäin", "Führerschein", "Permis de conduire", "permis (de conduire|a point|b |moto)|fuhrersch|fuehrersch|conduite accompagn|auto ecole|fahrschul|permis (complet|moto|b1|am |a1|a2|cyclo|d |a 17|a 16)|permis .{0,20}(17 ans|16 ans|125)|auto ecoles?"],
+  ["strassen", "verkehr", "Stroossen, Autobunn a Stau", "Straßen, Autobahn und Stau", "Routes, autoroutes et bouchons", "autoroute|autobunn|autobahn|contournement|embouteill|umgehungsstr|rond point| (route|routes|stroossen?|strassen?|a3|a4|a6|a31|a7|a13|b7|n7|tunnel|pont|echangeur) |covoiturage|poids lourd|camion|lastwagen|stau |im stau|stroosseschild|peage|citymaut|verkehrsschild|travaux routiers|kreisverk|code de la route"],
+  ["autos", "verkehr", "Autoen: Vignette, Kontroll, E-Autoen", "Autos: Vignette, Kontrolle, E-Autos", "Voitures : vignette, contrôle, électrique", "vignette|controle technique|voitures?|vehicules?|autos? |motos? |motocycl|motorrad|plaques? |immatricul|elektroauto|elektroaut|nummeren?schel|snct|clame?xon|pneus|winterreifen|nummerschild|autonummer|dashcam|elektromobil|electromobil|lichthup|125 ?c"],
+  ["elternurlaub", "familie", "Elterenurlaub a Congé", "Elternurlaub, Mutterschafts- und Familienurlaub", "Congé parental, maternité et familial", "conge (parental|de maternite|maternite|paternite|de paternite|pour raisons? familial|familial|d accueil|postnatal|allaitement|de naissance|extraordinaire|de deuil|pathologique|legal pour enfant)|conges? .{0,30}(parent|enfant|famil)|elternzeit|elterenzait|elterenurlaub|congé parental|mutterschutz|maternite|paternite|allaitement|raisons? familial|elternurlaub|enfant malade|(jours?|conges?).{0,30}enfants? malade|elterengeld|parents au foyer"],
+  ["betreuung", "familie", "Crèche, Maison relais, Chèque-service", "Kita, Maison relais, Chèque-service", "Crèches, maisons relais, chèque-service", "creche|maisons? relais|cheques? (service|accueil)|chequ\\w* service|garde d enfant|assistant\\w* parental|kita|krippe|kannerbetreiung|kinderbetreuung|babysit|cantine|structure\\w* d accueil"],
+  ["kindergeld", "familie", "Kannergeld", "Kindergeld", "Allocations familiales", "allocations? famil|allocations? (de )?rentree|kindergeld|kannergeld|boni pour enfant|allocations? (pour )?enfant|allocation d education|allocation de naissance"],
+  ["scheidung", "familie", "Scheedung, Suergerecht, Alengerzéiend", "Scheidung, Sorgerecht, Alleinerziehende", "Divorce, garde, monoparentalité", "divorc|scheidung|scheedung|garde (alternee|partagee|conjointe|des enfants)|droit de visite|monoparent|alleinerzieh|alengerz|pensions? alimentaire|autorite parentale|sorgerecht|alimenter |peres celib|umgangsrecht|residence alternee"],
+  ["kinderschutz", "familie", "Schutz vu Kanner a Jugend", "Schutz von Kindern und Jugend", "Protection des mineurs", "protection (de l enfan|des enfants|des mineurs|de la jeunesse)|pedophil|pedo|kinderschutz|jugendschutz|kannerschutz|schutz .{0,30}(kinder|kanner|jugend|jonk)|abus sexuel|inceste|kanner.{0,20}rechter|droits? de l enfant|jugendschutzg"],
+  ["smartphones", "familie", "Handyen a sozial Medien", "Handys und soziale Medien", "Smartphones et réseaux sociaux", "smartphone|telephones? portable|handy|reseaux sociaux|social media|soziale\\w* (medien|netz)|sozial\\w* (medien|netz)|tablet|ipad|tiktok|handyverb|ecrans "],
+  ["ehe_lgbt", "familie", "Bestietnes, Adoptioun, LGBTIQ+", "Ehe, Adoption, LGBTIQ+", "Mariage, adoption, LGBTIQ+", "mariage|bestietnes|bestuet|homosex|lgbt|adoptiv|pma|gpa|pacs|partenariat|transgenre|transsex|nom de famille|gestation|adoption (d enfant|d un enfant|internat|pleniere|plein|simple|pour|par|homo|des enfants)|adoptioun|procreation"],
+  ["schulferien", "schule", "Schoulzäiten a Vakanzen", "Schulzeiten und Ferien", "Rythmes et vacances scolaires", "vacances|horaires? .{0,15}(scolaire|ecole)|schulferien|schulzeit|schoulvakanz|schoulzait|vakanz|rythmes? scolaire|journee continue|ferien|8h|calendrier scolaire"],
+  ["schulsprache", "schule", "Schoul: Sproochen a Fächer", "Schule: Sprachen und Fächer", "École : langues et matières", "alphabetis|schulfach|langues? .{0,40}(ecole|enseign|scolaire)|ecole.{0,40}(langue|francais|allemand|anglais)|education (sexuelle|civique|financ|physique)|vie et societe|cours de religion|reliounsunterr|religion|enseignement (du|de la|de l|des|en) (lang|lux|franc|allem|angl|religi|math|scienc)|matieres? (scolaire|obligatoire a l)|cours de (langue|relig|morale|cuisine|musique|philo|nutrition|premiers? secours a l|sport|natation)|cours obligatoires?|unterricht"],
+  ["schule_allg", "schule", "Schoulsystem a Schüler", "Schulsystem und Schüler", "Système scolaire et élèves", " (ecoles?|scolaires?|schoul\\w*|schule\\w*|schuler\\w*|lycees?|lyceen\\w*|eleves?|enseignants?|enseignement|education|instituteurs?|bildung\\w*|examen\\w*|cartable\\w*|baccalaureat|redoublement|schulen?) |schulsystem|schulpfl|homeschool|hausaufgab|devoirs a dom|devoirs pour les enf|schoulgrupp|staatsexam"],
+  ["mobbing", "schule", "Mobbing", "Mobbing", "Harcèlement", "mobbing|harcelement|bullying|intimidation"],
+  ["studium", "schule", "Studium a Studentenhëllef", "Studium und Studienbeihilfen", "Études et aides aux étudiants", "etudiant|student|universi|bourses?|studien|studium|etudes superieures|cedies|aide financiere .{0,20}etudes|stagiaire|praktik|stages? (de|des|remun|pay|obligatoire (pour|des) (etud|elev)|bezuelt|non)|bts "],
+  ["arbeitszeit", "arbeit", "Arbechtszäit, Congé a Feierdeeg", "Arbeitszeit, Urlaub und Feiertage", "Temps de travail, congés, jours fériés", "temps (de travail|plein|partiel)|heures (de travail|semaine|par semaine)|semaine de|arbeitszeit|arbechtszait|stonnewoch|stundenwoche|4 tage|vier tage|jours? feri|feiertag|feierdag|feierdeeg|(jours?|semaines?) de conge|conges? (legaux|payes|annuels)|urlaubst|congesd|congédeeg|deeg conge|heures d ouverture|ouverture.{0,30}dimanche|conge (social|politique|sportif|culturel|benevole)|menstruel|travail (le |du |de )?(dimanche|nuit)|conges? collectif|bauconge|schaffdeeg|stonnen .{0,8}woch|droit a la deconnexion|dispense de travail|conge (legal|annuel|menstruel|sans solde|sabbat|supplement|payes?)"],
+  ["homeoffice", "arbeit", "Homeoffice", "Homeoffice", "Télétravail", "teletravail|home ?office|homeworking|telearbeit|telework"],
+  ["mindestlohn", "arbeit", "Mindestloun, Loun an Index", "Mindestlohn, Löhne und Index", "Salaire minimum, salaires, index", "salaires? (social|minimum)|mindestl|indexation|indexierung|indextranch|salaire|remuneration|gehalt|gehalter|loun|lohn|lohne|13e mois|13eme mois|index |ind[ei]x(steig|erhoh)|primes? (aux|de fin|unique|covid|pour les (salar|soign|employ|infirm))|13ten|gefahrenzul"],
+  ["arbeitsrecht", "arbeit", "Aarbechtsrecht, Krankheet, Chômage", "Arbeitsrecht, Krankmeldung, Arbeitslosigkeit", "Droit du travail, maladie, chômage", "chomage|arbeitslos|licenciement|kundigung|droit du travail|code du travail|contrat de travail|cdd|syndica|gewerkschaft|adem|emploi|arret (de )?maladie|certificat (medical|de maladie)|krankenschein|krankmeldung|conge (de )?maladie|78 semaines|77 semaines|reclassement|interim|arbeitnehm|travailleurs?|employes?|employeur|independants?|apprenti|metier|burnout|burn out|berufsbusf|lean manag|lanceurs d alerte|droits? des (salar|travaill)|protection des (salar|travaill)|salaries |krankengeld|open spa"],
+  ["steuerklassen", "steuern", "Steierklassen, Alengerzéiend, Individualbesteierung", "Steuerklassen und Individualbesteuerung", "Classes d’impôt et imposition individuelle", "classes? (d impot|fiscale|1a|1 a|1|de contribuable|impot|d imposition)|steierklass|steuerklass|individualbesteu|individualbesteier|imposition individuelle|celibataire|veuf|veuve|classe d imposition|klasse 1a"],
+  ["steuern_allg", "steuern", "Steieren a Fräibeträg", "Steuern und Freibeträge", "Impôts, abattements, TVA", "impots?|fiscal|taxes?|taxation|tva|steier|steuer|imposition|deductib|deduction|mehrwertsteuer|imposable|bareme|quotite|accises|boni de liquid|abattement (fisc|compens|d imp|extra|pour|forf|de|sur|mono|a la s)"],
+  ["erbschaft", "steuern", "Ierfschaft", "Erbschaft", "Successions", "succession|heritage|erbschaft|ierfschaft|testament|heritier|heritiers"],
+  ["corona", "gesundheit", "Corona-Moossnamen", "Corona-Maßnahmen", "Mesures Covid-19", "covid|corona|pandemi|confinement|couvre feu|masques?|maske|sanitaire|lockdown|tests? pcr|large scale|2g |3g |covidcheck|genesenen|pcr|distanciation"],
+  ["impfung", "gesundheit", "Impfen", "Impfen", "Vaccination", "vaccin|impf|impfen"],
+  ["krankenkasse", "gesundheit", "CNS a Remboursement", "CNS und Kostenerstattung", "CNS et remboursements", "rembours|tiers payant|gesondheetskees|krankenkas|caisse nationale de sante|caisse de maladie|assurance maladie|ruckerstattung|kostenub|kaschteniww|kascht\\w*iwwer|dentair|dentist|zahn|lunettes|orthodont|prothese|cns |conventionnement|krankekees|cp1|osteopath|prise en charge .{0,60}(cns|caisse|traitement|frais|maladie|medic|soins|psych|lunet)"],
+  ["spital", "gesundheit", "Spideeler, Dokteren, Noutdéngscht", "Spitäler, Ärzte, Notdienst", "Hôpitaux, médecins, urgences", "hopita|spidol|spideel|spital|krankenhaus|clinique|urgences|medecins?|dokter|arzt|arzte|mrt|gynecolog|samu|sages? femmes?|infirmi|pflege|aide soignant|fleegepers|soignants?|ambulance|pharmac|apotheke|pediatr|irm |mammogr|gebuertshaus|maisons? medical|herzchir|kinesi|maternites? d"],
+  ["krankheiten", "gesundheit", "Krankheeten a Medikamenter", "Krankheiten und Medikamente", "Maladies et médicaments", "cancer|krebs|kriibs|endometriose|fibromyalg|autis|adhd|tdah|diabet|lyme|borreliose|sclerose|maladies? (rares?|chroni|graves?|de|genet|psych)|chronisch|medicament|medikament|lipoedem|lipodem|migraine|menopause|depist|depressio|sante mentale|psychother|psycholog|encephalomyel|me cfs|epileps|alzheimer|demenz|traitements? (medic|contre|hormon|therap)|kryoth|psychi|lipodem"],
+  ["handicap", "gesundheit", "Behënnerung a Barrièrefräiheet", "Behinderung und Barrierefreiheit", "Handicap et accessibilité", "handicap|behinder|behenner|mobilite reduite|accessible aux|barrierefr|invalid|sourd|aveugle|malvoyant|besoins specif|langue des signes|gebardenspr|fauteuil roulant|adapto|accessibilite (pour|des pers|aux pers|univ)|personnes a mobil|mat reduz|pmr "],
+  ["rauchen", "gesundheit", "Fëmmen a Vape", "Rauchen und Vapen", "Tabac et vapotage", "fumer|fumeur|tabac|tabak|cigarette|femm(en|er|verb)|rauch|zigar|vape|vapot|nicotin|nikotin|snus"],
+  ["cannabis", "gesundheit", "Cannabis an Drogen", "Cannabis und Drogen", "Cannabis et drogues", "cannabis|drogue|drogen|marihuana|hanf|cbd|chanvre|stupefiant"],
+  ["sterbehilfe", "gesundheit", "Ofdreiwung, Euthanasie, Organspend", "Abtreibung, Sterbehilfe, Organspende", "Avortement, euthanasie, don d’organes", "avortement|abtreibung|ofdreiwung|ivg|euthanas|sterbehilf|organspend|don d organe|don de sang|blutspend|bluttspend|fin de vie|palliat|moyens? contracept|contracepti|verhutung|pilule|dons? de sang"],
+  ["miete", "wohnen", "Loyer a Locatairen", "Mieten und Mieterschutz", "Loyers et locataires", "loyers?|locataires?|miete|mieten|mieter|garantie locative|kaution|frais d agence|location (immo|d un|de log|d app|longue)|mietw|mietp|mietpr|mietk|mietv|mietr|agences? immobil|vermittlungsgeb|lounen|bail "],
+  ["wohnungsbau", "wohnen", "Bezuelbart Wunnen a Bauen", "Bezahlbares Wohnen und Bauen", "Logement abordable et construction", "logement|wohnung|wunneng|wunnen|wunnraum|immobili|bauland|fonds du logement|taxe fonciere|bellegen akt|bellegenakt|hypothe|taux d interet|taux d emprunt|pret (immo|habita|hypo)|credit immo|lotissement|copropriete|squat|tiny house|chalet|urbanis|sans abri|sans logis|obdachlos|terrains? a bat|residences? (princip|secondaire|vide)|construction de (log|mais|res)|compromis de vente|charges? communes?|promoteurs?|schrebergart"],
+  ["sprache_l", "sprache", "Lëtzebuerger Sprooch", "Luxemburgische Sprache", "Langue luxembourgeoise", "letzebuerg\\w* .{0,30}sprooch|sprooch|langue (luxembourgeoise|officiel|nationale|administr)|luxembourgeois comme|luxemburgisch\\w* .{0,30}sprach|apprentissage du luxemb|cours de luxemb|sprache|letzebuergesch(e|kenntn)? (als|sprooch|schwatz|an |amts|ab |obligat|cours|test|kenn|kon)|luxemburgisch (als|lern|spre|kurs|in|im|pfl|ist)|luxembourgeois (comme|obligatoire|dans|a l|langue|pour)|cours de luxembourgeois|langues? (luxem|parlee|etrang|obligat|du pays|francaise|allemande|anglaise|portug)|apprendre le lux|franseisch|en francais"],
+  ["nationalitaet", "sprache", "Nationalitéit, Auslännerwalrecht, Integratioun", "Nationalität, Einbürgerung, Migration", "Nationalité, intégration, migration", "nationalit|naturalis|einburger|staatsburger|double nation|immigra|migra|asyl|asile|refugie|flucht|auslander|auslanner|regroupement familial|titre de sejour|permis de sejour|sans papiers|integration des (etrang|refug|immig)|integratioun|politique d integration|residents etrang|etrangers|droit de vote .{0,20}etrang|visas? |ressortissants "],
+  ["grenzgaenger", "sprache", "Frontalieren", "Grenzgänger", "Frontaliers", "frontalier|grenzganger|frontaliere|non resident|grenzkontroll|frontieres "],
+  ["religion", "sprache", "Relioun a Burka", "Religion und Verschleierung", "Religion et laïcité", "burqa|burka|niqab|verschleier|voile|laicite|eglises?|kierch|kirche|cultes?|islam|muslim|halal|concordat|signes religieux|catholi|cathedrale"],
+  ["polizei", "sicherheit", "Police a Sécherheet", "Polizei und Sicherheit", "Police et sécurité", "police|polizei|polizist|videosurv|kamera|securite (publique|du quartier|dans|en ville|des citoyens)|insecurite|criminalit|kriminalit|mendi|heescher|heesche|vols|cambriol|agressi|insecherheet|cameras? (de surv|dans|de sec)|offentliche sicherheit|secherheet (an|op) .{0,12}(stad|gare|garer|quartier|busser|zich)|securite (interieure|citoy|quartier gare)|crs |taschendieb|bettel(ei|er|n|verb)"],
+  ["waffen", "sicherheit", "Waffen a Selbstverteidegung", "Waffen und Selbstverteidigung", "Armes et autodéfense", "waffe\\w*|waff\\w+|self defense|autodefense|legitime defense|selbstvertei|taser|pfeffer|poivre|couteaux?|armes? (a feu|blanche|de def|de poing|et mun|non let|legal)|loi sur les armes|port d arme|spray au poiv"],
+  ["justiz", "sicherheit", "Justiz a Strofen", "Justiz und Strafen", "Justice et peines", "justice|justiz|tribunal|gericht|avocats?|peines?|prison|recidiv|strafrecht|strafen|strof|penal|code penal|proced\\w+ judici|verjahrung|jugement|condamn|justiciable|magistrat|video beweis|procedures? judic|abus de pouvoir|code civil|code penal|juges? "],
+  ["gewalt", "sicherheit", "Gewalt a Sexualdelikter", "Gewalt und Sexualdelikte", "Violences et délits sexuels", "violence|gewalt|viol |viols|vergewalt|feminicid|sexist|sexual|prostituti|consentement|(abus|violences?|agressions?|crimes?|delits?|harcelement) sexuel|consentement sexuel|pornogr"],
+  ["rettung", "sicherheit", "Pompjeeën a CGDIS", "Rettungsdienste und CGDIS", "Secours et CGDIS", "cgdis|pompier|feuerwehr|pompjee|secours|rettung|protection civile|sauvet|defibril|volontaires|catastroph|inondation|hochwasser|iwwerschwemm|sirene|abris? anti|fall out|bunker|schutzraum|sirenen"],
+  ["armee", "sicherheit", "Arméi, NATO, Krich", "Armee, NATO, Krieg", "Armée, OTAN, guerre", "armee|armei|militair|militar|otan|nato |krieg|krich|ukrain|russ|gaza|israel|palestin|genocid|embargo|service civil|syrie|sanctions contre|guerre (en|a |contre|d|russe)|wehrpfl|service militaire|bataillon|armenien|artsakh|iran"],
+  ["klima", "umwelt", "Energie, Klima, Atomkraaft", "Energie, Klima, Atomkraft", "Énergie, climat, nucléaire", "energie|energe|klima|climat|nucleair|atomkraft|atomenergi|cattenom|photovolt|solar|eolien|windkraft|wandmill|electricit|strom|stroum|chauffage|heizung|co2|pompe a chaleur|panneaux (photo|solai)|isolation thermi|gaz (naturel|russe|a effet)|bornes? (de rech|electr)|smart ?meter|recharge (elec|des veh)"],
+  ["muell", "umwelt", "Offall, Pfand, Plastik", "Abfall, Pfand, Plastik", "Déchets, consigne, plastique", "dechet|consign|pfand|recycl|plasti|poubelle|offall|abfall|canette|gaspillage|emballage|mullton|sacs? |valorlux|compost|mull\\w*|megots|mehrweg|proprete|knascht|ballons a l helium|vermull"],
+  ["natur", "umwelt", "Natur, Bëscher, Waasser", "Natur, Wald, Wasser", "Nature, forêts, eau", "forets?|besch|wald|arbres?|bam|beem|baum|natur|naturschutz|environnement|emwelt|umwelt|biodivers|abeilles|bienen|pesticid|glyphosat|waasser|wasser|agricul|landwirt|bauer|baueren|bio |ogm|lac |pollution|eau (potable|de source|du robinet|de pluie)|eaux (de baig|usees|pluv)|grunflach|nature |protection de la nature|agricol"],
+  ["laerm", "umwelt", "Kaméidi, Fluchhafen, 5G", "Lärm, Flughafen, 5G", "Bruit, aéroport, 5G", "bruit|sonores?|kameidi|flug|findel|avions?|aerien|5g|antenne|ondes|souffleur|laubblas|fluchhaf|fligeren|larm|nuisances? sonore|kamei|(nuisances|trafic|bruit).{0,20}aeroport|aeroport de nuit"],
+  ["wahlen", "staat", "Wahlen, Referendum, Verfassung", "Wahlen, Referendum, Verfassung", "Élections, référendum, Constitution", "referendum|election|elector|wahl|walen|wielen|walrecht|verfassung|circonscription|democrati|demokrat|initiative populaire|volksentscheid|vote |droit de vote|walplak|programme elector|voter |constitution |constitution lux|volljahrig"],
+  ["petitionsrecht", "staat", "Petitiounen, Deputéierten a Regierung", "Petitionsrecht, Abgeordnete und Regierung", "Droit de pétition, députés, gouvernement", "droit de petition|petitionsrecht|deputes?|deputeiert|abgeordnet|regierung|politicien|politiker|parti politique|parteien|lobby|petitioun(en|s)? ?.{0,30}(stemm|system|recht|site|app|ofsch|geint petit)|petitiounsstemm|petitionsapp|systeme de petition|petitions? (en ligne|publiques? en|electron)|demission du (gouv|min)|rucktritt|regierung.{0,20}(rucktr|auflos)|transparence (des|du|de l etat|polit|gouv)|ministres? (de|en|du|demiss)|mandats? (polit|cumul|des dep)|(systeme|seuil|site|regles?|signatures?|procedure|depot|nombre)( \\w+){0,3} petitions?|petitions? (publiques? )?(sur le site|abusi)|petitions publiques"],
+  ["monarchie", "staat", "Groussherzog, Fändel, Hymn", "Großherzog, Flagge, Hymne", "Grand-Duc, drapeau, hymne", "monarchi|grossherzog |groussherzog|drapeau|fandel|flagge|hymne|roude leiw|cour grand|republique|nationalfeierdag|fete nationale|famille grand|dynasti|grand duc (henri|guill|heri|et|jean)|abdication|nationallidd"],
+  ["verwaltung", "staat", "Verwaltung a Staatsbeamten", "Verwaltung und Staatsdienst", "Administration et fonction publique", "administrati|verwaltung|fonctionnaires?|fonction publique|beamte|staatsbeamt|guichet|passeport|passeport|reisepass|carte d identite|ausweis|matricule|communes|gemeng|gemeinde|bourgmestre|burgermeister|luxtrust|poste |carte vitale|digital|datenschutz|dateschutz|intelligence artific|asbl|postbuere?|bureaux? de poste|post luxem|acces internet|glasfaser|fusion (de|des) comm|myguichet|donnees perso|pass 10|kunstlich\\w* intell|x twitter|administration communale|communes "],
+  ["diskriminierung", "staat", "Gläichstellung a Diskriminatioun", "Gleichstellung und Diskriminierung", "Égalité et discriminations", "discrimin|diskrimin|racis|rassis|egalite|gleichstell|gleichberecht|glaichstell|antisemit|parite|homophob|feminis|liberte d expression|meinungsfr"],
+  ["rente", "soziales", "Rent a Pensioun", "Rente und Pension", "Pensions et retraites", "retraite|pensiou|rente|renten|preretraite|baby ?years?|annees bebe|anciennete|age de la|pensions? (de (vieil|surv|retr|veuv|l etat|min)|minim|compl|anti|des)|ajustement des pens|cnap|regime de pens|age de pens|cotisations? (pens|de pens|retr)|rentner|reforme des pens"],
+  ["hilfen", "soziales", "Sozialhëllefen, Vie chère, Aarmut", "Sozialhilfen, Teuerung, Armut", "Aides sociales, vie chère, pauvreté", "rmg|vie chere|aides? (social|financ|de l etat)|pauvret|armut|aarmut|cout de la vie|pouvoir d achat|kaufkraft|kafkraaft|assistance sociale|fns|fonds national de solidarite|teuerung|surendett|precar|hellef fir|grondakommes|grundeinkommen|revenu (universel|de base|inconditionnel)|prix (des alim|de l alim|alim|de la vie|des prod)|allocation (de vie|d inclu|de chauf|speciale)|witfra|revis "],
+  ["senioren", "soziales", "Eeler Leit a Fleeg", "Ältere Menschen und Pflege", "Personnes âgées et dépendance", "personnes agees|senior|cipa|maisons? de (soins|retraite|repos)|altersheim|altenheim|altenpfl|assurance dependance|pflegeheim|fleegeversech|eeler|aidants|altere (mens|leut|pers)"],
+  ["sprit", "soziales", "Sprit- an Energiepräisser", "Sprit- und Energiepreise", "Prix des carburants", "carburant|essence|diesel|benzin|sprit|bensin|petrole|mazout|gasoil|tankstell"],
+  ["sport", "alltag", "Sport a Schwammen", "Sport und Schwimmbäder", "Sport et piscines", "sport|piscine|schwimm|schwamm|football|fussball|stade|fitness|entraineur|tennis|padel|skate|bike park|rennstreck|circuit de course|jet ?ski|jeux olymp|gym "],
+  ["gastronomie", "alltag", "Restauranten, Caféen, Geschäfter", "Restaurants, Cafés, Geschäfte", "Restaurants, cafés, commerces", "restaurant|cafes|cafe |wirtsch|bars? |horesca|discotheq|magasin|supermarche|geschaft|cheques? repas|ticket\\w* restau|terrasse|alcool|alkohol|pourboire|carafe|eau du robinet|vegan|vegetar|fast food|mcdonald|burger king|bargeld|bancomat|distributeur|bank\\w*|cash|commerces |liewensmettel|repas |banques |spuerkees|(argent|paiements?) (en )?(liquide|especes|cash)|boergeld|permanente maart"],
+  ["kultur", "alltag", "Kultur, Medien, RTL", "Kultur, Medien, RTL", "Culture, médias, RTL", "television|radio|fernseh|media |medien|medias|musee|musik|musique|concert|kultur|cinema|theater|theatre|festival|patrimoine|monument|denkmal|eurovision|gaalgebierg|statue|film|bibliothe|streaming|hean|presse |schueberf|culture |fernseh|rtl1|rtl|aide a la presse"],
+  ["toiletten", "alltag", "Ëffentlech Toiletten a Spillplazen", "Öffentliche Toiletten, Spielplätze, Parks", "Toilettes publiques, aires de jeux, parcs", "toilet|wc |aires? de jeu|spielpl|spillpl|parc |parcs|bancs publics|fontaine|baignade|baden|plage|camping"],
+  ["zeit", "alltag", "Summer- a Wanterzäit", "Sommer- und Winterzeit", "Heure d’été et d’hiver", "heure d (ete|hiver)|changement d heure|zeitumstell|sommerzeit|winterzeit|summerzait|zaitemstell|fuseau"],
+  ["gluecksspiel", "alltag", "Gléckspill, Konsumenteschutz", "Glücksspiel und Verbraucherschutz", "Jeux et protection des consommateurs", "loterie|casino|glucksspiel|jeux de hasard|verbraucher|konsument|publicite|reklamm|werbung|demarch|abonnement|telecom|roaming|contrats? d assurance|bitcoin|retractation|consommateur|protection des consom"]
+ ]
+}
