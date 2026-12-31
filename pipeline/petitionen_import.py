@@ -10,9 +10,12 @@ Schreibt
   <OUT>/petitionen.json            Liste ohne Langtexte (für Übersicht, Diagramme, Suche)
   <OUT>/petitionen/<nr//100>.json  Ziel und Begründung je Petition (lädt die Seite erst beim Aufklappen)
 
-Personendaten: petitiounen.lu nennt die Einreicher mit Namen. Die Namen werden NICHT gespeichert (öffentliches
-Repo) und nicht ausgegeben, nur Vereinsnamen. Die Auswertung „wie oft reichen dieselben Personen ein“
-(src/data/petitionen_einreicher.json) enthält nur Anzahlen; neu berechnen: petitionen_import.py --abzug (voller Abzug, rund 45 Minuten).
+  <OUT>/petitionen_namen.json      {Nummer: Name der einreichenden Person}
+
+Personendaten: Die Chamber veröffentlicht die Namen der Einreicher auf petitiounen.lu; auf Marcs Entscheidung
+(31.12.2026) werden sie hier gezeigt. Sie stehen nur in petitionen_namen.json (robots.txt: Disallow). Wer sich bei
+der Chamber anonymisieren lässt, verschwindet beim nächsten Abruf der Seite (alle Seiten in rund 30 Tagen).
+Sofort ausblenden: Petitionsnummer in src/data/petitionen_ohne_namen.json eintragen.
 Unterschriftenlisten werden nicht abgerufen.
 Themen: Stichworte der Themenseiten (themen) und feinere Anliegen (src/data/petitionen_anliegen.json).
 """
@@ -158,15 +161,23 @@ def ohne_name(text, p):
     return text
 
 
+def person(p):
+    """Name der einreichenden Person; leer bei Vereinigungen, anonymen und anonymisierten Petitionen („---“)."""
+    n = [(p.get(k) or '').strip() for k in ('firstName', 'lastName')]
+    if p.get('anonymous') or (p.get('associationName') or '').strip() or not wortform(n[1]).strip():
+        return ''
+    return sauber(' '.join(n))[:120]
+
+
 def webgruppen(eintraege):
-    """Antwortzeilen → Gruppen je Nummer. Namen von Personen fallen hier weg."""
+    """Antwortzeilen → Gruppen je Nummer."""
     g = {}
     for p in eintraege:
         if p.get('number') and p.get('status') != 'SUPPRIMEE':
             g.setdefault(int(p['number']), {})[p['id']] = {
                 'datum': (p.get('depositDate') or '')[:10], 'titel': p.get('officialTitle') or p.get('initialTitle') or '', 'typ': p.get('type'),
                 'status': p.get('status') or '', 'online': p.get('electronicalSignatureCount') or 0, 'papier': p.get('paperSignatureCount') or 0,
-                'verein': verein(p), 'land': '', 'ziel': ohne_name(p.get('purpose'), p), 'grund': ohne_name(p.get('motivation'), p)}
+                'verein': verein(p), 'name': person(p), 'land': '', 'ziel': ohne_name(p.get('purpose'), p), 'grund': ohne_name(p.get('motivation'), p)}
     return {nr: list(d.values()) for nr, d in g.items()}
 
 
@@ -200,25 +211,9 @@ def petitiounen(heute):
     return {**fertig[1], **fertig[0]}
 
 
-def einreicher(eintraege):
-    """Wie oft reichen dieselben Personen ein? Nur Anzahlen, keine Namen. Unzulässige Petitionen nennt
-    petitiounen.lu ohne Namen, sie fehlen hier."""
-    je, sig, ohne = collections.Counter(), collections.Counter(), 0
-    for nr, rs in sorted(je_nummer(eintraege).items()):
-        r = next((x for x in rs if x.get('type') == 'PUB'), rs[0])
-        if any((x.get('associationName') or '').strip() for x in rs):
-            continue                        # Vereinigung, siehe vereine()
-        name = wortform(f"{r.get('firstName') or ''} {r.get('lastName') or ''}").strip()
-        if r.get('anonymous') or not r.get('lastName') or not name:
-            ohne += 1
-            continue
-        k = ' '.join(sorted(name.split()))
-        je[k] += 1
-        sig[k] += (r.get('electronicalSignatureCount') or 0) + (r.get('paperSignatureCount') or 0)
-    stufen = [(1, 1), (2, 2), (3, 4), (5, 9), (10, 19), (20, 9999)]
-    return {'personen': len(je), 'petitionen': sum(je.values()), 'ohne_namen': ohne, 'hoechstens': max(je.values(), default=0),
-            'stufen': [[a, b, sum(a <= n <= b for n in je.values()), sum(n for n in je.values() if a <= n <= b),
-                        sum(sig[k] for k, n in je.items() if a <= n <= b)] for a, b in stufen]}
+def namen_aus(gruppen):
+    """{Nummer: Name} für alle Nummern der Gruppen; '' = ohne Namen (unzulässig, anonymisiert, Vereinigung)."""
+    return {nr: next((r['name'] for r in rs if r['name']), '') for nr, rs in gruppen.items()}
 
 
 def vereine(liste):
@@ -232,14 +227,6 @@ def vereine(liste):
     return [[titel[k], c] for k, c in n.most_common() if c > 1]
 
 
-def je_nummer(eintraege):
-    g = {}
-    for p in eintraege:
-        if p.get('number'):
-            g.setdefault(int(p['number']), {})[p['id']] = p
-    return {nr: list(d.values()) for nr, d in g.items()}
-
-
 def lies(datei):
     try:
         return json.loads(datei.read_text(encoding='utf-8'))
@@ -251,11 +238,12 @@ def run(out):
     out = pathlib.Path(out)
     ziel = out / 'petitionen.json'
     alt = lies(ziel)
-    liste, texte = {}, {}
+    liste, texte, namen = {}, {}, {}
     if alt.get('version') == VERSION:
         liste = {x[0]: x for x in alt['petitionen']}
         for f in (out / 'petitionen').glob('*.json'):
             texte.update({int(k): v for k, v in lies(f).items()})
+        namen = {int(k): v for k, v in lies(out / 'petitionen_namen.json').items()}
         quelle = {k: alt.get(k, '') for k in ('quelle', 'quelle_stand')}
     else:
         # Erstaufbau: Open Data, darüber der Abzug von petitiounen.lu
@@ -268,10 +256,13 @@ def run(out):
         for x in st['petitionen']:
             uebernehmen(liste, x)
         texte.update({int(k): v for k, v in st['texte'].items()})
+        namen = {int(k): v for k, v in st['namen'].items()}
         quelle['web_stand'] = st['stand']
     web_stand = quelle.get('web_stand') or alt.get('web_stand', '')
     try:
-        l, t = zusammen(petitiounen(datetime.date.today()))
+        g = petitiounen(datetime.date.today())
+        l, t = zusammen(g)
+        namen.update(namen_aus(g))
         for x in l:
             uebernehmen(liste, x)
         texte.update(t)
@@ -280,7 +271,7 @@ def run(out):
         print('petitiounen.lu:', len(l), 'Petitionen aktualisiert')
     except Exception as e:
         print('petitiounen.lu nicht erreichbar, Bestand bleibt:', e)
-    schreiben(out, sorted(liste.values(), key=lambda x: (x[1], x[0]), reverse=True), texte, {**quelle, 'web_stand': web_stand})
+    schreiben(out, sorted(liste.values(), key=lambda x: (x[1], x[0]), reverse=True), texte, namen, {**quelle, 'web_stand': web_stand})
 
 
 def uebernehmen(liste, x):
@@ -293,7 +284,7 @@ def uebernehmen(liste, x):
     liste[x[0]] = x
 
 
-def schreiben(out, liste, texte, kopf):
+def schreiben(out, liste, texte, namen, kopf):
     zuordnen(liste)
     a = json.loads((DATEN / 'petitionen_anliegen.json').read_text(encoding='utf-8'))
     (out / 'petitionen').mkdir(parents=True, exist_ok=True)
@@ -302,23 +293,28 @@ def schreiben(out, liste, texte, kopf):
         bloecke.setdefault(nr // 100, {})[str(nr)] = texte[nr]
     for blk, d in bloecke.items():
         (out / 'petitionen' / f'{blk}.json').write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    sperre = set(lies(DATEN / 'petitionen_ohne_namen.json').get('nummern', []))
+    (out / 'petitionen_namen.json').write_text(json.dumps({str(k): namen[k] for k in sorted(namen) if namen[k] and k not in sperre},
+                                                          ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     daten = [x[1] for x in liste if x[1]]
     (out / 'petitionen.json').write_text(json.dumps({
         'version': VERSION, **kopf, 'stand': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
         'von': min(daten, default=''), 'bis': max(daten, default=''),
         'felder': ['nr', 'datum', 'titel', 'typ', 'status', 'sig_online', 'sig_papier', 'verein', 'land', 'themen', 'anliegen'],
         'gruppen': a['gruppen'], 'anliegen': [x[:5] for x in a['anliegen']],
-        'einreicher': lies(DATEN / 'petitionen_einreicher.json'), 'vereine': vereine(liste),
+        'vereine': vereine(liste),
         'mit_text': sorted(texte), 'petitionen': liste}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(len(liste), 'Petitionen,', len(texte), 'mit Text,', sum(bool(x[10]) for x in liste), 'mit Anliegen')
 
 
 def abzug(eintraege, stand):
-    """Voller Abzug (Liste von Antwortzeilen) → src/data/petitionen_stand.json.gz und petitionen_einreicher.json."""
-    l, t = zusammen(webgruppen(eintraege))
-    b = json.dumps({'stand': stand, 'petitionen': sorted(l), 'texte': {str(k): t[k] for k in sorted(t)}}, ensure_ascii=False, separators=(',', ':')).encode()
+    """Voller Abzug (Liste von Antwortzeilen) → src/data/petitionen_stand.json.gz."""
+    g = webgruppen(eintraege)
+    l, t = zusammen(g)
+    n = namen_aus(g)
+    b = json.dumps({'stand': stand, 'petitionen': sorted(l), 'namen': {str(k): n[k] for k in sorted(n) if n[k]},
+                    'texte': {str(k): t[k] for k in sorted(t)}}, ensure_ascii=False, separators=(',', ':')).encode()
     (DATEN / 'petitionen_stand.json.gz').write_bytes(gzip.compress(b, 9, mtime=0))
-    (DATEN / 'petitionen_einreicher.json').write_text(json.dumps({'stand': stand, **einreicher(eintraege)}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
 
 def abzug_laden():

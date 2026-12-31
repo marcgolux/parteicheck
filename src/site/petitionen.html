@@ -81,6 +81,8 @@ h2{font-weight:800;font-size:1.2rem;margin:1.4em 0 .4em}
 .rang .balk{height:6px;background:var(--c1);border-radius:3px;margin-top:4px;min-width:2px}
 .rang small{display:block;color:var(--mute);font-size:.78rem}
 @media (max-width:560px){.rang th,.rang td{padding:6px 4px}.rang .nb,.rang .nd:not(.an){display:none}.rang th:first-child,.rang td:first-child{width:auto}}
+#wer-suche{font:inherit;font-size:.9rem;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:34px;width:100%;margin-bottom:6px}
+.pet .kopf button.pers{font:inherit;background:none;border:0;padding:0;color:var(--acc);text-decoration:underline;cursor:pointer}
 .badge.an{border-color:var(--c2);color:var(--ink);cursor:pointer;font:inherit;font-size:.72rem;font-weight:600}
 .hinweis{font-size:.85rem;color:var(--mute)}
 footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mute);font-size:.85rem}
@@ -106,7 +108,7 @@ footer a{color:var(--mute)}
 <div class="umsch" id="rangwahl" role="group" aria-label="{{t:pe_sort}}"></div>
 <div id="rang"></div><button type="button" class="mehr" id="rangmehr" hidden></button></section>
 <section class="box" style="margin-top:14px" id="wer" hidden><h2 style="margin-top:0">{{t:pe_who_h}}</h2><p id="werlead" style="margin:0 0 8px"></p>
-<div class="zwei"><div id="werstufen"></div><div id="wervereine"></div></div><p class="hinweis" id="werhin"></p></section>
+<div class="zwei"><div><input type="search" id="wer-suche" placeholder="{{t:pe_who_search}}" aria-label="{{t:pe_who_search}}" autocomplete="off"><div id="wer-liste"></div><button type="button" class="mehr" id="wer-mehr" hidden></button></div><div id="wer-stufen"></div></div><p class="hinweis" id="werhin"></p></section>
 <h2 id="alle">{{t:pe_list_h}}</h2>
 <div class="themen" id="themen" role="group" aria-label="{{t:pe_themes}}"></div>
 <div class="filter">
@@ -165,7 +167,7 @@ const grp = r => grpSt(erreicht(r) ? 'schwelle_ja' : r.st);
 const grpSt = st => st === 'schwelle_ja' ? 'schwelle_ja' : (st === 'abgeschlossen' || st === 'zulaessig' || st === 'schwelle_nein') ? 'erledigt' : st === 'umgewandelt' ? 'umgewandelt' : st === 'unzulaessig' ? 'unzulaessig' : 'sonst';
 const PURL = nr => LANG === 'lb' ? 'https://www.petitiounen.lu/lb/petitioun/' + nr : 'https://www.petitiounen.lu/' + (LANG === 'fr' ? 'fr' : 'de') + '/petition/' + nr;
 let D = null, ROWS = [], TXT = {}, SHOWN = 50;
-const FIL = {th: '', an: '', st: '', y: '', q: '', sort: 'd'};
+const FIL = {th: '', an: '', p: '', st: '', y: '', q: '', sort: 'd'};
 const sig = r => r.so + r.sp;
 
 function kacheln() {
@@ -206,9 +208,12 @@ function topListe() {
   setKids(document.getElementById('top'), t.map(r => h('li', {}, h('a', {href: '#' + r.nr, click: e => { e.preventDefault(); zeige(r.nr); }}, r.titel.split('\n')[0].slice(0, 110)), ' ', h('small', {}, `${NF.format(sig(r))} · ${r.d.slice(0, 4)}`))));
 }
 
+function leeren() {
+  Object.assign(FIL, {th: '', an: '', p: '', st: '', y: '', q: ''});
+  for (const i of ['suche', 'status', 'jahr', 'anl']) document.getElementById(i).value = '';
+}
 function zeige(nr) {
-  FIL.th = ''; FIL.an = ''; FIL.st = ''; FIL.y = ''; FIL.q = '#' + nr;
-  document.getElementById('suche').value = '#' + nr; document.getElementById('status').value = ''; document.getElementById('anl').value = ''; document.getElementById('jahr').value = '';
+  leeren(); FIL.q = '#' + nr; document.getElementById('suche').value = '#' + nr;
   themen(); liste(true); document.getElementById('liste').scrollIntoView({behavior: 'smooth'});
 }
 
@@ -223,9 +228,7 @@ const AN = {}, GR = {}; let RANG = 's', RGR = '', RALLE = false;
 const ANN = a => a[LANG === 'lb' ? 2 : LANG === 'fr' ? 4 : 3];
 const GRN = g => g[LANG === 'lb' ? 0 : LANG === 'fr' ? 2 : 1];
 function zeigeAnliegen(id) {
-  FIL.an = id; FIL.th = ''; FIL.st = ''; FIL.y = ''; FIL.q = ''; FIL.sort = 's';
-  document.getElementById('anl').value = id; document.getElementById('suche').value = ''; document.getElementById('status').value = '';
-  document.getElementById('jahr').value = ''; document.getElementById('sort').value = 's';
+  leeren(); FIL.an = id; FIL.sort = 's'; document.getElementById('anl').value = id; document.getElementById('sort').value = 's';
   themen(); liste(true); document.getElementById('alle').scrollIntoView({behavior: 'smooth'});
 }
 function rang() {
@@ -249,20 +252,41 @@ function rang() {
 }
 document.getElementById('rangmehr').addEventListener('click', () => { RALLE = !RALLE; rang(); });
 
-// ---- Einreicher: nur Anzahlen, keine Personennamen ----
-function wer() {
-  const e = D.einreicher; if (!e || !Array.isArray(e.stufen) || !e.personen) return;
-  document.getElementById('wer').hidden = false;
-  const mehr = e.stufen.filter(x => x[0] >= 5), np = mehr.reduce((a, x) => a + x[2], 0), nn = mehr.reduce((a, x) => a + x[3], 0);
-  setKids(document.getElementById('werlead'), tx('pe_who_lead', {p: NF.format(e.personen), n: NF.format(e.petitionen), m: NF.format(np), q: Math.round(100 * nn / e.petitionen), h: NF.format(e.hoechstens)}));
-  const max = Math.max(...e.stufen.map(x => x[3]));
-  const lab = x => x[0] === x[1] ? NF.format(x[0]) : x[1] > 999 ? tx('pe_who_from', {n: x[0]}) : x[0] + '–' + x[1];
-  setKids(document.getElementById('werstufen'), h('table', {class: 'rang'}, h('thead', {}, h('tr', {}, h('th', {scope: 'col'}, tx('pe_who_c1')), h('th', {scope: 'col'}, tx('pe_who_c2')), h('th', {scope: 'col'}, tx('pe_col_n')), h('th', {scope: 'col'}, tx('pe_who_c4')))),
-    h('tbody', {}, e.stufen.filter(x => x[2]).map(x => h('tr', {}, h('td', {}, lab(x), h('div', {class: 'balk', style: `width:${100 * x[3] / max}%`})), h('td', {}, NF.format(x[2])), h('td', {}, NF.format(x[3])), h('td', {}, Math.round(100 * x[3] / e.petitionen) + ' %'))))));
-  const v = (D.vereine || []).slice(0, 10);
-  if (v.length) setKids(document.getElementById('wervereine'), h('h3', {style: 'margin:0 0 4px;font-size:1rem'}, tx('pe_who_assoc')), h('ol', {class: 'top', style: 'margin:0;padding-left:1.4em'}, v.map(x => h('li', {}, x[0], ' ', h('small', {}, NF.format(x[1]))))));
-  setKids(document.getElementById('werhin'), tx('pe_who_note', {s: dt(e.stand), o: NF.format(e.ohne_namen)}));
+// ---- Einreicher (Namen wie auf petitiounen.lu veröffentlicht) ----
+let PERS = [], PALLE = 20, PQ = '';
+const pkey = n => norm(n).replace(/[^a-z0-9]+/g, ' ').trim().split(' ').sort().join(' ');
+function zeigePerson(k) {
+  leeren(); FIL.p = k; themen(); liste(true); document.getElementById('alle').scrollIntoView({behavior: 'smooth'});
 }
+function personen() {
+  const m = new Map();
+  ROWS.forEach(r => { if (!r.na) return; r.pk = pkey(r.na); const p = m.get(r.pk) || {k: r.pk, name: r.na, n: 0, s: 0, j: 0, e: '9999', l: ''}; m.set(r.pk, p);
+    const y = r.d.slice(0, 4); p.n++; p.s += sig(r); if (erreicht(r)) p.j++; if (y < p.e) p.e = y; if (y > p.l) p.l = y; });
+  PERS = [...m.values()].sort((a, b) => b.n - a.n || b.s - a.s || a.name.localeCompare(b.name));
+}
+function persListe() {
+  const q = norm(PQ).trim().split(/\s+/).filter(Boolean), rs = q.length ? PERS.filter(p => q.every(w => p.k.includes(w))) : PERS;
+  setKids(document.getElementById('wer-liste'), rs.length ? h('table', {class: 'rang'}, h('thead', {}, h('tr', {}, h('th', {scope: 'col'}, tx('pe_who_name')), h('th', {scope: 'col'}, tx('pe_col_n')), h('th', {scope: 'col'}, tx('pe_col_s')), h('th', {scope: 'col', class: 'nb'}, tx('pe_col_j')))),
+    h('tbody', {}, rs.slice(0, PALLE).map(p => h('tr', {}, h('td', {}, h('button', {type: 'button', click: () => zeigePerson(p.k)}, p.name), h('small', {}, p.e + (p.l !== p.e ? '–' + p.l : ''))), h('td', {class: 'an'}, NF.format(p.n)), h('td', {}, NF.format(p.s)), h('td', {class: 'nb'}, p.j || '–'))))) : h('p', {class: 'hinweis'}, tx('pe_who_none')));
+  const m = document.getElementById('wer-mehr'); m.hidden = rs.length <= PALLE; m.textContent = tx('pe_more_n', {n: NF.format(Math.min(50, rs.length - PALLE))});
+}
+function wer() {
+  if (!PERS.length) return;
+  document.getElementById('wer').hidden = false;
+  const ges = PERS.reduce((a, p) => a + p.n, 0), viel = PERS.filter(p => p.n >= 5);
+  setKids(document.getElementById('werlead'), tx('pe_who_lead', {p: NF.format(PERS.length), n: NF.format(ges), m: NF.format(viel.length), q: Math.round(100 * viel.reduce((a, p) => a + p.n, 0) / ges)}));
+  const st = [[1, 1], [2, 2], [3, 4], [5, 9], [10, 19], [20, 9999]].map(([a, b]) => { const x = PERS.filter(p => p.n >= a && p.n <= b); return [a, b, x.length, x.reduce((c, p) => c + p.n, 0)]; }).filter(x => x[2]);
+  const max = Math.max(...st.map(x => x[3]));
+  const lab = x => x[0] === x[1] ? NF.format(x[0]) : x[1] > 999 ? tx('pe_who_from', {n: x[0]}) : x[0] + '–' + x[1];
+  const v = (D.vereine || []).slice(0, 10);
+  setKids(document.getElementById('wer-stufen'), h('table', {class: 'rang'}, h('thead', {}, h('tr', {}, h('th', {scope: 'col'}, tx('pe_who_c1')), h('th', {scope: 'col'}, tx('pe_who_c2')), h('th', {scope: 'col'}, tx('pe_col_n')), h('th', {scope: 'col'}, tx('pe_who_c4')))),
+    h('tbody', {}, st.map(x => h('tr', {}, h('td', {}, lab(x), h('div', {class: 'balk', style: `width:${100 * x[3] / max}%`})), h('td', {}, NF.format(x[2])), h('td', {}, NF.format(x[3])), h('td', {}, Math.round(100 * x[3] / ges) + ' %'))))),
+    v.length ? [h('h3', {style: 'margin:16px 0 4px;font-size:1rem'}, tx('pe_who_assoc')), h('ol', {class: 'top', style: 'margin:0'}, v.map(x => h('li', {}, x[0], ' ', h('small', {}, NF.format(x[1])))))] : null);
+  setKids(document.getElementById('werhin'), tx('pe_who_note', {o: NF.format(ROWS.filter(r => !r.na && !r.ve).length)}), ' ', h('a', {href: '../' + LANG + '/index.html#impressum'}, tx('nav_impressum')));
+  persListe();
+}
+document.getElementById('wer-mehr').addEventListener('click', () => { PALLE += 50; persListe(); });
+document.getElementById('wer-suche').addEventListener('input', e => { PQ = e.target.value; PALLE = 20; persListe(); });
 
 function selects() {
   const an = document.getElementById('anl');
@@ -275,6 +299,7 @@ function selects() {
 
 function passt(r) {
   if (FIL.th === '-' ? r.th.length : FIL.th && !r.th.includes(FIL.th)) return false;
+  if (FIL.p && r.pk !== FIL.p) return false;
   if (FIL.an && !r.an.includes(FIL.an)) return false;
   if (FIL.st && grp(r) !== FIL.st) return false;
   if (FIL.y && !r.d.startsWith(FIL.y)) return false;
@@ -299,6 +324,7 @@ function karte(r) {
     r.an.filter(a => AN[a]).map(a => h('button', {type: 'button', class: 'badge an', click: () => zeigeAnliegen(a)}, ANN(AN[a])))),
     h('div', {class: 't'}, r.titel)];
   if (r.typ === 'oeffentlich' && tot) kids.push(h('div', {class: 'sig'}, h('span', {class: 'bar', title: tx('pe_sig_t', {n: NF.format(sw)})}, h('i', {style: `width:${Math.min(100, 100 * tot / (2 * sw))}%`}), h('u', {style: 'left:50%'})), tx('pe_sig', {n: NF.format(tot), o: NF.format(r.so), p: NF.format(r.sp)})));
+  if (r.na) kids.push(h('div', {class: 'kopf'}, tx('pe_by'), h('button', {type: 'button', class: 'pers', click: () => zeigePerson(r.pk)}, r.na)));
   if (r.ve) kids.push(h('div', {class: 'kopf'}, tx('pe_assoc', {v: r.ve})));
   if (D.mit.has(r.nr)) {
     const box = h('div', {class: 'txt'}, tx('loading'));
@@ -318,7 +344,7 @@ function liste(neu) {
   if (neu) SHOWN = 50;
   let rs = ROWS.filter(passt);
   if (FIL.sort === 's') rs = rs.slice().sort((a, b) => sig(b) - sig(a) || b.d.localeCompare(a.d));
-  setKids(document.getElementById('anz'), tx(rs.length === ROWS.length ? 'pe_count' : 'pe_count_f', {n: NF.format(rs.length), a: NF.format(ROWS.length)}));
+  setKids(document.getElementById('anz'), tx(rs.length === ROWS.length ? 'pe_count' : 'pe_count_f', {n: NF.format(rs.length), a: NF.format(ROWS.length)}), FIL.p ? [' ', h('b', {}, PERS.find(p => p.k === FIL.p)?.name || ''), ' ', h('button', {type: 'button', class: 'mehr', style: 'padding:3px 10px;margin:0 0 0 6px;font-size:.82rem', click: () => { FIL.p = ''; liste(true); }}, tx('pe_filter_off'))] : null);
   setKids(document.getElementById('liste'), rs.slice(0, SHOWN).map(karte));
   const m = document.getElementById('mehr'); m.hidden = rs.length <= SHOWN; m.textContent = tx('pe_more_n', {n: NF.format(Math.min(50, rs.length - SHOWN))});
 }
@@ -334,13 +360,14 @@ function fuss() {
   setKids(document.getElementById('fuss'), h('p', {}, tx('pe_foot', {s: dt(D.web_stand || D.quelle_stand), o: dt(D.quelle_stand)}), ' ', h('a', {href: 'https://www.petitiounen.lu/', target: '_blank', rel: 'noopener'}, 'petitiounen.lu ↗'), ' ', h('a', {href: 'https://data.public.lu/fr/datasets/liste-des-petitions/', target: '_blank', rel: 'noopener'}, 'data.public.lu ↗')), h('p', {}, h('a', {href: '../' + LANG + '/index.html#impressum'}, tx('nav_impressum'))));
 }
 
-fetch('../data/chd/petitionen.json').then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
+const lade = f => fetch('../data/chd/' + f).then(r => r.ok ? r.json() : null).catch(() => null);
+Promise.all([lade('petitionen.json'), lade('petitionen_namen.json')]).then(([d, namen]) => {
   if (!d) { setKids(document.getElementById('kacheln'), h('div', {class: 'kachel'}, h('span', {}, tx('pe_nodata')))); return; }
   D = d; D.mit = new Set(d.mit_text || []);
-  ROWS = d.petitionen.map(x => ({nr: x[0], d: x[1] || '', titel: String(x[2] || ''), typ: x[3], st: x[4], so: +x[5] || 0, sp: +x[6] || 0, ve: x[7] || '', la: x[8] || '', th: Array.isArray(x[9]) ? x[9] : [], an: Array.isArray(x[10]) ? x[10] : []}));
+  ROWS = d.petitionen.map(x => ({nr: x[0], d: x[1] || '', titel: String(x[2] || ''), typ: x[3], st: x[4], so: +x[5] || 0, sp: +x[6] || 0, ve: x[7] || '', na: String((namen || {})[x[0]] || ''), la: x[8] || '', th: Array.isArray(x[9]) ? x[9] : [], an: Array.isArray(x[10]) ? x[10] : []}));
   (d.anliegen || []).forEach(a => AN[a[0]] = a); Object.assign(GR, d.gruppen || {});
-  ROWS.forEach(r => r.n = norm(r.nr + ' ' + r.titel + ' ' + r.ve));
-  kacheln(); chart(); topListe(); themen(); selects(); if (d.anliegen) rang(); wer(); fuss();
+  ROWS.forEach(r => r.n = norm(r.nr + ' ' + r.titel + ' ' + r.ve + ' ' + r.na));
+  personen(); kacheln(); chart(); topListe(); themen(); selects(); if (d.anliegen) rang(); wer(); fuss();
   const m = /^#(\d+)$/.exec(location.hash); if (m) zeige(+m[1]); else liste(true);
 });
 </script>
